@@ -53,7 +53,11 @@ h2{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weig
 .weeks button.ok::after{content:" ∎"}
 .wkhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin:10px 0 16px}
 .wkhead h3{margin:0;font-size:22px}
-.quote{color:var(--mut);font-style:italic;max-width:40em}
+.mx{border-left:3px solid var(--coral);padding:4px 0 4px 16px;margin:0 0 20px;max-width:46em}
+.quote{font-size:19px;font-style:italic;line-height:1.4;margin:0 0 4px}
+.who{margin:0 0 10px;font-weight:700;color:var(--mut);font-size:15px}
+.fact{margin:0;font-size:15px}
+.more{font:inherit;font-size:15px;font-weight:600;color:var(--coral);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
 .days{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .day{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .day.done{border-color:var(--coral)}
@@ -159,17 +163,22 @@ const Q=[
  {k:'days',t:'¿Cuántos días a la semana puedes entrenar?',o:[['2','2 días'],['3','3 días']]},
  {k:'band',t:'¿Tienes una banda elástica?',o:[['si','Sí'],['no','No']]}
 ];
-const QUO=[
- ['Dadme un punto de apoyo y moveré el mundo.','Arquímedes'],
- ['No hay camino real hacia la geometría.','Euclides'],
- ['Pocos, pero maduros.','Carl Friedrich Gauss'],
- ['Es imposible ser matemático sin ser también poeta del alma.','Sofia Kovalévskaya'],
- ['Avanzad, y la fe os vendrá.','Jean le Rond d’Alembert'],
- ['El libro de la naturaleza está escrito en lenguaje matemático.','Galileo Galilei'],
- ['Si he visto más lejos, es porque estaba sobre hombros de gigantes.','Isaac Newton'],
- ['Debemos saber. Sabremos.','David Hilbert'],
- ['Lean a Euler: él es el maestro de todos nosotros.','Pierre-Simon Laplace']
+const MATH=[
+ {w:'Maryam Mirzakhani',q:'La belleza de las matemáticas solo se les muestra a sus seguidores más pacientes.',f:'En 2014 fue la primera mujer en ganar la Medalla Fields, el premio más prestigioso de la matemática. Pensaba dibujando en enormes hojas de papel extendidas en el suelo; su hija pequeña creía que su mamá estaba pintando.'},
+ {w:'Arquímedes',q:'Dadme un punto de apoyo y moveré el mundo.',f:'Explicó la ley de la palanca, la misma física que trabaja en tus brazos al colgarte. También encerró el círculo entre polígonos de 96 lados y ubicó π entre 3 10/71 y 3 1/7.'},
+ {w:'Sophie Germain',q:'El álgebra no es más que geometría escrita; la geometría no es más que álgebra dibujada.',f:'Como las mujeres no podían estudiar en la École Polytechnique, consiguió los apuntes y mandó sus trabajos firmados como «Monsieur Le Blanc». Cuando Gauss descubrió que era una mujer, le escribió admirado por su valentía. En 1816 fue la primera mujer en ganar un premio de la Academia de Ciencias de París.'},
+ {w:'Pierre-Simon Laplace, sobre Euler',q:'Lean a Euler, lean a Euler: él es el maestro de todos nosotros.',f:'Leonhard Euler perdió casi por completo la vista y siguió trabajando: dictaba cálculos de memoria, y buena parte de su enorme obra la produjo estando ciego. Le debemos la notación f(x), la letra e y el uso de π.'},
+ {w:'Emmy Noether',q:'Mis métodos son maneras de trabajar y de pensar; por eso se han colado, anónimos, en todas partes.',f:'Su teorema une la simetría con las leyes de la física: si algo no cambia con el tiempo, la energía se conserva. En Göttingen enseñó años sin sueldo, con sus clases anunciadas a nombre de Hilbert. Einstein la llamó el genio matemático más importante desde que las mujeres pudieron acceder a la educación superior.'},
+ {w:'Carl Friedrich Gauss',q:'Pocos, pero maduros.',f:'Era su lema: publicar poco y solo lo terminado. A los 19 años demostró que se puede construir con regla y compás un polígono regular de 17 lados, algo que nadie había logrado en dos mil años. Le gustó tanto que pidió uno para su lápida.'},
+ {w:'Sofia Kovalévskaya',q:'Es imposible ser matemático sin ser también poeta del alma.',f:'De niña, las paredes de su pieza quedaron empapeladas con apuntes de cálculo por falta de papel mural, y pasaba horas leyéndolas. Fue la primera mujer en doctorarse en matemática en una universidad europea moderna (1874) y la primera profesora titular de matemática del norte de Europa.'},
+ {w:'G. H. Hardy',q:'Las pautas del matemático, como las del pintor o del poeta, deben ser bellas.',f:'Hardy visitó a Srinivasa Ramanujan en el hospital y le comentó que su taxi tenía un número aburrido: 1729. Ramanujan respondió al instante que era fascinante, el menor número que se escribe como suma de dos cubos de dos maneras: 1³ + 12³ = 9³ + 10³.'},
+ {w:'Ada Lovelace',q:'La máquina analítica teje patrones algebraicos, así como el telar de Jacquard teje flores y hojas.',f:'En 1843 escribió el primer algoritmo pensado para una máquina, para calcular los números de Bernoulli con la máquina analítica de Babbage. Intuyó que esas máquinas podrían manejar música y símbolos, no solo números. Un lenguaje de programación lleva su nombre: Ada.'},
+ {w:'Alfréd Rényi',q:'Un matemático es una máquina que convierte café en teoremas.',f:'La popularizó su amigo Paul Erdős, que publicó cerca de 1.500 artículos con más de 500 coautores y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él.'},
+ {w:'Katherine Johnson',q:'Haz lo que te guste, y entonces darás lo mejor de ti.',f:'Calculaba trayectorias de vuelo para la NASA. En 1962, antes de orbitar la Tierra, John Glenn pidió que ella revisara a mano los cálculos de la computadora: si ella decía que estaban bien, él estaba listo. También calculó trayectorias del Apolo 11.'},
+ {w:'Hipatia de Alejandría',q:'',f:'Hacia el año 400 dirigió en Alejandría una escuela donde enseñaba matemática, astronomía y filosofía, y comentó las obras de Diofanto y Apolonio. Es la primera matemática de la que tenemos noticias bastante seguras.'}
 ];
+const HILB={w:'David Hilbert',q:'Debemos saber. Sabremos.',f:'Esas palabras están grabadas en su lápida en Göttingen. En 1900 propuso 23 problemas que guiaron la matemática de todo el siglo XX; algunos siguen sin resolverse.'};
+let mo=0;
 const KEY='tdh-primera-dominada-v1';
 let S={a:{hang:'mid',neg:'fast',days:'3',band:'si'},done:{},notes:{},sel:null};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.a)S=Object.assign(S,v)}catch(e){}
@@ -209,9 +218,9 @@ function weekOk(W,i){const n=dayList(W[i]).length;let ok=0;for(let j=0;j<n;j++)i
 function renderWeeks(W){
  if(S.sel==null||S.sel>=W.length)S.sel=curWeek(W);
  $('weeks').innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}" class="${i===S.sel?'on':''} ${weekOk(W,i)?'ok':''}" aria-selected="${i===S.sel}">${w.test?'Prueba':'Semana '+(i+1)}</button>`).join('');
- const w=W[S.sel],q=QUO[S.sel%QUO.length];
+ const w=W[S.sel],q=w.test?HILB:MATH[(S.sel+mo)%MATH.length];
  const title=w.test?'Semana de prueba':`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?' (2ª semana: un poco más)':'');
- $('week').innerHTML=`<div class="wkhead"><h3>${title}</h3><p class="quote" style="margin:0">“${q[0]}” — ${q[1]}</p></div><div class="days">${dayList(w).map((d,j)=>{const id=S.sel+'-'+j;return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${d.ex.map(([k,dose,rest])=>`<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d">${dose}</span><span class="r">Descanso ${rest}</span></div>`).join('')}${d.note?`<p class="note" style="margin:0">${d.note}</p>`:''}<label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label><input type="text" id="n-${id}" data-n="${id}" placeholder="Notas (cómo te sentiste, segundos logrados…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
+ $('week').innerHTML=`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:""}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.test?"":`<button type="button" class="more" id="more">Otro dato →</button>`}</div><div class="days">${dayList(w).map((d,j)=>{const id=S.sel+'-'+j;return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${d.ex.map(([k,dose,rest])=>`<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d">${dose}</span><span class="r">Descanso ${rest}</span></div>`).join('')}${d.note?`<p class="note" style="margin:0">${d.note}</p>`:''}<label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label><input type="text" id="n-${id}" data-n="${id}" placeholder="Notas (cómo te sentiste, segundos logrados…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
  const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
 }
 function renderTec(){
@@ -247,6 +256,7 @@ document.addEventListener('click',e=>{
  if(q){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
  const w=e.target.closest('.weeks button');
  if(w){S.sel=+w.dataset.w;save();renderWeeks(plan());return}
+ if(e.target.id==='more'){mo++;renderWeeks(plan());return}
 });
 document.addEventListener('change',e=>{
  const c=e.target.closest('input[type=checkbox][data-id]');
