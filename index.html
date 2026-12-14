@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Primera dominada</title>
+<meta name="description" content="Programa por semanas para lograr la primera dominada. El Templo del Hierro.">
+<meta name="theme-color" content="#22332d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dominada">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cariñoso pero sobrio
+   IDEA una pizarra de clase de matemática: la meta es demostrar x = 1
+   PICTURE la curva escalonada de fases que sube hasta la línea "1 dominada", rellena con lo hecho
+   COLOUR pizarra #22332d, tiza #f3f5ef, coral #e2553a, blanco
+   TYPE Archivo 800 + Archivo; Caveat solo en notas de tiza
+   LAYOUT pizarra arriba (título izquierda, curva derecha; en teléfono apilado), luego hipótesis, demostración, técnica */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#17201c,#e9efe9);--mut:light-dark(#56635d,#a3b0aa);--line:light-dark(#dfe6e2,#2a3430);--soft:light-dark(#f2f6f3,#19201d);--coral:light-dark(#d94a2f,#ff7a5c);--board:light-dark(#22332d,#17241f);--chalk:#f3f5ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.board{background:var(--board);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.top{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:end}}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+.lead{margin:0;max-width:34em;opacity:.88}
+.hand{font-family:Caveat,cursive;font-size:22px;line-height:1.2}
+.stat{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px}
+.stat b{display:block;font-size:28px;font-weight:800;white-space:nowrap}
+.stat span{font-size:14px;opacity:.75}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 22px}
+.qs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.q label.t{display:block;font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:hover{border-color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{margin-top:24px;padding:18px 20px;border-radius:14px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.result strong{font-size:22px}
+.weeks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.weeks button{scroll-snap-align:start;flex:0 0 auto;font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.weeks button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.weeks button.ok::after{content:" ∎"}
+.wkhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin:10px 0 16px}
+.wkhead h3{margin:0;font-size:22px}
+.quote{color:var(--mut);font-style:italic;max-width:40em}
+.days{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.day{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.day.done{border-color:var(--coral)}
+.day h4{margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.ex a{color:var(--ink);font-weight:600;text-decoration-color:var(--line)}
+.ex .d{font-weight:700;white-space:nowrap;text-align:right}
+.ex .r{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--coral)}
+.day input[type=text]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.note{font-size:14px;color:var(--mut)}
+.tec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--soft);border-radius:14px;padding:16px}
+.card h4{margin:0 0 6px;font-size:17px}
+.card p{margin:0;font-size:15px}
+.card .alt{margin-top:6px;font-size:14px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.msg{font-size:14px;color:var(--mut)}
+.safe{margin-top:22px;font-size:14px;color:var(--mut);max-width:48em}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(prefers-reduced-motion:no-preference){.prog{transition:stroke-dashoffset .6s ease}}
+</style>
+
+</head><body>
+<header class="band board">
+  <div class="wrap top">
+    <div>
+      <p class="hand" style="margin:0 0 6px;opacity:.8">El Templo del Hierro</p>
+      <h1>Tu primera dominada</h1>
+      <p class="lead">Responde cuatro preguntas, recibe un plan por semanas y anota cada sesión. Al final de la curva está la meta: x = 1.</p>
+      <div class="stat" id="stat"></div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="Curva de progreso por fases hasta la primera dominada"></div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Hipótesis</h2>
+  <p class="sub">Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.</p>
+  <div class="qs" id="qs"></div>
+  <div class="result" id="result"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Demostración</h2>
+  <p class="sub">Dos semanas por fase. Marca cada sesión al terminarla; la curva de arriba se va llenando.</p>
+  <div class="weeks" id="weeks" role="tablist" aria-label="Semanas"></div>
+  <div id="week"></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Lema: la técnica</h2>
+  <p class="sub">Cómo hacer cada ejercicio. La calidad vale más que las repeticiones.</p>
+  <div class="tec" id="tec" style="--soft:var(--bg)"></div>
+  <p class="safe">Si sientes dolor en el hombro o el codo (no cansancio, dolor), detente ese día. Descansa al menos un día entre sesiones. Ante cualquier molestia que persista, consulta a un profesional.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Llevártelo</h2>
+  <p class="sub">El progreso queda guardado en este navegador. También puedes bajar el plan completo como planilla.</p>
+  <div class="tools">
+    <button class="btn" id="xl">Descargar Excel</button>
+    <button class="btn ghost" id="cp">Copiar tabla para Excel o Numbers</button>
+    <button class="btn ghost" id="rs">Reiniciar progreso</button>
+    <span class="msg" id="msg" aria-live="polite"></span>
+  </div>
+  <p class="safe" id="inst">En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>
+
+<script>
+{
+const EX={
+ colgada:{t:'Colgada activa',h:'Cuélgate de la barra con agarre prono (palmas hacia adelante), brazos estirados y hombros “lejos de las orejas”. Abdomen firme, piernas juntas.'},
+ escap:{t:'Retracción escapular',h:'Colgada, sin doblar los codos, baja y junta los omóplatos para subir unos centímetros. Sostén un segundo y suelta lento.'},
+ remo:{t:'Remo invertido',h:'Bajo una barra baja, una mesa firme o anillas, cuerpo recto como tabla. Lleva el pecho a la barra y baja controlado. Más vertical es más fácil.',a:'Pies elevados: más difícil.'},
+ hollow:{t:'Hollow (cuerpo hueco)',h:'Tendida boca arriba, zona lumbar pegada al suelo, hombros y piernas despegados. Es la postura que mantiene el cuerpo firme en la barra.'},
+ isoarr:{t:'Isométrico arriba',h:'Sube con un salto o una silla hasta tener el mentón sobre la barra y sostén ahí, codos pegados al cuerpo.'},
+ neg:{t:'Negativa',h:'Sube con un salto o una silla y baja lo más lento que puedas hasta estirar los brazos. Cuenta los segundos en voz alta.'},
+ banda:{t:'Dominada asistida con banda',h:'Pasa una banda elástica por la barra y apoya un pie o una rodilla. Sube completa y baja controlado.',a:'Sin banda: salto suave para subir y bajada lenta de 5 s.'},
+ iso3:{t:'Isométricos a tres alturas',h:'Sostén arriba, a mitad de camino (codos en 90°) y abajo con hombros activos. Cada altura cuenta como una pausa.'},
+ single:{t:'Intento de dominada',h:'Desde colgada activa, intenta subir una vez completa. Si no sale, sube lo más que puedas y baja lento. Descansa 2 minutos entre intentos.'},
+ media:{t:'Media dominada',h:'Empieza con codos en 90° (con salto o silla) y sube la mitad final hasta pasar el mentón. Es el tramo que más cuesta al principio.'}
+};
+const PH=[
+ {n:'Cimientos',d:'Agarre, hombros activos y cuerpo firme.',w:[[['colgada','3 × 15–20 s','1 min'],['escap','3 × 6','1 min'],['remo','3 × 8','90 s'],['hollow','3 × 20 s','45 s']],[['colgada','3 × 25 s','1 min'],['escap','3 × 8','1 min'],['remo','3 × 10','90 s'],['hollow','3 × 25 s','45 s']]]},
+ {n:'Negativas',d:'Aprender a bajar con control: ahí se construye la fuerza.',w:[[['escap','3 × 8','1 min'],['isoarr','3 × 5–10 s','90 s'],['neg','3 × 3 de 4 s','2 min'],['remo','3 × 10','90 s']],[['escap','3 × 8','1 min'],['isoarr','3 × 10–15 s','90 s'],['neg','4 × 3 de 5 s','2 min'],['remo','3 × 12','90 s']]]},
+ {n:'Control',d:'Bajadas largas y primeras subidas con ayuda.',w:[[['neg','4 × 3 de 8 s','2 min'],['banda','3 × 5','2 min'],['iso3','2 × 3 alturas de 5 s','90 s'],['remo','3 × 8 pies elevados','90 s']],[['neg','4 × 4 de 8 s','2 min'],['banda','4 × 5','2 min'],['iso3','3 × 3 alturas de 5 s','90 s'],['remo','3 × 10 pies elevados','90 s']]]},
+ {n:'Casi',d:'Intentos reales, con mucho descanso entre ellos.',w:[[['single','5 × 1','2 min'],['neg','3 × 3 de 10 s','2 min'],['media','3 × 4','2 min'],['banda','2 × 4','90 s']],[['single','6 × 1','2 min'],['neg','3 × 3 de 12 s','2 min'],['media','3 × 5','2 min'],['banda','2 × 5','90 s']]]}
+];
+const TEST=[['colgada','2 × 15 s (calentar)','1 min'],['escap','2 × 5 (calentar)','1 min'],['single','3 intentos máximos','3 min']];
+const Q=[
+ {k:'hang',t:'¿Cuánto aguantas colgada de la barra?',o:[['<10','Menos de 10 s'],['mid','10 a 30 s'],['>30','Más de 30 s']]},
+ {k:'neg',t:'Desde arriba (con salto), ¿cuánto tardas en bajar?',o:[['no','No logro sostenerme'],['fast','Caigo rápido'],['mid','3 a 8 s'],['slow','Más de 8 s']]},
+ {k:'days',t:'¿Cuántos días a la semana puedes entrenar?',o:[['2','2 días'],['3','3 días']]},
+ {k:'band',t:'¿Tienes una banda elástica?',o:[['si','Sí'],['no','No']]}
+];
+const QUO=[
+ ['Dadme un punto de apoyo y moveré el mundo.','Arquímedes'],
+ ['No hay camino real hacia la geometría.','Euclides'],
+ ['Pocos, pero maduros.','Carl Friedrich Gauss'],
+ ['Es imposible ser matemático sin ser también poeta del alma.','Sofia Kovalévskaya'],
+ ['Avanzad, y la fe os vendrá.','Jean le Rond d’Alembert'],
+ ['El libro de la naturaleza está escrito en lenguaje matemático.','Galileo Galilei'],
+ ['Si he visto más lejos, es porque estaba sobre hombros de gigantes.','Isaac Newton'],
+ ['Debemos saber. Sabremos.','David Hilbert'],
+ ['Lean a Euler: él es el maestro de todos nosotros.','Pierre-Simon Laplace']
+];
+const KEY='tdh-primera-dominada-v1';
+let S={a:{hang:'mid',neg:'fast',days:'3',band:'si'},done:{},notes:{},sel:null};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.a)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+function level(a){const cap={'<10':1,mid:3,'>30':4}[a.hang];const n={no:1,fast:2,mid:3,slow:4}[a.neg];return Math.min(cap,n)}
+function plan(){
+ const L=level(S.a),W=[];
+ for(let p=L-1;p<4;p++)for(let k=0;k<2;k++)W.push({p,k,ex:PH[p].w[k]});
+ W.push({p:4,k:0,ex:TEST,test:true});
+ return W;
+}
+const nd=()=>+S.a.days;
+const exName=k=>(k==='banda'&&S.a.band==='no')?'Salto + bajada lenta':EX[k].t;
+function dayList(w){
+ if(w.test)return [{n:'Día 1',ex:w.ex,note:'Descansa dos días antes. Si sale una completa, la demostración está lista.'},{n:'Día 2',ex:w.ex,note:'Solo si el día 1 no salió: un intento más, fresca.'}];
+ const out=[];for(let d=0;d<nd();d++)out.push({n:'Día '+(d+1),ex:w.ex,note:d===2?'Sesión liviana: una serie menos en cada ejercicio.':''});return out;
+}
+function totals(W){let t=0,d=0;W.forEach((w,i)=>dayList(w).forEach((_,j)=>{t++;if(S.done[i+'-'+j])d++}));return{t,d}}
+
+function renderQs(){
+ $('qs').innerHTML=Q.map(q=>`<div class="q"><label class="t">${q.t}</label><div class="seg">${q.o.map(([v,l])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${S.a[q.k]===v}">${l}</button>`).join('')}</div></div>`).join('');
+}
+function renderResult(W){
+ const L=level(S.a),p=PH[L-1];
+ $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${L} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${p.d}</span>`;
+}
+function renderStat(W){
+ const {t,d}=totals(W),cur=curWeek(W);
+ $('stat').innerHTML=`<div><b>${d} / ${t}</b><span>sesiones hechas</span></div><div><b>Semana ${cur+1}</b><span>de ${W.length}</span></div>`;
+}
+function curWeek(W){for(let i=0;i<W.length;i++){const n=dayList(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])ok++;if(W[i].test?ok<1:ok<n)return i}return W.length-1}
+function weekOk(W,i){const n=dayList(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])ok++;return W[i].test?ok>0:ok===n}
+
+function renderWeeks(W){
+ if(S.sel==null||S.sel>=W.length)S.sel=curWeek(W);
+ $('weeks').innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}" class="${i===S.sel?'on':''} ${weekOk(W,i)?'ok':''}" aria-selected="${i===S.sel}">${w.test?'Prueba':'Semana '+(i+1)}</button>`).join('');
+ const w=W[S.sel],q=QUO[S.sel%QUO.length];
+ const title=w.test?'Semana de prueba':`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?' (2ª semana: un poco más)':'');
+ $('week').innerHTML=`<div class="wkhead"><h3>${title}</h3><p class="quote" style="margin:0">“${q[0]}” — ${q[1]}</p></div><div class="days">${dayList(w).map((d,j)=>{const id=S.sel+'-'+j;return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${d.ex.map(([k,dose,rest])=>`<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d">${dose}</span><span class="r">Descanso ${rest}</span></div>`).join('')}${d.note?`<p class="note" style="margin:0">${d.note}</p>`:''}<label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label><input type="text" id="n-${id}" data-n="${id}" placeholder="Notas (cómo te sentiste, segundos logrados…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
+ const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
+}
+function renderTec(){
+ $('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}"><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div>`).join('');
+}
+
+const fig=$('fig');
+function draw(){
+ const W=plan(),Wd=fig.clientWidth,H=fig.clientHeight,m={l:8,r:16,t:30,b:28};
+ const pw=Wd-m.l-m.r,ph=H-m.t-m.b,n=W.length;
+ const x=i=>m.l+pw*i/n,y=lv=>m.t+ph*(1-lv/5);
+ const pts=[];W.forEach((w,i)=>{const lv=w.test?5:w.p+1+w.k*.45;pts.push([x(i),y(lv)],[x(i+1),y(lv)])});
+ const d='M'+pts.map(p=>p.join(',')).join(' L');
+ const {t,dn}=(()=>{const r=totals(W);return{t:r.t,dn:r.d}})();
+ let grid='';for(let i=0;i<=n;i++)grid+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ for(let l=1;l<5;l++)grid+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ const cw=curWeek(W),cx=x(cw)+pw/n/2,cy=pts[cw*2][1];
+ fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${grid}
+ <line x1="${m.l}" x2="${m.l+pw}" y1="${y(5)}" y2="${y(5)}" stroke="#f3f5ef" stroke-dasharray="6 6" stroke-opacity=".6"/>
+ <text x="${m.l+pw}" y="${y(5)-10}" text-anchor="end" fill="#f3f5ef" font-family="Caveat" font-size="22">1 dominada</text>
+ <path d="${d}" fill="none" stroke="#f3f5ef" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
+ <path class="prog" d="${d}" fill="none" stroke="#ff7a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-dn/t}"/>
+ <circle cx="${cx}" cy="${cy}" r="7" fill="#ff7a5c" stroke="#22332d" stroke-width="3"/>
+ <text x="${m.l}" y="${H-6}" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana 1</text>
+ <text x="${m.l+pw}" y="${H-6}" text-anchor="end" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana ${n}</text></svg>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks(W);draw()}
+
+document.addEventListener('click',e=>{
+ const q=e.target.closest('.seg button');
+ if(q){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
+ const w=e.target.closest('.weeks button');
+ if(w){S.sel=+w.dataset.w;save();renderWeeks(plan());return}
+});
+document.addEventListener('change',e=>{
+ const c=e.target.closest('input[type=checkbox][data-id]');
+ if(c){if(c.checked)S.done[c.dataset.id]=true;else delete S.done[c.dataset.id];save();const W=plan();renderStat(W);renderWeeks(W);draw()}
+});
+document.addEventListener('input',e=>{const t=e.target.closest('input[data-n]');if(t){S.notes[t.dataset.n]=t.value;save()}});
+
+function rows(){
+ const W=plan(),out=[['Semana','Fase','Día','Ejercicio','Series × reps','Descanso','Hecho','Notas']];
+ W.forEach((w,i)=>dayList(w).forEach((d,j)=>d.ex.forEach(([k,dose,rest],x)=>out.push([w.test?'Prueba':i+1,w.test?'Prueba':PH[w.p].n,d.n,exName(k),dose,rest,x===0&&S.done[i+'-'+j]?'Sí':'',x===0?(S.notes[i+'-'+j]||''):'']))));
+ return out;
+}
+const msg=t=>{$('msg').textContent=t};
+$('cp').addEventListener('click',async()=>{
+ const tsv=rows().map(r=>r.join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(tsv);msg('Tabla copiada. Pégala en una planilla nueva.')}catch(e){msg('No se pudo copiar en este navegador.')}
+});
+let confirmR=false;
+$('rs').addEventListener('click',()=>{
+ if(!confirmR){confirmR=true;$('rs').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{confirmR=false;$('rs').textContent='Reiniciar progreso'},4000);return}
+ S.done={};S.notes={};S.sel=null;save();confirmR=false;$('rs').textContent='Reiniciar progreso';msg('Progreso reiniciado.');all();
+});
+function loadX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+$('xl').addEventListener('click',async()=>{
+ msg('Preparando planilla…');
+ try{await loadX();const ws=XLSX.utils.aoa_to_sheet(rows());ws['!cols']=[{wch:8},{wch:11},{wch:7},{wch:30},{wch:24},{wch:10},{wch:7},{wch:40}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Plan');
+  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const f=new File([blob],'Primera dominada.xlsx',{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Primera dominada'});msg('Planilla lista.');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='Primera dominada.xlsx';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}
+ catch(e){msg('No se pudo crear la planilla; usa “Copiar tabla”.')}
+});
+if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){const i=$('inst');if(i)i.hidden=true}
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+renderTec();all();
+}
+</script>
+</body></html>
