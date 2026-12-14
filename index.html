@@ -89,6 +89,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <h1>Tu primera dominada</h1>
       <p class="lead">Responde cuatro preguntas, recibe un plan por semanas y anota cada sesión. Al final de la curva está la meta: x = 1.</p>
       <div class="stat" id="stat"></div>
+      <button class="btn" id="inst-btn" hidden style="margin-top:20px;background:#ff7a5c;color:#17201c">Instalar app</button>
     </div>
     <div class="fig" id="fig" role="img" aria-label="Curva de progreso por fases hasta la primera dominada"></div>
   </div>
@@ -125,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <button class="btn ghost" id="rs">Reiniciar progreso</button>
     <span class="msg" id="msg" aria-live="polite"></span>
   </div>
-  <p class="safe" id="inst">En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
+  <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ de Chrome y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
 </div></section>
 </main>
 
@@ -279,6 +280,9 @@ $('xl').addEventListener('click',async()=>{
  catch(e){msg('No se pudo crear la planilla; usa “Copiar tabla”.')}
 });
 if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){const i=$('inst');if(i)i.hidden=true}
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst-btn').hidden=false});
+$('inst-btn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst-btn').hidden=true});
+addEventListener('appinstalled',()=>{$('inst-btn').hidden=true});
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 renderTec();all();
 }
