@@ -77,6 +77,30 @@ Reservado para programas de fuerza (aún sin uso en la web): `pct1RM` (porcentaj
 
 Si la persona termina la prueba sin marcar el objetivo, se le ofrece repetir la fase `repetirFase` y otra prueba.
 
+## Programas de fuerza (`tipo: "fuerza"`)
+
+Los 34 sistemas de la app Android se exportan con `ExportarWebTest` (rama `exportar-web` del repositorio `el-templo-del-hierro`): la prueba corre el código real de cada sistema y escribe `programas/<id>.json` y `programas/indice.json`. Para volver a exportar después de cambiar un sistema:
+
+```
+.\gradlew.bat testHierroReleaseUnitTest --tests "cl.hidalgo.hierro.ExportarWebTest"
+```
+
+y copiar `app/build/exportacion-web/programas/*.json` a la carpeta `programas/` de este repositorio.
+
+| Campo | Qué es |
+|---|---|
+| `tipo` | `"fuerza"` |
+| `lema`, `categoria` | Como en la app (la categoría agrupa la biblioteca). |
+| `semanas`, `etiquetasSemana` | Largo del bloque y nombre de cada semana (Media, Alta, Intensa…). |
+| `diasPorSemana` | Días con que fue diseñado. |
+| `maximos` | Básicos que necesitan 1RM: `sentadilla`, `banca`, `peso_muerto`, `press_militar`. |
+| `variantes` | Mapa `"2"…"6"` → días del programa para esa cantidad de días por semana (armados con `Adapt`, igual que en la app). |
+| `fichas` | Mapa nombre de ejercicio → `{titulo, musculos, pasos, errores, claves?, variante?}`. |
+
+Cada día: `{semana, dia, titulo, ejercicios: [{nombre, base?, nota?, grupo?, series: [{pct?, reps, series, rpe?, nota?, amrap?, kg?}]}]}`. Los kilos se calculan como `pct × máximo de base`, redondeados al paso elegido (1,25, 2,5 o 5 kg). Sin `pct`, la carga se elige por `rpe`.
+
+La Primera dominada se puede sumar a un programa de fuerza como complemento en 2 o 3 de sus días: se muestra al inicio de esos días su siguiente sesión pendiente, en modo complemento (sin accesorios).
+
 ## Tema
 
 `{formato:"templo-tema/1", id, nombre, colores:{fondo,tiza,acento}, secciones:{evaluacion,plan,tecnica}, frases:[{quien,frase,dato}], fraseFinal:{quien,frase,dato}, celebracion:{titulo, texto (con {fecha}), subtexto, simbolos:[]}}`

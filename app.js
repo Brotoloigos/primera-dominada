@@ -1,0 +1,172 @@
+{
+/* El Templo del Hierro (web): inicio, biblioteca, configuración y vista de programas de fuerza.
+   La Primera dominada vive en dominada.js y se muestra en #v-dom; aquí se integra como complemento. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=$('v-app'),VD=$('v-dom');
+const DOM='primera-dominada';
+const LIFTS={sentadilla:'Sentadilla',banca:'Press banca',peso_muerto:'Peso muerto',press_militar:'Press militar'};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const REG='tdh-templo-v1';
+let R=Object.assign({activos:[],perfil:{maxes:{},paso:2.5}},load(REG)||{});
+const saveR=()=>store(REG,R);
+const fkey=id=>'tdh-fuerza-'+id;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const kgf=n=>(+n).toLocaleString('es-CL',{maximumFractionDigits:2});
+let IDX=null;const PC={};
+async function indice(){if(!IDX){const r=await fetch('programas/indice.json');if(!r.ok)throw 0;IDX=await r.json()}return IDX}
+async function prog(id){if(!PC[id]){const r=await fetch('programas/'+id+'.json');if(!r.ok)throw 0;PC[id]=await r.json()}return PC[id]}
+const domActive=()=>R.activos.includes(DOM)||(window.TDHDom&&TDHDom.started());
+
+/* ---------- utilidades de fuerza ---------- */
+const daysOf=(p,st)=>p.variantes[String(st.dias)]||p.variantes[String(p.diasPorSemana)];
+function weekList(ds){const m=new Map();ds.forEach(d=>{if(!m.has(d.semana))m.set(d.semana,[]);m.get(d.semana).push(d)});return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([w,l])=>({w,days:l.sort((a,b)=>a.dia-b.dia)}))}
+function kgFor(line,ex,st){if(line.kg!=null)return line.kg;if(line.pct==null||!ex.base)return null;const mx=+st.maxes[ex.base];if(!mx)return null;const step=+st.paso||2.5;return Math.round(line.pct*mx/step)*step}
+function warm(work,step){if(!work||work<=20+step)return[];const out=[[20,10]];[[.4,5],[.6,3],[.8,1]].forEach(([p,r])=>{const w=Math.round(work*p/step)*step;if(w>20&&w<=work-step&&!out.some(x=>x[0]===w))out.push([w,r])});return out}
+function lineText(l){return `${l.series} × ${l.reps}${l.amrap?'+':''}`}
+const dkey=d=>d.semana+'-'+d.dia;
+function totalsF(p,st){const ds=daysOf(p,st);return{t:ds.length,d:ds.filter(d=>st.done[dkey(d)]).length}}
+function curWeekF(p,st){const wl=weekList(daysOf(p,st));for(const w of wl)if(w.days.some(d=>!st.done[dkey(d)]))return w.w;return wl[wl.length-1].w}
+function weekIntensity(w){let s=0,n=0;w.days.forEach(d=>d.ejercicios.forEach(e=>{if(!e.base)return;e.series.forEach(l=>{if(l.pct!=null){s+=l.pct*l.series*l.reps;n+=l.series*l.reps}})}));return n?s/n:null}
+
+/* ---------- vistas ---------- */
+function show(app){VD.hidden=app;V.hidden=!app}
+function route(){
+ const h=location.hash||'#/';
+ if(!h.startsWith('#/'))return; // anclas internas (fichas de la dominada)
+ document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;
+ const [,a,b]=h.split('/');
+ if(a==='p'&&b===DOM){if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}show(false);document.title='Primera dominada';window.TDHDom&&TDHDom.refresh();scrollTo(0,0);return}
+ show(true);scrollTo(0,0);
+ if(a==='p'&&b)return viewF(decodeURIComponent(b));
+ if(a==='c'&&b)return viewC(decodeURIComponent(b));
+ return viewHome();
+}
+addEventListener('hashchange',route);
+
+function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px"><a href="#/" class="back">← El Templo del Hierro</a></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
+const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>`;
+
+async function viewHome(){
+ document.title='El Templo del Hierro';
+ V.innerHTML=`<header class="band board"><div class="wrap"><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle la Primera dominada a cualquiera.</p></div></header>
+ <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Respaldo</h2><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
+ <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button></div>
+ <div id="h-rbox" hidden style="margin-top:12px;display:grid;gap:10px;max-width:640px"><textarea id="h-code" placeholder="Pega aquí tu código de respaldo"></textarea><div><button class="btn" id="h-go">Restaurar todo</button></div></div>
+ <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;
+ let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
+ // mis programas
+ const mine=[];
+ if(domActive()){const pr=window.TDHDom&&TDHDom.progress();mine.push(`<a class="pcard" href="#/p/${DOM}"><span class="cat">Complemento</span><b>Primera dominada</b><span class="note">${pr?(pr.qed?'∎ Demostrada':`Semana ${pr.week} de ${pr.weeks} · ${pr.d}/${pr.t} sesiones`):''}</span></a>`)}
+ R.activos.filter(id=>id!==DOM).forEach(id=>{const st=load(fkey(id)),meta=ix.programas.find(x=>x.id===id);if(!st||!meta)return;
+  mine.push(`<a class="pcard" href="#/p/${esc(id)}"><span class="cat">${esc(meta.categoria)}</span><b>${esc(meta.nombre)}</b><span class="note">${st.total?`${Object.keys(st.done).length}/${st.total} sesiones`:'Sin empezar'} · ${st.dias} días${st.comp&&st.comp.on?' · + dominada':''}</span></a>`)});
+ $('h-mine').innerHTML=mine.length?mine.join(''):'<p class="note">Todavía no tienes programas. Elige uno de la biblioteca.</p>';
+ // biblioteca
+ const cats=['Complementos',...ix.categorias];
+ $('h-lib').innerHTML=cats.map((c,ci)=>{const items=c==='Complementos'?[{id:DOM,nombre:'Primera dominada',lema:'De cero a tu primera dominada, por fases',semanas:'3 a 9',diasPorSemana:'2 o 3'}]:ix.programas.filter(x=>x.categoria===c);
+  return `<details class="lib"${ci<2?' open':''}><summary><b>${esc(c)}</b><span class="note">${items.length}</span></summary>${items.map(x=>`<a class="lrow" href="#/c/${esc(x.id)}"><span><b>${esc(x.nombre)}</b><span class="note">${esc(x.lema)}</span></span><span class="meta">${esc(x.semanas)} sem · ${esc(x.diasPorSemana)} días</span></a>`).join('')}</details>`}).join('');
+ // respaldo
+ const msg=t=>$('h-msg').textContent=t;
+ $('h-bk').onclick=async()=>{const all={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('tdh-'))all[k]=localStorage.getItem(k)}const code='TDHALL.'+btoa(unescape(encodeURIComponent(JSON.stringify(all))));try{await navigator.clipboard.writeText(code);msg('Código copiado. Guárdalo en tus notas o mándatelo por correo.')}catch(e){$('h-rbox').hidden=false;$('h-code').value=code;msg('Copia este código y guárdalo.')}};
+ $('h-rs').onclick=()=>{$('h-rbox').hidden=!$('h-rbox').hidden};
+ $('h-go').onclick=()=>{try{const raw=$('h-code').value.trim();if(!raw.startsWith('TDHALL.'))throw 0;const all=JSON.parse(decodeURIComponent(escape(atob(raw.slice(7)))));Object.entries(all).forEach(([k,v])=>{if(k.startsWith('tdh-'))localStorage.setItem(k,v)});msg('Restaurado. Recargando…');setTimeout(()=>location.reload(),600)}catch(e){msg('Ese código no es válido. Revisa que esté completo.')}};
+}
+
+async function viewC(id){
+ if(id===DOM){if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}location.hash='#/p/'+DOM;return}
+ let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
+ document.title=p.nombre;
+ const st=load(fkey(id));const started=!!(st&&st.started);
+ const dias=st?st.dias:p.diasPorSemana,paso=st?st.paso:(R.perfil.paso||2.5),comp=st&&st.comp?st.comp:{on:false,dias:[]};
+ const mx=Object.assign({},R.perfil.maxes,st?st.maxes:{});
+ V.innerHTML=header(esc(p.nombre),esc(p.lema))+`<section class="band"><div class="wrap cfg">
+ <p class="desc">${esc(p.descripcion)}</p>
+ <p class="note">${p.semanas} semanas: ${p.etiquetasSemana.map(esc).join(' · ')}</p>
+ ${p.maximos.length?`<h3>Tus máximos (1RM)</h3><p class="note">El peso que levantas una vez con buena técnica. Los kilos de cada serie salen de aquí.</p><div class="mx">${p.maximos.map(k=>`<label class="lg">${LIFTS[k]} <input type="number" inputmode="decimal" min="0" step="0.5" id="c-${k}" value="${mx[k]??''}"> kg</label>`).join('')}</div>`:`<p class="note">Este programa se guía por esfuerzo (RPE): eliges el peso según cómo se siente.</p>`}
+ <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
+ ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen, igual que en la app.</p>`}
+ <h3>Redondeo de kilos</h3><div class="seg" id="c-paso">${[1.25,2.5,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==paso}">${kgf(n)} kg</button>`).join('')}</div>
+ <h3>Complemento</h3><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar la Primera dominada</label>
+ <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días, sin remo ni curl.</p><div class="seg" id="c-cd"></div></div>
+ <p class="msg" id="c-msg" style="min-height:1.5em"></p>
+ <div class="tools"><button class="btn coral" id="c-go">${st?'Guardar cambios':'Empezar programa'}</button>${st?'<button class="btn ghost" id="c-rm">Quitar de mis programas</button>':''}</div>
+ </div></section>${footer}`;
+ let D=+dias,P=+paso,CD=[...comp.dias];
+ const drawCD=()=>{$('c-cd').innerHTML=Array.from({length:D},(_,i)=>i+1).map(n=>`<button type="button" data-v="${n}" aria-pressed="${CD.includes(n)}">Día ${n}</button>`).join('')};drawCD();
+ $('c-dias').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D=+b.dataset.v;CD=CD.filter(n=>n<=D);[...$('c-dias').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawCD()};
+ $('c-paso').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=+b.dataset.v;[...$('c-paso').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('c-comp').onchange=e=>{$('c-cdias').hidden=!e.target.checked;if(e.target.checked&&!CD.length){CD=D>=3?[1,3]:[1,2];drawCD()}};
+ $('c-cd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.v;CD=CD.includes(n)?CD.filter(x=>x!==n):[...CD,n].sort();drawCD()};
+ $('c-go').onclick=()=>{
+  const maxes={};for(const k of p.maximos){const v=+($('c-'+k).value||0);if(!(v>0)){$('c-msg').textContent=`Falta tu máximo de ${LIFTS[k].toLowerCase()}.`;$('c-'+k).focus();return}maxes[k]=v}
+  const con=$('c-comp').checked;if(con&&(CD.length<2||CD.length>3)){$('c-msg').textContent='Para la dominada elige 2 o 3 días.';return}
+  const nst=Object.assign({v:1,id,started:null,done:{},log:{},notes:{},sel:null},st||{},{maxes,dias:D,paso:P,comp:{on:con,dias:con?CD:[]}});
+  nst.total=(p.variantes[String(D)]||[]).length;
+  store(fkey(id),nst);Object.assign(R.perfil.maxes,maxes);R.perfil.paso=P;if(!R.activos.includes(id))R.activos.push(id);
+  if(con){if(!R.activos.includes(DOM))R.activos.push(DOM);window.TDHDom&&TDHDom.asComplement(CD.length)}
+  saveR();location.hash='#/p/'+encodeURIComponent(id)};
+ let cr=false;if($('c-rm'))$('c-rm').onclick=()=>{if(!cr){cr=true;$('c-rm').textContent='¿Seguro? Se borra su progreso. Toca otra vez';setTimeout(()=>{cr=false;if($('c-rm'))$('c-rm').textContent='Quitar de mis programas'},5000);return}
+  try{localStorage.removeItem(fkey(id))}catch(e){}R.activos=R.activos.filter(x=>x!==id);saveR();location.hash='#/'};
+}
+
+async function viewF(id){
+ let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
+ const st=load(fkey(id));if(!st){location.hash='#/c/'+encodeURIComponent(id);return}
+ document.title=p.nombre;
+ const ds=daysOf(p,st),wl=weekList(ds);
+ if(st.sel==null||!wl.some(w=>w.w===st.sel))st.sel=curWeekF(p,st);
+ const save=()=>store(fkey(id),st);
+ V.innerHTML=header(esc(p.nombre),`${esc(p.categoria)} · ${st.dias} días por semana · <a href="#/c/${encodeURIComponent(id)}" class="back">Ajustes y máximos</a>`,`<div class="stat" id="f-stat"></div><div class="fig" id="f-fig" style="min-height:190px;margin-top:18px" role="img" aria-label="Intensidad media de cada semana"></div>`)+
+ `<section class="band"><div class="wrap"><div class="weeks" id="f-weeks" role="tablist" aria-label="Semanas"></div><div id="f-week"></div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p></div></section>${footer}`;
+ const stat=()=>{const r=totalsF(p,st),cw=curWeekF(p,st),lab=p.etiquetasSemana[cw-1]||'';$('f-stat').innerHTML=`<div><b>${r.d} / ${r.t}</b><span>sesiones hechas</span></div><div><b>Semana ${cw}</b><span>${esc(lab)}</span></div>${p.maximos.map(k=>`<div><b>${kgf(st.maxes[k])} kg</b><span>${LIFTS[k].toLowerCase()}</span></div>`).join('')}`};
+ const fig=$('f-fig');
+ const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const vals=wl.map(weekIntensity),mxv=Math.max(...vals.filter(v=>v!=null),.01),mn=Math.min(...vals.filter(v=>v!=null),mxv)-.08;
+  const m={l:4,r:4,t:22,b:24},bw=(W-m.l-m.r)/wl.length,cw=curWeekF(p,st);
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${wl.map((w,i)=>{const v=vals[i];const h=v==null?6:Math.max(6,(H-m.t-m.b)*(v-mn)/(mxv-mn));const x=m.l+i*bw+3,y=H-m.b-h;const done=w.days.every(d=>st.done[dkey(d)]);
+   return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-6)}" height="${h}" rx="3" fill="${done?'#ff7a5c':'#f3f5ef'}" fill-opacity="${done?1:(w.w===cw?.55:.22)}"/>${bw>34&&v!=null?`<text x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle" font-size="12" fill="#f3f5ef" fill-opacity=".8">${Math.round(v*100)}%</text>`:''}${bw>26?`<text x="${x+(bw-6)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#f3f5ef" fill-opacity=".7">${w.w}</text>`:''}`}).join('')}</svg>`};
+ new ResizeObserver(draw).observe(fig);
+ function renderWeek(){
+  $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
+  const w=wl.find(x=>x.w===st.sel);const comp=st.comp&&st.comp.on?st.comp:null;const dn=comp&&window.TDHDom?TDHDom.next():null;
+  $('f-week').innerHTML=`<div class="days">${w.days.map(d=>{const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
+   const compBlock=comp&&comp.dias.includes(d.dia)?`<details class="compb" open><summary>Primero: Primera dominada</summary>${dn?`<p class="note" style="margin:6px 0">${esc(dn.title)}</p>${dn.ex.map(e=>`<div class="ln2"><span>${esc(e.name)}</span><b>${esc(e.dose)}</b><button type="button" class="rest" data-rest="${e.rest}" data-name="${esc(e.name)}">⏱ ${e.rest>=60&&e.rest%60===0?e.rest/60+' min':e.rest+' s'}</button></div>`).join('')}<div class="tools" style="margin-top:8px"><button class="btn ghost" data-domdone="1">Complemento hecho</button><a class="link" href="#/p/${DOM}">Abrir dominada →</a></div>`:`<p class="note">Completaste la Primera dominada ∎</p>`}</details>`:'';
+   return `<div class="day ${st.done[k]?'done':''}"><h4><span>Día ${d.dia} · ${esc(d.titulo)}</span>${st.done[k]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${compBlock}
+   ${d.ejercicios.map((e,ei)=>{const ws=e.series.map(l=>kgFor(l,e,st));let wu='';if(e.base&&ws[0]&&firstBase){firstBase=false;const ww=warm(ws[0],+st.paso||2.5);if(ww.length)wu=`<p class="note wu2">Calentamiento: ${ww.map(([w,r])=>kgf(w)+'×'+r).join(' · ')}</p>`}
+    const fi=p.fichas&&p.fichas[e.nombre];const rest=e.base?(e.series.some(l=>(l.pct||0)>=.85)?240:180):90;
+    return `<div class="ex fx"><div class="exh"><b>${esc(e.nombre)}</b>${e.grupo?`<span class="tag">Superserie ${esc(e.grupo)}</span>`:''}</div>${e.nota?`<p class="note" style="margin:0">${esc(e.nota)}</p>`:''}${wu}
+    <div class="lines">${e.series.map((l,li)=>`<div class="ln"><span class="sr">${lineText(l)}</span><span class="pc">${l.pct!=null?Math.round(l.pct*100)+' %':''}</span><b class="kg">${ws[li]!=null?kgf(ws[li])+' kg':(l.rpe!=null?'RPE '+kgf(l.rpe):'')}</b>${l.nota?`<span class="lnote">${esc(l.nota)}</span>`:''}</div>`).join('')}</div>
+    <div class="row2"><button type="button" class="rest" data-rest="${rest}" data-name="${esc(e.nombre)}">⏱ Descanso ${rest%60?rest+' s':rest/60+' min'}</button><label class="lg"><input type="number" inputmode="decimal" min="0" step="0.5" data-flog="${k}|${ei}" value="${lg[ei]??''}" aria-label="${esc(e.nombre)}: kilos usados"> kg usados</label></div>
+    ${fi?`<details class="ficha"><summary>Cómo se hace</summary>${fi.claves?`<p><b>${fi.claves.map(esc).join(' · ')}</b></p>`:''}<ol>${fi.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${fi.errores.length?`<p class="note">Errores comunes:</p><ul>${fi.errores.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`}).join('')}
+   <label class="chk"><input type="checkbox" data-fdone="${k}" ${st.done[k]?'checked':''}> Sesión hecha</label>
+   <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}).join('')}</div>`;
+  const wb=$('f-weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft;if(l<wb.scrollLeft||l+b.offsetWidth>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
+ }
+ stat();renderWeek();
+ V.onclick=e=>{const t=e.target;
+  const wbtn=t.closest('#f-weeks button');if(wbtn){st.sel=+wbtn.dataset.w;save();renderWeek();return}
+  const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
+  if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderWeek();return}};
+ V.onchange=e=>{const t=e.target;
+  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];save();stat();renderWeek();draw();return}
+  if(t.dataset.flog){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save()}};
+ V.oninput=e=>{const t=e.target;if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
+ $('f-xl').onclick=async()=>{const msg=x=>$('f-msg').textContent=x;msg('Preparando planilla…');
+  try{if(!window.XLSX)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+   const rows=[['Semana','Etapa','Día','Sesión','Ejercicio','Series','Reps','%','Kg','RPE','Nota','Kg usados','Hecho']];
+   ds.forEach(d=>d.ejercicios.forEach((e,ei)=>e.series.forEach((l,li)=>rows.push([d.semana,p.etiquetasSemana[d.semana-1]||'',d.dia,d.titulo,e.nombre,l.series,l.reps+(l.amrap?'+':''),l.pct!=null?Math.round(l.pct*100):'',kgFor(l,e,st)??'',l.rpe??'',[e.nota,l.nota].filter(Boolean).join(' · '),li===0?(st.log[dkey(d)]?.[ei]??''):'',li===0&&ei===0&&st.done[dkey(d)]?'Sí':'']))));
+   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:7},{wch:10},{wch:5},{wch:30},{wch:30},{wch:7},{wch:6},{wch:5},{wch:8},{wch:5},{wch:30},{wch:10},{wch:6}];
+   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Programa');const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+   const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name=p.nombre.replace(/[^\p{L}\p{N} _.-]/gu,'')+'.xlsx',f=new File([blob],name,{type:blob.type});
+   if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:p.nombre});msg('Planilla lista.');return}catch(err){if(err&&err.name==='AbortError'){msg('');return}}}
+   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}catch(err){msg('No se pudo crear la planilla.')}};
+}
+
+/* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
+const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if(h==='#/'||h==='#')viewHome()}},300);
+setTimeout(()=>clearInterval(waitDom),15000);
+route();
+}

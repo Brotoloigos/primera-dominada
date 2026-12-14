@@ -1,0 +1,265 @@
+{
+let PROG,THEME,EX,ACC,PH,TEST,WU,Q,MATH,HILB,METRICS,TP,MAIN,DEF;
+const rng=x=>Array.isArray(x)?x[0]+'–'+x[1]:x;
+function fmt(d){if(d.texto)return d.texto;let t=d.series!=null?d.series+' × ':'';
+ if(d.reps!=null)t+=rng(d.reps)+(d.bajadaSeg?' de '+d.bajadaSeg+' s':'');else if(d.seg!=null)t+=rng(d.seg)+' s';
+ if(d.nota)t+=', '+d.nota;return t}
+const restLab=s=>s>=60&&s%60===0?(s/60)+' min':s+' s';
+const item=i=>[i.ejercicio,fmt(i.dosis),restLab(i.descansoSeg),i.dosis.detalle||''];
+function adapt(pg,th){
+ PROG=pg;THEME=th;EX={};ACC=[];METRICS=[];
+ for(const [k,e] of Object.entries(pg.ejercicios)){EX[k]={t:e.nombre,m:e.metrica?[e.metrica.unidad,e.metrica.etiqueta]:null,h:e.tecnica,a:e.alternativa,sub:e.sustituto,fig:e.figura||k};
+  if(e.accesorio)ACC.push(k);if(e.metrica&&e.metrica.grafico)METRICS[e.metrica.principal?'unshift':'push']([k,e.metrica.grafico,e.metrica.unidad])}
+ MAIN=METRICS[0]?METRICS[0][0]:null;
+ PH=pg.fases.map(f=>({id:f.id,n:f.nombre,d:f.descripcion,chk:f.chequeo||null,w:f.semanas.map(sem=>sem.map(item))}));
+ TP=PH.length;TEST=pg.prueba.ejercicios.map(item);WU=pg.calentamiento||[];
+ Q=pg.evaluacion.preguntas.map(q=>({k:q.id,t:q.texto,rol:q.rol,o:q.opciones.map(o=>[o.valor,o.texto])}));
+ DEF={};pg.evaluacion.preguntas.forEach(q=>DEF[q.id]=q.defecto??q.opciones[0].valor);
+ MATH=(th.frases||[]).map(x=>({w:x.quien,q:x.frase,f:x.dato}));
+ HILB=th.fraseFinal?{w:th.fraseFinal.quien,q:th.fraseFinal.frase,f:th.fraseFinal.dato}:(MATH[0]||{w:'',q:'',f:''});
+}
+const opt=id=>{const q=PROG.evaluacion.preguntas.find(x=>x.id===id);return q&&q.opciones.find(o=>o.valor===S.a[id])};
+const role=r=>{const q=PROG.evaluacion.preguntas.find(x=>x.rol===r);return q?opt(q.id):null};
+
+
+const KEY='tdh-primera-dominada-v2';
+const fresh=()=>({v:2,prog:PROG?PROG.id:null,a:Object.assign({},DEF),weeks:null,started:null,done:{},notes:{},log:{},checks:{},sel:null,qed:null,metric:null});
+let S;
+function loadState(){S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===2)S=Object.assign(fresh(),v);else{const o=JSON.parse(localStorage.getItem('tdh-primera-dominada-v1')||'null');if(o&&o.a){S.a=Object.assign(S.a,o.a);S.done=o.done||{};S.notes=o.notes||{}}}}catch(e){}if(!S.metric||!METRICS.find(m=>m[0]===S.metric))S.metric=MAIN}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})};
+const msg=t=>{$('msg').textContent=t};
+
+function level(a){let L=Infinity;PROG.evaluacion.preguntas.forEach(q=>{const o=q.opciones.find(x=>x.valor===a[q.id]);if(o&&o.faseMax)L=Math.min(L,o.faseMax)});return L===Infinity?1:Math.max(1,Math.min(L,PH.length))}
+function gen(a){const L=level(a),W=[];for(let p=L-1;p<TP;p++)for(let k=0;k<PH[p].w.length;k++)W.push({p,k});W.push({p:TP,k:0});return W}
+const locked=()=>!!S.started;
+const plan=()=>locked()&&S.weeks?S.weeks:gen(S.a);
+const nd=()=>{const o=role('diasPorSemana');return o?+o.valor:3};
+const quita=()=>PROG.evaluacion.preguntas.some(q=>{const o=q.opciones.find(x=>x.valor===S.a[q.id]);return o&&o.quitaAccesorios});
+function exOf(w){let ex=w.p===TP?TEST:PH[w.p].w[w.k];if(quita()&&w.p<TP)ex=ex.filter(e=>!ACC.includes(e[0]));return ex}
+const exName=k=>{const sb=EX[k].sub;return sb&&Object.entries(sb.si).every(([q,v])=>S.a[q]===v)?sb.nombre:EX[k].t};
+function days(w){
+ const ex=exOf(w);
+ if(w.p===TP)return PROG.prueba.dias.map((d,j)=>({n:'Día '+(j+1),ex,note:d.nota||''}));
+ const sl=PROG.sesionLiviana;const out=[];for(let d=0;d<nd();d++)out.push({n:'Día '+(d+1),ex,note:sl&&d===sl.dia-1?sl.nota:''});return out;
+}
+function weekOk(W,i){const n=days(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])ok++;return W[i].p===TP?ok>0:ok===n}
+function curWeek(W){for(let i=0;i<W.length;i++)if(!weekOk(W,i))return i;return W.length-1}
+function totals(W){let t=0,d=0;W.forEach((w,i)=>days(w).forEach((_,j)=>{t++;if(S.done[i+'-'+j])d++}));return{t,d}}
+function best(k){let b=0;for(const id in S.log){const v=+S.log[id][k];if(v>b)b=v}if(k===MAIN)for(const p in S.checks){const v=+(S.checks[p].neg||0);if(v>b)b=v}return b}
+function restSec(r){const m=r.match(/(\d+)\s*(min|s)/);return m?(+m[1])*(m[2]==='min'?60:1):60}
+
+function lockIn(){if(!locked()){S.weeks=gen(S.a);S.started=today()}}
+
+function renderQs(){
+ const L=locked();
+ $('qs').innerHTML=Q.map(q=>`<div class="q"><span class="t">${q.t}</span><div class="seg">${q.o.map(([v,l])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${S.a[q.k]===v}" ${L?'disabled':''}>${l}</button>`).join('')}</div></div>`).join('');
+ $('hsub').textContent=L?`Tu plan está en marcha desde el ${fdate(S.started)}. Para cambiar estas respuestas, usa “Empezar de nuevo” al final de la página.`:'Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.';
+}
+function renderResult(W){
+ const p=PH[Math.min(W[0].p,TP-1)],mn=role('modo');
+ $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${W[0].p+1} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${mn&&mn.nota?mn.nota:p.d}</span>`;
+}
+function renderStat(W){
+ const {t,d}=totals(W),cur=curWeek(W),bn=MAIN?best(MAIN):0,ml=METRICS[0];
+ $('stat').innerHTML=S.qed?`<div><b>∎ Demostrado</b><span>el ${fdate(S.qed)}</span></div><div><b>${d} / ${t}</b><span>sesiones</span></div>`
+ :`<div><b>${d} / ${t}</b><span>sesiones hechas</span></div><div><b>Semana ${cur+1}</b><span>de ${W.length}</span></div>${bn?`<div><b>${bn} ${ml[2]}</b><span>${ml[1].toLowerCase()}</span></div>`:''}`;
+}
+
+function checkPanel(W,i){
+ if(i===0)return'';const pr=W[i-1];
+ if(pr.p>=TP||pr.k!==PH[pr.p].w.length-1||!PH[pr.p].chk||!weekOk(W,i-1)||S.checks[pr.p])return'';
+ for(let j=0;j<4;j++)if(S.done[i+'-'+j])return'';
+ const nb=best(MAIN),thr=PH[pr.p].chk.saltarSiAlMenos,can=thr!=null&&pr.p+2<TP&&W[i]&&W[i].p===pr.p+1;
+ return `<div class="panel" id="chkp" data-p="${pr.p}" data-i="${i}"><h4>Fin de la fase ${PH[pr.p].n}</h4><p>Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.</p>
+ <label class="lg" style="color:var(--ink)">Bajada más lenta hoy <input type="number" inputmode="decimal" id="chkneg" value="${nb||''}" min="0" step="1"> s</label>
+ <p class="note">${can?`Si llegas a ${thr} s o más, puedes saltarte la fase ${PH[pr.p+1].n}.`:'Elige cómo seguir.'}</p>
+ <div class="btns"><button class="btn" data-c="go">Seguir con el plan</button><button class="btn ghost" data-c="rep">Me costó: repetir una semana</button>${can?`<button class="btn coral" data-c="skip" data-thr="${thr}">Avanzar: saltar a ${PH[pr.p+2].n}</button>`:''}</div></div>`;
+}
+function testPanel(W,i){
+ const w=W[i];if(w.p!==TP||S.qed||!weekOk(W,i)||i!==W.length-1)return'';
+ return `<div class="panel"><h4>Todavía no sale, y es normal</h4><p>${esc(PROG.prueba.siNoSale.texto)}</p><div class="btns"><button class="btn" id="morecasi">Sumar dos semanas y otra prueba</button></div></div>`;
+}
+
+function renderWeeks(){
+ const W=plan();
+ if(S.sel==null||S.sel>=W.length)S.sel=curWeek(W);
+ $('weeks').innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}" class="${i===S.sel?'on':''} ${weekOk(W,i)?'ok':''}" aria-selected="${i===S.sel}">${w.p===TP?'Prueba':'Semana '+(i+1)}</button>`).join('');
+ const i=S.sel,w=W[i],q=w.p===TP||!MATH.length?HILB:MATH[(i+mo)%MATH.length];
+ const title=w.p===TP?PROG.prueba.nombre:`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?` · semana ${w.k+1}: un poco más`:'');
+ const L=locked();
+ $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div>
+ <div class="days">${days(w).map((d,j)=>{const id=i+'-'+j,lg=S.log[id]||{};return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>
+ <details class="wu"><summary>Calentamiento · 5 min</summary><ul>${WU.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+ ${d.ex.map(([k,dose,rest,det])=>{const m=EX[k].m;return `<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d${dose.length>16?' long':''}">${dose}</span>${det?`<span class="det">${esc(det)}</span>`:''}<div class="row2"><button type="button" class="rest" data-rest="${restSec(rest)}" data-name="${esc(exName(k))}">⏱ Descanso ${rest}</button>${m?`<label class="lg"><input type="number" inputmode="decimal" min="0" step="${m[0]==='kg'?'0.5':'1'}" data-log="${id}|${k}" value="${lg[k]??''}" aria-label="${esc(exName(k))}: ${m[1]}"> ${m[1]}</label>`:''}</div></div>`}).join('')}
+ ${d.note?`<p class="note" style="margin:4px 0 0">${d.note}</p>`:''}
+ ${w.p===TP?`<label class="chk"><input type="checkbox" id="win" ${S.qed?'checked':''}> ${esc(PROG.objetivo.texto)}</label>`:''}
+ <label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label>
+ <input type="text" data-n="${id}" placeholder="Notas (cómo te sentiste, qué costó…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
+ const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
+}
+
+/* figuras de tiza */
+const C='#f3f5ef',K='#ff7a5c';
+const ln=(a,b,c,d,col)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"${col?` stroke="${col}"`:''}/>`;
+const hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="none"/>`;
+const bar=y=>`<line x1="14" y1="${y}" x2="86" y2="${y}" stroke-width="4"/>`;
+const up=(x,y1,y2)=>`<path d="M${x},${y1} L${x},${y2} M${x-5},${y2+5} L${x},${y2} L${x+5},${y2+5}" stroke="${K}"/>`;
+const dn=(x,y1,y2)=>`<path d="M${x},${y1} L${x},${y2} M${x-5},${y2-5} L${x},${y2} L${x+5},${y2-5}" stroke="${K}"/>`;
+const HANG=bar(14)+hd(50,30)+ln(40,40,60,40)+ln(40,40,38,14)+ln(60,40,62,14)+ln(50,37,50,66)+ln(50,66,45,92)+ln(50,66,55,92);
+const TOP=bar(24)+hd(50,15)+`<path d="M41,28 L32,36 L38,24 M59,28 L68,36 L62,24" fill="none"/>`+ln(41,28,59,28)+ln(50,22,50,54)+ln(50,54,46,84)+ln(50,54,54,84);
+const MID=bar(18)+hd(50,30)+`<path d="M41,40 L29,38 L37,18 M59,40 L71,38 L63,18" fill="none"/>`+ln(41,40,59,40)+ln(50,37,50,68)+ln(50,68,46,94)+ln(50,68,54,94);
+const FIG={
+ colgada:HANG,
+ escap:HANG+up(80,52,36),
+ isoarr:TOP+`<text x="68" y="64" fill="${K}" stroke="none" font-family="Caveat" font-size="20">5 s</text>`,
+ neg:TOP+dn(82,30,64),
+ banda:MID+`<path d="M44,18 Q26,70 50,98 Q74,70 56,18" fill="none" stroke="${K}" stroke-dasharray="4 4"/>`,
+ iso3:MID+ln(10,20,10,90,'rgba(243,245,239,.4)')+`<circle cx="10" cy="24" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="52" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="80" r="3" fill="${K}" stroke="none"/>`,
+ single:TOP+`<text x="62" y="68" fill="${K}" stroke="none" font-family="Caveat" font-size="24">x=1</text>`,
+ media:MID+up(84,70,40),
+ remo:ln(6,94,94,94,'rgba(243,245,239,.4)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
+ curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
+ hollow:ln(4,90,96,90,'rgba(243,245,239,.4)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
+};
+const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}</svg>`;
+function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(e.fig)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div></div>`).join('')}
+
+/* curva del encabezado */
+const fig=$('fig');
+function draw(){
+ if(!PROG||!S)return;const W=plan(),Wd=fig.clientWidth,H=fig.clientHeight;if(!Wd||!H)return;
+ const m={l:8,r:16,t:30,b:28},pw=Wd-m.l-m.r,ph=H-m.t-m.b,n=W.length;
+ const x=i=>m.l+pw*i/n,y=lv=>m.t+ph*(1-lv/(TP+1));
+ const pts=[];W.forEach((w,i)=>{const lv=w.p===TP?TP+1:w.p+1+w.k*(.9/PH[w.p].w.length);pts.push([x(i),y(lv)],[x(i+1),y(lv)])});
+ const d='M'+pts.map(p=>p.join(',')).join(' L');
+ const r=totals(W);
+ let g='';for(let i=0;i<=n;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ for(let l=1;l<=TP;l++)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ const cw=curWeek(W),cx=x(cw)+pw/n/2,cy=pts[cw*2][1];
+ fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${g}
+ <line x1="${m.l}" x2="${m.l+pw}" y1="${y(TP+1)}" y2="${y(TP+1)}" stroke="#f3f5ef" stroke-dasharray="6 6" stroke-opacity=".6"/>
+ <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="#f3f5ef" font-family="Caveat" font-size="22">1 dominada</text>
+ <path d="${d}" fill="none" stroke="#f3f5ef" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
+ <path class="prog" d="${d}" fill="none" stroke="#ff7a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${S.qed?0:1-r.d/r.t}"/>
+ <circle cx="${S.qed?x(n):cx}" cy="${S.qed?y(TP+1):cy}" r="7" fill="#ff7a5c" stroke="#22332d" stroke-width="3"/>
+ <text x="${m.l}" y="${H-6}" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana 1</text>
+ <text x="${m.l+pw}" y="${H-6}" text-anchor="end" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana ${n}</text></svg>`;
+}
+new ResizeObserver(draw).observe(fig);
+
+/* gráfico de progreso */
+const ch=$('chart');
+function series(k){const W=plan(),out=[];W.forEach((w,i)=>days(w).forEach((_,j)=>{const v=S.log[i+'-'+j]?.[k];if(v!==undefined&&v!=='')out.push({v:+v,lab:(w.p===TP?'P':'S'+(i+1))+'·D'+(j+1)})}));if(k===MAIN)for(const p in S.checks)if(S.checks[p].neg)out.push({v:+S.checks[p].neg,lab:'Chequeo'});return out}
+function renderTabs(){$('mtabs').innerHTML=METRICS.map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${S.metric===k}">${l}</button>`).join('')}
+function drawChart(){
+ if(!PROG||!S)return;
+ if(!METRICS.length){ch.innerHTML='';return}
+ const mt=METRICS.find(x=>x[0]===S.metric)||METRICS[0],sr=series(mt[0]),W=ch.clientWidth,H=ch.clientHeight;if(!W||!H)return;
+ if(sr.length<1){ch.innerHTML=`<div class="empty">Anota tus ${mt[2]==='kg'?'kilos':'segundos'} de ${mt[1].toLowerCase()} en cada sesión y aquí verás la curva.</div>`;return}
+ const m={l:44,r:56,t:24,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,max=Math.max(...sr.map(s=>s.v))*1.15||1;
+ const st=Math.max(1,Math.ceil(max/4/(mt[2]==='kg'?5:5))*5);
+ const x=i=>m.l+(sr.length===1?pw/2:pw*i/(sr.length-1)),y=v=>m.t+ph*(1-v/max);
+ let g='';for(let v=0;v<=max;v+=st)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${v}</text>`;
+ const d=sr.map((s,i)=>(i?'L':'M')+x(i)+','+y(s.v)).join(' ');
+ const L=sr[sr.length-1],step=W<520?Math.ceil(sr.length/4):Math.ceil(sr.length/8);
+ let xl='';sr.forEach((s,i)=>{if(i%step===0||i===sr.length-1)xl+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(s.lab)}</text>`});
+ ch.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="paint-order:stroke">${g}${xl}<path d="${d}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round"/>${sr.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.v)}" r="4" fill="var(--coral)"/>`).join('')}<text x="${x(sr.length-1)+10}" y="${y(L.v)+5}" font-size="15" font-weight="700" fill="var(--ink)">${L.v} ${mt[2]}</text></svg>`;
+}
+new ResizeObserver(drawChart).observe(ch);
+
+function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks();renderTabs();draw();drawChart()}
+let mo=0;
+
+/* temporizador */
+let tEnd=0,tInt=null,ac=null;
+function beep(){try{if(!ac)return;[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}}
+function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$('tnum').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0&&!$('timer').classList.contains('end')){$('timer').classList.add('end');$('tlab').textContent='¡A la barra!';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+function startT(sec,name){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;$('timer').hidden=false;$('timer').classList.remove('end');$('tlab').textContent='Descanso · '+name;document.body.classList.add('timing');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
+function stopT(){clearInterval(tInt);$('timer').hidden=true;document.body.classList.remove('timing')}
+$('tstop').addEventListener('click',stopT);
+window.TDHTimer=startT;
+$('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$('timer').classList.remove('end');tick()});
+
+/* celebración */
+function celebrate(){
+ const ce=THEME.celebracion||{titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},sy=ce.simbolos||[];
+ $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>${esc(ce.titulo)}</h2><p style="font-size:20px">${esc(ce.texto.replace('{fecha}',fdate(S.qed)))}</p><p style="opacity:.8">${esc(ce.subtexto||'')}</p><p><button class="btn coral" id="qclose" style="margin-top:12px">Cerrar</button></p></div>`;
+ $('qed').hidden=false;
+}
+
+/* eventos */
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const q=t.closest('.seg button');if(q&&!locked()){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
+ const w=t.closest('.weeks button');if(w){S.sel=+w.dataset.w;save();renderWeeks();return}
+ if(t.id==='more'){mo++;renderWeeks();return}
+ const r=t.closest('.rest');if(r){startT(+r.dataset.rest,r.dataset.name);return}
+ const mb=t.closest('#mtabs button');if(mb){S.metric=mb.dataset.m;save();renderTabs();drawChart();return}
+ const c=t.closest('#chkp button');if(c){
+  const pn=$('chkp'),p=+pn.dataset.p,i=+pn.dataset.i,nv=+($('chkneg').value||0),W=S.weeks;
+  if(c.dataset.c==='skip'&&nv<+c.dataset.thr){msg('');$('chkneg').focus();pn.querySelector('.note').textContent=`Para saltar necesitas ${c.dataset.thr} s o más. Elige otra opción o prueba de nuevo otro día.`;return}
+  S.checks[p]={c:c.dataset.c,neg:nv||null,date:today()};
+  if(c.dataset.c==='rep')W.splice(i,0,{p,k:PH[p].w.length-1});
+  if(c.dataset.c==='skip')W.splice(i,PH[p+1].w.length);
+  S.sel=i;save();all();return}
+ if(t.id==='morecasi'){const rp=PH.findIndex(f=>f.id===PROG.prueba.siNoSale.repetirFase),st=S.weeks.length;PH[rp].w.forEach((_,k)=>S.weeks.push({p:rp,k}));S.weeks.push({p:TP,k:0});S.sel=st;save();all();return}
+ if(t.id==='qclose'){$('qed').hidden=true;return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();return}
+ if(t.id==='win'){lockIn();if(t.checked){S.qed=today();const W=plan(),i=S.sel;S.done[i+'-0']=S.done[i+'-0']||true;save();all();celebrate()}else{S.qed=null;save();all()}return}
+ if(t.matches('input[data-log]')){const [id,k]=t.dataset.log.split('|');lockIn();S.log[id]=S.log[id]||{};if(t.value==='')delete S.log[id][k];else S.log[id][k]=+t.value;save();renderStat(plan());drawChart();renderQs();return}
+});
+document.addEventListener('input',e=>{const t=e.target.closest('input[data-n]');if(t){S.notes[t.dataset.n]=t.value;save()}});
+
+/* exportar y respaldo */
+function rows(){
+ const W=plan(),out=[['Semana','Fase','Día','Ejercicio','Series × reps','Descanso','Resultado','Hecho','Notas']];
+ W.forEach((w,i)=>days(w).forEach((d,j)=>{const id=i+'-'+j;d.ex.forEach(([k,dose,rest],x)=>{const m=EX[k].m,v=S.log[id]?.[k];out.push([w.p===TP?'Prueba':i+1,w.p===TP?'Prueba':PH[w.p].n,d.n,exName(k),dose,rest,m&&v!==undefined?v+' '+m[1]:'',x===0&&S.done[id]?'Sí':'',x===0?(S.notes[id]||''):''])})}));
+ return out;
+}
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(rows().map(r=>r.join('\t')).join('\n'));msg('Tabla copiada. Pégala en una planilla nueva.')}catch(e){msg('No se pudo copiar en este navegador.')}});
+function loadX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+$('xl').addEventListener('click',async()=>{
+ msg('Preparando planilla…');
+ try{await loadX();const ws=XLSX.utils.aoa_to_sheet(rows());ws['!cols']=[{wch:8},{wch:11},{wch:7},{wch:30},{wch:30},{wch:10},{wch:16},{wch:7},{wch:40}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Plan');
+  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const f=new File([blob],'Primera dominada.xlsx',{type:blob.type});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Primera dominada'});msg('Planilla lista.');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='Primera dominada.xlsx';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}
+ catch(e){msg('No se pudo crear la planilla; usa “Copiar tabla”.')}
+});
+$('bk').addEventListener('click',async()=>{const code='TDH1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);msg('Código copiado. Guárdalo en tus notas o mándatelo por correo.')}catch(e){$('restore').hidden=false;$('rcode').value=code;$('rcode').select();msg('Copia este código y guárdalo en un lugar seguro.')}});
+$('rsb').addEventListener('click',()=>{$('restore').hidden=!$('restore').hidden;if(!$('restore').hidden)$('rcode').focus()});
+$('rgo').addEventListener('click',()=>{try{const raw=$('rcode').value.trim().replace(/^TDH1\./,'');const v=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!v||v.v!==2||!v.a||(v.prog&&v.prog!==PROG.id))throw 0;S=Object.assign(fresh(),v);save();$('restore').hidden=true;$('rcode').value='';msg('Progreso restaurado.');all()}catch(e){msg('Ese código no es válido. Revisa que esté completo.')}});
+let cR=false;
+$('rs').addEventListener('click',()=>{if(!cR){cR=true;$('rs').textContent='¿Seguro? Se borra todo tu progreso. Toca otra vez';setTimeout(()=>{cR=false;$('rs').textContent='Empezar de nuevo'},5000);return}
+ S=fresh();save();cR=false;$('rs').textContent='Empezar de nuevo';msg('Listo: puedes responder la evaluación de nuevo.');all();scrollTo({top:0})});
+
+/* instalación */
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst-btn').hidden=false});
+$('inst-btn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst-btn').hidden=true});
+addEventListener('appinstalled',()=>{$('inst-btn').hidden=true});
+if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+window.TDHDom={
+ ready:()=>!!(PROG&&S),
+ started:()=>!!(S&&S.started),
+ progress:()=>{if(!PROG||!S)return null;const W=plan(),r=totals(W);return{d:r.d,t:r.t,qed:S.qed,week:curWeek(W)+1,weeks:W.length}},
+ next:()=>{if(!PROG||!S)return null;const W=plan();for(let i=0;i<W.length;i++){const ds=days(W[i]);for(let j=0;j<ds.length;j++)if(!S.done[i+'-'+j])return{i,j,title:(W[i].p===TP?PROG.prueba.nombre:'Fase '+(W[i].p+1)+' · '+PH[W[i].p].n)+' · semana '+(i+1)+', '+ds[j].n.toLowerCase(),ex:ds[j].ex.map(([k,dose,rest,det])=>({name:exName(k),dose,rest:restSec(rest),k}))}}return null},
+ markNext:()=>{const n=window.TDHDom.next();if(!n)return;lockIn();S.done[n.i+'-'+n.j]=true;save();all()},
+ asComplement:(nd)=>{if(!PROG||!S||S.started)return;const qm=PROG.evaluacion.preguntas.find(q=>q.rol==='modo'),qd=PROG.evaluacion.preguntas.find(q=>q.rol==='diasPorSemana');if(qm){const o=qm.opciones.find(o=>o.quitaAccesorios);if(o)S.a[qm.id]=o.valor}if(qd){const o=qd.opciones.find(o=>+o.valor===nd)||qd.opciones[0];S.a[qd.id]=o.valor}save();all()},
+ refresh:()=>{if(PROG&&S)all()}
+};
+
+const PID=(new URLSearchParams(location.search).get('p')||'primera-dominada').replace(/[^a-z0-9-]/g,'');
+Promise.all([fetch('programas/'+PID+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('temas/pizarra-matematica.json').then(r=>r.json()).catch(()=>({}))])
+ .then(([pg,th])=>{adapt(pg,th);document.title=pg.nombre;loadState();renderTec();all()})
+ .catch(()=>{$('week').innerHTML='<p class="note">No se pudo cargar el programa. Revisa tu conexión y vuelve a abrir la app.</p>'});
+}

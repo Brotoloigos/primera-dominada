@@ -1,7 +1,7 @@
 {
-  "name": "Primera dominada · El Templo del Hierro",
-  "short_name": "Dominada",
-  "description": "Programa por semanas para lograr la primera dominada.",
+  "name": "El Templo del Hierro",
+  "short_name": "Templo",
+  "description": "Programas de fuerza, powerlifting, culturismo y la primera dominada.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
