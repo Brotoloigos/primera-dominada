@@ -100,6 +100,12 @@ textarea{font:14px/1.4 ui-monospace,monospace;width:100%;min-height:90px;padding
 .chart>svg{position:absolute;inset:0;width:100%;height:100%}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut)}
 #timer{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--board);color:var(--on-board);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;box-shadow:0 -1px 0 rgba(0,0,0,.2)}
+#timer{flex-wrap:wrap}
+#tq{flex-basis:100%;font-size:15px;line-height:1.4;padding-bottom:4px;border-bottom:1px solid var(--on-board-soft)}
+#tq .tqh{font-family:Caveat,cursive;font-size:20px;margin-right:6px}
+#tq .ans{font-weight:800;color:var(--acc-b)}
+#tq button{font:inherit;font-size:14px;font-weight:700;color:var(--acc-b);background:none;border:0;padding:4px 0 0;min-height:32px;cursor:pointer}
+#timer.end #tq .ans{color:#fff}
 #timer b{font-size:34px;font-variant-numeric:tabular-nums;font-weight:800;min-width:3.2ch}
 #timer .tl{flex:1;font-size:15px;opacity:.85}
 #timer button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--on-board-soft);background:transparent;color:var(--on-board);cursor:pointer}
@@ -244,7 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
   <p class="msg" id="msg" aria-live="polite" style="min-height:1.5em;margin:12px 0 0"></p>
   <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ del navegador y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
-  <h3 style="margin:26px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div>
+  <h3 style="margin:26px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div>
   <p style="margin-top:22px"><button class="btn ghost" id="rs">Empezar de nuevo</button></p>
 </div></section>
 </main>
@@ -253,10 +259,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 <div id="v-app"></div>
 
-<div id="timer" hidden><b id="tnum">0:00</b><span class="tl" id="tlab">Descanso</span><button id="tplus">+15 s</button><button id="tstop">Listo</button></div>
+<div id="timer" hidden><div id="tq" hidden></div><b id="tnum">0:00</b><span class="tl" id="tlab">Descanso</span><button id="tplus">+15 s</button><button id="tstop">Listo</button></div>
 <div id="qed" hidden></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="dominada.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="dominada.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body></html>

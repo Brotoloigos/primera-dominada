@@ -24,14 +24,24 @@
    "dato": "Explicó la ley de la palanca, la misma física que trabaja en tus brazos al colgarte. También encerró el círculo entre polígonos de 96 lados y ubicó π entre 3 10/71 y 3 1/7."
   },
   {
-   "quien": "Sophie Germain",
-   "frase": "El álgebra no es más que geometría escrita; la geometría no es más que álgebra dibujada.",
-   "dato": "Como las mujeres no podían estudiar en la École Polytechnique, consiguió los apuntes y mandó sus trabajos firmados como «Monsieur Le Blanc». Cuando Gauss descubrió que era una mujer, le escribió admirado por su valentía. En 1816 fue la primera mujer en ganar un premio de la Academia de Ciencias de París."
+   "quien": "Grace Hopper",
+   "frase": "Es más fácil pedir perdón que pedir permiso.",
+   "dato": "Creó el primer compilador (A-0, 1952), el programa que traduce instrucciones escritas con palabras al idioma de la máquina, y fue clave en el lenguaje COBOL. También popularizó la historia del «bug»: una polilla real atrapada en un computador en 1947."
   },
   {
-   "quien": "Pierre-Simon Laplace, sobre Euler",
-   "frase": "Lean a Euler, lean a Euler: él es el maestro de todos nosotros.",
-   "dato": "Leonhard Euler perdió casi por completo la vista y siguió trabajando: dictaba cálculos de memoria, y buena parte de su enorme obra la produjo estando ciego. Le debemos la notación f(x), la letra e y el uso de π."
+   "quien": "Sophie Germain",
+   "frase": "El álgebra no es más que geometría escrita; la geometría no es más que álgebra dibujada.",
+   "dato": "Como las mujeres no podían estudiar en la École Polytechnique, consiguió los apuntes y mandó sus trabajos firmados como «Monsieur Le Blanc». Cuando Gauss descubrió que era una mujer, le escribió admirado por su valentía. En 1816 fue la primera mujer en ganar un premio de la Academia de Ciencias de París. Además, los «primos de Sophie Germain» llevan su nombre: un primo p tal que 2p + 1 también es primo, como 11 y 23."
+  },
+  {
+   "quien": "Al-Juarismi",
+   "frase": "",
+   "dato": "De su nombre viene la palabra «algoritmo», y de su libro sobre al-jabr, la palabra «álgebra». Vivió en Bagdad hacia el año 820 y enseñó a resolver ecuaciones paso a paso."
+  },
+  {
+   "quien": "Florence Nightingale",
+   "frase": "",
+   "dato": "Además de enfermera fue estadística: diseñó un gráfico circular por sectores, el «diagrama de la rosa», para mostrar que en la guerra de Crimea morían más soldados por infecciones que por heridas. En 1858 fue la primera mujer en la Real Sociedad de Estadística de Londres."
   },
   {
    "quien": "Emmy Noether",
@@ -39,19 +49,29 @@
    "dato": "Su teorema une la simetría con las leyes de la física: si algo no cambia con el tiempo, la energía se conserva. En Göttingen enseñó años sin sueldo, con sus clases anunciadas a nombre de Hilbert. Einstein la llamó el genio matemático más importante desde que las mujeres pudieron acceder a la educación superior."
   },
   {
+   "quien": "Pierre-Simon Laplace, sobre Euler",
+   "frase": "Lean a Euler, lean a Euler: él es el maestro de todos nosotros.",
+   "dato": "Leonhard Euler perdió casi por completo la vista y siguió trabajando: dictaba cálculos de memoria, y buena parte de su enorme obra la produjo estando ciego. Le debemos la notación f(x), la letra e y el uso de π."
+  },
+  {
+   "quien": "Maria Gaetana Agnesi",
+   "frase": "",
+   "dato": "En 1748 publicó uno de los primeros libros que enseñaban el cálculo de principio a fin. Una curva lleva su nombre, la «bruja de Agnesi», por un error de traducción: la palabra italiana versiera se confundió con «bruja»."
+  },
+  {
+   "quien": "Sofia Kovalévskaya",
+   "frase": "Es imposible ser matemático sin ser también poeta del alma.",
+   "dato": "De niña, las paredes de su pieza quedaron empapeladas con apuntes de cálculo por falta de papel mural, y pasaba horas leyéndolas. Fue la primera mujer en doctorarse en matemática en una universidad europea moderna (1874) y la primera profesora titular de matemática del norte de Europa. También resolvió el giro de un tipo de trompo que hoy lleva su nombre, y con eso ganó el Premio Bordin de la Academia de París (1888)."
+  },
+  {
    "quien": "Carl Friedrich Gauss",
    "frase": "Pocos, pero maduros.",
    "dato": "Era su lema: publicar poco y solo lo terminado. A los 19 años demostró que se puede construir con regla y compás un polígono regular de 17 lados, algo que nadie había logrado en dos mil años. Le gustó tanto que pidió uno para su lápida."
   },
   {
-   "quien": "Sofia Kovalévskaya",
-   "frase": "Es imposible ser matemático sin ser también poeta del alma.",
-   "dato": "De niña, las paredes de su pieza quedaron empapeladas con apuntes de cálculo por falta de papel mural, y pasaba horas leyéndolas. Fue la primera mujer en doctorarse en matemática en una universidad europea moderna (1874) y la primera profesora titular de matemática del norte de Europa."
-  },
-  {
-   "quien": "G. H. Hardy",
-   "frase": "Las pautas del matemático, como las del pintor o del poeta, deben ser bellas.",
-   "dato": "Hardy visitó a Srinivasa Ramanujan en el hospital y le comentó que su taxi tenía un número aburrido: 1729. Ramanujan respondió al instante que era fascinante, el menor número que se escribe como suma de dos cubos de dos maneras: 1³ + 12³ = 9³ + 10³."
+   "quien": "Karen Uhlenbeck",
+   "frase": "",
+   "dato": "En 2019 fue la primera mujer en ganar el Premio Abel, uno de los más altos de la matemática, por su trabajo en ecuaciones que describen formas y campos de la física. También impulsó un programa para que más mujeres se dediquen a la matemática."
   },
   {
    "quien": "Ada Lovelace",
@@ -59,9 +79,29 @@
    "dato": "En 1843 escribió el primer algoritmo pensado para una máquina, para calcular los números de Bernoulli con la máquina analítica de Babbage. Intuyó que esas máquinas podrían manejar música y símbolos, no solo números. Un lenguaje de programación lleva su nombre: Ada."
   },
   {
-   "quien": "Alfréd Rényi",
-   "frase": "Un matemático es una máquina que convierte café en teoremas.",
-   "dato": "La popularizó su amigo Paul Erdős, que publicó cerca de 1.500 artículos con más de 500 coautores y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él."
+   "quien": "John Napier",
+   "frase": "",
+   "dato": "Inventó los logaritmos (1614), que convierten multiplicaciones en sumas. Durante más de tres siglos, astrónomos y navegantes hicieron sus cuentas con sus tablas."
+  },
+  {
+   "quien": "Dorothy Vaughan",
+   "frase": "",
+   "dato": "Dirigió al grupo de «computadoras humanas» de la NACA, la antecesora de la NASA, y fue su primera supervisora afroamericana. Cuando llegaron las computadoras electrónicas, aprendió el lenguaje FORTRAN y se lo enseñó a su equipo."
+  },
+  {
+   "quien": "Mary Somerville",
+   "frase": "",
+   "dato": "Explicó la Mecánica celeste de Laplace para que más gente pudiera entenderla. Al reseñar uno de sus libros, en 1834, William Whewell usó por primera vez en inglés la palabra «scientist», científico."
+  },
+  {
+   "quien": "G. H. Hardy",
+   "frase": "Las pautas del matemático, como las del pintor o del poeta, deben ser bellas.",
+   "dato": "Hardy visitó a Srinivasa Ramanujan en el hospital y le comentó que su taxi tenía un número aburrido: 1729. Ramanujan respondió al instante que era fascinante, el menor número que se escribe como suma de dos cubos de dos maneras: 1³ + 12³ = 9³ + 10³."
+  },
+  {
+   "quien": "Ingrid Daubechies",
+   "frase": "",
+   "dato": "Creó las ondículas de Daubechies, una herramienta para descomponer imágenes y sonidos en piezas simples. Ideas como las suyas permiten comprimir fotos sin perder calidad, por ejemplo en el formato JPEG 2000."
   },
   {
    "quien": "Katherine Johnson",
@@ -69,9 +109,29 @@
    "dato": "Calculaba trayectorias de vuelo para la NASA. En 1962, antes de orbitar la Tierra, John Glenn pidió que ella revisara a mano los cálculos de la computadora: si ella decía que estaban bien, él estaba listo. También calculó trayectorias del Apolo 11."
   },
   {
+   "quien": "René Descartes",
+   "frase": "Pienso, luego existo.",
+   "dato": "Inventó las coordenadas cartesianas: ubicar un punto con dos números (x, y). Gracias a eso existen los gráficos, como la curva de progreso de esta app."
+  },
+  {
+   "quien": "Shakuntala Devi",
+   "frase": "",
+   "dato": "Conocida como la «computadora humana», en 1980 multiplicó de memoria dos números de 13 cifras en 28 segundos, un récord Guinness."
+  },
+  {
    "quien": "Hipatia de Alejandría",
    "frase": "",
    "dato": "Hacia el año 400 dirigió en Alejandría una escuela donde enseñaba matemática, astronomía y filosofía, y comentó las obras de Diofanto y Apolonio. Es la primera matemática de la que tenemos noticias bastante seguras."
+  },
+  {
+   "quien": "Alan Turing",
+   "frase": "",
+   "dato": "En 1936 imaginó una máquina teórica que define qué se puede calcular, base de toda la computación. En la Segunda Guerra Mundial ayudó a descifrar los mensajes de la máquina Enigma."
+  },
+  {
+   "quien": "Alfréd Rényi",
+   "frase": "Un matemático es una máquina que convierte café en teoremas.",
+   "dato": "La popularizó su amigo Paul Erdős, que publicó cerca de 1.500 artículos con más de 500 coautores y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él."
   }
  ],
  "fraseFinal": {

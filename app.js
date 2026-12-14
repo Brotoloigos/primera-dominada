@@ -16,6 +16,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const kgf=n=>(+n).toLocaleString('es-CL',{maximumFractionDigits:2});
 let IDX=null;const PC={};
 async function indice(){if(!IDX){const r=await fetch('programas/indice.json');if(!r.ok)throw 0;IDX=await r.json()}return IDX}
+let TH=null;async function tema(){if(!TH){try{const r=await fetch('temas/pizarra-matematica.json');TH=r.ok?await r.json():{frases:[]}}catch(e){TH={frases:[]}}}return TH}
 async function prog(id){if(!PC[id]){const r=await fetch('programas/'+id+'.json');if(!r.ok)throw 0;PC[id]=await r.json()}return PC[id]}
 const domActive=()=>R.activos.includes(DOM)||(window.TDHDom&&TDHDom.started());
 
@@ -26,7 +27,7 @@ const NOTA=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 
 const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
 if(R.estilo==='tierno'){R.estilo='cuaderno';saveR()}
 const estilo=()=>R.estilo==='cuaderno'?'cuaderno':'pizarra';
-function applyEstilo(){const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML())}
+function applyEstilo(){const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML());document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML())}
 function estilosHTML(){const t=estilo();return `<button type="button" class="estilo" data-e="pizarra" aria-pressed="${t==='pizarra'}"><span class="sw sw-p"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="cuaderno" aria-pressed="${t==='cuaderno'}"><span class="sw sw-c"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cuaderno</button>`}
 function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
 document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e)});
@@ -36,6 +37,51 @@ const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versi
 let tT=null;
 window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()==='cuaderno'?NOTA:QEDG):(estilo()==='cuaderno'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
 document.addEventListener('click',e=>{if(e.target.closest('#toast'))$('toast').hidden=true});
+
+/* ---------- acertijo del descanso ---------- */
+const ACERTIJOS=[
+ ['Si 6 personas se saludan todas entre sí con un apretón de manos, ¿cuántos apretones hay?','15 (6 × 5 ÷ 2)'],
+ ['Un ladrillo pesa 1 kg más medio ladrillo. ¿Cuánto pesa el ladrillo?','2 kg'],
+ ['Un bate y una pelota cuestan $1.100. El bate cuesta $1.000 más que la pelota. ¿Cuánto cuesta la pelota?','$50 (no $100)'],
+ ['¿Cuánto suman todos los números del 1 al 100?','5.050: cincuenta pares que suman 101, como hizo Gauss de niño'],
+ ['¿Cuántos cuadrados de todos los tamaños hay en un tablero de ajedrez?','204 (1² + 2² + … + 8²)'],
+ ['Si 5 máquinas hacen 5 piezas en 5 minutos, ¿cuánto tardan 100 máquinas en hacer 100 piezas?','5 minutos'],
+ ['Un nenúfar duplica su tamaño cada día y cubre el lago en 48 días. ¿En qué día cubría la mitad?','El día 47'],
+ ['¿Qué número sigue? 1, 1, 2, 3, 5, 8, …','13: cada uno es la suma de los dos anteriores (Fibonacci)'],
+ ['¿Con cuántos ceros termina 10! (10 factorial)?','2: 10! = 3.628.800'],
+ ['Levantas 100 kg, subes un 10 % y después bajas un 10 %. ¿Con cuánto quedas?','99 kg: el 10 % de bajada se calcula sobre 110'],
+ ['¿Cuál es el único número primo par?','El 2'],
+ ['Dos monedas suman $150 y una de ellas no es de $50. ¿Cuáles son?','Una de $100 y una de $50: la que no es de $50 es la de $100'],
+ ['¿Cuánto suman los ángulos interiores de un hexágono?','720°: (6 − 2) × 180°'],
+ ['En una sala hay 23 personas. ¿Es más probable que haya dos con el mismo cumpleaños, o que no?','Que sí: poco más de 50 % (la paradoja del cumpleaños)'],
+ ['¿Cuántas diagonales tiene un pentágono?','5'],
+ ['Haces 3 series de 5 repeticiones con 60 kg. ¿Cuánto tonelaje moviste?','900 kg (3 × 5 × 60)'],
+ ['¿Qué es mayor: 2¹⁰ o 10³?','2¹⁰ = 1.024, por muy poco'],
+ ['Un caracol sube 3 m de día y resbala 2 m de noche en un pozo de 10 m. ¿En cuántos días sale?','En 8 días: el octavo día llega a 10 m antes de resbalar'],
+ ['¿Cuánto es la mitad de dos más dos?','3 (primero la mitad de dos)'],
+ ['¿El número 0,999… (con nueves infinitos) es menor que 1?','No: es exactamente igual a 1'],
+ ['¿Cuánto mide la diagonal de un cuadrado de lado 1?','√2 ≈ 1,414'],
+ ['¿Cuántos números de tres cifras distintas se forman con 1, 2 y 3?','6 (3 × 2 × 1)'],
+ ['A las 3:00, ¿qué ángulo forman las manecillas del reloj?','90°'],
+ ['¿Cuántas veces se juntan las manecillas de un reloj en 12 horas?','11 veces'],
+ ['Doblas una hoja por la mitad 3 veces. ¿Cuántas capas quedan?','8 (2³)'],
+ ['Al lanzar dos dados, ¿qué suma es la más probable?','7: sale de 6 maneras distintas'],
+ ['¿Cuál es el siguiente cuadrado perfecto después de 144?','169 (13²)'],
+ ['Un tren sale a las 9:50 y el viaje dura 1 h 25 min. ¿A qué hora llega?','A las 11:15'],
+ ['¿Cuántas caras, aristas y vértices tiene un cubo?','6 caras, 12 aristas y 8 vértices (6 − 12 + 8 = 2, la fórmula de Euler)'],
+ ['Si un número es divisible por 2 y por 3, ¿por cuál otro también lo es seguro?','Por 6'],
+];
+const acertOn=()=>R.acertijos!==false;
+let lastQ=-1;
+window.TDHPuzzle={
+ start(){const el=$('tq');if(!el)return;if(!acertOn()){el.hidden=true;return}let i;do{i=Math.floor(Math.random()*ACERTIJOS.length)}while(i===lastQ&&ACERTIJOS.length>1);lastQ=i;
+  el.innerHTML=`<span class="tqh">Acertijo:</span>${esc(ACERTIJOS[i][0])} <button type="button" id="tq-ver">Ver respuesta</button>`;el.hidden=false},
+ end(){const el=$('tq');if(!el||el.hidden||lastQ<0)return;el.innerHTML=`<span class="tqh">Acertijo:</span>${esc(ACERTIJOS[lastQ][0])} <span class="ans">${esc(ACERTIJOS[lastQ][1])}</span>`},
+ hide(){const el=$('tq');if(el)el.hidden=true}
+};
+document.addEventListener('click',e=>{if(e.target.id==='tq-ver')TDHPuzzle.end()});
+document.addEventListener('change',e=>{if(e.target.matches('input[data-acert]')){R.acertijos=e.target.checked;saveR();document.querySelectorAll('input[data-acert]').forEach(x=>x.checked=acertOn());if(!acertOn())TDHPuzzle.hide()}});
+const acertHTML=()=>`<label class="chk" style="margin-top:10px"><input type="checkbox" data-acert ${acertOn()?'checked':''}> Acertijo matemático durante el descanso</label>`;
 
 /* ---------- utilidades de fuerza ---------- */
 const daysOf=(p,st)=>p.variantes[String(st.dias)]||p.variantes[String(p.diasPorSemana)];
@@ -86,7 +132,7 @@ async function viewHome(){
  V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle la Primera dominada a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
  <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button><a class="link" href="#/modo">Usar solo la dominada</a></div>
  <div id="h-rbox" hidden style="margin-top:12px;display:grid;gap:10px;max-width:640px"><textarea id="h-code" placeholder="Pega aquí tu código de respaldo"></textarea><div><button class="btn" id="h-go">Restaurar todo</button></div></div>
  <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;
@@ -148,7 +194,7 @@ async function viewC(id,wantComp=false){
 async function viewF(id){
  let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
  const st=load(fkey(id));if(!st){location.hash='#/c/'+encodeURIComponent(id);return}
- document.title=p.nombre;
+ document.title=p.nombre;const th=await tema();let mo=0;
  const ds=daysOf(p,st),wl=weekList(ds);
  if(st.sel==null||!wl.some(w=>w.w===st.sel))st.sel=curWeekF(p,st);
  const save=()=>store(fkey(id),st);
@@ -165,7 +211,8 @@ async function viewF(id){
  function renderWeek(){
   $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
   const w=wl.find(x=>x.w===st.sel);const comp=st.comp&&st.comp.on?st.comp:null;const dn=comp&&window.TDHDom?TDHDom.next():null;
-  $('f-week').innerHTML=`<div class="days">${w.days.map(d=>{const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
+  const fr=th.frases&&th.frases.length?th.frases[(st.sel-1+mo)%th.frases.length]:null;
+  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><button type="button" class="more" id="f-more">Otro dato →</button></div>`:'')+`<div class="days">${w.days.map(d=>{const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
    const compBlock=comp&&comp.dias.includes(d.dia)?`<details class="compb" open><summary>Primero: Primera dominada</summary>${dn?`<p class="note" style="margin:6px 0">${esc(dn.title)}</p>${dn.ex.map(e=>`<div class="ln2"><span>${esc(e.name)}</span><b>${esc(e.dose)}</b><button type="button" class="rest" data-rest="${e.rest}" data-name="${esc(e.name)}">⏱ ${e.rest>=60&&e.rest%60===0?e.rest/60+' min':e.rest+' s'}</button></div>`).join('')}<div class="tools" style="margin-top:8px"><button class="btn ghost" data-domdone="1">Complemento hecho</button><a class="link" href="#/p/${DOM}">Abrir dominada →</a></div>`:`<p class="note">Completaste la Primera dominada ∎</p>`}</details>`:'';
    return `<div class="day ${st.done[k]?'done':''}"><h4><span>Día ${d.dia} · ${esc(d.titulo)}</span>${st.done[k]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${compBlock}
    ${d.ejercicios.map((e,ei)=>{const ws=e.series.map(l=>kgFor(l,e,st));let wu='';if(e.base&&ws[0]&&firstBase){firstBase=false;const ww=warm(ws[0],+st.paso||2.5);if(ww.length)wu=`<p class="note wu2">Calentamiento: ${ww.map(([w,r])=>kgf(w)+'×'+r).join(' · ')}</p>`}
@@ -180,6 +227,7 @@ async function viewF(id){
  }
  stat();renderWeek();
  V.onclick=e=>{const t=e.target;
+  if(t.id==='f-more'){mo++;renderWeek();return}
   const wbtn=t.closest('#f-weeks button');if(wbtn){st.sel=+wbtn.dataset.w;save();renderWeek();return}
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
   if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderWeek();return}};

@@ -179,9 +179,9 @@ let mo=0;
 /* temporizador */
 let tEnd=0,tInt=null,ac=null;
 function beep(){try{if(!ac)return;[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}}
-function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$('tnum').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0&&!$('timer').classList.contains('end')){$('timer').classList.add('end');$('tlab').textContent='¡A la barra!';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
-function startT(sec,name){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;$('timer').hidden=false;$('timer').classList.remove('end');$('tlab').textContent='Descanso · '+name;document.body.classList.add('timing');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
-function stopT(){clearInterval(tInt);$('timer').hidden=true;document.body.classList.remove('timing')}
+function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$('tnum').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0&&!$('timer').classList.contains('end')){$('timer').classList.add('end');$('tlab').textContent='¡A la barra!';beep();window.TDHPuzzle&&TDHPuzzle.end();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+function startT(sec,name){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;$('timer').hidden=false;$('timer').classList.remove('end');$('tlab').textContent='Descanso · '+name;document.body.classList.add('timing');window.TDHPuzzle&&TDHPuzzle.start();clearInterval(tInt);tInt=setInterval(tick,250);tick()}
+function stopT(){clearInterval(tInt);window.TDHPuzzle&&TDHPuzzle.hide();$('timer').hidden=true;document.body.classList.remove('timing')}
 $('tstop').addEventListener('click',stopT);
 window.TDHTimer=startT;
 $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$('timer').classList.remove('end');tick()});
