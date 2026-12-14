@@ -109,6 +109,11 @@ textarea{font:14px/1.4 ui-monospace,monospace;width:100%;min-height:90px;padding
 #qed span.s{position:absolute;top:-40px;font-size:28px;opacity:.5;font-family:Caveat,cursive}
 @media(prefers-reduced-motion:no-preference){.prog{transition:stroke-dashoffset .6s ease}#qed span.s{animation:fall linear infinite}}
 @keyframes fall{to{transform:translateY(115vh) rotate(40deg)}}
+.modos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:860px}
+.modo{font:inherit;text-align:left;display:grid;gap:8px;padding:22px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.modo:hover,.modo:focus-visible{border-color:var(--coral)}
+.modo b{font-size:24px;line-height:1.15}
+.modo span:last-child{color:var(--mut)}
 .back{color:inherit;opacity:.85;font-weight:600;text-decoration:none}
 .back:hover{opacity:1;text-decoration:underline}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}

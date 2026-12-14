@@ -37,13 +37,26 @@ function route(){
  if(!h.startsWith('#/'))return; // anclas internas (fichas de la dominada)
  document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;
  const [,a,b]=h.split('/');
- if(a==='p'&&b===DOM){if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}show(false);document.title='Primera dominada';window.TDHDom&&TDHDom.refresh();scrollTo(0,0);return}
+ if(a==='modo')return viewModo();
+ if(!R.modo&&!a)return viewModo();
+ if(R.modo==='dominada'&&!a){location.replace('#/p/'+DOM);return}
+ if(a==='p'&&b===DOM){const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}show(false);document.title='Primera dominada';window.TDHDom&&TDHDom.refresh();scrollTo(0,0);return}
  show(true);scrollTo(0,0);
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
  if(a==='c'&&b)return viewC(decodeURIComponent(b));
  return viewHome();
 }
 addEventListener('hashchange',route);
+
+function viewModo(){
+ show(true);scrollTo(0,0);document.title='El Templo del Hierro';
+ V.innerHTML=`<header class="band board"><div class="wrap"><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">¿Cómo quieres usarla? Puedes cambiarlo cuando quieras.</p></div></header>
+ <section class="band"><div class="wrap"><div class="modos">
+ <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
+ <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo la Primera dominada</b><span>Un programa por fases para lograr tu primera dominada, sin nada más en la pantalla.</span></button>
+ </div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;
+ V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;if(R.modo==='dominada'&&!R.activos.includes(DOM))R.activos.push(DOM);saveR();location.hash=R.modo==='dominada'?'#/p/'+DOM:'#/'});
+}
 
 function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px"><a href="#/" class="back">← El Templo del Hierro</a></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
 const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>`;
@@ -54,7 +67,7 @@ async function viewHome(){
  <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Respaldo</h2><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
- <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button></div>
+ <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button><a class="link" href="#/modo">Usar solo la dominada</a></div>
  <div id="h-rbox" hidden style="margin-top:12px;display:grid;gap:10px;max-width:640px"><textarea id="h-code" placeholder="Pega aquí tu código de respaldo"></textarea><div><button class="btn" id="h-go">Restaurar todo</button></div></div>
  <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
@@ -166,7 +179,7 @@ async function viewF(id){
 }
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
-const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if(h==='#/'||h==='#')viewHome()}},300);
+const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);
 setTimeout(()=>clearInterval(waitDom),15000);
 route();
 }
