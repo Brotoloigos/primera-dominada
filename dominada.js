@@ -103,7 +103,7 @@ function renderWeeks(){
 }
 
 /* figuras de tiza */
-const C='#f3f5ef',K='#ff7a5c';
+const C='var(--on-board)',K='var(--acc-b)';
 const ln=(a,b,c,d,col)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"${col?` stroke="${col}"`:''}/>`;
 const hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="none"/>`;
 const bar=y=>`<line x1="14" y1="${y}" x2="86" y2="${y}" stroke-width="4"/>`;
@@ -118,17 +118,18 @@ const FIG={
  isoarr:TOP+`<text x="68" y="64" fill="${K}" stroke="none" font-family="Caveat" font-size="20">5 s</text>`,
  neg:TOP+dn(82,30,64),
  banda:MID+`<path d="M44,18 Q26,70 50,98 Q74,70 56,18" fill="none" stroke="${K}" stroke-dasharray="4 4"/>`,
- iso3:MID+ln(10,20,10,90,'rgba(243,245,239,.4)')+`<circle cx="10" cy="24" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="52" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="80" r="3" fill="${K}" stroke="none"/>`,
+ iso3:MID+ln(10,20,10,90,'var(--on-board-soft)')+`<circle cx="10" cy="24" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="52" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="80" r="3" fill="${K}" stroke="none"/>`,
  single:TOP+`<text x="62" y="68" fill="${K}" stroke="none" font-family="Caveat" font-size="24">x=1</text>`,
  media:MID+up(84,70,40),
- remo:ln(6,94,94,94,'rgba(243,245,239,.4)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
+ remo:ln(6,94,94,94,'var(--on-board-soft)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
  curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
- hollow:ln(4,90,96,90,'rgba(243,245,239,.4)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
+ hollow:ln(4,90,96,90,'var(--on-board-soft)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
 };
 const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}</svg>`;
 function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(e.fig)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div></div>`).join('')}
 
 /* curva del encabezado */
+function flower(x,y,s=1){s=Math.max(.6,s);let p='';for(let k=0;k<5;k++){const a=k*72*Math.PI/180-Math.PI/2;p+=`<circle cx="${(x+Math.cos(a)*5.5*s).toFixed(1)}" cy="${(y+Math.sin(a)*5.5*s).toFixed(1)}" r="${(4.6*s).toFixed(1)}" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.2"/>`}return `<g>${p}<circle cx="${x}" cy="${y}" r="${(3.4*s).toFixed(1)}" fill="var(--sun)"/></g>`}
 const fig=$('fig');
 function draw(){
  if(!PROG||!S)return;const W=plan(),Wd=fig.clientWidth,H=fig.clientHeight;if(!Wd||!H)return;
@@ -137,17 +138,18 @@ function draw(){
  const pts=[];W.forEach((w,i)=>{const lv=w.p===TP?TP+1:w.p+1+w.k*(.9/PH[w.p].w.length);pts.push([x(i),y(lv)],[x(i+1),y(lv)])});
  const d='M'+pts.map(p=>p.join(',')).join(' L');
  const r=totals(W);
- let g='';for(let i=0;i<=n;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
- for(let l=1;l<=TP;l++)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ let g='';for(let i=0;i<=n;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="var(--on-board)" stroke-opacity=".08"/>`;
+ for(let l=1;l<=TP;l++)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="var(--on-board)" stroke-opacity=".08"/>`;
  const cw=curWeek(W),cx=x(cw)+pw/n/2,cy=pts[cw*2][1];
+ const tier=document.documentElement.dataset.estilo==='tierno';let fl='';if(tier)W.forEach((w,i)=>{if(weekOk(W,i)){const fx=(x(i)+x(i+1))/2,fy=pts[i*2][1]-14;fl+=flower(fx,fy,Math.min(1,pw/n/26))}});
  fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${g}
- <line x1="${m.l}" x2="${m.l+pw}" y1="${y(TP+1)}" y2="${y(TP+1)}" stroke="#f3f5ef" stroke-dasharray="6 6" stroke-opacity=".6"/>
- <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="#f3f5ef" font-family="Caveat" font-size="22">1 dominada</text>
- <path d="${d}" fill="none" stroke="#f3f5ef" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
- <path class="prog" d="${d}" fill="none" stroke="#ff7a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${S.qed?0:1-r.d/r.t}"/>
- <circle cx="${S.qed?x(n):cx}" cy="${S.qed?y(TP+1):cy}" r="7" fill="#ff7a5c" stroke="#22332d" stroke-width="3"/>
- <text x="${m.l}" y="${H-6}" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana 1</text>
- <text x="${m.l+pw}" y="${H-6}" text-anchor="end" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana ${n}</text></svg>`;
+ <line x1="${m.l}" x2="${m.l+pw}" y1="${y(TP+1)}" y2="${y(TP+1)}" stroke="var(--on-board)" stroke-dasharray="6 6" stroke-opacity=".6"/>
+ <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="var(--on-board)" font-family="Caveat" font-size="22">1 dominada</text>
+ <path d="${d}" fill="none" stroke="var(--on-board)" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
+ <path class="prog" d="${d}" fill="none" stroke="var(--acc-b)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${S.qed?0:1-r.d/r.t}"/>${fl}
+ <circle cx="${S.qed?x(n):cx}" cy="${S.qed?y(TP+1):cy}" r="7" fill="var(--acc-b)" stroke="var(--board)" stroke-width="3"/>
+ <text x="${m.l}" y="${H-6}" fill="var(--on-board)" fill-opacity=".7" font-size="13" style="font-family:var(--font)">semana 1</text>
+ <text x="${m.l+pw}" y="${H-6}" text-anchor="end" fill="var(--on-board)" fill-opacity=".7" font-size="13" style="font-family:var(--font)">semana ${n}</text></svg>`;
 }
 new ResizeObserver(draw).observe(fig);
 
@@ -186,7 +188,7 @@ $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$(
 
 /* celebración */
 function celebrate(){
- const ce=THEME.celebracion||{titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},sy=ce.simbolos||[];
+ const ce=THEME.celebracion||{titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},sy=document.documentElement.dataset.estilo==='tierno'?['♥','✿','π','❀','∞','♥','✦','x=1','✿','∎','❀','♥']:(ce.simbolos||[]);
  $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>${esc(ce.titulo)}</h2><p style="font-size:20px">${esc(ce.texto.replace('{fecha}',fdate(S.qed)))}</p><p style="opacity:.8">${esc(ce.subtexto||'')}</p><p><button class="btn coral" id="qclose" style="margin-top:12px">Cerrar</button></p></div>`;
  $('qed').hidden=false;
 }
@@ -211,7 +213,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();return}
+ if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();if(t.checked&&window.TDHAnimo){const W=plan(),wi=+t.dataset.id.split('-')[0];TDHAnimo(weekOk(W,wi)?'semana':'sesion')}return}
  if(t.id==='win'){lockIn();if(t.checked){S.qed=today();const W=plan(),i=S.sel;S.done[i+'-0']=S.done[i+'-0']||true;save();all();celebrate()}else{S.qed=null;save();all()}return}
  if(t.matches('input[data-log]')){const [id,k]=t.dataset.log.split('|');lockIn();S.log[id]=S.log[id]||{};if(t.value==='')delete S.log[id][k];else S.log[id][k]=+t.value;save();renderStat(plan());drawChart();renderQs();return}
 });

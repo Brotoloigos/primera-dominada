@@ -19,6 +19,20 @@ async function indice(){if(!IDX){const r=await fetch('programas/indice.json');if
 async function prog(id){if(!PC[id]){const r=await fetch('programas/'+id+'.json');if(!r.ok)throw 0;PC[id]=await r.json()}return PC[id]}
 const domActive=()=>R.activos.includes(DOM)||(window.TDHDom&&TDHDom.started());
 
+/* ---------- estilo ---------- */
+const ILL=`<svg viewBox="0 0 220 170" aria-hidden="true"><circle cx="176" cy="40" r="18" fill="var(--sun)"/><g stroke="var(--sun)" stroke-width="3" stroke-linecap="round"><path d="M176 12v-6M176 74v-6M148 40h-6M210 40h-6M156 20l-4-4M196 60l4 4M196 20l4-4M156 60l-4 4"/></g><ellipse cx="100" cy="160" rx="46" ry="5" fill="var(--on-board-soft)"/><path d="M74 100 C74 62 126 62 126 100" fill="none" stroke="var(--acc-b)" stroke-width="13" stroke-linecap="round"/><circle cx="100" cy="120" r="40" fill="var(--acc-b)"/><circle cx="87" cy="118" r="3.6" fill="var(--on-board)"/><circle cx="113" cy="118" r="3.6" fill="var(--on-board)"/><path d="M91 129 Q100 136 109 129" fill="none" stroke="var(--on-board)" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="128" r="5" fill="var(--petal)" opacity=".7"/><circle cx="120" cy="128" r="5" fill="var(--petal)" opacity=".7"/><path d="M100 80 C100 64 100 54 100 40" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round"/><path d="M100 62 C86 56 79 45 82 37 C93 39 100 50 100 62Z" fill="var(--leaf)"/><path d="M100 54 C114 46 123 34 120 24 C107 27 100 40 100 54Z" fill="var(--leaf)"/><g transform="translate(100 34)"><circle cx="0" cy="-6" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="6" cy="-1" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="-6" cy="-1" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="4" cy="6" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="-4" cy="6" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="0" cy="1" r="3.6" fill="var(--sun)"/></g></svg>`;
+const FLOR=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 C24 34 24 30 24 26" stroke="var(--leaf)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 38 C16 36 13 30 15 27 C21 28 24 33 24 38Z" fill="var(--leaf)"/>${[0,72,144,216,288].map(a=>{const r=a*Math.PI/180-Math.PI/2;return `<circle cx="${(24+Math.cos(r)*7).toFixed(1)}" cy="${(16+Math.sin(r)*7).toFixed(1)}" r="6" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.5"/>`}).join('')}<circle cx="24" cy="16" r="4.5" fill="var(--sun)"/></svg>`;
+const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
+const estilo=()=>R.estilo==='tierno'?'tierno':'pizarra';
+function applyEstilo(){const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='tierno'?'#f8dccb':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='tierno'?'Estilo: tierno':'Estilo: pizarra')}
+function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(estilo()==='tierno'?'pizarra':'tierno');const h=location.hash||'#/';if(h.startsWith('#/')&&!h.startsWith('#/p/'+DOM))route()}});
+const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.'],
+ semana:['Semana completa. Tómate un momento para notarlo.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
+let tT=null;
+window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(estilo()==='tierno'?FLOR:QEDG)+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
+document.addEventListener('click',e=>{if(e.target.closest('#toast'))$('toast').hidden=true});
+
 /* ---------- utilidades de fuerza ---------- */
 const daysOf=(p,st)=>p.variantes[String(st.dias)]||p.variantes[String(p.diasPorSemana)];
 function weekList(ds){const m=new Map();ds.forEach(d=>{if(!m.has(d.semana))m.set(d.semana,[]);m.get(d.semana).push(d)});return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([w,l])=>({w,days:l.sort((a,b)=>a.dia-b.dia)}))}
@@ -37,6 +51,7 @@ function route(){
  if(!h.startsWith('#/'))return; // anclas internas (fichas de la dominada)
  document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;
  const [,a,b]=h.split('/');
+ setTimeout(applyEstilo,0);
  if(a==='modo')return viewModo();
  if(!R.modo&&!a)return viewModo();
  if(R.modo==='dominada'&&!a){location.replace('#/p/'+DOM);return}
@@ -50,20 +65,22 @@ addEventListener('hashchange',route);
 
 function viewModo(){
  show(true);scrollTo(0,0);document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap"><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">¿Cómo quieres usarla? Puedes cambiarlo cuando quieras.</p></div></header>
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">¿Cómo quieres usarla? Puedes cambiarlo cuando quieras.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><div class="modos">
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
  <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo la Primera dominada</b><span>Un programa por fases para lograr tu primera dominada, sin nada más en la pantalla.</span></button>
- </div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;
+ </div>
+ <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos"><button type="button" class="estilo" data-e="pizarra" aria-pressed="${estilo()==='pizarra'}"><span class="sw" style="background:#22332d"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="tierno" aria-pressed="${estilo()==='tierno'}"><span class="sw" style="background:#f8dccb"><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="12" r="6" fill="#d4573c"/><path d="M6.5 9 C6.5 4 13.5 4 13.5 9" fill="none" stroke="#d4573c" stroke-width="2"/></svg></span>Tierno</button></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;
+ V.querySelectorAll('.estilo').forEach(b=>b.onclick=()=>{setEstilo(b.dataset.e);V.querySelectorAll('.estilo').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;if(R.modo==='dominada'&&!R.activos.includes(DOM))R.activos.push(DOM);saveR();location.hash=R.modo==='dominada'?'#/p/'+DOM:'#/'});
 }
 
-function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px"><a href="#/" class="back">← El Templo del Hierro</a></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
+function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="#/" class="back">← El Templo del Hierro</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
 const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>`;
 
 async function viewHome(){
  document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap"><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle la Primera dominada a cualquiera.</p></div></header>
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle la Primera dominada a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Respaldo</h2><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
@@ -140,7 +157,7 @@ async function viewF(id){
  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const vals=wl.map(weekIntensity),mxv=Math.max(...vals.filter(v=>v!=null),.01),mn=Math.min(...vals.filter(v=>v!=null),mxv)-.08;
   const m={l:4,r:4,t:22,b:24},bw=(W-m.l-m.r)/wl.length,cw=curWeekF(p,st);
   fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${wl.map((w,i)=>{const v=vals[i];const h=v==null?6:Math.max(6,(H-m.t-m.b)*(v-mn)/(mxv-mn));const x=m.l+i*bw+3,y=H-m.b-h;const done=w.days.every(d=>st.done[dkey(d)]);
-   return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-6)}" height="${h}" rx="3" fill="${done?'#ff7a5c':'#f3f5ef'}" fill-opacity="${done?1:(w.w===cw?.55:.22)}"/>${bw>34&&v!=null?`<text x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle" font-size="12" fill="#f3f5ef" fill-opacity=".8">${Math.round(v*100)}%</text>`:''}${bw>26?`<text x="${x+(bw-6)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#f3f5ef" fill-opacity=".7">${w.w}</text>`:''}`}).join('')}</svg>`};
+   return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-6)}" height="${h}" rx="3" fill="${done?'var(--acc-b)':'var(--on-board)'}" fill-opacity="${done?1:(w.w===cw?.55:.22)}"/>${bw>34&&v!=null?`<text x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle" font-size="12" fill="var(--on-board)" fill-opacity=".8">${Math.round(v*100)}%</text>`:''}${bw>26?`<text x="${x+(bw-6)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--on-board)" fill-opacity=".7">${w.w}</text>`:''}`}).join('')}</svg>`};
  new ResizeObserver(draw).observe(fig);
  function renderWeek(){
   $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
@@ -164,7 +181,7 @@ async function viewF(id){
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
   if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderWeek();return}};
  V.onchange=e=>{const t=e.target;
-  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];save();stat();renderWeek();draw();return}
+  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];save();stat();renderWeek();draw();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));TDHAnimo(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion')}return}
   if(t.dataset.flog){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save()}};
  V.oninput=e=>{const t=e.target;if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
  $('f-xl').onclick=async()=>{const msg=x=>$('f-msg').textContent=x;msg('Preparando planilla…');
@@ -181,5 +198,5 @@ async function viewF(id){
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);
 setTimeout(()=>clearInterval(waitDom),15000);
-route();
+applyEstilo();route();
 }
