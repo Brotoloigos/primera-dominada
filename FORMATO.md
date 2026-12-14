@@ -65,6 +65,9 @@ Cada fase tiene una o más semanas; todas las sesiones de una semana repiten la 
 | `{series:3, reps:3, bajadaSeg:4}` | 3 × 3 de 4 s |
 | `{series:4, reps:8, nota:"más peso"}` | 4 × 8, más peso |
 | `{texto:"3 intentos máximos"}` | tal cual |
+| `{series:2, texto:"2 × 3 pausas", detalle:"…"}` | 2 × 3 pausas, con el detalle en letra chica debajo |
+
+Una dosis de más de 16 caracteres se muestra en su propia línea, bajo el nombre del ejercicio.
 
 Reservado para programas de fuerza (aún sin uso en la web): `pct1RM` (porcentaje del máximo) y `rpe`.
 
@@ -122,6 +125,7 @@ Si la persona termina la prueba sin marcar el objetivo, se le ofrece repetir la 
     val reps: JsonElement? = null,   // número o [mín, máx]
     val seg: JsonElement? = null,    // número o [mín, máx]
     val bajadaSeg: Int? = null, val nota: String? = null, val texto: String? = null,
+    val detalle: String? = null,
     val pct1RM: Double? = null, val rpe: Double? = null,
 )
 @Serializable data class Prueba(val nombre: String, val ejercicios: List<Item>,

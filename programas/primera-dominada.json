@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "primera-dominada",
- "version": 3,
+ "version": 4,
  "nombre": "Primera dominada",
  "autor": "Carlos",
  "descripcion": "Programa por fases para lograr la primera dominada completa, para personas que entrenan en general.",
@@ -452,7 +452,9 @@
      {
       "ejercicio": "iso3",
       "dosis": {
-       "texto": "2 series (arriba, medio, abajo: 5 s c/u)"
+       "series": 2,
+       "texto": "2 × 3 pausas",
+       "detalle": "Arriba, a mitad de camino y abajo: 5 s cada una, sin bajarte de la barra."
       },
       "descansoSeg": 90
      },
@@ -498,7 +500,9 @@
      {
       "ejercicio": "iso3",
       "dosis": {
-       "texto": "3 series (arriba, medio, abajo: 5 s c/u)"
+       "series": 3,
+       "texto": "3 × 3 pausas",
+       "detalle": "Arriba, a mitad de camino y abajo: 5 s cada una, sin bajarte de la barra."
       },
       "descansoSeg": 90
      },

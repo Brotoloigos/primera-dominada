@@ -65,6 +65,8 @@ details.wu ul{margin:8px 0 2px;padding-left:20px}
 .ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
 .ex a{color:var(--ink);font-weight:600;text-decoration-color:var(--line)}
 .ex .d{font-weight:700;white-space:nowrap;text-align:right}
+.ex .d.long{grid-column:1/-1;white-space:normal;text-align:left}
+.ex .det{grid-column:1/-1;font-size:14px;color:var(--mut)}
 .ex .row2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rest{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 .rest:hover{border-color:var(--coral)}
@@ -186,7 +188,7 @@ function fmt(d){if(d.texto)return d.texto;let t=d.series!=null?d.series+' × ':'
  if(d.reps!=null)t+=rng(d.reps)+(d.bajadaSeg?' de '+d.bajadaSeg+' s':'');else if(d.seg!=null)t+=rng(d.seg)+' s';
  if(d.nota)t+=', '+d.nota;return t}
 const restLab=s=>s>=60&&s%60===0?(s/60)+' min':s+' s';
-const item=i=>[i.ejercicio,fmt(i.dosis),restLab(i.descansoSeg)];
+const item=i=>[i.ejercicio,fmt(i.dosis),restLab(i.descansoSeg),i.dosis.detalle||''];
 function adapt(pg,th){
  PROG=pg;THEME=th;EX={};ACC=[];METRICS=[];
  for(const [k,e] of Object.entries(pg.ejercicios)){EX[k]={t:e.nombre,m:e.metrica?[e.metrica.unidad,e.metrica.etiqueta]:null,h:e.tecnica,a:e.alternativa,sub:e.sustituto,fig:e.figura||k};
@@ -275,7 +277,7 @@ function renderWeeks(){
  $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div>
  <div class="days">${days(w).map((d,j)=>{const id=i+'-'+j,lg=S.log[id]||{};return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>
  <details class="wu"><summary>Calentamiento · 5 min</summary><ul>${WU.map(x=>`<li>${x}</li>`).join('')}</ul></details>
- ${d.ex.map(([k,dose,rest])=>{const m=EX[k].m;return `<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d">${dose}</span><div class="row2"><button type="button" class="rest" data-rest="${restSec(rest)}" data-name="${esc(exName(k))}">⏱ Descanso ${rest}</button>${m?`<label class="lg"><input type="number" inputmode="decimal" min="0" step="${m[0]==='kg'?'0.5':'1'}" data-log="${id}|${k}" value="${lg[k]??''}" aria-label="${esc(exName(k))}: ${m[1]}"> ${m[1]}</label>`:''}</div></div>`}).join('')}
+ ${d.ex.map(([k,dose,rest,det])=>{const m=EX[k].m;return `<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d${dose.length>16?' long':''}">${dose}</span>${det?`<span class="det">${esc(det)}</span>`:''}<div class="row2"><button type="button" class="rest" data-rest="${restSec(rest)}" data-name="${esc(exName(k))}">⏱ Descanso ${rest}</button>${m?`<label class="lg"><input type="number" inputmode="decimal" min="0" step="${m[0]==='kg'?'0.5':'1'}" data-log="${id}|${k}" value="${lg[k]??''}" aria-label="${esc(exName(k))}: ${m[1]}"> ${m[1]}</label>`:''}</div></div>`}).join('')}
  ${d.note?`<p class="note" style="margin:4px 0 0">${d.note}</p>`:''}
  ${w.p===TP?`<label class="chk"><input type="checkbox" id="win" ${S.qed?'checked':''}> ${esc(PROG.objetivo.texto)}</label>`:''}
  <label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label>
