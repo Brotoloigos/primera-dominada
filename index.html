@@ -15,19 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, cariñoso pero sobrio
-   IDEA una pizarra de clase de matemática: la meta es demostrar x = 1
-   PICTURE la curva escalonada de fases que sube hasta la línea "1 dominada", rellena con lo hecho
-   COLOUR pizarra #22332d, tiza #f3f5ef, coral #e2553a, blanco
-   TYPE Archivo 800 + Archivo; Caveat solo en notas de tiza
-   LAYOUT pizarra arriba (título izquierda, curva derecha; en teléfono apilado), luego hipótesis, demostración, técnica */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#17201c,#e9efe9);--mut:light-dark(#56635d,#a3b0aa);--line:light-dark(#dfe6e2,#2a3430);--soft:light-dark(#f2f6f3,#19201d);--coral:light-dark(#d94a2f,#ff7a5c);--board:light-dark(#22332d,#17241f);--chalk:#f3f5ef}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body.timing{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto}
-.board{background:var(--board);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.board{background:var(--board);color:var(--chalk);padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
 .top{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:820px){.top{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:end}}
 h1{font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
@@ -40,60 +36,90 @@ h1{font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 h2{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
 .sub{color:var(--mut);margin:0 0 22px}
 .qs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.q label.t{display:block;font-weight:700;margin-bottom:8px}
+.q .t{display:block;font-weight:700;margin-bottom:8px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.seg button:hover{border-color:var(--mut)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button,.tabs button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:disabled{cursor:default;opacity:.55}
+.seg button[aria-pressed=true]:disabled{opacity:.9}
 .result{margin-top:24px;padding:18px 20px;border-radius:14px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .result strong{font-size:22px}
 .weeks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
 .weeks button{scroll-snap-align:start;flex:0 0 auto;font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 .weeks button.on{background:var(--coral);border-color:var(--coral);color:#fff}
 .weeks button.ok::after{content:" ∎"}
-.wkhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin:10px 0 16px}
+.wkhead{margin:10px 0 14px}
 .wkhead h3{margin:0;font-size:22px}
 .mx{border-left:3px solid var(--coral);padding:4px 0 4px 16px;margin:0 0 20px;max-width:46em}
 .quote{font-size:19px;font-style:italic;line-height:1.4;margin:0 0 4px}
 .who{margin:0 0 10px;font-weight:700;color:var(--mut);font-size:15px}
 .fact{margin:0;font-size:15px}
-.more{font:inherit;font-size:15px;font-weight:600;color:var(--coral);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
-.days{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.day{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.more,.link{font:inherit;font-size:15px;font-weight:600;color:var(--coral);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
+.days{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.day{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .day.done{border-color:var(--coral)}
 .day h4{margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px}
-.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line)}
+details.wu{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+details.wu summary{cursor:pointer;font-weight:600;min-height:28px}
+details.wu ul{margin:8px 0 2px;padding-left:20px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
 .ex a{color:var(--ink);font-weight:600;text-decoration-color:var(--line)}
 .ex .d{font-weight:700;white-space:nowrap;text-align:right}
-.ex .r{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.ex .row2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rest{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.rest:hover{border-color:var(--coral)}
+.lg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.lg input{font:inherit;font-size:16px;width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
-.chk input{width:22px;height:22px;accent-color:var(--coral)}
+.chk input{width:22px;height:22px;accent-color:var(--coral);flex:0 0 auto}
 .day input[type=text]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .note{font-size:14px;color:var(--mut)}
-.tec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.card{background:var(--soft);border-radius:14px;padding:16px}
+.panel{border:2px solid var(--coral);border-radius:14px;padding:16px 18px;margin:0 0 20px;display:grid;gap:10px}
+.panel h4{margin:0;font-size:18px}
+.panel p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.tec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--bg);border-radius:14px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.card svg{width:96px;height:96px;background:#22332d;border-radius:10px}
 .card h4{margin:0 0 6px;font-size:17px}
 .card p{margin:0;font-size:15px}
 .card .alt{margin-top:6px;font-size:14px;color:var(--mut)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.coral{background:var(--coral);color:#fff}
 .msg{font-size:14px;color:var(--mut)}
 .safe{margin-top:22px;font-size:14px;color:var(--mut);max-width:48em}
+textarea{font:14px/1.4 ui-monospace,monospace;width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chart{position:relative;height:260px;border:1px solid var(--line);border-radius:14px}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+#timer{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--board);color:var(--chalk);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;box-shadow:0 -1px 0 rgba(0,0,0,.2)}
+#timer b{font-size:34px;font-variant-numeric:tabular-nums;font-weight:800;min-width:3.2ch}
+#timer .tl{flex:1;font-size:15px;opacity:.85}
+#timer button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid rgba(243,245,239,.35);background:transparent;color:var(--chalk);cursor:pointer}
+#timer.end{background:#d94a2f}
+#qed{position:fixed;inset:0;z-index:30;background:#22332d;color:#f3f5ef;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}
+#qed .in{position:relative;z-index:1;max-width:30em}
+#qed .big{font-size:96px;line-height:1;font-weight:800}
+#qed h2{font-size:44px;margin:8px 0}
+#qed span.s{position:absolute;top:-40px;font-size:28px;opacity:.5;font-family:Caveat,cursive}
+@media(prefers-reduced-motion:no-preference){.prog{transition:stroke-dashoffset .6s ease}#qed span.s{animation:fall linear infinite}}
+@keyframes fall{to{transform:translateY(115vh) rotate(40deg)}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media(prefers-reduced-motion:no-preference){.prog{transition:stroke-dashoffset .6s ease}}
 </style>
-
 </head><body>
+
 <header class="band board">
   <div class="wrap top">
     <div>
       <p class="hand" style="margin:0 0 6px;opacity:.8">El Templo del Hierro</p>
       <h1>Tu primera dominada</h1>
-      <p class="lead">Responde cuatro preguntas, recibe un plan por semanas y anota cada sesión. Al final de la curva está la meta: x = 1.</p>
+      <p class="lead">Responde unas preguntas, sigue el plan por semanas y anota lo que logras. Al final de la curva está la meta: x = 1.</p>
       <div class="stat" id="stat"></div>
-      <button class="btn" id="inst-btn" hidden style="margin-top:20px;background:#ff7a5c;color:#17201c">Instalar app</button>
+      <button class="btn coral" id="inst-btn" hidden style="margin-top:20px">Instalar app</button>
     </div>
     <div class="fig" id="fig" role="img" aria-label="Curva de progreso por fases hasta la primera dominada"></div>
   </div>
@@ -102,55 +128,72 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <main>
 <section class="band"><div class="wrap">
   <h2>Hipótesis</h2>
-  <p class="sub">Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.</p>
+  <p class="sub" id="hsub">Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.</p>
   <div class="qs" id="qs"></div>
   <div class="result" id="result"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Demostración</h2>
-  <p class="sub">Dos semanas por fase. Marca cada sesión al terminarla; la curva de arriba se va llenando.</p>
+  <p class="sub">Dos semanas por fase. Toca el descanso de cada ejercicio para iniciar el temporizador, anota tus segundos o kilos y marca la sesión al terminar.</p>
   <div class="weeks" id="weeks" role="tablist" aria-label="Semanas"></div>
   <div id="week"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Tu progreso</h2>
+  <p class="sub">Lo que anotas en cada sesión, en el tiempo.</p>
+  <div class="tabs" id="mtabs"></div>
+  <div class="chart" id="chart"></div>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
   <h2>Lema: la técnica</h2>
   <p class="sub">Cómo hacer cada ejercicio. La calidad vale más que las repeticiones.</p>
-  <div class="tec" id="tec" style="--soft:var(--bg)"></div>
+  <div class="tec" id="tec"></div>
   <p class="safe">Si sientes dolor en el hombro o el codo (no cansancio, dolor), detente ese día. Descansa al menos un día entre sesiones. Ante cualquier molestia que persista, consulta a un profesional.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>Llevártelo</h2>
-  <p class="sub">El progreso queda guardado en este navegador. También puedes bajar el plan completo como planilla.</p>
+  <p class="sub">Tu progreso queda guardado en este teléfono. Baja el plan como planilla o guarda un código de respaldo por si cambias de teléfono.</p>
   <div class="tools">
     <button class="btn" id="xl">Descargar Excel</button>
-    <button class="btn ghost" id="cp">Copiar tabla para Excel o Numbers</button>
-    <button class="btn ghost" id="rs">Reiniciar progreso</button>
-    <span class="msg" id="msg" aria-live="polite"></span>
+    <button class="btn ghost" id="cp">Copiar tabla</button>
+    <button class="btn ghost" id="bk">Copiar código de respaldo</button>
+    <button class="btn ghost" id="rsb">Restaurar respaldo</button>
   </div>
-  <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ de Chrome y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
+  <div id="restore" hidden style="margin-top:14px;display:grid;gap:10px;max-width:640px">
+    <textarea id="rcode" placeholder="Pega aquí tu código de respaldo"></textarea>
+    <div class="btns"><button class="btn" id="rgo">Restaurar progreso</button></div>
+  </div>
+  <p class="msg" id="msg" aria-live="polite" style="min-height:1.5em;margin:12px 0 0"></p>
+  <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ del navegador y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
+  <p style="margin-top:22px"><button class="btn ghost" id="rs">Empezar de nuevo</button></p>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>
 
+<div id="timer" hidden><b id="tnum">0:00</b><span class="tl" id="tlab">Descanso</span><button id="tplus">+15 s</button><button id="tstop">Listo</button></div>
+<div id="qed" hidden></div>
+
 <script>
 {
 const EX={
- colgada:{t:'Colgada activa',h:'Cuélgate de la barra con agarre prono (palmas hacia adelante), brazos estirados y hombros “lejos de las orejas”. Abdomen firme, piernas juntas.'},
+ colgada:{t:'Colgada activa',m:['s','segundos'],h:'Cuélgate de la barra con agarre prono (palmas hacia adelante), brazos estirados y hombros “lejos de las orejas”. Abdomen firme, piernas juntas.'},
  escap:{t:'Retracción escapular',h:'Colgada, sin doblar los codos, baja y junta los omóplatos para subir unos centímetros. Sostén un segundo y suelta lento.'},
- remo:{t:'Remo Pendlay o en máquina',h:'Pendlay: torso paralelo al suelo y espalda neutra; tira la barra desde el suelo hasta la parte baja del pecho y vuelve a apoyarla en cada repetición. En máquina: pecho apoyado, codos cerca del cuerpo y junta los omóplatos al final del tirón. Usa un peso que te deje unas 2 repeticiones en reserva.',a:'Sin gimnasio: remo invertido bajo una mesa firme o con anillas.'},
- curl:{t:'Curl de bíceps',h:'Con mancuernas o barra, codos quietos junto al cuerpo. Sube sin balancear y baja en 2 a 3 segundos. Los bíceps trabajan mucho en el tramo final de la dominada.',a:'Variante: curl martillo, con las palmas mirándose.'},
+ remo:{t:'Remo Pendlay o en máquina',m:['kg','kg'],h:'Pendlay: torso paralelo al suelo y espalda neutra; tira la barra desde el suelo hasta la parte baja del pecho y vuelve a apoyarla en cada repetición. En máquina: pecho apoyado, codos cerca del cuerpo y junta los omóplatos al final del tirón. Usa un peso que te deje unas 2 repeticiones en reserva.',a:'Sin gimnasio: remo invertido bajo una mesa firme o con anillas.'},
+ curl:{t:'Curl de bíceps',m:['kg','kg'],h:'Con mancuernas o barra, codos quietos junto al cuerpo. Sube sin balancear y baja en 2 a 3 segundos. Los bíceps trabajan mucho en el tramo final de la dominada.',a:'Variante: curl martillo, con las palmas mirándose.'},
  hollow:{t:'Hollow (cuerpo hueco)',h:'Tendida boca arriba, zona lumbar pegada al suelo, hombros y piernas despegados. Es la postura que mantiene el cuerpo firme en la barra.'},
- isoarr:{t:'Isométrico arriba',h:'Sube con un salto o una silla hasta tener el mentón sobre la barra y sostén ahí, codos pegados al cuerpo.'},
- neg:{t:'Negativa',h:'Sube con un salto o una silla y baja lo más lento que puedas hasta estirar los brazos. Cuenta los segundos en voz alta.'},
+ isoarr:{t:'Isométrico arriba',m:['s','segundos'],h:'Sube con un salto o una silla hasta tener el mentón sobre la barra y sostén ahí, codos pegados al cuerpo.'},
+ neg:{t:'Negativa',m:['s','s, la más lenta'],h:'Sube con un salto o una silla y baja lo más lento que puedas hasta estirar los brazos. Cuenta los segundos en voz alta y anota tu bajada más lenta.'},
  banda:{t:'Dominada asistida con banda',h:'Pasa una banda elástica por la barra y apoya un pie o una rodilla. Sube completa y baja controlado.',a:'Sin banda: salto suave para subir y bajada lenta de 5 s.'},
  iso3:{t:'Isométricos a tres alturas',h:'Una serie son tres pausas seguidas, sin bajarte de la barra: 5 s arriba (mentón sobre la barra), 5 s a mitad de camino (codos en 90°) y 5 s abajo con los hombros activos. Si no aguantas las tres seguidas, bájate y vuelve a subir con salto o silla para la siguiente.'},
- single:{t:'Intento de dominada',h:'Desde colgada activa, intenta subir una vez completa. Si no sale, sube lo más que puedas y baja lento. Descansa 2 minutos entre intentos.'},
+ single:{t:'Intento de dominada',m:['n','completas'],h:'Desde colgada activa, intenta subir una vez completa. Si no sale, sube lo más que puedas y baja lento. Descansa 2 minutos entre intentos.'},
  media:{t:'Media dominada',h:'Empieza con codos en 90° (con salto o silla) y sube la mitad final hasta pasar el mentón. Es el tramo que más cuesta al principio.'}
 };
+const ACC=['remo','curl','hollow'];
 const PH=[
  {n:'Cimientos',d:'Agarre, hombros activos y cuerpo firme.',w:[[['colgada','3 × 15–20 s','1 min'],['escap','3 × 6','1 min'],['remo','3 × 10','90 s'],['curl','3 × 10','60 s'],['hollow','3 × 20 s','45 s']],[['colgada','3 × 25 s','1 min'],['escap','3 × 8','1 min'],['remo','3 × 12','90 s'],['curl','3 × 12','60 s'],['hollow','3 × 25 s','45 s']]]},
  {n:'Negativas',d:'Aprender a bajar con control: ahí se construye la fuerza.',w:[[['escap','3 × 8','1 min'],['isoarr','3 × 5–10 s','90 s'],['neg','3 × 3 de 4 s','2 min'],['remo','3 × 10','90 s'],['curl','3 × 10','60 s']],[['escap','3 × 8','1 min'],['isoarr','3 × 10–15 s','90 s'],['neg','4 × 3 de 5 s','2 min'],['remo','3 × 12','90 s'],['curl','3 × 12','60 s']]]},
@@ -158,11 +201,13 @@ const PH=[
  {n:'Casi',d:'Intentos reales, con mucho descanso entre ellos.',w:[[['single','5 × 1','2 min'],['neg','3 × 3 de 10 s','2 min'],['media','3 × 4','2 min'],['banda','2 × 4','90 s'],['curl','2 × 10','60 s']],[['single','6 × 1','2 min'],['neg','3 × 3 de 12 s','2 min'],['media','3 × 5','2 min'],['banda','2 × 5','90 s'],['curl','2 × 10','60 s']]]}
 ];
 const TEST=[['colgada','2 × 15 s (calentar)','1 min'],['escap','2 × 5 (calentar)','1 min'],['single','3 intentos máximos','3 min']];
+const WU=['Círculos de hombros hacia adelante y atrás, 30 s','Círculos de muñecas, 30 s','10 aperturas de brazos (o con banda)','2 colgadas suaves de 10 s','5 retracciones escapulares lentas'];
 const Q=[
  {k:'hang',t:'¿Cuánto aguantas colgada de la barra?',o:[['<10','Menos de 10 s'],['mid','10 a 30 s'],['>30','Más de 30 s']]},
  {k:'neg',t:'Desde arriba (con salto), ¿cuánto tardas en bajar?',o:[['no','No logro sostenerme'],['fast','Caigo rápido'],['mid','3 a 8 s'],['slow','Más de 8 s']]},
  {k:'days',t:'¿Cuántos días a la semana puedes entrenar?',o:[['2','2 días'],['3','3 días']]},
- {k:'band',t:'¿Tienes una banda elástica?',o:[['si','Sí'],['no','No']]}
+ {k:'band',t:'¿Tienes una banda elástica?',o:[['si','Sí'],['no','No']]},
+ {k:'mode',t:'¿Cómo lo vas a hacer?',o:[['full','Como rutina completa'],['add','Como complemento de mi rutina de pesas']]}
 ];
 const MATH=[
  {w:'Maryam Mirzakhani',q:'La belleza de las matemáticas solo se les muestra a sus seguidores más pacientes.',f:'En 2014 fue la primera mujer en ganar la Medalla Fields, el premio más prestigioso de la matemática. Pensaba dibujando en enormes hojas de papel extendidas en el suelo; su hija pequeña creía que su mamá estaba pintando.'},
@@ -179,122 +224,230 @@ const MATH=[
  {w:'Hipatia de Alejandría',q:'',f:'Hacia el año 400 dirigió en Alejandría una escuela donde enseñaba matemática, astronomía y filosofía, y comentó las obras de Diofanto y Apolonio. Es la primera matemática de la que tenemos noticias bastante seguras.'}
 ];
 const HILB={w:'David Hilbert',q:'Debemos saber. Sabremos.',f:'Esas palabras están grabadas en su lápida en Göttingen. En 1900 propuso 23 problemas que guiaron la matemática de todo el siglo XX; algunos siguen sin resolverse.'};
-let mo=0;
-const KEY='tdh-primera-dominada-v1';
-let S={a:{hang:'mid',neg:'fast',days:'3',band:'si'},done:{},notes:{},sel:null};
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.a)S=Object.assign(S,v)}catch(e){}
+const METRICS=[['neg','Bajada más lenta','s'],['colgada','Colgada','s'],['isoarr','Isométrico arriba','s'],['remo','Remo','kg'],['curl','Curl','kg']];
+
+const KEY='tdh-primera-dominada-v2';
+const fresh=()=>({v:2,a:{hang:'mid',neg:'fast',days:'3',band:'si',mode:'full'},weeks:null,started:null,done:{},notes:{},log:{},checks:{},sel:null,qed:null,metric:'neg'});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===2)S=Object.assign(fresh(),v);else{const o=JSON.parse(localStorage.getItem('tdh-primera-dominada-v1')||'null');if(o&&o.a){S.a=Object.assign(S.a,o.a);S.done=o.done||{};S.notes=o.notes||{}}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})};
+const msg=t=>{$('msg').textContent=t};
 
 function level(a){const cap={'<10':1,mid:3,'>30':4}[a.hang];const n={no:1,fast:2,mid:3,slow:4}[a.neg];return Math.min(cap,n)}
-function plan(){
- const L=level(S.a),W=[];
- for(let p=L-1;p<4;p++)for(let k=0;k<2;k++)W.push({p,k,ex:PH[p].w[k]});
- W.push({p:4,k:0,ex:TEST,test:true});
- return W;
-}
+function gen(a){const L=level(a),W=[];for(let p=L-1;p<4;p++)for(let k=0;k<2;k++)W.push({p,k});W.push({p:4,k:0});return W}
+const locked=()=>!!S.started;
+const plan=()=>locked()&&S.weeks?S.weeks:gen(S.a);
 const nd=()=>+S.a.days;
+function exOf(w){let ex=w.p===4?TEST:PH[w.p].w[w.k];if(S.a.mode==='add'&&w.p<4)ex=ex.filter(e=>!ACC.includes(e[0]));return ex}
 const exName=k=>(k==='banda'&&S.a.band==='no')?'Salto + bajada lenta':EX[k].t;
-function dayList(w){
- if(w.test)return [{n:'Día 1',ex:w.ex,note:'Descansa dos días antes. Si sale una completa, la demostración está lista.'},{n:'Día 2',ex:w.ex,note:'Solo si el día 1 no salió: un intento más, fresca.'}];
- const out=[];for(let d=0;d<nd();d++)out.push({n:'Día '+(d+1),ex:w.ex,note:d===2?'Sesión liviana: una serie menos en cada ejercicio.':''});return out;
+function days(w){
+ const ex=exOf(w);
+ if(w.p===4)return [{n:'Día 1',ex,note:'Descansa dos días antes. Calienta bien y haz tres intentos con 3 minutos de pausa.'},{n:'Día 2',ex,note:'Solo si el día 1 no salió: un intento más, fresca, dos o tres días después.'}];
+ const out=[];for(let d=0;d<nd();d++)out.push({n:'Día '+(d+1),ex,note:d===2?'Sesión liviana: una serie menos en cada ejercicio.':''});return out;
 }
-function totals(W){let t=0,d=0;W.forEach((w,i)=>dayList(w).forEach((_,j)=>{t++;if(S.done[i+'-'+j])d++}));return{t,d}}
+function weekOk(W,i){const n=days(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])ok++;return W[i].p===4?ok>0:ok===n}
+function curWeek(W){for(let i=0;i<W.length;i++)if(!weekOk(W,i))return i;return W.length-1}
+function totals(W){let t=0,d=0;W.forEach((w,i)=>days(w).forEach((_,j)=>{t++;if(S.done[i+'-'+j])d++}));return{t,d}}
+function best(k){let b=0;for(const id in S.log){const v=+S.log[id][k];if(v>b)b=v}if(k==='neg')for(const p in S.checks){const v=+(S.checks[p].neg||0);if(v>b)b=v}return b}
+function restSec(r){const m=r.match(/(\d+)\s*(min|s)/);return m?(+m[1])*(m[2]==='min'?60:1):60}
+
+function lockIn(){if(!locked()){S.weeks=gen(S.a);S.started=today()}}
 
 function renderQs(){
- $('qs').innerHTML=Q.map(q=>`<div class="q"><label class="t">${q.t}</label><div class="seg">${q.o.map(([v,l])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${S.a[q.k]===v}">${l}</button>`).join('')}</div></div>`).join('');
+ const L=locked();
+ $('qs').innerHTML=Q.map(q=>`<div class="q"><span class="t">${q.t}</span><div class="seg">${q.o.map(([v,l])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${S.a[q.k]===v}" ${L?'disabled':''}>${l}</button>`).join('')}</div></div>`).join('');
+ $('hsub').textContent=L?`Tu plan está en marcha desde el ${fdate(S.started)}. Para cambiar estas respuestas, usa “Empezar de nuevo” al final de la página.`:'Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.';
 }
 function renderResult(W){
- const L=level(S.a),p=PH[L-1];
- $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${L} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${p.d}</span>`;
+ const p=PH[Math.min(W[0].p,3)];
+ $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${W[0].p+1} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${S.a.mode==='add'?'Como complemento: haz estos ejercicios al inicio de tu día de espalda o tren superior; el remo y el curl quedan a cargo de tu rutina.':p.d}</span>`;
 }
 function renderStat(W){
- const {t,d}=totals(W),cur=curWeek(W);
- $('stat').innerHTML=`<div><b>${d} / ${t}</b><span>sesiones hechas</span></div><div><b>Semana ${cur+1}</b><span>de ${W.length}</span></div>`;
+ const {t,d}=totals(W),cur=curWeek(W),bn=best('neg');
+ $('stat').innerHTML=S.qed?`<div><b>∎ Demostrado</b><span>el ${fdate(S.qed)}</span></div><div><b>${d} / ${t}</b><span>sesiones</span></div>`
+ :`<div><b>${d} / ${t}</b><span>sesiones hechas</span></div><div><b>Semana ${cur+1}</b><span>de ${W.length}</span></div>${bn?`<div><b>${bn} s</b><span>bajada más lenta</span></div>`:''}`;
 }
-function curWeek(W){for(let i=0;i<W.length;i++){const n=dayList(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])ok++;if(W[i].test?ok<1:ok<n)return i}return W.length-1}
-function weekOk(W,i){const n=dayList(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S.done[i+'-'+j])ok++;return W[i].test?ok>0:ok===n}
 
-function renderWeeks(W){
+function checkPanel(W,i){
+ if(i===0)return'';const pr=W[i-1];
+ if(pr.k!==1||pr.p>3||!weekOk(W,i-1)||S.checks[pr.p])return'';
+ for(let j=0;j<4;j++)if(S.done[i+'-'+j])return'';
+ const nb=best('neg'),thr=[5,8][pr.p],can=pr.p<2&&W[i]&&W[i].p===pr.p+1;
+ return `<div class="panel" id="chkp" data-p="${pr.p}" data-i="${i}"><h4>Fin de la fase ${PH[pr.p].n}</h4><p>Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.</p>
+ <label class="lg" style="color:var(--ink)">Bajada más lenta hoy <input type="number" inputmode="decimal" id="chkneg" value="${nb||''}" min="0" step="1"> s</label>
+ <p class="note">${can?`Si llegas a ${thr} s o más, puedes saltarte la fase ${PH[pr.p+1].n}.`:'Elige cómo seguir.'}</p>
+ <div class="btns"><button class="btn" data-c="go">Seguir con el plan</button><button class="btn ghost" data-c="rep">Me costó: repetir una semana</button>${can?`<button class="btn coral" data-c="skip" data-thr="${thr}">Avanzar: saltar a ${PH[pr.p+2].n}</button>`:''}</div></div>`;
+}
+function testPanel(W,i){
+ const w=W[i];if(w.p!==4||S.qed||!weekOk(W,i)||i!==W.length-1)return'';
+ return `<div class="panel"><h4>Todavía no sale, y es normal</h4><p>La fuerza llega con unas semanas más. Suma otra vuelta de la fase Casi y vuelve a probar.</p><div class="btns"><button class="btn" id="morecasi">Sumar dos semanas y otra prueba</button></div></div>`;
+}
+
+function renderWeeks(){
+ const W=plan();
  if(S.sel==null||S.sel>=W.length)S.sel=curWeek(W);
- $('weeks').innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}" class="${i===S.sel?'on':''} ${weekOk(W,i)?'ok':''}" aria-selected="${i===S.sel}">${w.test?'Prueba':'Semana '+(i+1)}</button>`).join('');
- const w=W[S.sel],q=w.test?HILB:MATH[(S.sel+mo)%MATH.length];
- const title=w.test?'Semana de prueba':`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?' (2ª semana: un poco más)':'');
- $('week').innerHTML=`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:""}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.test?"":`<button type="button" class="more" id="more">Otro dato →</button>`}</div><div class="days">${dayList(w).map((d,j)=>{const id=S.sel+'-'+j;return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${d.ex.map(([k,dose,rest])=>`<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d">${dose}</span><span class="r">Descanso ${rest}</span></div>`).join('')}${d.note?`<p class="note" style="margin:0">${d.note}</p>`:''}<label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label><input type="text" id="n-${id}" data-n="${id}" placeholder="Notas (cómo te sentiste, segundos logrados…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
+ $('weeks').innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}" class="${i===S.sel?'on':''} ${weekOk(W,i)?'ok':''}" aria-selected="${i===S.sel}">${w.p===4?'Prueba':'Semana '+(i+1)}</button>`).join('');
+ const i=S.sel,w=W[i],q=w.p===4?HILB:MATH[(i+mo)%MATH.length];
+ const title=w.p===4?'Semana de prueba':`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?' · 2ª semana: un poco más':'');
+ const L=locked();
+ $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.p===4?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div>
+ <div class="days">${days(w).map((d,j)=>{const id=i+'-'+j,lg=S.log[id]||{};return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>
+ <details class="wu"><summary>Calentamiento · 5 min</summary><ul>${WU.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+ ${d.ex.map(([k,dose,rest])=>{const m=EX[k].m;return `<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d">${dose}</span><div class="row2"><button type="button" class="rest" data-rest="${restSec(rest)}" data-name="${esc(exName(k))}">⏱ Descanso ${rest}</button>${m?`<label class="lg"><input type="number" inputmode="decimal" min="0" step="${m[0]==='kg'?'0.5':'1'}" data-log="${id}|${k}" value="${lg[k]??''}" aria-label="${esc(exName(k))}: ${m[1]}"> ${m[1]}</label>`:''}</div></div>`}).join('')}
+ ${d.note?`<p class="note" style="margin:4px 0 0">${d.note}</p>`:''}
+ ${w.p===4?`<label class="chk"><input type="checkbox" id="win" ${S.qed?'checked':''}> ¡Hice una dominada completa!</label>`:''}
+ <label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label>
+ <input type="text" data-n="${id}" placeholder="Notas (cómo te sentiste, qué costó…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
  const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
 }
-function renderTec(){
- $('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}"><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div>`).join('');
-}
 
+/* figuras de tiza */
+const C='#f3f5ef',K='#ff7a5c';
+const ln=(a,b,c,d,col)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"${col?` stroke="${col}"`:''}/>`;
+const hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="none"/>`;
+const bar=y=>`<line x1="14" y1="${y}" x2="86" y2="${y}" stroke-width="4"/>`;
+const up=(x,y1,y2)=>`<path d="M${x},${y1} L${x},${y2} M${x-5},${y2+5} L${x},${y2} L${x+5},${y2+5}" stroke="${K}"/>`;
+const dn=(x,y1,y2)=>`<path d="M${x},${y1} L${x},${y2} M${x-5},${y2-5} L${x},${y2} L${x+5},${y2-5}" stroke="${K}"/>`;
+const HANG=bar(14)+hd(50,30)+ln(40,40,60,40)+ln(40,40,38,14)+ln(60,40,62,14)+ln(50,37,50,66)+ln(50,66,45,92)+ln(50,66,55,92);
+const TOP=bar(24)+hd(50,15)+`<path d="M41,28 L32,36 L38,24 M59,28 L68,36 L62,24" fill="none"/>`+ln(41,28,59,28)+ln(50,22,50,54)+ln(50,54,46,84)+ln(50,54,54,84);
+const MID=bar(18)+hd(50,30)+`<path d="M41,40 L29,38 L37,18 M59,40 L71,38 L63,18" fill="none"/>`+ln(41,40,59,40)+ln(50,37,50,68)+ln(50,68,46,94)+ln(50,68,54,94);
+const FIG={
+ colgada:HANG,
+ escap:HANG+up(80,52,36),
+ isoarr:TOP+`<text x="68" y="64" fill="${K}" stroke="none" font-family="Caveat" font-size="20">5 s</text>`,
+ neg:TOP+dn(82,30,64),
+ banda:MID+`<path d="M44,18 Q26,70 50,98 Q74,70 56,18" fill="none" stroke="${K}" stroke-dasharray="4 4"/>`,
+ iso3:MID+ln(10,20,10,90,'rgba(243,245,239,.4)')+`<circle cx="10" cy="24" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="52" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="80" r="3" fill="${K}" stroke="none"/>`,
+ single:TOP+`<text x="62" y="68" fill="${K}" stroke="none" font-family="Caveat" font-size="24">x=1</text>`,
+ media:MID+up(84,70,40),
+ remo:ln(6,94,94,94,'rgba(243,245,239,.4)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
+ curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
+ hollow:ln(4,90,96,90,'rgba(243,245,239,.4)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
+};
+const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}</svg>`;
+function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(k)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div></div>`).join('')}
+
+/* curva del encabezado */
 const fig=$('fig');
 function draw(){
- const W=plan(),Wd=fig.clientWidth,H=fig.clientHeight,m={l:8,r:16,t:30,b:28};
- const pw=Wd-m.l-m.r,ph=H-m.t-m.b,n=W.length;
+ const W=plan(),Wd=fig.clientWidth,H=fig.clientHeight;if(!Wd||!H)return;
+ const m={l:8,r:16,t:30,b:28},pw=Wd-m.l-m.r,ph=H-m.t-m.b,n=W.length;
  const x=i=>m.l+pw*i/n,y=lv=>m.t+ph*(1-lv/5);
- const pts=[];W.forEach((w,i)=>{const lv=w.test?5:w.p+1+w.k*.45;pts.push([x(i),y(lv)],[x(i+1),y(lv)])});
+ const pts=[];W.forEach((w,i)=>{const lv=w.p===4?5:w.p+1+w.k*.45;pts.push([x(i),y(lv)],[x(i+1),y(lv)])});
  const d='M'+pts.map(p=>p.join(',')).join(' L');
- const {t,dn}=(()=>{const r=totals(W);return{t:r.t,dn:r.d}})();
- let grid='';for(let i=0;i<=n;i++)grid+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
- for(let l=1;l<5;l++)grid+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ const r=totals(W);
+ let g='';for(let i=0;i<=n;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
+ for(let l=1;l<5;l++)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="#f3f5ef" stroke-opacity=".08"/>`;
  const cw=curWeek(W),cx=x(cw)+pw/n/2,cy=pts[cw*2][1];
- fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${grid}
+ fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${g}
  <line x1="${m.l}" x2="${m.l+pw}" y1="${y(5)}" y2="${y(5)}" stroke="#f3f5ef" stroke-dasharray="6 6" stroke-opacity=".6"/>
  <text x="${m.l+pw}" y="${y(5)-10}" text-anchor="end" fill="#f3f5ef" font-family="Caveat" font-size="22">1 dominada</text>
  <path d="${d}" fill="none" stroke="#f3f5ef" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
- <path class="prog" d="${d}" fill="none" stroke="#ff7a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-dn/t}"/>
- <circle cx="${cx}" cy="${cy}" r="7" fill="#ff7a5c" stroke="#22332d" stroke-width="3"/>
+ <path class="prog" d="${d}" fill="none" stroke="#ff7a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${S.qed?0:1-r.d/r.t}"/>
+ <circle cx="${S.qed?x(n):cx}" cy="${S.qed?y(5):cy}" r="7" fill="#ff7a5c" stroke="#22332d" stroke-width="3"/>
  <text x="${m.l}" y="${H-6}" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana 1</text>
  <text x="${m.l+pw}" y="${H-6}" text-anchor="end" fill="#f3f5ef" fill-opacity=".7" font-size="13" font-family="Archivo">semana ${n}</text></svg>`;
 }
-const ro=new ResizeObserver(draw);ro.observe(fig);
+new ResizeObserver(draw).observe(fig);
 
-function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks(W);draw()}
+/* gráfico de progreso */
+const ch=$('chart');
+function series(k){const W=plan(),out=[];W.forEach((w,i)=>days(w).forEach((_,j)=>{const v=S.log[i+'-'+j]?.[k];if(v!==undefined&&v!=='')out.push({v:+v,lab:(w.p===4?'P':'S'+(i+1))+'·D'+(j+1)})}));if(k==='neg')for(const p in S.checks)if(S.checks[p].neg)out.push({v:+S.checks[p].neg,lab:'Chequeo'});return out}
+function renderTabs(){$('mtabs').innerHTML=METRICS.map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${S.metric===k}">${l}</button>`).join('')}
+function drawChart(){
+ const mt=METRICS.find(x=>x[0]===S.metric)||METRICS[0],sr=series(mt[0]),W=ch.clientWidth,H=ch.clientHeight;if(!W||!H)return;
+ if(sr.length<1){ch.innerHTML=`<div class="empty">Anota tus ${mt[2]==='kg'?'kilos':'segundos'} de ${mt[1].toLowerCase()} en cada sesión y aquí verás la curva.</div>`;return}
+ const m={l:44,r:56,t:24,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,max=Math.max(...sr.map(s=>s.v))*1.15||1;
+ const st=Math.max(1,Math.ceil(max/4/(mt[2]==='kg'?5:5))*5);
+ const x=i=>m.l+(sr.length===1?pw/2:pw*i/(sr.length-1)),y=v=>m.t+ph*(1-v/max);
+ let g='';for(let v=0;v<=max;v+=st)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${v}</text>`;
+ const d=sr.map((s,i)=>(i?'L':'M')+x(i)+','+y(s.v)).join(' ');
+ const L=sr[sr.length-1],step=W<520?Math.ceil(sr.length/4):Math.ceil(sr.length/8);
+ let xl='';sr.forEach((s,i)=>{if(i%step===0||i===sr.length-1)xl+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(s.lab)}</text>`});
+ ch.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="paint-order:stroke">${g}${xl}<path d="${d}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round"/>${sr.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.v)}" r="4" fill="var(--coral)"/>`).join('')}<text x="${x(sr.length-1)+10}" y="${y(L.v)+5}" font-size="15" font-weight="700" fill="var(--ink)">${L.v} ${mt[2]}</text></svg>`;
+}
+new ResizeObserver(drawChart).observe(ch);
 
+function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks();renderTabs();draw();drawChart()}
+let mo=0;
+
+/* temporizador */
+let tEnd=0,tInt=null,ac=null;
+function beep(){try{if(!ac)return;[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}}
+function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$('tnum').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0&&!$('timer').classList.contains('end')){$('timer').classList.add('end');$('tlab').textContent='¡A la barra!';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+function startT(sec,name){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;$('timer').hidden=false;$('timer').classList.remove('end');$('tlab').textContent='Descanso · '+name;document.body.classList.add('timing');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
+function stopT(){clearInterval(tInt);$('timer').hidden=true;document.body.classList.remove('timing')}
+$('tstop').addEventListener('click',stopT);
+$('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$('timer').classList.remove('end');tick()});
+
+/* celebración */
+function celebrate(){
+ const sy=['π','∑','∞','√2','e','∫','φ','∎','x=1','i²','Δ','θ'];
+ $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>Q.E.D.</h2><p style="font-size:20px">x = 1. Tu primera dominada, demostrada el ${fdate(S.qed)}.</p><p style="opacity:.8">Lo que se demuestra una vez, queda demostrado.</p><p><button class="btn coral" id="qclose" style="margin-top:12px">Cerrar</button></p></div>`;
+ $('qed').hidden=false;
+}
+
+/* eventos */
 document.addEventListener('click',e=>{
- const q=e.target.closest('.seg button');
- if(q){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
- const w=e.target.closest('.weeks button');
- if(w){S.sel=+w.dataset.w;save();renderWeeks(plan());return}
- if(e.target.id==='more'){mo++;renderWeeks(plan());return}
+ const t=e.target;
+ const q=t.closest('.seg button');if(q&&!locked()){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
+ const w=t.closest('.weeks button');if(w){S.sel=+w.dataset.w;save();renderWeeks();return}
+ if(t.id==='more'){mo++;renderWeeks();return}
+ const r=t.closest('.rest');if(r){startT(+r.dataset.rest,r.dataset.name);return}
+ const mb=t.closest('#mtabs button');if(mb){S.metric=mb.dataset.m;save();renderTabs();drawChart();return}
+ const c=t.closest('#chkp button');if(c){
+  const pn=$('chkp'),p=+pn.dataset.p,i=+pn.dataset.i,nv=+($('chkneg').value||0),W=S.weeks;
+  if(c.dataset.c==='skip'&&nv<+c.dataset.thr){msg('');$('chkneg').focus();pn.querySelector('.note').textContent=`Para saltar necesitas ${c.dataset.thr} s o más. Elige otra opción o prueba de nuevo otro día.`;return}
+  S.checks[p]={c:c.dataset.c,neg:nv||null,date:today()};
+  if(c.dataset.c==='rep')W.splice(i,0,{p,k:1});
+  if(c.dataset.c==='skip')W.splice(i,2);
+  S.sel=i;save();all();return}
+ if(t.id==='morecasi'){S.weeks.push({p:3,k:0},{p:3,k:1},{p:4,k:0});S.sel=S.weeks.length-3;save();all();return}
+ if(t.id==='qclose'){$('qed').hidden=true;return}
 });
 document.addEventListener('change',e=>{
- const c=e.target.closest('input[type=checkbox][data-id]');
- if(c){if(c.checked)S.done[c.dataset.id]=true;else delete S.done[c.dataset.id];save();const W=plan();renderStat(W);renderWeeks(W);draw()}
+ const t=e.target;
+ if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();return}
+ if(t.id==='win'){lockIn();if(t.checked){S.qed=today();const W=plan(),i=S.sel;S.done[i+'-0']=S.done[i+'-0']||true;save();all();celebrate()}else{S.qed=null;save();all()}return}
+ if(t.matches('input[data-log]')){const [id,k]=t.dataset.log.split('|');lockIn();S.log[id]=S.log[id]||{};if(t.value==='')delete S.log[id][k];else S.log[id][k]=+t.value;save();renderStat(plan());drawChart();renderQs();return}
 });
 document.addEventListener('input',e=>{const t=e.target.closest('input[data-n]');if(t){S.notes[t.dataset.n]=t.value;save()}});
 
+/* exportar y respaldo */
 function rows(){
- const W=plan(),out=[['Semana','Fase','Día','Ejercicio','Series × reps','Descanso','Hecho','Notas']];
- W.forEach((w,i)=>dayList(w).forEach((d,j)=>d.ex.forEach(([k,dose,rest],x)=>out.push([w.test?'Prueba':i+1,w.test?'Prueba':PH[w.p].n,d.n,exName(k),dose,rest,x===0&&S.done[i+'-'+j]?'Sí':'',x===0?(S.notes[i+'-'+j]||''):'']))));
+ const W=plan(),out=[['Semana','Fase','Día','Ejercicio','Series × reps','Descanso','Resultado','Hecho','Notas']];
+ W.forEach((w,i)=>days(w).forEach((d,j)=>{const id=i+'-'+j;d.ex.forEach(([k,dose,rest],x)=>{const m=EX[k].m,v=S.log[id]?.[k];out.push([w.p===4?'Prueba':i+1,w.p===4?'Prueba':PH[w.p].n,d.n,exName(k),dose,rest,m&&v!==undefined?v+' '+m[1]:'',x===0&&S.done[id]?'Sí':'',x===0?(S.notes[id]||''):''])})}));
  return out;
 }
-const msg=t=>{$('msg').textContent=t};
-$('cp').addEventListener('click',async()=>{
- const tsv=rows().map(r=>r.join('\t')).join('\n');
- try{await navigator.clipboard.writeText(tsv);msg('Tabla copiada. Pégala en una planilla nueva.')}catch(e){msg('No se pudo copiar en este navegador.')}
-});
-let confirmR=false;
-$('rs').addEventListener('click',()=>{
- if(!confirmR){confirmR=true;$('rs').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{confirmR=false;$('rs').textContent='Reiniciar progreso'},4000);return}
- S.done={};S.notes={};S.sel=null;save();confirmR=false;$('rs').textContent='Reiniciar progreso';msg('Progreso reiniciado.');all();
-});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(rows().map(r=>r.join('\t')).join('\n'));msg('Tabla copiada. Pégala en una planilla nueva.')}catch(e){msg('No se pudo copiar en este navegador.')}});
 function loadX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 $('xl').addEventListener('click',async()=>{
  msg('Preparando planilla…');
- try{await loadX();const ws=XLSX.utils.aoa_to_sheet(rows());ws['!cols']=[{wch:8},{wch:11},{wch:7},{wch:30},{wch:24},{wch:10},{wch:7},{wch:40}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Plan');
+ try{await loadX();const ws=XLSX.utils.aoa_to_sheet(rows());ws['!cols']=[{wch:8},{wch:11},{wch:7},{wch:30},{wch:30},{wch:10},{wch:16},{wch:7},{wch:40}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Plan');
   const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const f=new File([blob],'Primera dominada.xlsx',{type:blob.type});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Primera dominada'});msg('Planilla lista.');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Primera dominada'});msg('Planilla lista.');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='Primera dominada.xlsx';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}
  catch(e){msg('No se pudo crear la planilla; usa “Copiar tabla”.')}
 });
-if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){const i=$('inst');if(i)i.hidden=true}
+$('bk').addEventListener('click',async()=>{const code='TDH1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);msg('Código copiado. Guárdalo en tus notas o mándatelo por correo.')}catch(e){$('restore').hidden=false;$('rcode').value=code;$('rcode').select();msg('Copia este código y guárdalo en un lugar seguro.')}});
+$('rsb').addEventListener('click',()=>{$('restore').hidden=!$('restore').hidden;if(!$('restore').hidden)$('rcode').focus()});
+$('rgo').addEventListener('click',()=>{try{const raw=$('rcode').value.trim().replace(/^TDH1\./,'');const v=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!v||v.v!==2||!v.a)throw 0;S=Object.assign(fresh(),v);save();$('restore').hidden=true;$('rcode').value='';msg('Progreso restaurado.');all()}catch(e){msg('Ese código no es válido. Revisa que esté completo.')}});
+let cR=false;
+$('rs').addEventListener('click',()=>{if(!cR){cR=true;$('rs').textContent='¿Seguro? Se borra todo tu progreso. Toca otra vez';setTimeout(()=>{cR=false;$('rs').textContent='Empezar de nuevo'},5000);return}
+ S=fresh();save();cR=false;$('rs').textContent='Empezar de nuevo';msg('Listo: puedes responder la evaluación de nuevo.');all();scrollTo({top:0})});
+
+/* instalación */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst-btn').hidden=false});
 $('inst-btn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst-btn').hidden=true});
 addEventListener('appinstalled',()=>{$('inst-btn').hidden=true});
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
 renderTec();all();
 }
 </script>
