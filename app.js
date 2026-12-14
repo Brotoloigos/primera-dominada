@@ -20,17 +20,21 @@ async function prog(id){if(!PC[id]){const r=await fetch('programas/'+id+'.json')
 const domActive=()=>R.activos.includes(DOM)||(window.TDHDom&&TDHDom.started());
 
 /* ---------- estilo ---------- */
-const ILL=`<svg viewBox="0 0 220 170" aria-hidden="true"><circle cx="176" cy="40" r="18" fill="var(--sun)"/><g stroke="var(--sun)" stroke-width="3" stroke-linecap="round"><path d="M176 12v-6M176 74v-6M148 40h-6M210 40h-6M156 20l-4-4M196 60l4 4M196 20l4-4M156 60l-4 4"/></g><ellipse cx="100" cy="160" rx="46" ry="5" fill="var(--on-board-soft)"/><path d="M74 100 C74 62 126 62 126 100" fill="none" stroke="var(--acc-b)" stroke-width="13" stroke-linecap="round"/><circle cx="100" cy="120" r="40" fill="var(--acc-b)"/><circle cx="87" cy="118" r="3.6" fill="var(--on-board)"/><circle cx="113" cy="118" r="3.6" fill="var(--on-board)"/><path d="M91 129 Q100 136 109 129" fill="none" stroke="var(--on-board)" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="128" r="5" fill="var(--petal)" opacity=".7"/><circle cx="120" cy="128" r="5" fill="var(--petal)" opacity=".7"/><path d="M100 80 C100 64 100 54 100 40" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round"/><path d="M100 62 C86 56 79 45 82 37 C93 39 100 50 100 62Z" fill="var(--leaf)"/><path d="M100 54 C114 46 123 34 120 24 C107 27 100 40 100 54Z" fill="var(--leaf)"/><g transform="translate(100 34)"><circle cx="0" cy="-6" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="6" cy="-1" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="-6" cy="-1" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="4" cy="6" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="-4" cy="6" r="5" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.4"/><circle cx="0" cy="1" r="3.6" fill="var(--sun)"/></g></svg>`;
-const FLOR=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 C24 34 24 30 24 26" stroke="var(--leaf)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 38 C16 36 13 30 15 27 C21 28 24 33 24 38Z" fill="var(--leaf)"/>${[0,72,144,216,288].map(a=>{const r=a*Math.PI/180-Math.PI/2;return `<circle cx="${(24+Math.cos(r)*7).toFixed(1)}" cy="${(16+Math.sin(r)*7).toFixed(1)}" r="6" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.5"/>`}).join('')}<circle cx="24" cy="16" r="4.5" fill="var(--sun)"/></svg>`;
+const ILL=`<svg viewBox="0 0 240 180" aria-hidden="true"><text x="14" y="40" fill="var(--on-board)" style="font-family:Caveat,cursive" font-size="30">F = m · a</text><path d="M112 26 L120 34 L136 16" fill="none" stroke="var(--acc-b)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="108" cy="168" rx="46" ry="5" fill="var(--on-board-soft)"/><path d="M84 104 C84 66 132 66 132 104" fill="none" stroke="var(--on-board)" stroke-width="9" stroke-linecap="round"/><circle cx="108" cy="124" r="40" fill="var(--petal)" stroke="var(--on-board)" stroke-width="3"/><circle cx="95" cy="120" r="3.6" fill="var(--on-board)"/><circle cx="121" cy="120" r="3.6" fill="var(--on-board)"/><path d="M99 131 Q108 138 117 131" fill="none" stroke="var(--on-board)" stroke-width="3" stroke-linecap="round"/><circle cx="87" cy="130" r="5" fill="var(--acc-b)" opacity=".25"/><circle cx="129" cy="130" r="5" fill="var(--acc-b)" opacity=".25"/><path d="M108 124 L148 124" stroke="var(--acc-b)" stroke-width="2" stroke-dasharray="4 4"/><text x="124" y="118" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-size="20">r</text><circle cx="196" cy="54" r="5" fill="none" stroke="var(--on-board)" stroke-width="3"/><path d="M196 59 L178 128 M196 59 L214 128" stroke="var(--on-board)" stroke-width="3" stroke-linecap="round"/><path d="M178 128 l-2 8" stroke="var(--on-board)" stroke-width="2"/><path d="M214 128 l3 8" stroke="var(--acc-b)" stroke-width="3" stroke-linecap="round"/><path d="M160 158 A58 58 0 0 0 218 140" fill="none" stroke="var(--acc-b)" stroke-width="2" stroke-dasharray="5 5"/></svg>`;
+const TICK=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--acc-b)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const NOTA=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 13 43 24 C42 36 33 43 22 43 C11 42 5 34 5 23 C6 13 14 6 27 6" fill="none" stroke="var(--acc-b)" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="31" text-anchor="middle" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-weight="700" font-size="21">7,0</text></svg>`;
 const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
-const estilo=()=>R.estilo==='tierno'?'tierno':'pizarra';
-function applyEstilo(){const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='tierno'?'#f8dccb':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='tierno'?'Estilo: tierno':'Estilo: pizarra')}
+if(R.estilo==='tierno'){R.estilo='cuaderno';saveR()}
+const estilo=()=>R.estilo==='cuaderno'?'cuaderno':'pizarra';
+function applyEstilo(){const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML())}
+function estilosHTML(){const t=estilo();return `<button type="button" class="estilo" data-e="pizarra" aria-pressed="${t==='pizarra'}"><span class="sw sw-p"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="cuaderno" aria-pressed="${t==='cuaderno'}"><span class="sw sw-c"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cuaderno</button>`}
 function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(estilo()==='tierno'?'pizarra':'tierno');const h=location.hash||'#/';if(h.startsWith('#/')&&!h.startsWith('#/p/'+DOM))route()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(estilo()==='cuaderno'?'pizarra':'cuaderno');const h=location.hash||'#/';if(h.startsWith('#/')&&!h.startsWith('#/p/'+DOM))route()}});
 const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.'],
  semana:['Semana completa. Tómate un momento para notarlo.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
 let tT=null;
-window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(estilo()==='tierno'?FLOR:QEDG)+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
+window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()==='cuaderno'?NOTA:QEDG):(estilo()==='cuaderno'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
 document.addEventListener('click',e=>{if(e.target.closest('#toast'))$('toast').hidden=true});
 
 /* ---------- utilidades de fuerza ---------- */
@@ -50,15 +54,15 @@ function route(){
  const h=location.hash||'#/';
  if(!h.startsWith('#/'))return; // anclas internas (fichas de la dominada)
  document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;
- const [,a,b]=h.split('/');
+ const [hp,qs]=h.split('?');const [,a,b]=hp.split('/');const Q=new URLSearchParams(qs||'');
  setTimeout(applyEstilo,0);
  if(a==='modo')return viewModo();
  if(!R.modo&&!a)return viewModo();
  if(R.modo==='dominada'&&!a){location.replace('#/p/'+DOM);return}
- if(a==='p'&&b===DOM){const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}show(false);document.title='Primera dominada';window.TDHDom&&TDHDom.refresh();scrollTo(0,0);return}
+ if(a==='p'&&b===DOM){const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}show(false);document.title='Primera dominada';window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
  show(true);scrollTo(0,0);
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
- if(a==='c'&&b)return viewC(decodeURIComponent(b));
+ if(a==='c'&&b)return viewC(decodeURIComponent(b),Q.get('comp')==='1');
  return viewHome();
 }
 addEventListener('hashchange',route);
@@ -70,8 +74,7 @@ function viewModo(){
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
  <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo la Primera dominada</b><span>Un programa por fases para lograr tu primera dominada, sin nada más en la pantalla.</span></button>
  </div>
- <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos"><button type="button" class="estilo" data-e="pizarra" aria-pressed="${estilo()==='pizarra'}"><span class="sw" style="background:#22332d"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="tierno" aria-pressed="${estilo()==='tierno'}"><span class="sw" style="background:#f8dccb"><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="12" r="6" fill="#d4573c"/><path d="M6.5 9 C6.5 4 13.5 4 13.5 9" fill="none" stroke="#d4573c" stroke-width="2"/></svg></span>Tierno</button></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;
- V.querySelectorAll('.estilo').forEach(b=>b.onclick=()=>{setEstilo(b.dataset.e);V.querySelectorAll('.estilo').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos" data-estilos></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;
  V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;if(R.modo==='dominada'&&!R.activos.includes(DOM))R.activos.push(DOM);saveR();location.hash=R.modo==='dominada'?'#/p/'+DOM:'#/'});
 }
 
@@ -83,7 +86,7 @@ async function viewHome(){
  V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle la Primera dominada a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Respaldo</h2><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
  <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button><a class="link" href="#/modo">Usar solo la dominada</a></div>
  <div id="h-rbox" hidden style="margin-top:12px;display:grid;gap:10px;max-width:640px"><textarea id="h-code" placeholder="Pega aquí tu código de respaldo"></textarea><div><button class="btn" id="h-go">Restaurar todo</button></div></div>
  <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;
@@ -105,12 +108,12 @@ async function viewHome(){
  $('h-go').onclick=()=>{try{const raw=$('h-code').value.trim();if(!raw.startsWith('TDHALL.'))throw 0;const all=JSON.parse(decodeURIComponent(escape(atob(raw.slice(7)))));Object.entries(all).forEach(([k,v])=>{if(k.startsWith('tdh-'))localStorage.setItem(k,v)});msg('Restaurado. Recargando…');setTimeout(()=>location.reload(),600)}catch(e){msg('Ese código no es válido. Revisa que esté completo.')}};
 }
 
-async function viewC(id){
+async function viewC(id,wantComp=false){
  if(id===DOM){if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}location.hash='#/p/'+DOM;return}
  let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
  document.title=p.nombre;
  const st=load(fkey(id));const started=!!(st&&st.started);
- const dias=st?st.dias:p.diasPorSemana,paso=st?st.paso:(R.perfil.paso||2.5),comp=st&&st.comp?st.comp:{on:false,dias:[]};
+ const dias=st?st.dias:p.diasPorSemana,paso=st?st.paso:(R.perfil.paso||2.5),comp=st&&st.comp?{...st.comp}:{on:false,dias:[]};if(wantComp&&!comp.on){comp.on=true;comp.dias=[]}
  const mx=Object.assign({},R.perfil.maxes,st?st.maxes:{});
  V.innerHTML=header(esc(p.nombre),esc(p.lema))+`<section class="band"><div class="wrap cfg">
  <p class="desc">${esc(p.descripcion)}</p>
@@ -119,12 +122,12 @@ async function viewC(id){
  <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
  ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen, igual que en la app.</p>`}
  <h3>Redondeo de kilos</h3><div class="seg" id="c-paso">${[1.25,2.5,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==paso}">${kgf(n)} kg</button>`).join('')}</div>
- <h3>Complemento</h3><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar la Primera dominada</label>
+ <h3>Complemento</h3><p class="note" style="margin:0 0 4px">La Primera dominada va dentro de un programa a la vez.</p><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar la Primera dominada</label>
  <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días, sin remo ni curl.</p><div class="seg" id="c-cd"></div></div>
  <p class="msg" id="c-msg" style="min-height:1.5em"></p>
  <div class="tools"><button class="btn coral" id="c-go">${st?'Guardar cambios':'Empezar programa'}</button>${st?'<button class="btn ghost" id="c-rm">Quitar de mis programas</button>':''}</div>
  </div></section>${footer}`;
- let D=+dias,P=+paso,CD=[...comp.dias];
+ let D=+dias,P=+paso,CD=comp.dias.length?[...comp.dias]:(comp.on?(+dias>=3?[1,3]:[1,2]):[]);
  const drawCD=()=>{$('c-cd').innerHTML=Array.from({length:D},(_,i)=>i+1).map(n=>`<button type="button" data-v="${n}" aria-pressed="${CD.includes(n)}">Día ${n}</button>`).join('')};drawCD();
  $('c-dias').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D=+b.dataset.v;CD=CD.filter(n=>n<=D);[...$('c-dias').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawCD()};
  $('c-paso').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=+b.dataset.v;[...$('c-paso').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -136,7 +139,7 @@ async function viewC(id){
   const nst=Object.assign({v:1,id,started:null,done:{},log:{},notes:{},sel:null},st||{},{maxes,dias:D,paso:P,comp:{on:con,dias:con?CD:[]}});
   nst.total=(p.variantes[String(D)]||[]).length;
   store(fkey(id),nst);Object.assign(R.perfil.maxes,maxes);R.perfil.paso=P;if(!R.activos.includes(id))R.activos.push(id);
-  if(con){if(!R.activos.includes(DOM))R.activos.push(DOM);window.TDHDom&&TDHDom.asComplement(CD.length)}
+  if(con){R.activos.filter(x=>x!==id&&x!==DOM).forEach(o=>{const so=load(fkey(o));if(so&&so.comp&&so.comp.on){so.comp={on:false,dias:[]};store(fkey(o),so)}});if(!R.activos.includes(DOM))R.activos.push(DOM);window.TDHDom&&TDHDom.asComplement(CD.length)}
   saveR();location.hash='#/p/'+encodeURIComponent(id)};
  let cr=false;if($('c-rm'))$('c-rm').onclick=()=>{if(!cr){cr=true;$('c-rm').textContent='¿Seguro? Se borra su progreso. Toca otra vez';setTimeout(()=>{cr=false;if($('c-rm'))$('c-rm').textContent='Quitar de mis programas'},5000);return}
   try{localStorage.removeItem(fkey(id))}catch(e){}R.activos=R.activos.filter(x=>x!==id);saveR();location.hash='#/'};
@@ -194,6 +197,18 @@ async function viewF(id){
    if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:p.nombre});msg('Planilla lista.');return}catch(err){if(err&&err.name==='AbortError'){msg('');return}}}
    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}catch(err){msg('No se pudo crear la planilla.')}};
 }
+
+/* Integración: la pregunta «¿Cómo lo vas a hacer?» de la dominada y los programas de la app */
+function compHost(){for(const id of R.activos){if(id===DOM)continue;const so=load(fkey(id));if(so&&so.comp&&so.comp.on)return{id,st:so}}return null}
+window.TDHApp={domRendered(){const el=$('dom-link');if(!el||!window.TDHDom)return;
+ if(R.modo!=='completa'){el.innerHTML='';return}
+ const host=compHost(),modo=TDHDom.modo();
+ const name=id=>{const m=IDX&&IDX.programas.find(x=>x.id===id);return m?m.nombre:id};
+ if(host){el.innerHTML=`<p><b>Va dentro de ${esc(name(host.id))}</b>, al inicio de los días ${host.st.comp.dias.join(' y ')}.${modo==='completa'?' Como allá ya trabajas espalda y brazos, elige arriba «complemento» para no repetir remo ni curl.':''}</p><div class="btns"><a class="btn" href="#/p/${encodeURIComponent(host.id)}">Abrir ${esc(name(host.id))}</a><a class="btn ghost" href="#/c/${encodeURIComponent(host.id)}">Cambiar días</a></div>`;if(!IDX)indice().then(()=>TDHApp.domRendered()).catch(()=>{});return}
+ if(modo!=='complemento'){el.innerHTML='';return}
+ const fz=R.activos.filter(id=>id!==DOM&&load(fkey(id)));
+ el.innerHTML=`<p><b>¿A qué rutina de la app la sumas?</b> Así aparece al inicio de los días que elijas, junto a tus kilos.</p><div class="btns">${fz.map(id=>`<a class="btn" href="#/c/${encodeURIComponent(id)}?comp=1">${esc(name(id))}</a>`).join('')}<a class="btn ghost" href="#/">Elegir una rutina de la biblioteca</a></div><p class="note">Si tu rutina de pesas no está en la app, sigue así: haz estos ejercicios al inicio de tu día de espalda.</p>`;
+ if(!IDX)indice().then(()=>TDHApp.domRendered()).catch(()=>{})}};
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);

@@ -129,7 +129,7 @@ const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" strok
 function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(e.fig)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div></div>`).join('')}
 
 /* curva del encabezado */
-function flower(x,y,s=1){s=Math.max(.6,s);let p='';for(let k=0;k<5;k++){const a=k*72*Math.PI/180-Math.PI/2;p+=`<circle cx="${(x+Math.cos(a)*5.5*s).toFixed(1)}" cy="${(y+Math.sin(a)*5.5*s).toFixed(1)}" r="${(4.6*s).toFixed(1)}" fill="var(--petal)" stroke="var(--acc-b)" stroke-width="1.2"/>`}return `<g>${p}<circle cx="${x}" cy="${y}" r="${(3.4*s).toFixed(1)}" fill="var(--sun)"/></g>`}
+function flower(x,y,s=1){s=Math.max(.7,s);return `<path d="M${x-7*s},${y} L${x-2*s},${y+5*s} L${x+8*s},${y-7*s}" fill="none" stroke="var(--acc-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}
 const fig=$('fig');
 function draw(){
  if(!PROG||!S)return;const W=plan(),Wd=fig.clientWidth,H=fig.clientHeight;if(!Wd||!H)return;
@@ -141,7 +141,7 @@ function draw(){
  let g='';for(let i=0;i<=n;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="var(--on-board)" stroke-opacity=".08"/>`;
  for(let l=1;l<=TP;l++)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="var(--on-board)" stroke-opacity=".08"/>`;
  const cw=curWeek(W),cx=x(cw)+pw/n/2,cy=pts[cw*2][1];
- const tier=document.documentElement.dataset.estilo==='tierno';let fl='';if(tier)W.forEach((w,i)=>{if(weekOk(W,i)){const fx=(x(i)+x(i+1))/2,fy=pts[i*2][1]-14;fl+=flower(fx,fy,Math.min(1,pw/n/26))}});
+ const tier=document.documentElement.dataset.estilo==='cuaderno';let fl='';if(tier)W.forEach((w,i)=>{if(weekOk(W,i)){const fx=(x(i)+x(i+1))/2,fy=pts[i*2][1]-14;fl+=flower(fx,fy,Math.min(1,pw/n/26))}});
  fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${g}
  <line x1="${m.l}" x2="${m.l+pw}" y1="${y(TP+1)}" y2="${y(TP+1)}" stroke="var(--on-board)" stroke-dasharray="6 6" stroke-opacity=".6"/>
  <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="var(--on-board)" font-family="Caveat" font-size="22">1 dominada</text>
@@ -173,7 +173,7 @@ function drawChart(){
 }
 new ResizeObserver(drawChart).observe(ch);
 
-function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks();renderTabs();draw();drawChart()}
+function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks();renderTabs();draw();drawChart();window.TDHApp&&TDHApp.domRendered()}
 let mo=0;
 
 /* temporizador */
@@ -188,7 +188,7 @@ $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$(
 
 /* celebración */
 function celebrate(){
- const ce=THEME.celebracion||{titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},sy=document.documentElement.dataset.estilo==='tierno'?['♥','✿','π','❀','∞','♥','✦','x=1','✿','∎','❀','♥']:(ce.simbolos||[]);
+ const ce=THEME.celebracion||{titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},sy=document.documentElement.dataset.estilo==='cuaderno'?['✓','π','7,0','∞','√2','✓','Σ','x=1','φ','∎','✓','Δ']:(ce.simbolos||[]);
  $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>${esc(ce.titulo)}</h2><p style="font-size:20px">${esc(ce.texto.replace('{fecha}',fdate(S.qed)))}</p><p style="opacity:.8">${esc(ce.subtexto||'')}</p><p><button class="btn coral" id="qclose" style="margin-top:12px">Cerrar</button></p></div>`;
  $('qed').hidden=false;
 }
@@ -248,7 +248,7 @@ let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$
 $('inst-btn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst-btn').hidden=true});
 addEventListener('appinstalled',()=>{$('inst-btn').hidden=true});
 if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('inst').hidden=true;
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
 
 window.TDHDom={
  ready:()=>!!(PROG&&S),
@@ -256,7 +256,8 @@ window.TDHDom={
  progress:()=>{if(!PROG||!S)return null;const W=plan(),r=totals(W);return{d:r.d,t:r.t,qed:S.qed,week:curWeek(W)+1,weeks:W.length}},
  next:()=>{if(!PROG||!S)return null;const W=plan();for(let i=0;i<W.length;i++){const ds=days(W[i]);for(let j=0;j<ds.length;j++)if(!S.done[i+'-'+j])return{i,j,title:(W[i].p===TP?PROG.prueba.nombre:'Fase '+(W[i].p+1)+' · '+PH[W[i].p].n)+' · semana '+(i+1)+', '+ds[j].n.toLowerCase(),ex:ds[j].ex.map(([k,dose,rest,det])=>({name:exName(k),dose,rest:restSec(rest),k}))}}return null},
  markNext:()=>{const n=window.TDHDom.next();if(!n)return;lockIn();S.done[n.i+'-'+n.j]=true;save();all()},
- asComplement:(nd)=>{if(!PROG||!S||S.started)return;const qm=PROG.evaluacion.preguntas.find(q=>q.rol==='modo'),qd=PROG.evaluacion.preguntas.find(q=>q.rol==='diasPorSemana');if(qm){const o=qm.opciones.find(o=>o.quitaAccesorios);if(o)S.a[qm.id]=o.valor}if(qd){const o=qd.opciones.find(o=>+o.valor===nd)||qd.opciones[0];S.a[qd.id]=o.valor}save();all()},
+ asComplement:(nd)=>{if(!PROG||!S)return;const qm=PROG.evaluacion.preguntas.find(q=>q.rol==='modo'),qd=PROG.evaluacion.preguntas.find(q=>q.rol==='diasPorSemana');if(qm){const o=qm.opciones.find(o=>o.quitaAccesorios);if(o)S.a[qm.id]=o.valor}if(qd&&!S.started){const o=qd.opciones.find(o=>+o.valor===nd)||qd.opciones[0];S.a[qd.id]=o.valor}save();all()},
+ modo:()=>{if(!PROG||!S)return null;const q=PROG.evaluacion.preguntas.find(q=>q.rol==='modo');const o=q&&q.opciones.find(o=>o.valor===S.a[q.id]);return o?(o.quitaAccesorios?'complemento':'completa'):null},
  refresh:()=>{if(PROG&&S)all()}
 };
 

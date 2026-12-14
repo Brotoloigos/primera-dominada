@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Templo">
-<script>try{var r=JSON.parse(localStorage.getItem("tdh-templo-v1")||"{}");if(r.estilo)document.documentElement.dataset.estilo=r.estilo}catch(e){}</script>
+<script>try{var r=JSON.parse(localStorage.getItem("tdh-templo-v1")||"{}");if(r.estilo)document.documentElement.dataset.estilo=(r.estilo==="tierno"?"cuaderno":r.estilo)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#17201c,#e9efe9);--mut:light-dark(#56635d,#a3b0aa);--line:light-dark(#dfe6e2,#2a3430);--soft:light-dark(#f2f6f3,#19201d);--coral:light-dark(#d94a2f,#ff7a5c);--board:light-dark(#22332d,#17241f);--chalk:#f3f5ef;--on-board:#f3f5ef;--acc-b:#ff7a5c;--on-board-soft:rgba(243,245,239,.4);--petal:#ffd6c9;--sun:#ffc95c;--leaf:#7fa86c;--font:Archivo,system-ui,sans-serif;--r:14px;--rb:12px;--rs:10px}
-:root[data-estilo=tierno]{--bg:light-dark(#fffaf6,#1d1614);--ink:light-dark(#3d2a24,#f6e7de);--mut:light-dark(#86675c,#c9ada2);--line:light-dark(#f0ddd1,#3b2c27);--soft:light-dark(#fcf0e8,#271d1a);--coral:light-dark(#c4553b,#f0937a);--board:light-dark(#f8dccb,#3a2721);--on-board:light-dark(#5b3326,#fbe9de);--acc-b:light-dark(#d4573c,#ff9a80);--on-board-soft:light-dark(rgba(91,51,38,.32),rgba(251,233,222,.32));--petal:light-dark(#ffffff,#ffd9cc);--sun:#f5b84a;--leaf:light-dark(#6f9a5e,#9cc68a);--font:Nunito,system-ui,sans-serif;--r:22px;--rb:999px;--rs:999px}
+:root[data-estilo=cuaderno]{--bg:light-dark(#fbf8f1,#141b26);--ink:light-dark(#1f2f4d,#e7edf7);--mut:light-dark(#5d6b82,#a5b1c4);--line:light-dark(#dbe3ee,#2a3546);--soft:light-dark(#f2efe6,#1b2433);--coral:light-dark(#c8372d,#ff7b6e);--board:light-dark(#fbf8f1,#172030);--on-board:light-dark(#1f3a66,#e7edf7);--acc-b:light-dark(#c8372d,#ff7b6e);--on-board-soft:light-dark(rgba(31,58,102,.28),rgba(231,237,247,.28));--petal:light-dark(#fff1b8,#2c3a57);--sun:#f5c74a;--leaf:light-dark(#6f9a5e,#9cc68a);--grid:light-dark(#d9e4f1,#22304a);--font:Nunito,system-ui,sans-serif;--r:16px;--rb:12px;--rs:10px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -155,13 +155,17 @@ details.compb summary{cursor:pointer;font-weight:700}
 .ln2 .rest{grid-column:1/-1;justify-self:start}
 .fnote{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .ill{display:none}
-:root[data-estilo=tierno] .ill{display:block}
+:root[data-estilo=cuaderno] .ill{display:block}
 .hero-t{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:720px){.hero-t{grid-template-columns:minmax(0,1fr) 260px;align-items:center}}
 .ill svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
-:root[data-estilo=tierno] h1,:root[data-estilo=tierno] h2{letter-spacing:-.01em}
-:root[data-estilo=tierno] .day,:root[data-estilo=tierno] .pcard{border-width:1.5px}
-:root[data-estilo=tierno] .weeks button.on{box-shadow:0 2px 0 color-mix(in srgb,var(--coral) 35%,transparent)}
+:root[data-estilo=cuaderno] h1,:root[data-estilo=cuaderno] h2{letter-spacing:-.01em}
+:root[data-estilo=cuaderno] .day,:root[data-estilo=cuaderno] .pcard{border-width:1.5px}
+:root[data-estilo=cuaderno] .weeks button.on{box-shadow:0 2px 0 color-mix(in srgb,var(--coral) 35%,transparent)}
+:root[data-estilo=cuaderno] .board{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;border-bottom:2px solid var(--acc-b)}
+:root[data-estilo=cuaderno] .day{background:var(--bg)}
+.sw-p{background:#22332d}
+.sw-c{background-color:#fbf8f1;background-image:linear-gradient(#d9e4f1 1px,transparent 1px),linear-gradient(90deg,#d9e4f1 1px,transparent 1px);background-size:6px 6px;border:1px solid #c9d6e6}
 .estilo-btn{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--on-board-soft);background:transparent;color:var(--on-board);cursor:pointer;margin-left:8px}
 .estilos{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .estilo{font:inherit;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px;font-weight:700}
@@ -173,6 +177,9 @@ body.timing #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #toast p{margin:0;font-weight:700;font-size:16px;line-height:1.35}
 @media(prefers-reduced-motion:no-preference){#toast:not([hidden]){animation:tin .35s ease}}
 @keyframes tin{from{opacity:0;transform:translate(-50%,12px)}}
+#dom-link:not(:empty){margin-top:14px;padding:16px 18px;border-radius:var(--r);border:2px solid var(--coral);display:grid;gap:10px}
+#dom-link p{margin:0}
+#dom-link .btns{display:flex;flex-wrap:wrap;gap:8px}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
@@ -198,6 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <p class="sub" id="hsub">Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.</p>
   <div class="qs" id="qs"></div>
   <div class="result" id="result"></div>
+  <div id="dom-link"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -236,6 +244,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
   <p class="msg" id="msg" aria-live="polite" style="min-height:1.5em;margin:12px 0 0"></p>
   <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ del navegador y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
+  <h3 style="margin:26px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div>
   <p style="margin-top:22px"><button class="btn ghost" id="rs">Empezar de nuevo</button></p>
 </div></section>
 </main>
@@ -248,6 +257,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <div id="qed" hidden></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="dominada.js"></script>
-<script src="app.js"></script>
+<script src="dominada.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body></html>
