@@ -120,7 +120,7 @@ function viewModo(){
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
  <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo la Primera dominada</b><span>Un programa por fases para lograr tu primera dominada, sin nada más en la pantalla.</span></button>
  </div>
- <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos" data-estilos></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;
+ <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos" data-estilos></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;applyEstilo();
  V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;if(R.modo==='dominada'&&!R.activos.includes(DOM))R.activos.push(DOM);saveR();location.hash=R.modo==='dominada'?'#/p/'+DOM:'#/'});
 }
 
@@ -135,7 +135,7 @@ async function viewHome(){
  <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
  <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button><a class="link" href="#/modo">Usar solo la dominada</a></div>
  <div id="h-rbox" hidden style="margin-top:12px;display:grid;gap:10px;max-width:640px"><textarea id="h-code" placeholder="Pega aquí tu código de respaldo"></textarea><div><button class="btn" id="h-go">Restaurar todo</button></div></div>
- <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;
+ <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;applyEstilo();
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
  // mis programas
  const mine=[];
@@ -172,7 +172,7 @@ async function viewC(id,wantComp=false){
  <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días, sin remo ni curl.</p><div class="seg" id="c-cd"></div></div>
  <p class="msg" id="c-msg" style="min-height:1.5em"></p>
  <div class="tools"><button class="btn coral" id="c-go">${st?'Guardar cambios':'Empezar programa'}</button>${st?'<button class="btn ghost" id="c-rm">Quitar de mis programas</button>':''}</div>
- </div></section>${footer}`;
+ </div></section>${footer}`;applyEstilo();
  let D=+dias,P=+paso,CD=comp.dias.length?[...comp.dias]:(comp.on?(+dias>=3?[1,3]:[1,2]):[]);
  const drawCD=()=>{$('c-cd').innerHTML=Array.from({length:D},(_,i)=>i+1).map(n=>`<button type="button" data-v="${n}" aria-pressed="${CD.includes(n)}">Día ${n}</button>`).join('')};drawCD();
  $('c-dias').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D=+b.dataset.v;CD=CD.filter(n=>n<=D);[...$('c-dias').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawCD()};
@@ -200,7 +200,7 @@ async function viewF(id){
  const save=()=>store(fkey(id),st);
  V.innerHTML=header(esc(p.nombre),`${esc(p.categoria)} · ${st.dias} días por semana · <a href="#/c/${encodeURIComponent(id)}" class="back">Ajustes y máximos</a>`,`<div class="stat" id="f-stat"></div><div class="fig" id="f-fig" style="min-height:190px;margin-top:18px" role="img" aria-label="Intensidad media de cada semana"></div>`)+
  `<section class="band"><div class="wrap"><div class="weeks" id="f-weeks" role="tablist" aria-label="Semanas"></div><div id="f-week"></div></div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p></div></section>${footer}`;
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p></div></section>${footer}`;applyEstilo();
  const stat=()=>{const r=totalsF(p,st),cw=curWeekF(p,st),lab=p.etiquetasSemana[cw-1]||'';$('f-stat').innerHTML=`<div><b>${r.d} / ${r.t}</b><span>sesiones hechas</span></div><div><b>Semana ${cw}</b><span>${esc(lab)}</span></div>${p.maximos.map(k=>`<div><b>${kgf(st.maxes[k])} kg</b><span>${LIFTS[k].toLowerCase()}</span></div>`).join('')}`};
  const fig=$('f-fig');
  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const vals=wl.map(weekIntensity),mxv=Math.max(...vals.filter(v=>v!=null),.01),mn=Math.min(...vals.filter(v=>v!=null),mxv)-.08;
