@@ -186,6 +186,11 @@ body.timing #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #dom-link:not(:empty){margin-top:14px;padding:16px 18px;border-radius:var(--r);border:2px solid var(--coral);display:grid;gap:10px}
 #dom-link p{margin:0}
 #dom-link .btns{display:flex;flex-wrap:wrap;gap:8px}
+#share{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+#share .sh-in{background:var(--bg);color:var(--ink);border-radius:var(--r);padding:18px;width:min(520px,100%);max-height:94vh;overflow:auto;display:grid;gap:12px}
+#share h3{margin:0;font-size:20px}
+.sh-img{display:grid;place-items:center;min-height:120px}
+.sh-img img{max-width:100%;max-height:62vh;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
@@ -196,8 +201,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap top">
     <div>
       <p style="margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><a href="#/" class="back">← El Templo del Hierro</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p>
-      <h1>Tu primera dominada</h1>
-      <p class="lead">Responde unas preguntas, sigue el plan por semanas y anota lo que logras. Al final de la curva está la meta: x = 1.</p>
+      <h1 id="d-h1">Tu primera dominada</h1>
+      <p class="lead" id="d-lead">Responde unas preguntas, sigue el plan por semanas y anota lo que logras. Al final de la curva está la meta: x = 1.</p>
       <div class="stat" id="stat"></div>
       <button class="btn coral" id="inst-btn" hidden style="margin-top:20px">Instalar app</button>
     </div>
@@ -226,6 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <p class="sub">Lo que anotas en cada sesión, en el tiempo.</p>
   <div class="tabs" id="mtabs"></div>
   <div class="chart" id="chart"></div>
+  <div id="proj"></div>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
@@ -241,13 +247,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="tools">
     <button class="btn" id="xl">Descargar Excel</button>
     <button class="btn ghost" id="cp">Copiar tabla</button>
-    <button class="btn ghost" id="bk">Copiar código de respaldo</button>
-    <button class="btn ghost" id="rsb">Restaurar respaldo</button>
+    <button class="btn ghost" data-share-resumen>Compartir mi resumen</button><button class="btn ghost" data-cert-btn hidden>Ver mi certificado</button>
   </div>
-  <div id="restore" hidden style="margin-top:14px;display:grid;gap:10px;max-width:640px">
-    <textarea id="rcode" placeholder="Pega aquí tu código de respaldo"></textarea>
-    <div class="btns"><button class="btn" id="rgo">Restaurar progreso</button></div>
-  </div>
+  <div data-respaldo></div><div data-recordar></div>
   <p class="msg" id="msg" aria-live="polite" style="min-height:1.5em;margin:12px 0 0"></p>
   <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ del navegador y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
   <h3 style="margin:26px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div>
@@ -263,6 +265,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <div id="qed" hidden></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="dominada.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="dominada.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body></html>

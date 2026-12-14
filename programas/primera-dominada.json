@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "primera-dominada",
- "version": 4,
+ "version": 5,
  "nombre": "Primera dominada",
  "autor": "Carlos",
  "descripcion": "Programa por fases para lograr la primera dominada completa, para personas que entrenan en general.",
@@ -228,7 +228,9 @@
    "descripcion": "Agarre, hombros activos y cuerpo firme.",
    "chequeo": {
     "metrica": "neg",
-    "saltarSiAlMenos": 5
+    "saltarSiAlMenos": 5,
+    "texto": "Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.",
+    "etiqueta": "Bajada más lenta hoy"
    },
    "semanas": [
     [
@@ -326,7 +328,9 @@
    "descripcion": "Aprender a bajar con control: ahí se construye la fuerza.",
    "chequeo": {
     "metrica": "neg",
-    "saltarSiAlMenos": 8
+    "saltarSiAlMenos": 8,
+    "texto": "Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.",
+    "etiqueta": "Bajada más lenta hoy"
    },
    "semanas": [
     [
@@ -428,7 +432,9 @@
    "nombre": "Control",
    "descripcion": "Bajadas largas y primeras subidas con ayuda.",
    "chequeo": {
-    "metrica": "neg"
+    "metrica": "neg",
+    "texto": "Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.",
+    "etiqueta": "Bajada más lenta hoy"
    },
    "semanas": [
     [
@@ -534,7 +540,9 @@
    "nombre": "Casi",
    "descripcion": "Intentos reales, con mucho descanso entre ellos.",
    "chequeo": {
-    "metrica": "neg"
+    "metrica": "neg",
+    "texto": "Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.",
+    "etiqueta": "Bajada más lenta hoy"
    },
    "semanas": [
     [
@@ -667,5 +675,21 @@
    "repetirFase": "casi",
    "texto": "La fuerza llega con unas semanas más. Suma otra vuelta de la fase Casi y vuelve a probar."
   }
+ },
+ "titulo": "Tu primera dominada",
+ "lead": "Responde unas preguntas, sigue el plan por semanas y anota lo que logras. Al final de la curva está la meta: x = 1.",
+ "metaCurva": "1 dominada",
+ "proyeccion": {
+  "metrica": "neg",
+  "meta": 12,
+  "texto": "12 s de bajada, la de la fase Casi"
+ },
+ "siguiente": {
+  "id": "de-1-a-5",
+  "texto": "Corolario: de una a cinco dominadas"
+ },
+ "teorema": {
+  "nombre": "Teorema (primera dominada)",
+  "enunciado": "{quien} puede hacer una dominada completa."
  }
 }

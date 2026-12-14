@@ -22,10 +22,11 @@ const opt=id=>{const q=PROG.evaluacion.preguntas.find(x=>x.id===id);return q&&q.
 const role=r=>{const q=PROG.evaluacion.preguntas.find(x=>x.rol===r);return q?opt(q.id):null};
 
 
-const KEY='tdh-primera-dominada-v2';
+let KEY='tdh-primera-dominada-v2';
+const keyOf=id=>id==='primera-dominada'?'tdh-primera-dominada-v2':'tdh-logro-'+id;
 const fresh=()=>({v:2,prog:PROG?PROG.id:null,a:Object.assign({},DEF),weeks:null,started:null,done:{},notes:{},log:{},checks:{},sel:null,qed:null,metric:null});
 let S;
-function loadState(){S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===2)S=Object.assign(fresh(),v);else{const o=JSON.parse(localStorage.getItem('tdh-primera-dominada-v1')||'null');if(o&&o.a){S.a=Object.assign(S.a,o.a);S.done=o.done||{};S.notes=o.notes||{}}}}catch(e){}if(!S.metric||!METRICS.find(m=>m[0]===S.metric))S.metric=MAIN}
+function loadState(){KEY=keyOf(PROG.id);S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===2)S=Object.assign(fresh(),v);else if(PROG.id==='primera-dominada'){const o=JSON.parse(localStorage.getItem('tdh-primera-dominada-v1')||'null');if(o&&o.a){S.a=Object.assign(S.a,o.a);S.done=o.done||{};S.notes=o.notes||{}}}}catch(e){}if(!S.metric||!METRICS.find(m=>m[0]===S.metric))S.metric=MAIN}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -50,6 +51,7 @@ function weekOk(W,i){const n=days(W[i]).length;let ok=0;for(let j=0;j<n;j++)if(S
 function curWeek(W){for(let i=0;i<W.length;i++)if(!weekOk(W,i))return i;return W.length-1}
 function totals(W){let t=0,d=0;W.forEach((w,i)=>days(w).forEach((_,j)=>{t++;if(S.done[i+'-'+j])d++}));return{t,d}}
 function best(k){let b=0;for(const id in S.log){const v=+S.log[id][k];if(v>b)b=v}if(k===MAIN)for(const p in S.checks){const v=+(S.checks[p].neg||0);if(v>b)b=v}return b}
+const unit=(k,v)=>{const m=EX[k]&&EX[k].m;if(!m)return String(v);return m[0]==='s'?v+' s':m[0]==='kg'?v+' kg':v+' '+(+v===1?'dominada':'dominadas')};
 function restSec(r){const m=r.match(/(\d+)\s*(min|s)/);return m?(+m[1])*(m[2]==='min'?60:1):60}
 
 function lockIn(){if(!locked()){S.weeks=gen(S.a);S.started=today()}}
@@ -66,17 +68,17 @@ function renderResult(W){
 function renderStat(W){
  const {t,d}=totals(W),cur=curWeek(W),bn=MAIN?best(MAIN):0,ml=METRICS[0];
  $('stat').innerHTML=S.qed?`<div><b>∎ Demostrado</b><span>el ${fdate(S.qed)}</span></div><div><b>${d} / ${t}</b><span>sesiones</span></div>`
- :`<div><b>${d} / ${t}</b><span>sesiones hechas</span></div><div><b>Semana ${cur+1}</b><span>de ${W.length}</span></div>${bn?`<div><b>${bn} ${ml[2]}</b><span>${ml[1].toLowerCase()}</span></div>`:''}`;
+ :`<div><b>${d} / ${t}</b><span>sesiones hechas</span></div><div><b>Semana ${cur+1}</b><span>de ${W.length}</span></div>${bn?`<div><b>${unit(MAIN,bn)}</b><span>${ml[1].toLowerCase()}</span></div>`:''}`;
 }
 
 function checkPanel(W,i){
  if(i===0)return'';const pr=W[i-1];
  if(pr.p>=TP||pr.k!==PH[pr.p].w.length-1||!PH[pr.p].chk||!weekOk(W,i-1)||S.checks[pr.p])return'';
  for(let j=0;j<4;j++)if(S.done[i+'-'+j])return'';
- const nb=best(MAIN),thr=PH[pr.p].chk.saltarSiAlMenos,can=thr!=null&&pr.p+2<TP&&W[i]&&W[i].p===pr.p+1;
- return `<div class="panel" id="chkp" data-p="${pr.p}" data-i="${i}"><h4>Fin de la fase ${PH[pr.p].n}</h4><p>Un chequeo rápido antes de seguir. Haz una bajada lo más lenta que puedas y anota los segundos.</p>
- <label class="lg" style="color:var(--ink)">Bajada más lenta hoy <input type="number" inputmode="decimal" id="chkneg" value="${nb||''}" min="0" step="1"> s</label>
- <p class="note">${can?`Si llegas a ${thr} s o más, puedes saltarte la fase ${PH[pr.p+1].n}.`:'Elige cómo seguir.'}</p>
+ const ck=PH[pr.p].chk,nb=best(MAIN),thr=ck.saltarSiAlMenos,can=thr!=null&&pr.p+2<TP&&W[i]&&W[i].p===pr.p+1,um=EX[MAIN].m,ul=um[0]==='n'?'':' '+um[0];
+ return `<div class="panel" id="chkp" data-p="${pr.p}" data-i="${i}"><h4>Fin de la fase ${PH[pr.p].n}</h4><p>${esc(ck.texto||'Un chequeo rápido antes de seguir.')}</p>
+ <label class="lg" style="color:var(--ink)">${esc(ck.etiqueta||'Hoy')} <input type="number" inputmode="decimal" id="chkneg" value="${nb||''}" min="0" step="1">${ul}</label>
+ <p class="note">${can?`Si llegas a ${unit(MAIN,thr)} o más, puedes saltarte la fase ${PH[pr.p+1].n}.`:'Elige cómo seguir.'}</p>
  <div class="btns"><button class="btn" data-c="go">Seguir con el plan</button><button class="btn ghost" data-c="rep">Me costó: repetir una semana</button>${can?`<button class="btn coral" data-c="skip" data-thr="${thr}">Avanzar: saltar a ${PH[pr.p+2].n}</button>`:''}</div></div>`;
 }
 function testPanel(W,i){
@@ -121,6 +123,7 @@ const FIG={
  iso3:MID+ln(10,20,10,90,'var(--on-board-soft)')+`<circle cx="10" cy="24" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="52" r="3" fill="${K}" stroke="none"/><circle cx="10" cy="80" r="3" fill="${K}" stroke="none"/>`,
  single:TOP+`<text x="62" y="68" fill="${K}" stroke="none" font-family="Caveat" font-size="24">x=1</text>`,
  media:MID+up(84,70,40),
+ escalera:TOP+`<path d="M64,88 L64,78 L74,78 L74,66 L84,66 L84,54 L94,54" fill="none" stroke="${K}"/>`,
  remo:ln(6,94,94,94,'var(--on-board-soft)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
  curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
  hollow:ln(4,90,96,90,'var(--on-board-soft)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
@@ -144,7 +147,7 @@ function draw(){
  const tier=document.documentElement.dataset.estilo==='cuaderno';let fl='';if(tier)W.forEach((w,i)=>{if(weekOk(W,i)){const fx=(x(i)+x(i+1))/2,fy=pts[i*2][1]-14;fl+=flower(fx,fy,Math.min(1,pw/n/26))}});
  fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${g}
  <line x1="${m.l}" x2="${m.l+pw}" y1="${y(TP+1)}" y2="${y(TP+1)}" stroke="var(--on-board)" stroke-dasharray="6 6" stroke-opacity=".6"/>
- <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="var(--on-board)" font-family="Caveat" font-size="22">1 dominada</text>
+ <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="var(--on-board)" font-family="Caveat" font-size="22">${esc(PROG.metaCurva||'Meta')}</text>
  <path d="${d}" fill="none" stroke="var(--on-board)" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
  <path class="prog" d="${d}" fill="none" stroke="var(--acc-b)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${S.qed?0:1-r.d/r.t}"/>${fl}
  <circle cx="${S.qed?x(n):cx}" cy="${S.qed?y(TP+1):cy}" r="7" fill="var(--acc-b)" stroke="var(--board)" stroke-width="3"/>
@@ -161,15 +164,20 @@ function drawChart(){
  if(!PROG||!S)return;
  if(!METRICS.length){ch.innerHTML='';return}
  const mt=METRICS.find(x=>x[0]===S.metric)||METRICS[0],sr=series(mt[0]),W=ch.clientWidth,H=ch.clientHeight;if(!W||!H)return;
- if(sr.length<1){ch.innerHTML=`<div class="empty">Anota tus ${mt[2]==='kg'?'kilos':'segundos'} de ${mt[1].toLowerCase()} en cada sesión y aquí verás la curva.</div>`;return}
- const m={l:44,r:56,t:24,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,max=Math.max(...sr.map(s=>s.v))*1.15||1;
+ const pj=$('proj');if(pj)pj.innerHTML='';
+ if(sr.length<1){ch.innerHTML=`<div class="empty">Anota tus ${mt[2]==='kg'?'kilos':mt[2]==='n'?'dominadas':'segundos'} de ${mt[1].toLowerCase()} en cada sesión y aquí verás la curva.</div>`;return}
+ const P=PROG.proyeccion&&PROG.proyeccion.metrica===mt[0]?PROG.proyeccion:null;let fit=null,ext=sr.length-1;
+ if(P&&sr.length>=3){const n=sr.length,xs=sr.map((_,i)=>i),ys=sr.map(s=>s.v),mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2;syy+=(ys[i]-my)**2});const a=sxx?sxy/sxx:0,b=my-a*mx,r2=syy?(sxy*sxy)/(sxx*syy):1;fit={a,b,r2};if(a>0&&ys[n-1]<P.meta){const xm=(P.meta-b)/a;if(xm>n-1&&xm<=n-1+Math.max(12,n*2)){fit.xm=xm;ext=Math.ceil(xm)}}}
+ const m={l:44,r:56,t:24,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,max=Math.max(...sr.map(s=>s.v),P&&fit?P.meta:0)*1.15||1;
  const st=Math.max(1,Math.ceil(max/4/(mt[2]==='kg'?5:5))*5);
- const x=i=>m.l+(sr.length===1?pw/2:pw*i/(sr.length-1)),y=v=>m.t+ph*(1-v/max);
+ const x=i=>m.l+(ext===0?pw/2:pw*i/ext),y=v=>m.t+ph*(1-v/max);
  let g='';for(let v=0;v<=max;v+=st)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${v}</text>`;
  const d=sr.map((s,i)=>(i?'L':'M')+x(i)+','+y(s.v)).join(' ');
- const L=sr[sr.length-1],step=W<520?Math.ceil(sr.length/4):Math.ceil(sr.length/8);
+ const L=sr[sr.length-1],step=Math.max(1,Math.ceil(56/((pw/(ext||1))||56)));
  let xl='';sr.forEach((s,i)=>{if(i%step===0||i===sr.length-1)xl+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(s.lab)}</text>`});
- ch.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="paint-order:stroke">${g}${xl}<path d="${d}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round"/>${sr.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.v)}" r="4" fill="var(--coral)"/>`).join('')}<text x="${x(sr.length-1)+10}" y="${y(L.v)+5}" font-size="15" font-weight="700" fill="var(--ink)">${L.v} ${mt[2]}</text></svg>`;
+ let tr='';if(fit){const x0=0,x1=fit.xm!=null?fit.xm:sr.length-1;tr=`<line x1="${x(x0)}" y1="${y(fit.b)}" x2="${x(x1)}" y2="${y(fit.a*x1+fit.b)}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 5"/>`;if(P)tr+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(P.meta)}" y2="${y(P.meta)}" stroke="var(--coral)" stroke-opacity=".5" stroke-dasharray="2 4"/><text x="${m.l+4}" y="${y(P.meta)-6}" font-size="12" fill="var(--coral)">meta ${esc(unit(mt[0],P.meta))}</text>`;if(fit.xm!=null)tr+=`<circle cx="${x(fit.xm)}" cy="${y(P.meta)}" r="5" fill="none" stroke="var(--coral)" stroke-width="2"/>`;
+  const nf=v=>(Math.round(v*100)/100).toLocaleString('es-CL'),sg=fit.b<0?' − ':' + ';if(pj)pj.innerHTML=`<p class="note" style="margin:10px 0 0"><b>Tendencia (mínimos cuadrados):</b> y = ${nf(fit.a)}x${sg}${nf(Math.abs(fit.b))} · r² = ${nf(fit.r2)}. ${fit.xm!=null?`A este ritmo llegarías a ${esc(P.texto)} en unos <b>${Math.max(1,Math.ceil(fit.xm-(sr.length-1)))} registros más</b>. Es una tendencia, no una promesa: el cuerpo no es lineal.`:fit.a<=0?'Por ahora la recta va plana: es normal que haya semanas así.':''}</p>`}
+ ch.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="paint-order:stroke">${g}${xl}${tr}<path d="${d}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round"/>${sr.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.v)}" r="4" fill="var(--coral)"/>`).join('')}<text x="${x(sr.length-1)+10}" y="${y(L.v)+5}" font-size="15" font-weight="700" fill="var(--ink)">${L.v} ${mt[2]}</text></svg>`;
 }
 new ResizeObserver(drawChart).observe(ch);
 
@@ -188,8 +196,8 @@ $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$(
 
 /* celebración */
 function celebrate(){
- const ce=THEME.celebracion||{titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},sy=document.documentElement.dataset.estilo==='cuaderno'?['✓','π','7,0','∞','√2','✓','Σ','x=1','φ','∎','✓','Δ']:(ce.simbolos||[]);
- $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>${esc(ce.titulo)}</h2><p style="font-size:20px">${esc(ce.texto.replace('{fecha}',fdate(S.qed)))}</p><p style="opacity:.8">${esc(ce.subtexto||'')}</p><p><button class="btn coral" id="qclose" style="margin-top:12px">Cerrar</button></p></div>`;
+ const ce=Object.assign({titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},THEME.celebracion||{},PROG.celebracion||{}),sy=document.documentElement.dataset.estilo==='cuaderno'?['✓','π','7,0','∞','√2','✓','Σ','x=1','φ','∎','✓','Δ']:(ce.simbolos||[]);
+ $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>${esc(ce.titulo)}</h2><p style="font-size:20px">${esc(ce.texto.replace('{fecha}',fdate(S.qed)))}</p><p style="opacity:.8">${esc(ce.subtexto||'')}</p><div class="btns" style="justify-content:center;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn coral" data-cert>Ver mi certificado</button>${PROG.siguiente?`<button class="btn ghost" data-siguiente="${esc(PROG.siguiente.id)}" style="color:inherit;border-color:currentColor">${esc(PROG.siguiente.texto)} →</button>`:''}<button class="btn ghost" id="qclose" style="color:inherit;border-color:currentColor">Cerrar</button></div></div>`;
  $('qed').hidden=false;
 }
 
@@ -203,13 +211,15 @@ document.addEventListener('click',e=>{
  const mb=t.closest('#mtabs button');if(mb){S.metric=mb.dataset.m;save();renderTabs();drawChart();return}
  const c=t.closest('#chkp button');if(c){
   const pn=$('chkp'),p=+pn.dataset.p,i=+pn.dataset.i,nv=+($('chkneg').value||0),W=S.weeks;
-  if(c.dataset.c==='skip'&&nv<+c.dataset.thr){msg('');$('chkneg').focus();pn.querySelector('.note').textContent=`Para saltar necesitas ${c.dataset.thr} s o más. Elige otra opción o prueba de nuevo otro día.`;return}
+  if(c.dataset.c==='skip'&&nv<+c.dataset.thr){msg('');$('chkneg').focus();pn.querySelector('.note').textContent=`Para saltar necesitas ${unit(MAIN,c.dataset.thr)} o más. Elige otra opción o prueba de nuevo otro día.`;return}
   S.checks[p]={c:c.dataset.c,neg:nv||null,date:today()};
   if(c.dataset.c==='rep')W.splice(i,0,{p,k:PH[p].w.length-1});
   if(c.dataset.c==='skip')W.splice(i,PH[p+1].w.length);
   S.sel=i;save();all();return}
  if(t.id==='morecasi'){const rp=PH.findIndex(f=>f.id===PROG.prueba.siNoSale.repetirFase),st=S.weeks.length;PH[rp].w.forEach((_,k)=>S.weeks.push({p:rp,k}));S.weeks.push({p:TP,k:0});S.sel=st;save();all();return}
  if(t.id==='qclose'){$('qed').hidden=true;return}
+ const sg=t.closest('[data-siguiente]');if(sg){$('qed').hidden=true;window.TDHApp&&TDHApp.startLogro(sg.dataset.siguiente);return}
+ if(t.closest('[data-cert]')){$('qed').hidden=true;window.TDHShare&&TDHShare.cert();return}
 });
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -231,14 +241,11 @@ $('xl').addEventListener('click',async()=>{
  msg('Preparando planilla…');
  try{await loadX();const ws=XLSX.utils.aoa_to_sheet(rows());ws['!cols']=[{wch:8},{wch:11},{wch:7},{wch:30},{wch:30},{wch:10},{wch:16},{wch:7},{wch:40}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Plan');
   const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  const f=new File([blob],'Primera dominada.xlsx',{type:blob.type});
-  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Primera dominada'});msg('Planilla lista.');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
-  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='Primera dominada.xlsx';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}
+  const fn=PROG.nombre+'.xlsx',f=new File([blob],fn,{type:blob.type});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:PROG.nombre});msg('Planilla lista.');return}catch(e){if(e&&e.name==='AbortError'){msg('');return}}}
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Planilla lista.')}
  catch(e){msg('No se pudo crear la planilla; usa “Copiar tabla”.')}
 });
-$('bk').addEventListener('click',async()=>{const code='TDH1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);msg('Código copiado. Guárdalo en tus notas o mándatelo por correo.')}catch(e){$('restore').hidden=false;$('rcode').value=code;$('rcode').select();msg('Copia este código y guárdalo en un lugar seguro.')}});
-$('rsb').addEventListener('click',()=>{$('restore').hidden=!$('restore').hidden;if(!$('restore').hidden)$('rcode').focus()});
-$('rgo').addEventListener('click',()=>{try{const raw=$('rcode').value.trim().replace(/^TDH1\./,'');const v=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!v||v.v!==2||!v.a||(v.prog&&v.prog!==PROG.id))throw 0;S=Object.assign(fresh(),v);save();$('restore').hidden=true;$('rcode').value='';msg('Progreso restaurado.');all()}catch(e){msg('Ese código no es válido. Revisa que esté completo.')}});
 let cR=false;
 $('rs').addEventListener('click',()=>{if(!cR){cR=true;$('rs').textContent='¿Seguro? Se borra todo tu progreso. Toca otra vez';setTimeout(()=>{cR=false;$('rs').textContent='Empezar de nuevo'},5000);return}
  S=fresh();save();cR=false;$('rs').textContent='Empezar de nuevo';msg('Listo: puedes responder la evaluación de nuevo.');all();scrollTo({top:0})});
@@ -258,11 +265,19 @@ window.TDHDom={
  markNext:()=>{const n=window.TDHDom.next();if(!n)return;lockIn();S.done[n.i+'-'+n.j]=true;save();all()},
  asComplement:(nd)=>{if(!PROG||!S)return;const qm=PROG.evaluacion.preguntas.find(q=>q.rol==='modo'),qd=PROG.evaluacion.preguntas.find(q=>q.rol==='diasPorSemana');if(qm){const o=qm.opciones.find(o=>o.quitaAccesorios);if(o)S.a[qm.id]=o.valor}if(qd&&!S.started){const o=qd.opciones.find(o=>+o.valor===nd)||qd.opciones[0];S.a[qd.id]=o.valor}save();all()},
  modo:()=>{if(!PROG||!S)return null;const q=PROG.evaluacion.preguntas.find(q=>q.rol==='modo');const o=q&&q.opciones.find(o=>o.valor===S.a[q.id]);return o?(o.quitaAccesorios?'complemento':'completa'):null},
- refresh:()=>{if(PROG&&S)all()}
+ refresh:()=>{if(PROG&&S)all()},
+ current:()=>PROG?PROG.id:null,
+ load:id=>boot(id),
+ summary:()=>{if(!PROG||!S)return null;const W=plan(),r=totals(W),mk=MAIN,sr=mk?series(mk):[];const ds=Object.keys(S.done).length;return{id:PROG.id,nombre:PROG.nombre,dias:nd(),titulo:PROG.titulo||PROG.nombre,teorema:PROG.teorema,started:S.started,qed:S.qed,d:r.d,t:r.t,weeksDone:W.filter((_,i)=>weekOk(W,i)).length,weeks:W.length,metric:mk?{nombre:METRICS[0][1],unidad:METRICS[0][2],serie:sr.map(s=>s.v),primero:sr.length?sr[0].v:null,mejor:best(mk),texto:unit(mk,best(mk))}:null,sesiones:ds}}
 };
 
-const PID=(new URLSearchParams(location.search).get('p')||'primera-dominada').replace(/[^a-z0-9-]/g,'');
-Promise.all([fetch('programas/'+PID+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('temas/pizarra-matematica.json').then(r=>r.json()).catch(()=>({}))])
- .then(([pg,th])=>{adapt(pg,th);document.title=pg.nombre;loadState();renderTec();all()})
- .catch(()=>{$('week').innerHTML='<p class="note">No se pudo cargar el programa. Revisa tu conexión y vuelve a abrir la app.</p>'});
+let bootP=null,bootId=null;
+function boot(id){id=String(id||'primera-dominada').replace(/[^a-z0-9-]/g,'');if(bootId===id&&bootP)return bootP;bootId=id;
+ bootP=Promise.all([fetch('programas/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),THEME?Promise.resolve(THEME):fetch('temas/pizarra-matematica.json').then(r=>r.json()).catch(()=>({}))])
+ .then(([pg,th])=>{if(bootId!==id)return;adapt(pg,th);mo=0;const h1=$('d-h1'),ld=$('d-lead');if(h1)h1.textContent=pg.titulo||pg.nombre;if(ld)ld.textContent=pg.lead||'';loadState();renderTec();all()})
+ .catch(()=>{bootP=null;bootId=null;$('week').innerHTML='<p class="note">No se pudo cargar el programa. Revisa tu conexión y vuelve a abrir la app.</p>'});
+ return bootP}
+const hp=(location.hash.match(/^#\/p\/([a-z0-9-]+)/)||[])[1];
+let first='primera-dominada';try{const r=JSON.parse(localStorage.getItem('tdh-templo-v1')||'{}');if(r.logro)first=r.logro}catch(e){}
+boot(hp&&/^(primera-dominada|de-1-a-5)$/.test(hp)?hp:first);
 }

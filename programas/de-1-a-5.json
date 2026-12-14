@@ -1,0 +1,638 @@
+{
+ "formato": "templo-programa/1",
+ "id": "de-1-a-5",
+ "version": 1,
+ "nombre": "De una a cinco dominadas",
+ "autor": "Carlos",
+ "descripcion": "Corolario de la primera dominada: un plan por fases para llegar a cinco dominadas estrictas seguidas.",
+ "titulo": "De una a cinco",
+ "lead": "Corolario de tu primera dominada: un plan por fases para llegar a cinco dominadas seguidas. Al final de la curva está la meta: x = 5.",
+ "metaCurva": "5 dominadas",
+ "objetivo": {
+  "tipo": "logro",
+  "texto": "¡Hice 5 dominadas seguidas!"
+ },
+ "teorema": {
+  "nombre": "Corolario (cinco dominadas)",
+  "enunciado": "{quien} puede hacer cinco dominadas seguidas."
+ },
+ "celebracion": {
+  "texto": "x = 5. Cinco dominadas seguidas, demostradas el {fecha}.",
+  "subtexto": "Corolario demostrado."
+ },
+ "proyeccion": {
+  "metrica": "dom",
+  "meta": 5,
+  "texto": "5 dominadas seguidas"
+ },
+ "ejercicios": {
+  "dom": {
+   "nombre": "Dominada estricta",
+   "metrica": {
+    "unidad": "n",
+    "etiqueta": "en tu mejor serie",
+    "grafico": "Mejor serie",
+    "principal": true
+   },
+   "tecnica": "Desde colgada activa, sube hasta pasar el mentón sobre la barra y baja controlado hasta estirar los brazos. Sin balanceo: si empiezas a patear, la serie terminó.",
+   "figura": "single"
+  },
+  "cadaMin": {
+   "nombre": "Una dominada cada minuto",
+   "tecnica": "Al inicio de cada minuto haz una dominada perfecta y descansa el resto del minuto. Suma muchas repeticiones buenas sin llegar al cansancio.",
+   "figura": "single"
+  },
+  "escalera": {
+   "nombre": "Escalera",
+   "tecnica": "Haz 1 dominada, descansa lo justo, haz 2, descansa, haz 3… y vuelve a empezar desde 1. Una escalera 1-2-3 son 6 dominadas. Si una repetición sale fea, la escalera termina ahí.",
+   "figura": "escalera"
+  },
+  "pausa": {
+   "nombre": "Dominada con pausa arriba",
+   "tecnica": "Sube, sostén 2 segundos con el mentón sobre la barra y baja lento. Hace fuerte el tramo final, el que más cuesta al final de una serie.",
+   "figura": "isoarr"
+  },
+  "neg": {
+   "nombre": "Negativa",
+   "metrica": {
+    "unidad": "s",
+    "etiqueta": "s, la más lenta",
+    "grafico": "Bajada más lenta"
+   },
+   "tecnica": "Sube con un salto o una silla y baja lo más lento que puedas hasta estirar los brazos. Cuenta los segundos en voz alta y anota tu bajada más lenta.",
+   "figura": "neg"
+  },
+  "banda": {
+   "nombre": "Dominada asistida con banda",
+   "tecnica": "Pasa una banda elástica por la barra y apoya un pie o una rodilla. Sirve para sumar repeticiones completas cuando ya no salen solas.",
+   "alternativa": "Sin banda: salto suave para subir y bajada lenta de 5 s.",
+   "sustituto": {
+    "si": {
+     "band": "no"
+    },
+    "nombre": "Salto + bajada lenta"
+   },
+   "figura": "banda"
+  },
+  "colgada": {
+   "nombre": "Colgada activa",
+   "metrica": {
+    "unidad": "s",
+    "etiqueta": "segundos",
+    "grafico": "Colgada"
+   },
+   "tecnica": "Cuélgate de la barra con agarre prono (palmas hacia adelante), brazos estirados y hombros “lejos de las orejas”. Abdomen firme, piernas juntas.",
+   "figura": "colgada"
+  },
+  "escap": {
+   "nombre": "Retracción escapular",
+   "tecnica": "Colgada, sin doblar los codos, baja y junta los omóplatos para subir unos centímetros. Sostén un segundo y suelta lento.",
+   "figura": "escap"
+  },
+  "remo": {
+   "nombre": "Remo Pendlay o en máquina",
+   "accesorio": true,
+   "metrica": {
+    "unidad": "kg",
+    "etiqueta": "kg",
+    "grafico": "Remo"
+   },
+   "tecnica": "Pendlay: torso paralelo al suelo y espalda neutra; tira la barra desde el suelo hasta la parte baja del pecho y vuelve a apoyarla en cada repetición. En máquina: pecho apoyado, codos cerca del cuerpo y junta los omóplatos al final del tirón. Usa un peso que te deje unas 2 repeticiones en reserva.",
+   "alternativa": "Sin gimnasio: remo invertido bajo una mesa firme o con anillas.",
+   "figura": "remo"
+  },
+  "curl": {
+   "nombre": "Curl de bíceps",
+   "accesorio": true,
+   "metrica": {
+    "unidad": "kg",
+    "etiqueta": "kg",
+    "grafico": "Curl"
+   },
+   "tecnica": "Con mancuernas o barra, codos quietos junto al cuerpo. Sube sin balancear y baja en 2 a 3 segundos. Los bíceps trabajan mucho en el tramo final de la dominada.",
+   "alternativa": "Variante: curl martillo, con las palmas mirándose.",
+   "figura": "curl"
+  },
+  "hollow": {
+   "nombre": "Hollow (cuerpo hueco)",
+   "accesorio": true,
+   "tecnica": "Tendida boca arriba, zona lumbar pegada al suelo, hombros y piernas despegados. Es la postura que mantiene el cuerpo firme en la barra.",
+   "figura": "hollow"
+  }
+ },
+ "evaluacion": {
+  "preguntas": [
+   {
+    "id": "max",
+    "texto": "¿Cuántas dominadas estrictas seguidas haces hoy?",
+    "defecto": "1",
+    "opciones": [
+     {
+      "valor": "1",
+      "texto": "1",
+      "faseMax": 1
+     },
+     {
+      "valor": "2",
+      "texto": "2",
+      "faseMax": 2
+     },
+     {
+      "valor": "3",
+      "texto": "3",
+      "faseMax": 3
+     },
+     {
+      "valor": "4",
+      "texto": "4",
+      "faseMax": 4
+     }
+    ]
+   },
+   {
+    "id": "days",
+    "texto": "¿Cuántos días a la semana puedes entrenar?",
+    "defecto": "3",
+    "rol": "diasPorSemana",
+    "opciones": [
+     {
+      "valor": "2",
+      "texto": "2 días"
+     },
+     {
+      "valor": "3",
+      "texto": "3 días"
+     }
+    ]
+   },
+   {
+    "id": "band",
+    "texto": "¿Tienes una banda elástica?",
+    "defecto": "si",
+    "opciones": [
+     {
+      "valor": "si",
+      "texto": "Sí"
+     },
+     {
+      "valor": "no",
+      "texto": "No"
+     }
+    ]
+   },
+   {
+    "id": "mode",
+    "texto": "¿Cómo lo vas a hacer?",
+    "defecto": "full",
+    "rol": "modo",
+    "opciones": [
+     {
+      "valor": "full",
+      "texto": "Como rutina completa"
+     },
+     {
+      "valor": "add",
+      "texto": "Como complemento de mi rutina de pesas",
+      "quitaAccesorios": true,
+      "nota": "Como complemento: haz estos ejercicios al inicio de tu día de espalda o tren superior; el remo y el curl quedan a cargo de tu rutina."
+     }
+    ]
+   }
+  ]
+ },
+ "calentamiento": [
+  "Círculos de hombros hacia adelante y atrás, 30 s",
+  "Círculos de muñecas, 30 s",
+  "10 aperturas de brazos (o con banda)",
+  "2 colgadas suaves de 10 s",
+  "5 retracciones escapulares lentas"
+ ],
+ "sesionLiviana": {
+  "dia": 3,
+  "nota": "Sesión liviana: una serie menos en cada ejercicio."
+ },
+ "fases": [
+  {
+   "id": "sencillas",
+   "nombre": "Sencillas",
+   "descripcion": "Muchas dominadas buenas, de a una, sin llegar al cansancio.",
+   "chequeo": {
+    "metrica": "dom",
+    "saltarSiAlMenos": 3,
+    "texto": "Un chequeo rápido antes de seguir. Haz una serie de dominadas estrictas, todas las que salgan con buena técnica.",
+    "etiqueta": "Dominadas seguidas hoy"
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "cadaMin",
+      "dosis": {
+       "series": 6,
+       "reps": 1,
+       "nota": "una al inicio de cada minuto"
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 3,
+       "bajadaSeg": 5
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "banda",
+      "dosis": {
+       "series": 3,
+       "reps": 5
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "cadaMin",
+      "dosis": {
+       "series": 8,
+       "reps": 1,
+       "nota": "una al inicio de cada minuto"
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 3,
+       "bajadaSeg": 6
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "banda",
+      "dosis": {
+       "series": 3,
+       "reps": 6
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pares",
+   "nombre": "Pares",
+   "descripcion": "Series de dos y primeras escaleras.",
+   "chequeo": {
+    "metrica": "dom",
+    "saltarSiAlMenos": 4,
+    "texto": "Un chequeo rápido antes de seguir. Haz una serie de dominadas estrictas, todas las que salgan con buena técnica.",
+    "etiqueta": "Dominadas seguidas hoy"
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "dom",
+      "dosis": {
+       "series": 5,
+       "reps": 2
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "escalera",
+      "dosis": {
+       "series": 2,
+       "texto": "2 escaleras 1-2"
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 2,
+       "bajadaSeg": 6
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "dom",
+      "dosis": {
+       "series": 6,
+       "reps": 2
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "escalera",
+      "dosis": {
+       "series": 3,
+       "texto": "3 escaleras 1-2"
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "pausa",
+      "dosis": {
+       "series": 3,
+       "reps": 1
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  },
+  {
+   "id": "escaleras",
+   "nombre": "Escaleras",
+   "descripcion": "Más volumen con escaleras de tres.",
+   "chequeo": {
+    "metrica": "dom",
+    "texto": "Un chequeo rápido antes de seguir. Haz una serie de dominadas estrictas, todas las que salgan con buena técnica.",
+    "etiqueta": "Dominadas seguidas hoy"
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "escalera",
+      "dosis": {
+       "series": 3,
+       "texto": "3 escaleras 1-2-3"
+      },
+      "descansoSeg": 150
+     },
+     {
+      "ejercicio": "dom",
+      "dosis": {
+       "series": 3,
+       "reps": 2
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "pausa",
+      "dosis": {
+       "series": 3,
+       "reps": 2
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 4,
+       "reps": 8,
+       "nota": "más peso"
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": [
+        8,
+        10
+       ]
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "escalera",
+      "dosis": {
+       "series": 4,
+       "texto": "4 escaleras 1-2-3"
+      },
+      "descansoSeg": 150
+     },
+     {
+      "ejercicio": "dom",
+      "dosis": {
+       "series": 3,
+       "reps": 3
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 2,
+       "bajadaSeg": 8
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 4,
+       "reps": 8,
+       "nota": "más peso"
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": [
+        8,
+        10
+       ]
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  },
+  {
+   "id": "casi",
+   "nombre": "Casi cinco",
+   "descripcion": "Series largas y escaleras hasta cuatro.",
+   "semanas": [
+    [
+     {
+      "ejercicio": "dom",
+      "dosis": {
+       "series": 4,
+       "reps": 3
+      },
+      "descansoSeg": 150
+     },
+     {
+      "ejercicio": "escalera",
+      "dosis": {
+       "series": 2,
+       "texto": "2 escaleras 1-2-3-4"
+      },
+      "descansoSeg": 180
+     },
+     {
+      "ejercicio": "pausa",
+      "dosis": {
+       "series": 3,
+       "reps": 2
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 2,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "dom",
+      "dosis": {
+       "series": 3,
+       "reps": 4
+      },
+      "descansoSeg": 180
+     },
+     {
+      "ejercicio": "escalera",
+      "dosis": {
+       "series": 3,
+       "texto": "3 escaleras 1-2-3-4"
+      },
+      "descansoSeg": 180
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 2,
+       "reps": 2,
+       "bajadaSeg": 10
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 2,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  }
+ ],
+ "prueba": {
+  "nombre": "Semana de prueba",
+  "ejercicios": [
+   {
+    "ejercicio": "colgada",
+    "dosis": {
+     "series": 2,
+     "seg": 15,
+     "nota": "calentar"
+    },
+    "descansoSeg": 60
+   },
+   {
+    "ejercicio": "escap",
+    "dosis": {
+     "series": 2,
+     "reps": 5,
+     "nota": "calentar"
+    },
+    "descansoSeg": 60
+   },
+   {
+    "ejercicio": "dom",
+    "dosis": {
+     "texto": "1 serie máxima, estricta"
+    },
+    "descansoSeg": 180
+   }
+  ],
+  "dias": [
+   {
+    "nota": "Descansa dos días antes. Calienta bien, haz una serie máxima y anota cuántas salieron."
+   },
+   {
+    "nota": "Solo si el día 1 no llegaste a cinco: otra serie máxima, fresca, dos o tres días después."
+   }
+  ],
+  "siNoSale": {
+   "repetirFase": "casi",
+   "texto": "Cinco seguidas toma su tiempo. Suma otra vuelta de la fase Casi cinco y vuelve a probar."
+  }
+ }
+}

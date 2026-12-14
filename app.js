@@ -18,24 +18,23 @@ let IDX=null;const PC={};
 async function indice(){if(!IDX){const r=await fetch('programas/indice.json');if(!r.ok)throw 0;IDX=await r.json()}return IDX}
 let TH=null;async function tema(){if(!TH){try{const r=await fetch('temas/pizarra-matematica.json');TH=r.ok?await r.json():{frases:[]}}catch(e){TH={frases:[]}}}return TH}
 async function prog(id){if(!PC[id]){const r=await fetch('programas/'+id+'.json');if(!r.ok)throw 0;PC[id]=await r.json()}return PC[id]}
-const domActive=()=>R.activos.includes(DOM)||(window.TDHDom&&TDHDom.started());
 
 /* ---------- estilo ---------- */
-const ILL=`<svg viewBox="0 0 240 180" aria-hidden="true"><text x="14" y="40" fill="var(--on-board)" style="font-family:Caveat,cursive" font-size="30">F = m · a</text><path d="M112 26 L120 34 L136 16" fill="none" stroke="var(--acc-b)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="108" cy="168" rx="46" ry="5" fill="var(--on-board-soft)"/><path d="M84 104 C84 66 132 66 132 104" fill="none" stroke="var(--on-board)" stroke-width="9" stroke-linecap="round"/><circle cx="108" cy="124" r="40" fill="var(--petal)" stroke="var(--on-board)" stroke-width="3"/><circle cx="95" cy="120" r="3.6" fill="var(--on-board)"/><circle cx="121" cy="120" r="3.6" fill="var(--on-board)"/><path d="M99 131 Q108 138 117 131" fill="none" stroke="var(--on-board)" stroke-width="3" stroke-linecap="round"/><circle cx="87" cy="130" r="5" fill="var(--acc-b)" opacity=".25"/><circle cx="129" cy="130" r="5" fill="var(--acc-b)" opacity=".25"/><path d="M108 124 L148 124" stroke="var(--acc-b)" stroke-width="2" stroke-dasharray="4 4"/><text x="124" y="118" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-size="20">r</text><circle cx="196" cy="54" r="5" fill="none" stroke="var(--on-board)" stroke-width="3"/><path d="M196 59 L178 128 M196 59 L214 128" stroke="var(--on-board)" stroke-width="3" stroke-linecap="round"/><path d="M178 128 l-2 8" stroke="var(--on-board)" stroke-width="2"/><path d="M214 128 l3 8" stroke="var(--acc-b)" stroke-width="3" stroke-linecap="round"/><path d="M160 158 A58 58 0 0 0 218 140" fill="none" stroke="var(--acc-b)" stroke-width="2" stroke-dasharray="5 5"/></svg>`;
+const ILL=`<svg viewBox="0 0 240 180" aria-hidden="true"><text x="14" y="28" fill="var(--on-board)" style="font-family:Caveat,cursive" font-size="25">φ = (1 + √5) / 2 ≈ 1,618</text><rect x="14" y="40" width="88" height="88" fill="none" stroke="var(--on-board)" stroke-opacity=".55" stroke-width="1.6"/><rect x="102" y="40" width="55" height="55" fill="none" stroke="var(--on-board)" stroke-opacity=".55" stroke-width="1.6"/><rect x="124" y="95" width="33" height="33" fill="none" stroke="var(--on-board)" stroke-opacity=".55" stroke-width="1.6"/><rect x="102" y="106" width="22" height="22" fill="none" stroke="var(--on-board)" stroke-opacity=".55" stroke-width="1.6"/><rect x="102" y="95" width="11" height="11" fill="none" stroke="var(--on-board)" stroke-opacity=".55" stroke-width="1.6"/><rect x="113" y="95" width="11" height="11" fill="none" stroke="var(--on-board)" stroke-opacity=".55" stroke-width="1.6"/><text x="58.0" y="91.0" text-anchor="middle" fill="var(--on-board)" fill-opacity=".55" style="font-family:Caveat,cursive" font-size="22">8</text><text x="129.5" y="74.5" text-anchor="middle" fill="var(--on-board)" fill-opacity=".55" style="font-family:Caveat,cursive" font-size="22">5</text><text x="140.5" y="118.5" text-anchor="middle" fill="var(--on-board)" fill-opacity=".55" style="font-family:Caveat,cursive" font-size="14">3</text><text x="113.0" y="121.0" text-anchor="middle" fill="var(--on-board)" fill-opacity=".55" style="font-family:Caveat,cursive" font-size="14">2</text><text x="107.5" y="104.5" text-anchor="middle" fill="var(--on-board)" fill-opacity=".55" style="font-family:Caveat,cursive" font-size="9">1</text><text x="118.5" y="104.5" text-anchor="middle" fill="var(--on-board)" fill-opacity=".55" style="font-family:Caveat,cursive" font-size="9">1</text><path d="M14,128 A88,88 0 0 1 102,40 A55,55 0 0 1 157,95 A33,33 0 0 1 124,128 A22,22 0 0 1 102,106 A11,11 0 0 1 113,95 A11,11 0 0 1 124,106" fill="none" stroke="var(--acc-b)" stroke-width="3.2" stroke-linecap="round"/><text x="14" y="160" fill="var(--on-board)" fill-opacity=".8" style="font-family:Caveat,cursive" font-size="19">1, 1, 2, 3, 5, 8, 13, …</text><ellipse cx="203" cy="166" rx="28" ry="4" fill="var(--on-board-soft)"/><path d="M187 124 C187 98 219 98 219 124" fill="none" stroke="var(--on-board)" stroke-width="7" stroke-linecap="round"/><circle cx="203" cy="138" r="26" fill="var(--petal)" stroke="var(--on-board)" stroke-width="2.6"/><circle cx="195" cy="136" r="2.6" fill="var(--on-board)"/><circle cx="211" cy="136" r="2.6" fill="var(--on-board)"/><path d="M197 144 Q203 149 209 144" fill="none" stroke="var(--on-board)" stroke-width="2.4" stroke-linecap="round"/><text x="203" y="90" text-anchor="middle" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-size="20">x = 1 ✓</text></svg>`;
 const TICK=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--acc-b)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const NOTA=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 13 43 24 C42 36 33 43 22 43 C11 42 5 34 5 23 C6 13 14 6 27 6" fill="none" stroke="var(--acc-b)" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="31" text-anchor="middle" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-weight="700" font-size="21">7,0</text></svg>`;
 const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
 if(R.estilo==='tierno'){R.estilo='cuaderno';saveR()}
 const estilo=()=>R.estilo==='cuaderno'?'cuaderno':'pizarra';
-function applyEstilo(){const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML());document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML())}
+function applyEstilo(){document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML());document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML())}
 function estilosHTML(){const t=estilo();return `<button type="button" class="estilo" data-e="pizarra" aria-pressed="${t==='pizarra'}"><span class="sw sw-p"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="cuaderno" aria-pressed="${t==='cuaderno'}"><span class="sw sw-c"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cuaderno</button>`}
 function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
 document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(estilo()==='cuaderno'?'pizarra':'cuaderno');const h=location.hash||'#/';if(h.startsWith('#/')&&!h.startsWith('#/p/'+DOM))route()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(estilo()==='cuaderno'?'pizarra':'cuaderno');const h=location.hash||'#/';const m=h.match(/^#\/p\/([a-z0-9-]+)/);if(h.startsWith('#/')&&!(m&&isLogro(m[1])))route()}});
 const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.'],
  semana:['Semana completa. Tómate un momento para notarlo.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
 let tT=null;
-window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()==='cuaderno'?NOTA:QEDG):(estilo()==='cuaderno'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
+window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const hi=hitoNuevo();if(hi){el.innerHTML=hitoSvg(hi.n)+`<p>${esc(hi.txt)}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},7000);return}const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()==='cuaderno'?NOTA:QEDG):(estilo()==='cuaderno'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
 document.addEventListener('click',e=>{if(e.target.closest('#toast'))$('toast').hidden=true});
 
 /* ---------- acertijo del descanso ---------- */
@@ -104,8 +103,8 @@ function route(){
  setTimeout(applyEstilo,0);
  if(a==='modo')return viewModo();
  if(!R.modo&&!a)return viewModo();
- if(R.modo==='dominada'&&!a){location.replace('#/p/'+DOM);return}
- if(a==='p'&&b===DOM){const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}show(false);document.title='Primera dominada';window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
+ if(R.modo==='dominada'&&!a){location.replace('#/p/'+curLogro());return}
+ if(a==='p'&&isLogro(b)){if(window.TDHDom&&TDHDom.current()!==b)TDHDom.load(b);const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(b)){R.activos.push(b);saveR()}show(false);document.title=LOGROS[b].nombre;window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
  show(true);scrollTo(0,0);
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
  if(a==='c'&&b)return viewC(decodeURIComponent(b),Q.get('comp')==='1');
@@ -118,10 +117,10 @@ function viewModo(){
  V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">¿Cómo quieres usarla? Puedes cambiarlo cuando quieras.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><div class="modos">
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
- <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo la Primera dominada</b><span>Un programa por fases para lograr tu primera dominada, sin nada más en la pantalla.</span></button>
+ <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo dominadas</b><span>De cero a tu primera dominada, y después de una a cinco. Sin nada más en la pantalla.</span></button>
  </div>
- <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos" data-estilos></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo la Primera dominada':'la app completa'}.</p>`:''}</div></section>${footer}`;applyEstilo();
- V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;if(R.modo==='dominada'&&!R.activos.includes(DOM))R.activos.push(DOM);saveR();location.hash=R.modo==='dominada'?'#/p/'+DOM:'#/'});
+ <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos" data-estilos></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo dominadas':'la app completa'}.</p>`:''}</div></section>${footer}`;applyEstilo();
+ V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;const lg=curLogro();if(R.modo==='dominada'&&!R.activos.includes(lg))R.activos.push(lg);saveR();location.hash=R.modo==='dominada'?'#/p/'+lg:'#/'});
 }
 
 function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="#/" class="back">← El Templo del Hierro</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
@@ -129,33 +128,26 @@ const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · E
 
 async function viewHome(){
  document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle la Primera dominada a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle las dominadas a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="sub">Todo tu progreso queda en este teléfono. Copia un código para guardarlo o pasarlo a otro teléfono.</p>
- <div class="tools"><button class="btn ghost" id="h-bk">Copiar respaldo de todo</button><button class="btn ghost" id="h-rs">Restaurar</button><a class="link" href="#/modo">Usar solo la dominada</a></div>
- <div id="h-rbox" hidden style="margin-top:12px;display:grid;gap:10px;max-width:640px"><textarea id="h-code" placeholder="Pega aquí tu código de respaldo"></textarea><div><button class="btn" id="h-go">Restaurar todo</button></div></div>
- <p class="msg" id="h-msg" aria-live="polite" style="min-height:1.5em;margin:10px 0 0"></p></div></section>${footer}`;applyEstilo();
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><div data-respaldo></div><p style="margin:14px 0 0"><a class="link" href="#/modo">Usar solo dominadas</a></p></div></section>${footer}`;applyEstilo();
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
  // mis programas
  const mine=[];
- if(domActive()){const pr=window.TDHDom&&TDHDom.progress();mine.push(`<a class="pcard" href="#/p/${DOM}"><span class="cat">Complemento</span><b>Primera dominada</b><span class="note">${pr?(pr.qed?'∎ Demostrada':`Semana ${pr.week} de ${pr.weeks} · ${pr.d}/${pr.t} sesiones`):''}</span></a>`)}
- R.activos.filter(id=>id!==DOM).forEach(id=>{const st=load(fkey(id)),meta=ix.programas.find(x=>x.id===id);if(!st||!meta)return;
+ Object.keys(LOGROS).forEach(id=>{if(logroActive(id))mine.push(logroCard(id))});
+ R.activos.filter(id=>!isLogro(id)).forEach(id=>{const st=load(fkey(id)),meta=ix.programas.find(x=>x.id===id);if(!st||!meta)return;
   mine.push(`<a class="pcard" href="#/p/${esc(id)}"><span class="cat">${esc(meta.categoria)}</span><b>${esc(meta.nombre)}</b><span class="note">${st.total?`${Object.keys(st.done).length}/${st.total} sesiones`:'Sin empezar'} · ${st.dias} días${st.comp&&st.comp.on?' · + dominada':''}</span></a>`)});
  $('h-mine').innerHTML=mine.length?mine.join(''):'<p class="note">Todavía no tienes programas. Elige uno de la biblioteca.</p>';
  // biblioteca
  const cats=['Complementos',...ix.categorias];
- $('h-lib').innerHTML=cats.map((c,ci)=>{const items=c==='Complementos'?[{id:DOM,nombre:'Primera dominada',lema:'De cero a tu primera dominada, por fases',semanas:'3 a 9',diasPorSemana:'2 o 3'}]:ix.programas.filter(x=>x.categoria===c);
+ $('h-lib').innerHTML=cats.map((c,ci)=>{const items=c==='Complementos'?Object.entries(LOGROS).map(([id,l])=>({id,nombre:l.nombre,lema:l.lema,semanas:l.sem,diasPorSemana:'2 o 3'})):ix.programas.filter(x=>x.categoria===c);
   return `<details class="lib"${ci<2?' open':''}><summary><b>${esc(c)}</b><span class="note">${items.length}</span></summary>${items.map(x=>`<a class="lrow" href="#/c/${esc(x.id)}"><span><b>${esc(x.nombre)}</b><span class="note">${esc(x.lema)}</span></span><span class="meta">${esc(x.semanas)} sem · ${esc(x.diasPorSemana)} días</span></a>`).join('')}</details>`}).join('');
- // respaldo
- const msg=t=>$('h-msg').textContent=t;
- $('h-bk').onclick=async()=>{const all={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('tdh-'))all[k]=localStorage.getItem(k)}const code='TDHALL.'+btoa(unescape(encodeURIComponent(JSON.stringify(all))));try{await navigator.clipboard.writeText(code);msg('Código copiado. Guárdalo en tus notas o mándatelo por correo.')}catch(e){$('h-rbox').hidden=false;$('h-code').value=code;msg('Copia este código y guárdalo.')}};
- $('h-rs').onclick=()=>{$('h-rbox').hidden=!$('h-rbox').hidden};
- $('h-go').onclick=()=>{try{const raw=$('h-code').value.trim();if(!raw.startsWith('TDHALL.'))throw 0;const all=JSON.parse(decodeURIComponent(escape(atob(raw.slice(7)))));Object.entries(all).forEach(([k,v])=>{if(k.startsWith('tdh-'))localStorage.setItem(k,v)});msg('Restaurado. Recargando…');setTimeout(()=>location.reload(),600)}catch(e){msg('Ese código no es válido. Revisa que esté completo.')}};
+
 }
 
 async function viewC(id,wantComp=false){
- if(id===DOM){if(!R.activos.includes(DOM)){R.activos.push(DOM);saveR()}location.hash='#/p/'+DOM;return}
+ if(isLogro(id)){TDHApp.startLogro(id);return}
  let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
  document.title=p.nombre;
  const st=load(fkey(id));const started=!!(st&&st.started);
@@ -168,7 +160,7 @@ async function viewC(id,wantComp=false){
  <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
  ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen, igual que en la app.</p>`}
  <h3>Redondeo de kilos</h3><div class="seg" id="c-paso">${[1.25,2.5,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==paso}">${kgf(n)} kg</button>`).join('')}</div>
- <h3>Complemento</h3><p class="note" style="margin:0 0 4px">La Primera dominada va dentro de un programa a la vez.</p><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar la Primera dominada</label>
+ <h3>Complemento</h3><p class="note" style="margin:0 0 4px">Las dominadas van dentro de un programa a la vez.</p><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar las dominadas (${esc(LOGROS[curLogro()].nombre)})</label>
  <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días, sin remo ni curl.</p><div class="seg" id="c-cd"></div></div>
  <p class="msg" id="c-msg" style="min-height:1.5em"></p>
  <div class="tools"><button class="btn coral" id="c-go">${st?'Guardar cambios':'Empezar programa'}</button>${st?'<button class="btn ghost" id="c-rm">Quitar de mis programas</button>':''}</div>
@@ -179,13 +171,13 @@ async function viewC(id,wantComp=false){
  $('c-paso').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=+b.dataset.v;[...$('c-paso').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('c-comp').onchange=e=>{$('c-cdias').hidden=!e.target.checked;if(e.target.checked&&!CD.length){CD=D>=3?[1,3]:[1,2];drawCD()}};
  $('c-cd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.v;CD=CD.includes(n)?CD.filter(x=>x!==n):[...CD,n].sort();drawCD()};
- $('c-go').onclick=()=>{
+ $('c-go').onclick=async()=>{
   const maxes={};for(const k of p.maximos){const v=+($('c-'+k).value||0);if(!(v>0)){$('c-msg').textContent=`Falta tu máximo de ${LIFTS[k].toLowerCase()}.`;$('c-'+k).focus();return}maxes[k]=v}
   const con=$('c-comp').checked;if(con&&(CD.length<2||CD.length>3)){$('c-msg').textContent='Para la dominada elige 2 o 3 días.';return}
   const nst=Object.assign({v:1,id,started:null,done:{},log:{},notes:{},sel:null},st||{},{maxes,dias:D,paso:P,comp:{on:con,dias:con?CD:[]}});
   nst.total=(p.variantes[String(D)]||[]).length;
   store(fkey(id),nst);Object.assign(R.perfil.maxes,maxes);R.perfil.paso=P;if(!R.activos.includes(id))R.activos.push(id);
-  if(con){R.activos.filter(x=>x!==id&&x!==DOM).forEach(o=>{const so=load(fkey(o));if(so&&so.comp&&so.comp.on){so.comp={on:false,dias:[]};store(fkey(o),so)}});if(!R.activos.includes(DOM))R.activos.push(DOM);window.TDHDom&&TDHDom.asComplement(CD.length)}
+  if(con){R.activos.filter(x=>x!==id&&!isLogro(x)).forEach(o=>{const so=load(fkey(o));if(so&&so.comp&&so.comp.on){so.comp={on:false,dias:[]};store(fkey(o),so)}});const lg=curLogro();if(!R.activos.includes(lg))R.activos.push(lg);if(window.TDHDom){if(TDHDom.current()!==lg)await TDHDom.load(lg);TDHDom.asComplement(CD.length)}}
   saveR();location.hash='#/p/'+encodeURIComponent(id)};
  let cr=false;if($('c-rm'))$('c-rm').onclick=()=>{if(!cr){cr=true;$('c-rm').textContent='¿Seguro? Se borra su progreso. Toca otra vez';setTimeout(()=>{cr=false;if($('c-rm'))$('c-rm').textContent='Quitar de mis programas'},5000);return}
   try{localStorage.removeItem(fkey(id))}catch(e){}R.activos=R.activos.filter(x=>x!==id);saveR();location.hash='#/'};
@@ -194,13 +186,14 @@ async function viewC(id,wantComp=false){
 async function viewF(id){
  let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
  const st=load(fkey(id));if(!st){location.hash='#/c/'+encodeURIComponent(id);return}
- document.title=p.nombre;const th=await tema();let mo=0;
+ document.title=p.nombre;const th=await tema();let mo=0;curF={p,st,id};
+ if(st.comp&&st.comp.on&&window.TDHDom&&TDHDom.current()!==curLogro())await TDHDom.load(curLogro());
  const ds=daysOf(p,st),wl=weekList(ds);
  if(st.sel==null||!wl.some(w=>w.w===st.sel))st.sel=curWeekF(p,st);
  const save=()=>store(fkey(id),st);
  V.innerHTML=header(esc(p.nombre),`${esc(p.categoria)} · ${st.dias} días por semana · <a href="#/c/${encodeURIComponent(id)}" class="back">Ajustes y máximos</a>`,`<div class="stat" id="f-stat"></div><div class="fig" id="f-fig" style="min-height:190px;margin-top:18px" role="img" aria-label="Intensidad media de cada semana"></div>`)+
  `<section class="band"><div class="wrap"><div class="weeks" id="f-weeks" role="tablist" aria-label="Semanas"></div><div id="f-week"></div></div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p></div></section>${footer}`;applyEstilo();
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button><button class="btn ghost" data-share-resumen>Compartir mi resumen</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p><div data-recordar></div></div></section>${footer}`;applyEstilo();
  const stat=()=>{const r=totalsF(p,st),cw=curWeekF(p,st),lab=p.etiquetasSemana[cw-1]||'';$('f-stat').innerHTML=`<div><b>${r.d} / ${r.t}</b><span>sesiones hechas</span></div><div><b>Semana ${cw}</b><span>${esc(lab)}</span></div>${p.maximos.map(k=>`<div><b>${kgf(st.maxes[k])} kg</b><span>${LIFTS[k].toLowerCase()}</span></div>`).join('')}`};
  const fig=$('f-fig');
  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const vals=wl.map(weekIntensity),mxv=Math.max(...vals.filter(v=>v!=null),.01),mn=Math.min(...vals.filter(v=>v!=null),mxv)-.08;
@@ -213,7 +206,7 @@ async function viewF(id){
   const w=wl.find(x=>x.w===st.sel);const comp=st.comp&&st.comp.on?st.comp:null;const dn=comp&&window.TDHDom?TDHDom.next():null;
   const fr=th.frases&&th.frases.length?th.frases[(st.sel-1+mo)%th.frases.length]:null;
   $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><button type="button" class="more" id="f-more">Otro dato →</button></div>`:'')+`<div class="days">${w.days.map(d=>{const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
-   const compBlock=comp&&comp.dias.includes(d.dia)?`<details class="compb" open><summary>Primero: Primera dominada</summary>${dn?`<p class="note" style="margin:6px 0">${esc(dn.title)}</p>${dn.ex.map(e=>`<div class="ln2"><span>${esc(e.name)}</span><b>${esc(e.dose)}</b><button type="button" class="rest" data-rest="${e.rest}" data-name="${esc(e.name)}">⏱ ${e.rest>=60&&e.rest%60===0?e.rest/60+' min':e.rest+' s'}</button></div>`).join('')}<div class="tools" style="margin-top:8px"><button class="btn ghost" data-domdone="1">Complemento hecho</button><a class="link" href="#/p/${DOM}">Abrir dominada →</a></div>`:`<p class="note">Completaste la Primera dominada ∎</p>`}</details>`:'';
+   const compBlock=comp&&comp.dias.includes(d.dia)?`<details class="compb" open><summary>Primero: ${esc(LOGROS[curLogro()].nombre)}</summary>${dn?`<p class="note" style="margin:6px 0">${esc(dn.title)}</p>${dn.ex.map(e=>`<div class="ln2"><span>${esc(e.name)}</span><b>${esc(e.dose)}</b><button type="button" class="rest" data-rest="${e.rest}" data-name="${esc(e.name)}">⏱ ${e.rest>=60&&e.rest%60===0?e.rest/60+' min':e.rest+' s'}</button></div>`).join('')}<div class="tools" style="margin-top:8px"><button class="btn ghost" data-domdone="1">Complemento hecho</button><a class="link" href="#/p/${curLogro()}">Abrir →</a></div>`:`<p class="note">Completaste ${esc(LOGROS[curLogro()].nombre)} ∎</p>`}</details>`:'';
    return `<div class="day ${st.done[k]?'done':''}"><h4><span>Día ${d.dia} · ${esc(d.titulo)}</span>${st.done[k]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${compBlock}
    ${d.ejercicios.map((e,ei)=>{const ws=e.series.map(l=>kgFor(l,e,st));let wu='';if(e.base&&ws[0]&&firstBase){firstBase=false;const ww=warm(ws[0],+st.paso||2.5);if(ww.length)wu=`<p class="note wu2">Calentamiento: ${ww.map(([w,r])=>kgf(w)+'×'+r).join(' · ')}</p>`}
     const fi=p.fichas&&p.fichas[e.nombre];const rest=e.base?(e.series.some(l=>(l.pct||0)>=.85)?240:180):90;
@@ -225,14 +218,14 @@ async function viewF(id){
    <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}).join('')}</div>`;
   const wb=$('f-weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft;if(l<wb.scrollLeft||l+b.offsetWidth>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
  }
- stat();renderWeek();
+ stat();renderWeek();{const r=totalsF(p,st);fillRecordar({id,nombre:p.nombre,dias:st.dias,restantes:r.t-r.d})}
  V.onclick=e=>{const t=e.target;
   if(t.id==='f-more'){mo++;renderWeek();return}
   const wbtn=t.closest('#f-weeks button');if(wbtn){st.sel=+wbtn.dataset.w;save();renderWeek();return}
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
   if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderWeek();return}};
  V.onchange=e=>{const t=e.target;
-  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];save();stat();renderWeek();draw();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));TDHAnimo(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion')}return}
+  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();stat();renderWeek();draw();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));TDHAnimo(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion')}return}
   if(t.dataset.flog){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save()}};
  V.oninput=e=>{const t=e.target;if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
  $('f-xl').onclick=async()=>{const msg=x=>$('f-msg').textContent=x;msg('Preparando planilla…');
@@ -247,16 +240,162 @@ async function viewF(id){
 }
 
 /* Integración: la pregunta «¿Cómo lo vas a hacer?» de la dominada y los programas de la app */
-function compHost(){for(const id of R.activos){if(id===DOM)continue;const so=load(fkey(id));if(so&&so.comp&&so.comp.on)return{id,st:so}}return null}
+function compHost(){for(const id of R.activos){if(isLogro(id))continue;const so=load(fkey(id));if(so&&so.comp&&so.comp.on)return{id,st:so}}return null}
 window.TDHApp={domRendered(){const el=$('dom-link');if(!el||!window.TDHDom)return;
- if(R.modo!=='completa'){el.innerHTML='';return}
+ const sum=TDHDom.summary(),cb=document.querySelector('[data-cert-btn]');if(cb)cb.hidden=!(sum&&sum.qed);
+ if(sum)fillRecordar({dom:true,id:sum.id,nombre:sum.nombre,dias:sum.dias,restantes:sum.t-sum.d});
+ const rb=document.querySelector('#v-dom [data-respaldo]');if(rb&&!rb.innerHTML)rb.innerHTML=respaldoHTML();
+ const cur=TDHDom.current(),otro=cur==='primera-dominada'?'de-1-a-5':'primera-dominada',os=load(keyOf(otro));
+ const nav=cur==='primera-dominada'&&sum&&sum.qed&&!(os&&os.started)?`<p style="margin:0"><b>Siguiente paso:</b> ya puedes hacer una dominada. El corolario te lleva a cinco seguidas.</p><div class="btns"><button type="button" class="btn coral" data-start-logro="de-1-a-5">Corolario: de una a cinco →</button></div>`:os&&(os.started||os.qed)?`<p class="note" style="margin:0">${cur==='primera-dominada'?`Ya empezaste el corolario: <a href="#/p/de-1-a-5">ir a De una a cinco →</a>`:`<a href="#/p/primera-dominada">Ver tu primera dominada${os.qed?' ∎':''}</a>`}</p>`:'';
+ if(R.modo!=='completa'){el.innerHTML=nav;return}
  const host=compHost(),modo=TDHDom.modo();
  const name=id=>{const m=IDX&&IDX.programas.find(x=>x.id===id);return m?m.nombre:id};
- if(host){el.innerHTML=`<p><b>Va dentro de ${esc(name(host.id))}</b>, al inicio de los días ${host.st.comp.dias.join(' y ')}.${modo==='completa'?' Como allá ya trabajas espalda y brazos, elige arriba «complemento» para no repetir remo ni curl.':''}</p><div class="btns"><a class="btn" href="#/p/${encodeURIComponent(host.id)}">Abrir ${esc(name(host.id))}</a><a class="btn ghost" href="#/c/${encodeURIComponent(host.id)}">Cambiar días</a></div>`;if(!IDX)indice().then(()=>TDHApp.domRendered()).catch(()=>{});return}
- if(modo!=='complemento'){el.innerHTML='';return}
- const fz=R.activos.filter(id=>id!==DOM&&load(fkey(id)));
- el.innerHTML=`<p><b>¿A qué rutina de la app la sumas?</b> Así aparece al inicio de los días que elijas, junto a tus kilos.</p><div class="btns">${fz.map(id=>`<a class="btn" href="#/c/${encodeURIComponent(id)}?comp=1">${esc(name(id))}</a>`).join('')}<a class="btn ghost" href="#/">Elegir una rutina de la biblioteca</a></div><p class="note">Si tu rutina de pesas no está en la app, sigue así: haz estos ejercicios al inicio de tu día de espalda.</p>`;
+ if(host){el.innerHTML=nav+`<p><b>Va dentro de ${esc(name(host.id))}</b>, al inicio de los días ${host.st.comp.dias.join(' y ')}.${modo==='completa'?' Como allá ya trabajas espalda y brazos, elige arriba «complemento» para no repetir remo ni curl.':''}</p><div class="btns"><a class="btn" href="#/p/${encodeURIComponent(host.id)}">Abrir ${esc(name(host.id))}</a><a class="btn ghost" href="#/c/${encodeURIComponent(host.id)}">Cambiar días</a></div>`;if(!IDX)indice().then(()=>TDHApp.domRendered()).catch(()=>{});return}
+ if(modo!=='complemento'){el.innerHTML=nav;return}
+ const fz=R.activos.filter(id=>!isLogro(id)&&load(fkey(id)));
+ el.innerHTML=nav+`<p><b>¿A qué rutina de la app la sumas?</b> Así aparece al inicio de los días que elijas, junto a tus kilos.</p><div class="btns">${fz.map(id=>`<a class="btn" href="#/c/${encodeURIComponent(id)}?comp=1">${esc(name(id))}</a>`).join('')}<a class="btn ghost" href="#/">Elegir una rutina de la biblioteca</a></div><p class="note">Si tu rutina de pesas no está en la app, sigue así: haz estos ejercicios al inicio de tu día de espalda.</p>`;
  if(!IDX)indice().then(()=>TDHApp.domRendered()).catch(()=>{})}};
+
+/* ---------- programas de dominadas (logros) ---------- */
+const LOGROS={'primera-dominada':{nombre:'Primera dominada',lema:'De cero a tu primera dominada, por fases',sem:'3 a 9'},'de-1-a-5':{nombre:'De una a cinco dominadas',lema:'Corolario: de tu primera a cinco seguidas',sem:'3 a 9'}};
+const isLogro=id=>Object.prototype.hasOwnProperty.call(LOGROS,id);
+const keyOf=id=>id==='primera-dominada'?'tdh-primera-dominada-v2':'tdh-logro-'+id;
+const curLogro=()=>R.logro&&isLogro(R.logro)?R.logro:DOM;
+const logroActive=id=>R.activos.includes(id)||!!(load(keyOf(id))||{}).started;
+function logroCard(id){const s=load(keyOf(id))||{};let txt;
+ if(window.TDHDom&&TDHDom.current()===id){const pr=TDHDom.progress();txt=pr?(pr.qed?'∎ Demostrado':`Semana ${pr.week} de ${pr.weeks} · ${pr.d}/${pr.t} sesiones`):''}
+ else txt=s.qed?'∎ Demostrado':s.started?`${Object.keys(s.done||{}).length} sesiones hechas`:'Sin empezar';
+ return `<a class="pcard" href="#/p/${id}"><span class="cat">Dominadas</span><b>${esc(LOGROS[id].nombre)}</b><span class="note">${esc(txt)}</span></a>`}
+window.TDHApp=window.TDHApp||{};
+TDHApp.startLogro=async id=>{if(!isLogro(id))return;R.logro=id;if(!R.activos.includes(id))R.activos.push(id);saveR();
+ const host=compHost();if(window.TDHDom){await TDHDom.load(id);if(host)TDHDom.asComplement(host.st.comp.dias.length)}
+ location.hash='#/p/'+id};
+
+/* ---------- respaldo como archivo ---------- */
+function bkMsg(t){document.querySelectorAll('[data-bk-msg]').forEach(x=>x.textContent=t)}
+const respaldoHTML=()=>`<h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="note" style="margin:0 0 10px">Todo tu progreso vive en este teléfono. Guarda un archivo de respaldo (por ejemplo en iCloud, Drive o tus archivos) y restáuralo si cambias de teléfono.</p><div class="tools"><button type="button" class="btn ghost" data-bk-save>Guardar respaldo</button><button type="button" class="btn ghost" data-bk-load>Restaurar desde archivo</button></div><p class="msg" data-bk-msg aria-live="polite" style="min-height:1.5em;margin:8px 0 0"></p>`;
+async function entregar(blob,nombre,titulo){const f=new File([blob],nombre,{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod|Android/.test(navigator.userAgent)){try{await navigator.share({files:[f],title:titulo});return 'ok'}catch(e){if(e&&e.name==='AbortError')return 'cancel'}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'ok'}
+document.addEventListener('click',async e=>{
+ if(e.target.closest('[data-bk-save]')){const datos={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('tdh-'))datos[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify({app:'templo-web',v:1,fecha:today(),datos},null,1)],{type:'application/json'});
+  const r=await entregar(blob,'Templo respaldo '+today()+'.json','Respaldo El Templo del Hierro');bkMsg(r==='ok'?'Respaldo listo. Guárdalo en un lugar seguro.':'');return}
+ if(e.target.closest('[data-bk-load]')){let inp=$('bk-file');if(!inp){inp=document.createElement('input');inp.type='file';inp.id='bk-file';inp.accept='.json,application/json';inp.hidden=true;document.body.appendChild(inp);
+   inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!=='templo-web'||!o.datos)throw 0;Object.entries(o.datos).forEach(([k,v])=>{if(k.startsWith('tdh-')&&typeof v==='string')localStorage.setItem(k,v)});bkMsg('Respaldo restaurado. Recargando…');setTimeout(()=>location.reload(),700)}catch(err){bkMsg('Ese archivo no es un respaldo de El Templo del Hierro.')}})}
+  inp.click();return}
+});
+
+/* ---------- recordatorios en el calendario ---------- */
+const DIAS=[['LU','Lun','MO'],['MA','Mar','TU'],['MI','Mié','WE'],['JU','Jue','TH'],['VI','Vie','FR'],['SA','Sáb','SA'],['DO','Dom','SU']];
+const DEF_DIAS={1:[2],2:[1,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]};
+let RCTX=null;
+function recordarHTML(ctx){RCTX=ctx;R.recordar=R.recordar||{};const c=R.recordar[ctx.id]||{};const sel=c.dias||DEF_DIAS[ctx.dias]||DEF_DIAS[3];
+ return `<h3 style="margin:24px 0 4px;font-size:19px">Recordatorios</h3><p class="note" style="margin:0 0 10px">Agrega tus días de entrenamiento al calendario del teléfono, con un aviso 30 minutos antes. Elige ${ctx.dias} día${ctx.dias>1?'s':''}.</p>
+ <div class="seg" data-rc-dias>${DIAS.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${sel.includes(i)}">${d[1]}</button>`).join('')}</div>
+ <div class="tools" style="margin-top:10px"><label class="lg" style="color:var(--ink)">Hora <input type="time" data-rc-hora value="${esc(c.hora||'19:00')}" style="width:auto"></label><button type="button" class="btn" data-rc-go>Agregar al calendario</button></div><p class="msg" data-rc-msg aria-live="polite" style="min-height:1.5em;margin:8px 0 0"></p>`}
+function fillRecordar(ctx){const el=document.querySelector(ctx.dom?'#v-dom [data-recordar]':'#v-app [data-recordar]');if(el)el.innerHTML=recordarHTML(ctx)}
+function icsDate(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(d.getHours())+p(d.getMinutes())+'00'}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-rc-dias] button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+ if(!e.target.closest('[data-rc-go]')||!RCTX)return;
+ const box=e.target.closest('[data-recordar]'),sel=[...box.querySelectorAll('[data-rc-dias] button[aria-pressed=true]')].map(x=>+x.dataset.i),hora=(box.querySelector('[data-rc-hora]').value||'19:00'),msg=t=>box.querySelector('[data-rc-msg]').textContent=t;
+ if(!sel.length){msg('Elige al menos un día.');return}
+ R.recordar=R.recordar||{};R.recordar[RCTX.id]={dias:sel,hora};saveR();
+ const [hh,mm]=hora.split(':').map(Number),now=new Date();let start=null;
+ for(let k=0;k<8&&!start;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,hh,mm);const wd=(d.getDay()+6)%7;if(sel.includes(wd)&&d>now)start=d}
+ const n=Math.max(1,RCTX.restantes||1),fin=new Date(start.getTime()+60*60000),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//El Templo del Hierro//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+Date.now()+'-'+Math.random().toString(36).slice(2)+'@templo','DTSTAMP:'+stamp,'DTSTART:'+icsDate(start),'DTEND:'+icsDate(fin),
+  'RRULE:FREQ=WEEKLY;BYDAY='+sel.map(i=>DIAS[i][2]).join(',')+';COUNT='+n,'SUMMARY:Entrenar · '+RCTX.nombre,'DESCRIPTION:Abre El Templo del Hierro: '+location.origin+location.pathname,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Entrenar · '+RCTX.nombre,'TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const blob=new Blob([ics],{type:'text/calendar'});
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const u=URL.createObjectURL(blob);location.assign(u);msg('Abre el archivo y toca «Agregar todo» para sumarlo a tu calendario.');return}
+ await entregar(blob,'Entrenar '+RCTX.nombre+'.ics','Recordatorios');msg(`Listo: ${n} sesiones. Abre el archivo descargado para sumarlas a tu calendario.`)});
+
+/* ---------- hitos con números con historia ---------- */
+const HITOS_S={1:'Primera sesión registrada. Todo teorema empieza con una primera línea.',2:'Sesión 2: el único número primo par.',5:'Sesión 5: primo, Fibonacci y la cantidad de sólidos platónicos.',6:'Sesión 6: el primer número perfecto, porque 1 + 2 + 3 = 6.',7:'Sesión 7: primo, y además 2³ − 1, un primo de Mersenne.',8:'Sesión 8: Fibonacci y cubo perfecto, 2³.',10:'Sesión 10: un número triangular, 1 + 2 + 3 + 4.',12:'Sesión 12: el primer número abundante: sus divisores 1, 2, 3, 4 y 6 suman 16, más que él.',13:'Sesión 13: primo y Fibonacci a la vez.',16:'Sesión 16: 2⁴ = 4². Es el único caso en que intercambiar base y exponente distintos da lo mismo.',21:'Sesión 21: Fibonacci y triangular, 1 + 2 + … + 6.',25:'Sesión 25: 3² + 4² = 5², el triángulo de Pitágoras más famoso.',28:'Sesión 28: el segundo número perfecto, 1 + 2 + 4 + 7 + 14.',34:'Sesión 34: otro número de Fibonacci.',36:'Sesión 36: cuadrado y triangular a la vez: 6² y 1 + 2 + … + 8.',42:'Sesión 42: según la Guía del autoestopista galáctico, la respuesta a todo.',55:'Sesión 55: Fibonacci y triangular, como el 21.',64:'Sesión 64: 2⁶, las casillas de un tablero de ajedrez.',89:'Sesión 89: Fibonacci, y además primo.',100:'Sesión 100: 1³ + 2³ + 3³ + 4³ = 100.',144:'Sesión 144: 12². Fuera del 1, es el único número de Fibonacci que es un cuadrado.'};
+const HITOS_T={1000:'Ya moviste una tonelada en total.',1729:'1.729 kg: el número del taxi de Ramanujan, el menor que es suma de dos cubos de dos maneras.',2718:'2.718 kg: las primeras cifras de e, el número de Euler.',3141:'3.141 kg: las primeras cifras de π.',6174:'6.174 kg: la constante de Kaprekar. Toma cuatro cifras no todas iguales, ordénalas de mayor a menor y de menor a mayor, réstalas y repite: siempre llegas a 6174.',10000:'Diez toneladas: 10⁴ kg.',65536:'65.536 kg: 2¹⁶.',100000:'Cien toneladas: 10⁵ kg.'};
+function sesionesTotal(){let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k)continue;if(k==='tdh-primera-dominada-v2'||k.startsWith('tdh-logro-')||k.startsWith('tdh-fuerza-')){const s=load(k);if(s&&s.done)n+=Object.keys(s.done).length}}return n}
+function tonTotal(){let t=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('tdh-fuerza-')){const s=load(k);if(s&&s.ton)t+=s.ton}}return t}
+function hitoNuevo(){R.hitos=R.hitos||{s:{},t:{}};const n=sesionesTotal(),t=tonTotal();let out=null;
+ Object.keys(HITOS_T).map(Number).filter(v=>v<=t&&!R.hitos.t[v]).forEach(v=>{R.hitos.t[v]=today();out={n:v>=10000?(v/1000)+' t':kgf(v),txt:HITOS_T[v]}});
+ if(HITOS_S[n]&&!R.hitos.s[n]){R.hitos.s[n]=today();out={n:String(n),txt:HITOS_S[n]}}
+ if(out)saveR();return out}
+function hitosLista(){R.hitos=R.hitos||{s:{},t:{}};const l=[];Object.entries(R.hitos.s).forEach(([k,d])=>l.push({d,txt:HITOS_S[k]}));Object.entries(R.hitos.t).forEach(([k,d])=>l.push({d,txt:HITOS_T[k]}));return l.filter(x=>x.txt).sort((a,b)=>a.d<b.d?-1:1)}
+const hitoSvg=n=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 13 43 24 C42 36 33 43 22 43 C11 42 5 34 5 23 C6 13 14 6 27 6" fill="none" stroke="var(--acc-b)" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="30" text-anchor="middle" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-weight="700" font-size="${n.length>3?12:n.length>2?16:20}">${esc(n)}</text></svg>`;
+
+/* ---------- imágenes para compartir: resumen y certificado ---------- */
+let curF=null;
+function pal(){const pr=document.createElement('span');pr.style.position='absolute';pr.style.visibility='hidden';document.body.appendChild(pr);const g=v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color};
+ const o={board:g('--board'),on:g('--on-board'),acc:g('--acc-b'),bg:g('--bg'),ink:g('--ink'),mut:g('--mut'),grid:g('--grid'),soft:g('--on-board-soft')};pr.remove();o.cuaderno=estilo()==='cuaderno';o.font=o.cuaderno?'Nunito':'Archivo';return o}
+async function fuentes(f){try{await Promise.all([document.fonts.load(`800 80px ${f}`),document.fonts.load(`400 40px ${f}`),document.fonts.load(`italic 400 40px ${f}`),document.fonts.load('600 60px Caveat')])}catch(e){}}
+function wrap(c,txt,max){const w=String(txt).split(' '),l=[];let s='';w.forEach(x=>{const t=s?s+' '+x:x;if(c.measureText(t).width>max&&s){l.push(s);s=x}else s=t});if(s)l.push(s);return l}
+function fondo(c,P,W,H){c.fillStyle=P.board;c.fillRect(0,0,W,H);
+ if(P.cuaderno){c.strokeStyle=P.grid;c.lineWidth=2;for(let x=0;x<=W;x+=54){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<=H;y+=54){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.strokeStyle=P.acc;c.globalAlpha=.55;c.lineWidth=3;c.beginPath();c.moveTo(118,0);c.lineTo(118,H);c.stroke();c.globalAlpha=1}
+ else{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9;i++){const x=rnd()*W,y=rnd()*H,r=180+rnd()*320,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=3;c.strokeRect(36,36,W-72,H-72)}}
+function check(c,x,y,s,col){c.strokeStyle=col;c.lineWidth=s/5;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+s*.35,y+s*.35);c.lineTo(x+s,y-s*.45);c.stroke()}
+function fraseMujer(){const th=TH&&TH.frases?TH.frases:[];const M=['Maryam Mirzakhani','Sofia Kovalévskaya','Sophie Germain','Emmy Noether','Ada Lovelace','Grace Hopper','Katherine Johnson'];const l=th.filter(f=>M.includes(f.quien)&&f.frase);if(!l.length)return null;return l[new Date().getDate()%l.length]}
+function resumenDatos(){
+ if(!VD.hidden&&window.TDHDom){const s=TDHDom.summary();if(!s)return null;const sr=s.metric?s.metric.serie:[];
+  return{titulo:s.titulo,sub:s.started?(s.qed?(s.qed===s.started?`Demostrado el ${fdl(s.qed)}`:`${fdl(s.started)} → ${fdl(s.qed)}`):`Desde el ${fdl(s.started)}`):'Recién empezando',nums:[[String(s.d),'sesiones hechas'],[`${s.weeksDone} de ${s.weeks}`,s.weeksDone===1?'semana completa':'semanas completas'],[s.metric&&s.metric.mejor?s.metric.texto:'—',s.metric?s.metric.nombre.toLowerCase():'mejor marca'],[s.qed?'Q.E.D.':String(hitosLista().length),s.qed?'demostrado':'hitos']],serie:sr,meta:null,qed:s.qed}}
+ if(curF){const {p,st}=curF,r=totalsF(p,st),wl=weekList(daysOf(p,st));const vals=wl.map(weekIntensity);const sem=wl.filter(w=>w.days.every(d=>st.done[dkey(d)])).length;const ton=st.ton||0;
+  return{titulo:p.nombre,sub:st.started?`Desde el ${fdl(st.started)}`:'Recién empezando',nums:[[String(r.d),'sesiones hechas'],[`${sem} de ${wl.length}`,'semanas completas'],[ton>=1000?kgf(Math.round(ton/100)/10)+' t':kgf(Math.round(ton))+' kg','movidos en total'],[String(hitosLista().length),'hitos']],barras:vals.map((v,i)=>({v,done:wl[i].days.every(d=>st.done[dkey(d)])}))}}
+ return null}
+const fdl=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{day:'numeric',month:'long'})};
+async function dibujarResumen(){const D=resumenDatos();if(!D)return null;const P=pal();await fuentes(P.font);await tema();
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');fondo(c,P,W,H);
+ const L=P.cuaderno?170:110,RW=W-L-110;c.textBaseline='alphabetic';
+ c.fillStyle=P.on;c.globalAlpha=.8;c.font='600 54px Caveat';c.fillText('El Templo del Hierro',L,190);c.globalAlpha=1;
+ c.font=`800 96px ${P.font}`;let y=310;wrap(c,D.titulo,RW).slice(0,2).forEach(t=>{c.fillText(t,L,y);y+=104});
+ c.font=`400 40px ${P.font}`;c.globalAlpha=.75;c.fillText(D.sub,L,y+6);c.globalAlpha=1;
+ let gy=y+110;const cw=RW/2;
+ D.nums.forEach((nm,i)=>{const x=L+(i%2)*cw,yy=gy+Math.floor(i/2)*205;c.fillStyle=i===0?P.acc:P.on;c.font=`800 ${nm[0].length>8?84:120}px ${P.font}`;c.fillText(nm[0],x,yy+110);c.fillStyle=P.on;c.globalAlpha=.7;c.font=`400 36px ${P.font}`;c.fillText(nm[1],x,yy+165);c.globalAlpha=1});
+ let cy=gy+455;const ch=240;
+ c.strokeStyle=P.on;c.globalAlpha=.25;c.lineWidth=2;c.beginPath();c.moveTo(L,cy+ch);c.lineTo(L+RW,cy+ch);c.stroke();c.globalAlpha=1;
+ if(D.serie&&D.serie.length>=2){const mx=Math.max(...D.serie)*1.15,n=D.serie.length,px=i=>L+RW*i/(n-1),py=v=>cy+ch-ch*v/mx;
+  c.beginPath();D.serie.forEach((v,i)=>i?c.lineTo(px(i),py(v)):c.moveTo(px(i),py(v)));c.lineTo(px(n-1),cy+ch);c.lineTo(px(0),cy+ch);c.closePath();c.fillStyle=P.acc;c.globalAlpha=.16;c.fill();c.globalAlpha=1;
+  c.beginPath();D.serie.forEach((v,i)=>i?c.lineTo(px(i),py(v)):c.moveTo(px(i),py(v)));c.strokeStyle=P.acc;c.lineWidth=8;c.lineJoin='round';c.lineCap='round';c.stroke();
+  D.serie.forEach((v,i)=>{c.beginPath();c.arc(px(i),py(v),10,0,7);c.fillStyle=P.board;c.fill();c.lineWidth=5;c.stroke()});
+  c.fillStyle=P.on;c.globalAlpha=.7;c.font=`400 32px ${P.font}`;c.fillText('Tu progreso, registro a registro',L,cy-24);c.globalAlpha=1}
+ else if(D.barras&&D.barras.length){const vs=D.barras.map(b=>b.v).filter(v=>v!=null),mx=Math.max(...vs,.01),mn=Math.min(...vs,mx)-.1,bw=RW/D.barras.length;
+  D.barras.forEach((b,i)=>{const h=b.v==null?10:Math.max(10,ch*(b.v-mn)/(mx-mn));c.fillStyle=b.done?P.acc:P.on;c.globalAlpha=b.done?1:.22;const x=L+i*bw+6;c.beginPath();c.roundRect?c.roundRect(x,cy+ch-h,bw-12,h,8):c.rect(x,cy+ch-h,bw-12,h);c.fill();c.globalAlpha=1});
+  c.fillStyle=P.on;c.globalAlpha=.7;c.font=`400 32px ${P.font}`;c.fillText('Intensidad de cada semana',L,cy-24);c.globalAlpha=1}
+ else{c.fillStyle=P.on;c.globalAlpha=.6;c.font=`400 36px ${P.font}`;c.fillText('Anota tus marcas y aquí aparecerá tu curva.',L,cy+ch/2);c.globalAlpha=1}
+ let hy=cy+ch+90;const hl=hitosLista().slice(-2).reverse();
+ if(hl.length){c.fillStyle=P.on;c.font='600 50px Caveat';c.fillText('Hitos',L,hy);hy+=30;c.font=`400 34px ${P.font}`;hl.forEach(h=>{const ls=wrap(c,h.txt,RW-70).slice(0,4);check(c,L,hy+30,34,P.acc);c.fillStyle=P.on;ls.forEach((t,j)=>c.fillText(t,L+60,hy+40+j*44));hy+=40+ls.length*44+14})}
+ const fr=fraseMujer();if(fr&&hy<H-250){let qy=Math.max(hy+40,H-300);c.fillStyle=P.on;c.font=`italic 400 38px ${P.font}`;const ls=wrap(c,'“'+fr.frase+'”',RW).slice(0,3);ls.forEach((t,j)=>c.fillText(t,L,qy+j*50));c.globalAlpha=.7;c.font=`700 32px ${P.font}`;c.fillText('— '+fr.quien,L,qy+ls.length*50+14);c.globalAlpha=1}
+ c.fillStyle=P.acc;c.font=`800 64px ${P.font}`;c.textAlign='right';c.fillText('∎',W-100,H-100);c.textAlign='left';c.fillStyle=P.on;c.globalAlpha=.6;c.font=`400 30px ${P.font}`;c.fillText('El Templo del Hierro · hecho por Carlos',L,H-110);c.globalAlpha=1;
+ return cv}
+async function dibujarCert(){const s=window.TDHDom&&TDHDom.summary();if(!s||!s.qed)return null;const P=pal();await fuentes(P.font);
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');fondo(c,P,W,H);
+ c.strokeStyle=P.on;c.globalAlpha=.35;c.lineWidth=3;c.strokeRect(48,48,W-96,H-96);c.lineWidth=1.5;c.strokeRect(62,62,W-124,H-124);c.globalAlpha=1;
+ const L=P.cuaderno?170:120,RW=W-L-120;
+ c.fillStyle=P.on;c.globalAlpha=.8;c.font='600 48px Caveat';c.textAlign='center';c.fillText('El Templo del Hierro',W/2,160);c.textAlign='left';c.globalAlpha=1;
+ const th=s.teorema||{nombre:'Teorema',enunciado:'{quien} logró su meta.'};const nom=(R.nombre||'').trim();
+ const enun=nom?th.enunciado.replace('{quien}',nom):th.enunciado.replace('{quien} puede','Puedo').replace('{quien}','Yo');
+ c.font=`800 60px ${P.font}`;c.fillText(th.nombre+'.',L,290);
+ c.font=`italic 400 52px ${P.font}`;let y=370;wrap(c,enun,RW).forEach(t=>{c.fillText(t,L,y);y+=66});
+ y+=50;c.font=`italic 800 42px ${P.font}`;c.fillText('Demostración.',L,y);y+=62;c.font=`400 38px ${P.font}`;
+ const lin=[s.started===s.qed?`${s.d} ${s.d===1?'sesión':'sesiones'}, el ${fdl(s.qed)}.`:`${s.d} ${s.d===1?'sesión':'sesiones'} entre el ${fdl(s.started)} y el ${fdl(s.qed)}.`,s.metric&&s.metric.primero!=null&&s.metric.mejor?`${s.metric.nombre}: de ${s.metric.primero} a ${s.metric.texto}.`:null,s.weeksDone>1?`${s.weeksDone} semanas completas, una sobre otra.`:null].filter(Boolean);
+ lin.forEach(t=>{wrap(c,t,RW-50).forEach((u,j)=>{if(j===0){c.fillStyle=P.acc;c.fillText('•',L,y)}c.fillStyle=P.on;c.fillText(u,L+40,y);y+=52});y+=8});
+ c.fillStyle=P.acc;c.font=`800 70px ${P.font}`;c.textAlign='right';c.fillText('∎',L+RW,y+20);c.textAlign='left';
+ const sx=W-260,sy=H-260,r=138;c.save();c.translate(sx,sy);c.rotate(-.21);c.strokeStyle=P.acc;c.fillStyle=P.acc;c.lineWidth=6;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.lineWidth=2.5;c.beginPath();c.arc(0,0,r-18,0,7);c.stroke();
+ c.font=`800 46px ${P.font}`;c.textAlign='center';c.fillText('Q.E.D.',0,10);c.font=`700 20px ${P.font}`;c.fillText(fdl(s.qed),0,44);
+ const ring='DEMOSTRADO · EL TEMPLO DEL HIERRO · ';c.font=`800 19px ${P.font}`;const ang=2*Math.PI/ring.length;for(let i=0;i<ring.length;i++){c.save();c.rotate(i*ang);c.translate(0,-(r-32));c.fillText(ring[i],0,0);c.restore()}c.restore();
+ c.fillStyle=P.on;c.font='600 46px Caveat';c.fillText('Hecho por Carlos',L,H-150);c.globalAlpha=.4;c.lineWidth=2;c.strokeStyle=P.on;c.beginPath();c.moveTo(L,H-130);c.lineTo(L+360,H-130);c.stroke();c.globalAlpha=1;
+ return cv}
+let SH=null;
+async function abrirCompartir(tipo){let m=$('share');if(!m){m=document.createElement('div');m.id='share';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m)}
+ const titulo=tipo==='cert'?'Tu certificado':'Tu resumen';
+ m.innerHTML=`<div class="sh-in"><h3>${titulo}</h3>${tipo==='cert'?`<label class="lg" style="color:var(--ink)">Nombre en el certificado <input type="text" id="sh-nom" value="${esc(R.nombre||'')}" placeholder="Opcional" style="width:180px"></label>`:''}<div class="sh-img"><p class="note">Dibujando…</p></div><div class="tools" style="justify-content:center"><button type="button" class="btn coral" id="sh-go">Compartir o guardar</button><button type="button" class="btn ghost" id="sh-x">Cerrar</button></div></div>`;m.hidden=false;
+ const pintar=async()=>{const cv=tipo==='cert'?await dibujarCert():await dibujarResumen();if(!cv){m.querySelector('.sh-img').innerHTML='<p class="note">Todavía no hay datos para mostrar.</p>';SH=null;return}SH=cv;const im=new Image();im.alt=titulo;im.src=cv.toDataURL('image/png');m.querySelector('.sh-img').innerHTML='';m.querySelector('.sh-img').appendChild(im)};
+ await pintar();
+ const nm=$('sh-nom');if(nm)nm.onchange=()=>{R.nombre=nm.value.trim();saveR();pintar()};
+ $('sh-x').onclick=()=>{m.hidden=true};
+ $('sh-go').onclick=()=>{if(!SH)return;SH.toBlob(async b=>{if(!b)return;await entregar(b,(tipo==='cert'?'Certificado':'Resumen')+' El Templo del Hierro.png',titulo)},'image/png')}}
+window.TDHShare={cert:()=>abrirCompartir('cert'),resumen:()=>abrirCompartir('resumen')};
+document.addEventListener('click',e=>{const sl=e.target.closest('[data-start-logro]');if(sl){TDHApp.startLogro(sl.dataset.startLogro);return}if(e.target.closest('[data-share-resumen]'))TDHShare.resumen();else if(e.target.closest('[data-cert-btn]'))TDHShare.cert()});
+
+function tonDe(p,st){let t=0;daysOf(p,st).forEach(d=>{if(!st.done[dkey(d)])return;d.ejercicios.forEach(e=>e.series.forEach(l=>{const k=kgFor(l,e,st);if(k)t+=k*l.series*(+l.reps||0)}))});return Math.round(t)}
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);

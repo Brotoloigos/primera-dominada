@@ -77,6 +77,20 @@ Reservado para programas de fuerza (aún sin uso en la web): `pct1RM` (porcentaj
 
 Si la persona termina la prueba sin marcar el objetivo, se le ofrece repetir la fase `repetirFase` y otra prueba.
 
+### Campos de los programas de logro (dominadas)
+
+| Campo | Qué es |
+|---|---|
+| `titulo`, `lead` | Título y bajada de la cabecera. |
+| `metaCurva` | Texto de la meta en la curva («1 dominada», «5 dominadas»). |
+| `proyeccion` | `{metrica, meta, texto}`: recta de mínimos cuadrados sobre esa métrica y estimación de cuándo llega a la meta. |
+| `teorema` | `{nombre, enunciado}` para el certificado; `{quien}` se reemplaza por el nombre. |
+| `celebracion` | Reemplaza `texto` y `subtexto` de la celebración del tema. |
+| `siguiente` | `{id, texto}`: programa que se ofrece tras lograrlo (la Primera dominada ofrece `de-1-a-5`). |
+| `chequeo.texto`, `chequeo.etiqueta` | Textos del chequeo de fin de fase; la unidad sale de la métrica principal (`s`, `kg` o `n` = dominadas). |
+
+Cada programa de logro guarda su progreso aparte (`tdh-primera-dominada-v2`, `tdh-logro-<id>`).
+
 ## Programas de fuerza (`tipo: "fuerza"`)
 
 Los 34 sistemas de la app Android se exportan con `ExportarWebTest` (rama `exportar-web` del repositorio `el-templo-del-hierro`): la prueba corre el código real de cada sistema y escribe `programas/<id>.json` y `programas/indice.json`. Para volver a exportar después de cambiar un sistema:
@@ -159,3 +173,7 @@ La Primera dominada se puede sumar a un programa de fuerza como complemento en 2
 ```
 
 Para leer: `Json { ignoreUnknownKeys = true }.decodeFromString<Programa>(texto)`. Ignorar campos desconocidos permite agregar campos nuevos al formato sin romper versiones antiguas de la app.
+
+## Pruebas automáticas
+
+`python pruebas/correr.py` levanta un servidor local y corre todas las pruebas (`pruebas/p*_*.py`) en Chromium con pantalla de teléfono; con una URL como argumento prueba el sitio publicado. GitHub las corre solo en cada cambio (`.github/workflows/pruebas.yml`) y guarda las capturas como artefacto. Requiere `pip install playwright` y `python -m playwright install chromium`.
