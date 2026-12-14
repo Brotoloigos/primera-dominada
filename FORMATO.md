@@ -1,0 +1,133 @@
+# Formato de programas del Templo del Hierro
+
+Un programa de entrenamiento se escribe una sola vez como archivo JSON (`templo-programa/1`) y lo leen igual la app web y la app Android. La apariencia y los textos de ambientación van aparte, en un tema (`templo-tema/1`), para que un mismo programa pueda verse distinto según la persona.
+
+```
+programas/<id>.json   ← qué se entrena y cómo progresa
+temas/<id>.json       ← frases, colores y celebración
+```
+
+La app web abre un programa con `?p=<id>`; sin parámetro abre `primera-dominada`.
+
+## Programa
+
+| Campo | Tipo | Qué es |
+|---|---|---|
+| `formato` | `"templo-programa/1"` | Versión del formato. |
+| `id` | texto | Nombre de archivo, minúsculas y guiones. |
+| `version` | entero | Sube cada vez que cambia el programa. |
+| `nombre`, `descripcion`, `autor` | texto | |
+| `objetivo` | `{tipo:"logro", texto}` | Lo que se marca en la prueba final para celebrar. |
+| `ejercicios` | mapa `id → Ejercicio` | Catálogo del programa. |
+| `evaluacion.preguntas` | lista de `Pregunta` | Define desde qué fase se parte y opciones del plan. |
+| `calentamiento` | lista de texto | Se muestra al inicio de cada sesión. |
+| `sesionLiviana` | `{dia, nota}` | Opcional: ese día de la semana lleva una nota de carga menor. |
+| `fases` | lista de `Fase` | En orden. |
+| `prueba` | `Prueba` | Semana final con el intento de logro. |
+
+### Ejercicio
+
+| Campo | Qué es |
+|---|---|
+| `nombre` | Lo que ve la persona. |
+| `tecnica`, `alternativa` | Explicación y variante. |
+| `figura` | Dibujo a usar (por defecto, el id). |
+| `accesorio` | `true` si se quita cuando la persona lo hace como complemento de otra rutina. |
+| `metrica` | Opcional. `{unidad: "s"\|"kg"\|"n", etiqueta, grafico?, principal?}`. Con `grafico` aparece en el gráfico de progreso; `principal` la usa la fase para el chequeo y el encabezado. |
+| `sustituto` | Opcional. `{si: {pregunta: valor}, nombre}`: otro nombre cuando se cumple la condición (p. ej., sin banda). |
+
+### Pregunta
+
+`{id, texto, defecto, rol?, opciones: [{valor, texto, faseMax?, quitaAccesorios?, nota?}]}`
+
+- **Fase inicial** = el menor `faseMax` entre las opciones elegidas (1 = primera fase). Si ninguna opción trae `faseMax`, se parte en la fase 1.
+- `rol: "diasPorSemana"`: el `valor` elegido es el número de sesiones semanales.
+- `rol: "modo"`: la `nota` de la opción elegida se muestra en el resumen del plan.
+- `quitaAccesorios: true`: el plan omite los ejercicios con `accesorio`.
+
+### Fase
+
+`{id, nombre, descripcion, chequeo?, semanas: [[Item]]}`
+
+Cada fase tiene una o más semanas; todas las sesiones de una semana repiten la misma lista de ejercicios.
+
+`chequeo` (opcional), al terminar la última semana de la fase: `{metrica, saltarSiAlMenos?}`. La persona puede seguir, repetir la última semana o, si su métrica principal llega a `saltarSiAlMenos`, saltarse la fase siguiente.
+
+### Item y dosis
+
+`{ejercicio, dosis, descansoSeg}`
+
+| Dosis | Se muestra como |
+|---|---|
+| `{series:3, reps:8}` | 3 × 8 |
+| `{series:3, reps:[8,10]}` | 3 × 8–10 |
+| `{series:3, seg:20}` | 3 × 20 s |
+| `{series:3, reps:3, bajadaSeg:4}` | 3 × 3 de 4 s |
+| `{series:4, reps:8, nota:"más peso"}` | 4 × 8, más peso |
+| `{texto:"3 intentos máximos"}` | tal cual |
+
+Reservado para programas de fuerza (aún sin uso en la web): `pct1RM` (porcentaje del máximo) y `rpe`.
+
+### Prueba
+
+`{nombre, ejercicios: [Item], dias: [{nota}], siNoSale: {repetirFase, texto}}`
+
+Si la persona termina la prueba sin marcar el objetivo, se le ofrece repetir la fase `repetirFase` y otra prueba.
+
+## Tema
+
+`{formato:"templo-tema/1", id, nombre, colores:{fondo,tiza,acento}, secciones:{evaluacion,plan,tecnica}, frases:[{quien,frase,dato}], fraseFinal:{quien,frase,dato}, celebracion:{titulo, texto (con {fecha}), subtexto, simbolos:[]}}`
+
+## Registro guardado en el teléfono
+
+`{v:2, prog, a:{pregunta:valor}, weeks:[{p,k}], started, done:{"semana-dia":true}, notes:{}, log:{"semana-dia":{ejercicio:valor}}, checks:{fase:{c,neg,date}}, qed}`
+
+`weeks` es el plan real de la persona (con fases repetidas o saltadas); `p = fases.length` marca la semana de prueba. El código de respaldo es este mismo objeto en base64 con el prefijo `TDH1.`.
+
+## Clases para Kotlin (kotlinx.serialization)
+
+```kotlin
+@Serializable data class Programa(
+    val formato: String, val id: String, val version: Int, val nombre: String,
+    val descripcion: String? = null, val autor: String? = null,
+    val objetivo: Objetivo,
+    val ejercicios: Map<String, Ejercicio>,
+    val evaluacion: Evaluacion,
+    val calentamiento: List<String> = emptyList(),
+    val sesionLiviana: SesionLiviana? = null,
+    val fases: List<Fase>,
+    val prueba: Prueba,
+)
+@Serializable data class Objetivo(val tipo: String, val texto: String)
+@Serializable data class Ejercicio(
+    val nombre: String, val tecnica: String? = null, val alternativa: String? = null,
+    val figura: String? = null, val accesorio: Boolean = false,
+    val metrica: Metrica? = null, val sustituto: Sustituto? = null,
+)
+@Serializable data class Metrica(val unidad: String, val etiqueta: String,
+    val grafico: String? = null, val principal: Boolean = false)
+@Serializable data class Sustituto(val si: Map<String, String>, val nombre: String)
+@Serializable data class Evaluacion(val preguntas: List<Pregunta>)
+@Serializable data class Pregunta(val id: String, val texto: String, val defecto: String? = null,
+    val rol: String? = null, val opciones: List<Opcion>)
+@Serializable data class Opcion(val valor: String, val texto: String, val faseMax: Int? = null,
+    val quitaAccesorios: Boolean = false, val nota: String? = null)
+@Serializable data class SesionLiviana(val dia: Int, val nota: String)
+@Serializable data class Fase(val id: String, val nombre: String, val descripcion: String? = null,
+    val chequeo: Chequeo? = null, val semanas: List<List<Item>>)
+@Serializable data class Chequeo(val metrica: String, val saltarSiAlMenos: Double? = null)
+@Serializable data class Item(val ejercicio: String, val dosis: Dosis, val descansoSeg: Int)
+@Serializable data class Dosis(
+    val series: Int? = null,
+    val reps: JsonElement? = null,   // número o [mín, máx]
+    val seg: JsonElement? = null,    // número o [mín, máx]
+    val bajadaSeg: Int? = null, val nota: String? = null, val texto: String? = null,
+    val pct1RM: Double? = null, val rpe: Double? = null,
+)
+@Serializable data class Prueba(val nombre: String, val ejercicios: List<Item>,
+    val dias: List<DiaPrueba>, val siNoSale: SiNoSale)
+@Serializable data class DiaPrueba(val nota: String = "")
+@Serializable data class SiNoSale(val repetirFase: String, val texto: String)
+```
+
+Para leer: `Json { ignoreUnknownKeys = true }.decodeFromString<Programa>(texto)`. Ignorar campos desconocidos permite agregar campos nuevos al formato sin romper versiones antiguas de la app.

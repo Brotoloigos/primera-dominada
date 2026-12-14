@@ -1,0 +1,101 @@
+{
+ "formato": "templo-tema/1",
+ "id": "pizarra-matematica",
+ "nombre": "Pizarra matemática",
+ "colores": {
+  "fondo": "#22332d",
+  "tiza": "#f3f5ef",
+  "acento": "#ff7a5c"
+ },
+ "secciones": {
+  "evaluacion": "Hipótesis",
+  "plan": "Demostración",
+  "tecnica": "Lema: la técnica"
+ },
+ "frases": [
+  {
+   "quien": "Maryam Mirzakhani",
+   "frase": "La belleza de las matemáticas solo se les muestra a sus seguidores más pacientes.",
+   "dato": "En 2014 fue la primera mujer en ganar la Medalla Fields, el premio más prestigioso de la matemática. Pensaba dibujando en enormes hojas de papel extendidas en el suelo; su hija pequeña creía que su mamá estaba pintando."
+  },
+  {
+   "quien": "Arquímedes",
+   "frase": "Dadme un punto de apoyo y moveré el mundo.",
+   "dato": "Explicó la ley de la palanca, la misma física que trabaja en tus brazos al colgarte. También encerró el círculo entre polígonos de 96 lados y ubicó π entre 3 10/71 y 3 1/7."
+  },
+  {
+   "quien": "Sophie Germain",
+   "frase": "El álgebra no es más que geometría escrita; la geometría no es más que álgebra dibujada.",
+   "dato": "Como las mujeres no podían estudiar en la École Polytechnique, consiguió los apuntes y mandó sus trabajos firmados como «Monsieur Le Blanc». Cuando Gauss descubrió que era una mujer, le escribió admirado por su valentía. En 1816 fue la primera mujer en ganar un premio de la Academia de Ciencias de París."
+  },
+  {
+   "quien": "Pierre-Simon Laplace, sobre Euler",
+   "frase": "Lean a Euler, lean a Euler: él es el maestro de todos nosotros.",
+   "dato": "Leonhard Euler perdió casi por completo la vista y siguió trabajando: dictaba cálculos de memoria, y buena parte de su enorme obra la produjo estando ciego. Le debemos la notación f(x), la letra e y el uso de π."
+  },
+  {
+   "quien": "Emmy Noether",
+   "frase": "Mis métodos son maneras de trabajar y de pensar; por eso se han colado, anónimos, en todas partes.",
+   "dato": "Su teorema une la simetría con las leyes de la física: si algo no cambia con el tiempo, la energía se conserva. En Göttingen enseñó años sin sueldo, con sus clases anunciadas a nombre de Hilbert. Einstein la llamó el genio matemático más importante desde que las mujeres pudieron acceder a la educación superior."
+  },
+  {
+   "quien": "Carl Friedrich Gauss",
+   "frase": "Pocos, pero maduros.",
+   "dato": "Era su lema: publicar poco y solo lo terminado. A los 19 años demostró que se puede construir con regla y compás un polígono regular de 17 lados, algo que nadie había logrado en dos mil años. Le gustó tanto que pidió uno para su lápida."
+  },
+  {
+   "quien": "Sofia Kovalévskaya",
+   "frase": "Es imposible ser matemático sin ser también poeta del alma.",
+   "dato": "De niña, las paredes de su pieza quedaron empapeladas con apuntes de cálculo por falta de papel mural, y pasaba horas leyéndolas. Fue la primera mujer en doctorarse en matemática en una universidad europea moderna (1874) y la primera profesora titular de matemática del norte de Europa."
+  },
+  {
+   "quien": "G. H. Hardy",
+   "frase": "Las pautas del matemático, como las del pintor o del poeta, deben ser bellas.",
+   "dato": "Hardy visitó a Srinivasa Ramanujan en el hospital y le comentó que su taxi tenía un número aburrido: 1729. Ramanujan respondió al instante que era fascinante, el menor número que se escribe como suma de dos cubos de dos maneras: 1³ + 12³ = 9³ + 10³."
+  },
+  {
+   "quien": "Ada Lovelace",
+   "frase": "La máquina analítica teje patrones algebraicos, así como el telar de Jacquard teje flores y hojas.",
+   "dato": "En 1843 escribió el primer algoritmo pensado para una máquina, para calcular los números de Bernoulli con la máquina analítica de Babbage. Intuyó que esas máquinas podrían manejar música y símbolos, no solo números. Un lenguaje de programación lleva su nombre: Ada."
+  },
+  {
+   "quien": "Alfréd Rényi",
+   "frase": "Un matemático es una máquina que convierte café en teoremas.",
+   "dato": "La popularizó su amigo Paul Erdős, que publicó cerca de 1.500 artículos con más de 500 coautores y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él."
+  },
+  {
+   "quien": "Katherine Johnson",
+   "frase": "Haz lo que te guste, y entonces darás lo mejor de ti.",
+   "dato": "Calculaba trayectorias de vuelo para la NASA. En 1962, antes de orbitar la Tierra, John Glenn pidió que ella revisara a mano los cálculos de la computadora: si ella decía que estaban bien, él estaba listo. También calculó trayectorias del Apolo 11."
+  },
+  {
+   "quien": "Hipatia de Alejandría",
+   "frase": "",
+   "dato": "Hacia el año 400 dirigió en Alejandría una escuela donde enseñaba matemática, astronomía y filosofía, y comentó las obras de Diofanto y Apolonio. Es la primera matemática de la que tenemos noticias bastante seguras."
+  }
+ ],
+ "fraseFinal": {
+  "quien": "David Hilbert",
+  "frase": "Debemos saber. Sabremos.",
+  "dato": "Esas palabras están grabadas en su lápida en Göttingen. En 1900 propuso 23 problemas que guiaron la matemática de todo el siglo XX; algunos siguen sin resolverse."
+ },
+ "celebracion": {
+  "titulo": "Q.E.D.",
+  "texto": "x = 1. Tu primera dominada, demostrada el {fecha}.",
+  "subtexto": "Lo que se demuestra una vez, queda demostrado.",
+  "simbolos": [
+   "π",
+   "∑",
+   "∞",
+   "√2",
+   "e",
+   "∫",
+   "φ",
+   "∎",
+   "x=1",
+   "i²",
+   "Δ",
+   "θ"
+  ]
+ }
+}

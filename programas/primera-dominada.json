@@ -1,0 +1,667 @@
+{
+ "formato": "templo-programa/1",
+ "id": "primera-dominada",
+ "version": 3,
+ "nombre": "Primera dominada",
+ "autor": "Carlos",
+ "descripcion": "Programa por fases para lograr la primera dominada completa, para personas que entrenan en general.",
+ "objetivo": {
+  "tipo": "logro",
+  "texto": "¡Hice una dominada completa!"
+ },
+ "ejercicios": {
+  "colgada": {
+   "nombre": "Colgada activa",
+   "metrica": {
+    "unidad": "s",
+    "etiqueta": "segundos",
+    "grafico": "Colgada"
+   },
+   "tecnica": "Cuélgate de la barra con agarre prono (palmas hacia adelante), brazos estirados y hombros “lejos de las orejas”. Abdomen firme, piernas juntas.",
+   "figura": "colgada"
+  },
+  "escap": {
+   "nombre": "Retracción escapular",
+   "tecnica": "Colgada, sin doblar los codos, baja y junta los omóplatos para subir unos centímetros. Sostén un segundo y suelta lento.",
+   "figura": "escap"
+  },
+  "remo": {
+   "nombre": "Remo Pendlay o en máquina",
+   "accesorio": true,
+   "metrica": {
+    "unidad": "kg",
+    "etiqueta": "kg",
+    "grafico": "Remo"
+   },
+   "tecnica": "Pendlay: torso paralelo al suelo y espalda neutra; tira la barra desde el suelo hasta la parte baja del pecho y vuelve a apoyarla en cada repetición. En máquina: pecho apoyado, codos cerca del cuerpo y junta los omóplatos al final del tirón. Usa un peso que te deje unas 2 repeticiones en reserva.",
+   "alternativa": "Sin gimnasio: remo invertido bajo una mesa firme o con anillas.",
+   "figura": "remo"
+  },
+  "curl": {
+   "nombre": "Curl de bíceps",
+   "accesorio": true,
+   "metrica": {
+    "unidad": "kg",
+    "etiqueta": "kg",
+    "grafico": "Curl"
+   },
+   "tecnica": "Con mancuernas o barra, codos quietos junto al cuerpo. Sube sin balancear y baja en 2 a 3 segundos. Los bíceps trabajan mucho en el tramo final de la dominada.",
+   "alternativa": "Variante: curl martillo, con las palmas mirándose.",
+   "figura": "curl"
+  },
+  "hollow": {
+   "nombre": "Hollow (cuerpo hueco)",
+   "accesorio": true,
+   "tecnica": "Tendida boca arriba, zona lumbar pegada al suelo, hombros y piernas despegados. Es la postura que mantiene el cuerpo firme en la barra.",
+   "figura": "hollow"
+  },
+  "isoarr": {
+   "nombre": "Isométrico arriba",
+   "metrica": {
+    "unidad": "s",
+    "etiqueta": "segundos",
+    "grafico": "Isométrico arriba"
+   },
+   "tecnica": "Sube con un salto o una silla hasta tener el mentón sobre la barra y sostén ahí, codos pegados al cuerpo.",
+   "figura": "isoarr"
+  },
+  "neg": {
+   "nombre": "Negativa",
+   "metrica": {
+    "unidad": "s",
+    "etiqueta": "s, la más lenta",
+    "grafico": "Bajada más lenta",
+    "principal": true
+   },
+   "tecnica": "Sube con un salto o una silla y baja lo más lento que puedas hasta estirar los brazos. Cuenta los segundos en voz alta y anota tu bajada más lenta.",
+   "figura": "neg"
+  },
+  "banda": {
+   "nombre": "Dominada asistida con banda",
+   "tecnica": "Pasa una banda elástica por la barra y apoya un pie o una rodilla. Sube completa y baja controlado.",
+   "alternativa": "Sin banda: salto suave para subir y bajada lenta de 5 s.",
+   "sustituto": {
+    "si": {
+     "band": "no"
+    },
+    "nombre": "Salto + bajada lenta"
+   },
+   "figura": "banda"
+  },
+  "iso3": {
+   "nombre": "Isométricos a tres alturas",
+   "tecnica": "Una serie son tres pausas seguidas, sin bajarte de la barra: 5 s arriba (mentón sobre la barra), 5 s a mitad de camino (codos en 90°) y 5 s abajo con los hombros activos. Si no aguantas las tres seguidas, bájate y vuelve a subir con salto o silla para la siguiente.",
+   "figura": "iso3"
+  },
+  "single": {
+   "nombre": "Intento de dominada",
+   "metrica": {
+    "unidad": "n",
+    "etiqueta": "completas"
+   },
+   "tecnica": "Desde colgada activa, intenta subir una vez completa. Si no sale, sube lo más que puedas y baja lento. Descansa 2 minutos entre intentos.",
+   "figura": "single"
+  },
+  "media": {
+   "nombre": "Media dominada",
+   "tecnica": "Empieza con codos en 90° (con salto o silla) y sube la mitad final hasta pasar el mentón. Es el tramo que más cuesta al principio.",
+   "figura": "media"
+  }
+ },
+ "evaluacion": {
+  "preguntas": [
+   {
+    "id": "hang",
+    "texto": "¿Cuánto aguantas colgada de la barra?",
+    "defecto": "mid",
+    "opciones": [
+     {
+      "valor": "<10",
+      "texto": "Menos de 10 s",
+      "faseMax": 1
+     },
+     {
+      "valor": "mid",
+      "texto": "10 a 30 s",
+      "faseMax": 3
+     },
+     {
+      "valor": ">30",
+      "texto": "Más de 30 s",
+      "faseMax": 4
+     }
+    ]
+   },
+   {
+    "id": "neg",
+    "texto": "Desde arriba (con salto), ¿cuánto tardas en bajar?",
+    "defecto": "fast",
+    "opciones": [
+     {
+      "valor": "no",
+      "texto": "No logro sostenerme",
+      "faseMax": 1
+     },
+     {
+      "valor": "fast",
+      "texto": "Caigo rápido",
+      "faseMax": 2
+     },
+     {
+      "valor": "mid",
+      "texto": "3 a 8 s",
+      "faseMax": 3
+     },
+     {
+      "valor": "slow",
+      "texto": "Más de 8 s",
+      "faseMax": 4
+     }
+    ]
+   },
+   {
+    "id": "days",
+    "texto": "¿Cuántos días a la semana puedes entrenar?",
+    "defecto": "3",
+    "rol": "diasPorSemana",
+    "opciones": [
+     {
+      "valor": "2",
+      "texto": "2 días"
+     },
+     {
+      "valor": "3",
+      "texto": "3 días"
+     }
+    ]
+   },
+   {
+    "id": "band",
+    "texto": "¿Tienes una banda elástica?",
+    "defecto": "si",
+    "opciones": [
+     {
+      "valor": "si",
+      "texto": "Sí"
+     },
+     {
+      "valor": "no",
+      "texto": "No"
+     }
+    ]
+   },
+   {
+    "id": "mode",
+    "texto": "¿Cómo lo vas a hacer?",
+    "defecto": "full",
+    "rol": "modo",
+    "opciones": [
+     {
+      "valor": "full",
+      "texto": "Como rutina completa"
+     },
+     {
+      "valor": "add",
+      "texto": "Como complemento de mi rutina de pesas",
+      "quitaAccesorios": true,
+      "nota": "Como complemento: haz estos ejercicios al inicio de tu día de espalda o tren superior; el remo y el curl quedan a cargo de tu rutina."
+     }
+    ]
+   }
+  ]
+ },
+ "calentamiento": [
+  "Círculos de hombros hacia adelante y atrás, 30 s",
+  "Círculos de muñecas, 30 s",
+  "10 aperturas de brazos (o con banda)",
+  "2 colgadas suaves de 10 s",
+  "5 retracciones escapulares lentas"
+ ],
+ "sesionLiviana": {
+  "dia": 3,
+  "nota": "Sesión liviana: una serie menos en cada ejercicio."
+ },
+ "fases": [
+  {
+   "id": "cimientos",
+   "nombre": "Cimientos",
+   "descripcion": "Agarre, hombros activos y cuerpo firme.",
+   "chequeo": {
+    "metrica": "neg",
+    "saltarSiAlMenos": 5
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "colgada",
+      "dosis": {
+       "series": 3,
+       "seg": [
+        15,
+        20
+       ]
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "escap",
+      "dosis": {
+       "series": 3,
+       "reps": 6
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "hollow",
+      "dosis": {
+       "series": 3,
+       "seg": 20
+      },
+      "descansoSeg": 45
+     }
+    ],
+    [
+     {
+      "ejercicio": "colgada",
+      "dosis": {
+       "series": 3,
+       "seg": 25
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "escap",
+      "dosis": {
+       "series": 3,
+       "reps": 8
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "hollow",
+      "dosis": {
+       "series": 3,
+       "seg": 25
+      },
+      "descansoSeg": 45
+     }
+    ]
+   ]
+  },
+  {
+   "id": "negativas",
+   "nombre": "Negativas",
+   "descripcion": "Aprender a bajar con control: ahí se construye la fuerza.",
+   "chequeo": {
+    "metrica": "neg",
+    "saltarSiAlMenos": 8
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "escap",
+      "dosis": {
+       "series": 3,
+       "reps": 8
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "isoarr",
+      "dosis": {
+       "series": 3,
+       "seg": [
+        5,
+        10
+       ]
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 3,
+       "bajadaSeg": 4
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "escap",
+      "dosis": {
+       "series": 3,
+       "reps": 8
+      },
+      "descansoSeg": 60
+     },
+     {
+      "ejercicio": "isoarr",
+      "dosis": {
+       "series": 3,
+       "seg": [
+        10,
+        15
+       ]
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 4,
+       "reps": 3,
+       "bajadaSeg": 5
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": 12
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  },
+  {
+   "id": "control",
+   "nombre": "Control",
+   "descripcion": "Bajadas largas y primeras subidas con ayuda.",
+   "chequeo": {
+    "metrica": "neg"
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 4,
+       "reps": 3,
+       "bajadaSeg": 8
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "banda",
+      "dosis": {
+       "series": 3,
+       "reps": 5
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "iso3",
+      "dosis": {
+       "texto": "2 series (arriba, medio, abajo: 5 s c/u)"
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 8,
+       "nota": "más peso"
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": [
+        8,
+        10
+       ]
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 4,
+       "reps": 4,
+       "bajadaSeg": 8
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "banda",
+      "dosis": {
+       "series": 4,
+       "reps": 5
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "iso3",
+      "dosis": {
+       "texto": "3 series (arriba, medio, abajo: 5 s c/u)"
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 4,
+       "reps": 8,
+       "nota": "más peso"
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 3,
+       "reps": [
+        8,
+        10
+       ]
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  },
+  {
+   "id": "casi",
+   "nombre": "Casi",
+   "descripcion": "Intentos reales, con mucho descanso entre ellos.",
+   "chequeo": {
+    "metrica": "neg"
+   },
+   "semanas": [
+    [
+     {
+      "ejercicio": "single",
+      "dosis": {
+       "series": 5,
+       "reps": 1
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 3,
+       "bajadaSeg": 10
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "media",
+      "dosis": {
+       "series": 3,
+       "reps": 4
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "banda",
+      "dosis": {
+       "series": 2,
+       "reps": 4
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 2,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ],
+    [
+     {
+      "ejercicio": "single",
+      "dosis": {
+       "series": 6,
+       "reps": 1
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "neg",
+      "dosis": {
+       "series": 3,
+       "reps": 3,
+       "bajadaSeg": 12
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "media",
+      "dosis": {
+       "series": 3,
+       "reps": 5
+      },
+      "descansoSeg": 120
+     },
+     {
+      "ejercicio": "banda",
+      "dosis": {
+       "series": 2,
+       "reps": 5
+      },
+      "descansoSeg": 90
+     },
+     {
+      "ejercicio": "curl",
+      "dosis": {
+       "series": 2,
+       "reps": 10
+      },
+      "descansoSeg": 60
+     }
+    ]
+   ]
+  }
+ ],
+ "prueba": {
+  "nombre": "Semana de prueba",
+  "ejercicios": [
+   {
+    "ejercicio": "colgada",
+    "dosis": {
+     "series": 2,
+     "seg": 15,
+     "nota": "calentar"
+    },
+    "descansoSeg": 60
+   },
+   {
+    "ejercicio": "escap",
+    "dosis": {
+     "series": 2,
+     "reps": 5,
+     "nota": "calentar"
+    },
+    "descansoSeg": 60
+   },
+   {
+    "ejercicio": "single",
+    "dosis": {
+     "texto": "3 intentos máximos"
+    },
+    "descansoSeg": 180
+   }
+  ],
+  "dias": [
+   {
+    "nota": "Descansa dos días antes. Calienta bien y haz tres intentos con 3 minutos de pausa."
+   },
+   {
+    "nota": "Solo si el día 1 no salió: un intento más, fresca, dos o tres días después."
+   }
+  ],
+  "siNoSale": {
+   "repetirFase": "casi",
+   "texto": "La fuerza llega con unas semanas más. Suma otra vuelta de la fase Casi y vuelve a probar."
+  }
+ }
+}
