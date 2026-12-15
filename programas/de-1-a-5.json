@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "de-1-a-5",
- "version": 1,
+ "version": 2,
  "nombre": "De una a cinco dominadas",
  "autor": "Carlos",
  "descripcion": "Corolario de la primera dominada: un plan por fases para llegar a cinco dominadas estrictas seguidas.",
@@ -114,10 +114,11 @@
    "figura": "curl"
   },
   "hollow": {
-   "nombre": "Hollow (cuerpo hueco)",
+   "nombre": "Canoa",
    "accesorio": true,
-   "tecnica": "Tendida boca arriba, zona lumbar pegada al suelo, hombros y piernas despegados. Es la postura que mantiene el cuerpo firme en la barra.",
-   "figura": "hollow"
+   "tecnica": "Acuéstate de espalda con las piernas estiradas. Despega del suelo los hombros y los pies, unos 15 cm: el cuerpo queda curvo como una canoa y solo la espalda baja toca el piso. Aprieta el abdomen y empuja la espalda baja contra el suelo todo el rato; si se levanta, dobla un poco las rodillas. Sirve para la dominada porque es la forma que tiene el cuerpo colgado en la barra: firme y sin balancearse.",
+   "figura": "hollow",
+   "alternativa": "Más fácil: rodillas dobladas hacia el pecho. Más difícil: brazos estirados por sobre la cabeza. En inglés se llama «hollow hold», por si buscas videos."
   }
  },
  "evaluacion": {

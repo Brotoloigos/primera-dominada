@@ -128,9 +128,9 @@ const FIG={
  escalera:TOP+`<path d="M64,88 L64,78 L74,78 L74,66 L84,66 L84,54 L94,54" fill="none" stroke="${K}"/>`,
  remo:ln(6,94,94,94,'var(--on-board-soft)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
  curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
- hollow:ln(4,90,96,90,'var(--on-board-soft)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
+ hollow:ln(2,80,98,80,'var(--on-board-soft)')+hd(22,50)+`<path d="M30,55 Q38,71 54,74 Q74,70 93,54" fill="none"/>`+ln(31,58,55,60)+dn(54,24,52)+`<path d="M30,61 L30,79 M93,59 L93,79" stroke="${K}" stroke-width="1.6" stroke-dasharray="2 3"/>`
 };
-const CABEZA={colgada:[50,30,1],escap:[50,30,1],isoarr:[50,15,1],neg:[50,15,1],banda:[50,30,1],iso3:[50,30,1],single:[50,15,1],media:[50,30,1],escalera:[50,15,1],remo:[22,44,1],curl:[46,14,1],hollow:[17,64,-1]};
+const CABEZA={colgada:[50,30,1],escap:[50,30,1],isoarr:[50,15,1],neg:[50,15,1],banda:[50,30,1],iso3:[50,30,1],single:[50,15,1],media:[50,30,1],escalera:[50,15,1],remo:[22,44,1],curl:[46,14,1],hollow:[22,50,-1]};
 const cola=k=>{const c=CABEZA[k];if(!c)return'';const [x,y,s]=c;return `<path d="M${x+5*s},${y-5} C${x+16*s},${y-7} ${x+18*s},${y+5} ${x+13*s},${y+18}" stroke-width="3.4"/><circle cx="${x+8*s}" cy="${y-6}" r="2.4" fill="${K}" stroke="none"/>`};
 const mujer=()=>!!(window.TDHApp&&TDHApp.trato&&TDHApp.trato()==='f');
 const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}${mujer()?cola(k):''}</svg>`;
