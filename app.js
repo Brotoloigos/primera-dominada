@@ -243,7 +243,7 @@ async function viewF(id){
   $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
   const w=wl.find(x=>x.w===st.sel);
   const fr=th.frases&&th.frases.length?th.frases[(st.sel-1+mo)%th.frases.length]:null;
-  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><div class="mx-acc"><a class="more" href="#/aprende/m/${(st.sel-1+mo)%th.frases.length}">Leer más</a><button type="button" class="more" id="f-more">Otro dato →</button></div></div>`:'')+`<div class="days">${w.days.map(dayHTML).join('')}</div>`;
+  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}${fr.frase&&fr.atribuida?' · frase atribuida':''}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><div class="mx-acc"><a class="more" href="#/aprende/m/${(st.sel-1+mo)%th.frases.length}">Leer más</a><button type="button" class="more" id="f-more">Otro dato →</button></div></div>`:'')+`<div class="days">${w.days.map(dayHTML).join('')}</div>`;
   const wb=$('f-weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft;if(l<wb.scrollLeft||l+b.offsetWidth>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
  }
  stat();renderTab();{const r=totalsF(p,st);fillRecordar({id,nombre:p.nombre,dias:st.dias,restantes:r.t-r.d})}
@@ -445,7 +445,7 @@ const NUM={1:'El 1 no es primo ni compuesto: es la unidad. Todo teorema empieza 
  14:'14 = 1² + 2² + 3²: con 14 naranjas se arma una pirámide de base cuadrada de tres pisos.',
  15:'El 15 es triangular: 1 + 2 + 3 + 4 + 5, como las bolas de pool dentro del triángulo.',
  16:'16 = 2⁴ = 4². Es el único caso en que intercambiar una base y un exponente distintos da lo mismo.',
- 17:'Con regla y compás se puede dibujar un polígono regular de 17 lados. Gauss lo demostró a los 19 años y pidió ese polígono para su tumba.',
+ 17:'Con regla y compás se puede dibujar un polígono regular de 17 lados. Gauss lo demostró a los 18 años y quería ese polígono en su lápida.',
  18:'El 18 es el único número que es el doble de la suma de sus cifras: 2 × (1 + 8) = 18.',
  20:'Un icosaedro tiene 20 caras: es el sólido platónico con más caras.',
  21:'El 21 está en la sucesión de Fibonacci y es triangular: 1 + 2 + … + 6.',
@@ -512,7 +512,7 @@ function hojaHTML(h,tapa){
  ${h.t&&h.f?`<p class="hj-t">${esc(h.t)}</p>`:''}
  <div class="hj-num">${circ(h.n)}<p>${esc(propiedad(h.n))}</p></div>${chipsC(conceptosDe(h.n))}
  ${h.sem||h.kg||h.ton?`<ul class="hj-extra">${h.sem?'<li>Semana completa. Otra demostrada.</li>':''}${h.kg?`<li>Hoy moviste ${kgf(h.kg)} kg.</li>`:''}${h.ton?`<li>${esc(h.ton)}</li>`:''}</ul>`:''}
- ${m?`<div class="hj-mente"><p class="hj-lab">Se desbloqueó · mente ${((h.n-1)%total)+1} de ${total}</p>${m.frase?`<p class="quote">“${esc(m.frase)}”</p>`:''}<p class="who">${esc(m.quien)}</p><p class="fact">${m.frase?'':'<b>¿Sabías que…?</b> '}${esc(m.dato)}</p><a class="link" href="#/aprende/m/${(h.n-1)%total}">Leer su historia →</a></div>`:''}
+ ${m?`<div class="hj-mente"><p class="hj-lab">Se desbloqueó · mente ${((h.n-1)%total)+1} de ${total}</p>${m.frase?`<p class="quote">“${esc(m.frase)}”</p>`:''}<p class="who">${esc(m.quien)}${m.frase&&m.atribuida?' · frase atribuida':''}</p><p class="fact">${m.frase?'':'<b>¿Sabías que…?</b> '}${esc(m.dato)}</p><a class="link" href="#/aprende/m/${(h.n-1)%total}">Leer su historia →</a></div>`:''}
  <div class="hj-q"><p class="hj-lab">Para pensar de vuelta a casa</p><p>${esc(q[0])}</p><button type="button" class="link" data-hj-ans>Ver respuesta</button><p class="ans" hidden>${esc(q[1])}</p></div>
  <div class="tools"><a class="btn" href="#/cuaderno">Ver mi cuaderno</a><button type="button" class="btn ghost" data-hj-x>Cerrar</button></div></div>`;
  const cover=tapa&&dia?`<button type="button" class="hj-cover" aria-label="Arrancar la hoja ${h.n} y ver lo que trae"><span class="hj-band"><span>Hoja ${h.n}</span></span><span class="hj-dn">${dia[2]}</span><span class="hj-mo">${esc((d=>d.toLocaleDateString('es-CL',{weekday:'long'})+' · '+d.toLocaleDateString('es-CL',{month:'long'}))(new Date(dia[0],dia[1]-1,dia[2])))}</span><span class="hj-ct">${esc(h.t||'')}</span><span class="hj-hint">Toca para arrancar la hoja</span></button>`:'';
@@ -621,6 +621,7 @@ const HERR={
  logaritmo:{c:[['n','Escribe un número positivo',1000]],f:([v])=>{const n=Number(v);if(!(n>0&&n<1e300))return 'Escribe un número positivo.';const l=Math.log10(n);return `log ${nf(n)} ≈ ${l.toLocaleString('es-CL',{maximumFractionDigits:6})}, porque 10 elevado a eso da ${nf(n)}.${n>=1&&Number.isInteger(n)?`\nTiene ${Math.floor(l)+1} ${Math.floor(l)+1===1?'cifra':'cifras'}.`:''}`}},
  coordenadas:{c:[['x','x',-2],['y','y',3]],f:([a,b])=>{const x=Number(a),y=Number(b);if(!Number.isFinite(x)||!Number.isFinite(y))return 'Escribe dos números.';const q=x===0||y===0?'sobre un eje':x>0?(y>0?'en el primer cuadrante':'en el cuarto cuadrante'):(y>0?'en el segundo cuadrante':'en el tercer cuadrante');return `(${nf(x)}, ${nf(y)}) está ${q}.\nDistancia al origen: √(${nf(x*x)} + ${nf(y*y)}) ≈ ${Math.hypot(x,y).toLocaleString('es-CL',{maximumFractionDigits:4})}.`}},
  algoritmo:{c:[['a','Primer número',48],['b','Segundo número',18]],f:([x,y])=>{let a=entero(x,1,1e12),b=entero(y,1,1e12);if(a==null||b==null)return 'Escribe dos enteros positivos.';if(a<b)[a,b]=[b,a];const p=[];while(b){const q=Math.floor(a/b),r=a%b;p.push(`${nf(a)} = ${nf(q)} · ${nf(b)} + ${nf(r)}`);[a,b]=[b,r]}return p.join('\n')+`\nMáximo común divisor: ${nf(a)}.`}},
+ pascal:{c:[['n','Fila n',6],['k','Elegir k',2]],f:([x,y])=>{const n=entero(x,0,60),k=entero(y,0,60);if(n==null)return 'Elige una fila entre 0 y 60.';const fila=[1n];for(let i=1;i<=n;i++)fila.push(fila[i-1]*BigInt(n-i+1)/BigInt(i));return `Fila ${n}: ${n<=14?fila.map(nf).join(', '):fila.slice(0,6).map(nf).join(', ')+', …'}${k!=null&&k<=n?`\nC(${n}, ${k}) = ${nf(fila[k])}: hay ${nf(fila[k])} maneras de elegir ${k} entre ${n}.`:''}`}},
  taxi:{c:[['n','Escribe un número',1729]],f:([v])=>{const n=entero(v,1,1e9);if(n==null)return 'Escribe un entero entre 1 y mil millones.';const r=[];for(let a=1;2*a**3<=n;a++){const b=Math.round(Math.cbrt(n-a**3));if(b>=a&&a**3+b**3===n)r.push(`${a}³ + ${b}³`)}return r.length?`${nf(n)} = ${r.join(' = ')}${r.length>1?'\n¡Un número taxicab!':''}`:`${nf(n)} no es suma de dos cubos positivos.`}}};
 function herrHTML(id){const h=HERR[id];if(!h)return'';return `<div class="tool" data-tool="${id}"><p class="hj-lab">Pruébalo</p><div class="tool-in">${h.c.map(([k,l,d],i)=>`<label>${esc(l)}<input type="number" inputmode="decimal" data-tin="${i}" value="${d}"></label>`).join('')}</div><p class="tool-out" aria-live="polite"></p></div>`}
 function herrCalc(t){const h=HERR[t.dataset.tool];const v=[...t.querySelectorAll('[data-tin]')].map(i=>i.value);let o;try{o=h.f(v)}catch(e){o='Ese número es demasiado grande para calcularlo aquí.'}t.querySelector('.tool-out').textContent=o}
@@ -630,7 +631,7 @@ function conceptosDe(n){const l=[],f=factores(n),r=Math.round(Math.sqrt(n)),c=Ma
  if(f.length===1&&f[0][1]===1)l.push('primo');if([6,12,28,70,220,284,496].includes(n))l.push('divisores');if(FIBS.has(n))l.push('fibonacci');if(Number.isInteger(tk))l.push('triangular');
  if(r*r===n||c*c*c===n||(f.length===1&&f[0][0]===2)||[7,31,127].includes(n))l.push(l.includes('primo')?'potencias':'potencias');if(s.length>1&&s===[...s].reverse().join(''))l.push('capicua');
  if([24,120,720].includes(n))l.push('factorial');if(n===25)l.push('pitagoras');if(n===4)l.push('cuatro_colores');if(n===72)l.push('e');l.push('binario');return [...new Set(l)].slice(0,4)}
-const NOMBRE_C={primo:'Números primos',divisores:'Perfectos y abundantes',fibonacci:'Fibonacci',triangular:'Triangulares',potencias:'Potencias',binario:'Binario',capicua:'Capicúas',factorial:'Factoriales',pitagoras:'Pitágoras',kaprekar:'Kaprekar',pi:'El número π',e:'El número e',logaritmo:'Logaritmos',coordenadas:'Coordenadas',algoritmo:'Algoritmos',cuatro_colores:'Cuatro colores',taxi:'El número del taxi'};
+const NOMBRE_C={primo:'Números primos',divisores:'Perfectos y abundantes',fibonacci:'Fibonacci',triangular:'Triangulares',potencias:'Potencias',binario:'Binario',capicua:'Capicúas',factorial:'Factoriales',pitagoras:'Pitágoras',kaprekar:'Kaprekar',pi:'El número π',e:'El número e',logaritmo:'Logaritmos',coordenadas:'Coordenadas',algoritmo:'Algoritmos',cuatro_colores:'Cuatro colores',taxi:'El número del taxi',pascal:'Triángulo de Pascal',infinito:'El infinito'};
 const chipsC=ids=>ids.length?`<div class="chips-c">${ids.map(id=>`<a class="chip-c" href="#/aprende/c/${id}">${esc(NOMBRE_C[id]||id)}</a>`).join('')}</div>`:'';
 const idxMente=quien=>mentes().findIndex(m=>m.quien===quien);
 const desbloq=()=>Math.min(R.hojas.length,mentes().length);
@@ -640,7 +641,7 @@ async function viewAprende(tipo,id){await Promise.all([tema(),aprende()]);const 
   const nom=a.nombre||f.quien,nd=desbloq(),ok=i<nd,abre=j=>j>=0&&j<mentes().length;
   document.title=nom;
   V.innerHTML=cab(`Mente ${i+1} de ${mentes().length}`,nom,`${a.anios} · ${a.lugar}`)+`<section class="band"><div class="wrap ficha-ap">
-  ${f.frase?`<blockquote class="ap-frase">“${esc(f.frase)}”${a.nombre?`<span>${esc(f.quien.replace(/, sobre .*/,''))}, sobre ${esc(a.nombre)}</span>`:''}</blockquote>`:''}
+  ${f.frase?`<blockquote class="ap-frase">“${esc(f.frase)}”<span>${a.nombre?`${esc(f.quien.replace(/, sobre .*/,''))}, sobre ${esc(a.nombre)}`:esc(f.quien)}${f.fuente_frase?` · ${esc(f.fuente_frase)}`:''}${f.atribuida?' · frase atribuida'+(f.nota?`: ${esc(f.nota)}`:''):''}</span></blockquote>`:''}
   <p class="ap-quien">${esc(a.quien_es)}</p>
   <h2>${esc(a.idea.titulo)}</h2>${a.idea.texto.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}
   <div class="ap-ej"><p class="hj-lab">Un ejemplo</p><p>${esc(a.idea.ejemplo)}</p></div>
@@ -649,6 +650,7 @@ async function viewAprende(tipo,id){await Promise.all([tema(),aprende()]);const 
   <div class="ap-q"><p class="hj-lab">Para pensar</p><p>${esc(a.pregunta.q)}</p><button type="button" class="link" data-ap-ans>Ver una respuesta</button><p class="ans" hidden>${esc(a.pregunta.a)}</p></div>
   ${a.conceptos.length?`<h3>Conceptos para seguir</h3>${chipsC(a.conceptos)}`:''}
   <p class="note">Para saber más, busca «${esc(a.buscar)}».</p>
+  ${a.fuentes&&a.fuentes.length?`<details class="ap-fuentes"><summary>Fuentes</summary><ul>${a.fuentes.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></details>`:''}
   <nav class="ap-nav">${abre(i-1)?`<a class="btn ghost" href="#/aprende/m/${i-1}">← Anterior</a>`:'<span></span>'}${abre(i+1)?`<a class="btn ghost" href="#/aprende/m/${i+1}">Siguiente →</a>`:''}</nav>
   ${ok?'':`<p class="note">Esta mente aparece en tu cuaderno en la hoja ${i+1}.</p>`}</div></section>${footer}`;applyEstilo();return}
  if(tipo==='c'){const c=AP.conceptos.find(x=>x.id===id);if(!c){location.replace('#/aprende');return}document.title=c.nombre;

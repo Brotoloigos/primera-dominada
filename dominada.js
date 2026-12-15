@@ -15,7 +15,7 @@ function adapt(pg,th){
  TP=PH.length;TEST=pg.prueba.ejercicios.map(item);WU=pg.calentamiento||[];
  Q=pg.evaluacion.preguntas.map(q=>({k:q.id,t:q.texto,rol:q.rol,o:q.opciones.map(o=>[o.valor,o.texto])}));
  DEF={};pg.evaluacion.preguntas.forEach(q=>DEF[q.id]=q.defecto??q.opciones[0].valor);
- MATH=(th.frases||[]).map(x=>({w:x.quien,q:x.frase,f:x.dato}));
+ MATH=(th.frases||[]).map(x=>({w:x.quien+(x.frase&&x.atribuida?' · frase atribuida':''),q:x.frase,f:x.dato}));
  HILB=th.fraseFinal?{w:th.fraseFinal.quien,q:th.fraseFinal.frase,f:th.fraseFinal.dato}:(MATH[0]||{w:'',q:'',f:''});
 }
 const opt=id=>{const q=PROG.evaluacion.preguntas.find(x=>x.id===id);return q&&q.opciones.find(o=>o.valor===S.a[id])};

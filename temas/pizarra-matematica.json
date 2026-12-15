@@ -16,22 +16,25 @@
   {
    "quien": "Maryam Mirzakhani",
    "frase": "La belleza de las matemáticas solo se les muestra a sus seguidores más pacientes.",
-   "dato": "En 2014 fue la primera mujer en ganar la Medalla Fields, el premio más prestigioso de la matemática. Pensaba dibujando en enormes hojas de papel extendidas en el suelo; su hija pequeña creía que su mamá estaba pintando."
+   "dato": "En 2014 fue la primera mujer en ganar la Medalla Fields, el premio más prestigioso de la matemática. Pensaba dibujando: hacía bocetos en hojas de papel y escribía fórmulas alrededor, y su hija pequeña decía que su mamá estaba «pintando»."
   },
   {
    "quien": "Arquímedes",
    "frase": "Dadme un punto de apoyo y moveré el mundo.",
-   "dato": "Explicó la ley de la palanca, la misma física que trabaja en tus brazos al colgarte. También encerró el círculo entre polígonos de 96 lados y ubicó π entre 3 10/71 y 3 1/7."
+   "dato": "Explicó la ley de la palanca, la misma física que trabaja en tus brazos al colgarte. También encerró el círculo entre polígonos de 96 lados y ubicó π entre 3 10/71 y 3 1/7.",
+   "atribuida": true
   },
   {
    "quien": "Grace Hopper",
-   "frase": "Es más fácil pedir perdón que pedir permiso.",
-   "dato": "Creó el primer compilador (A-0, 1952), el programa que traduce instrucciones escritas con palabras al idioma de la máquina, y fue clave en el lenguaje COBOL. También popularizó la historia del «bug»: una polilla real atrapada en un computador en 1947."
+   "frase": "Es mucho más fácil pedir disculpas que conseguir permiso.",
+   "dato": "En 1952 ya tenía funcionando un compilador, el programa que traduce instrucciones escritas con palabras al idioma de la máquina. Su lenguaje FLOW-MATIC fue la base de COBOL. También popularizó la historia del «bug»: en 1947, una polilla real atrapada en un relé del Harvard Mark II quedó pegada en la bitácora.",
+   "atribuida": true,
+   "nota": "Ella la popularizó (1982), pero el dicho es anterior."
   },
   {
    "quien": "Sophie Germain",
    "frase": "El álgebra no es más que geometría escrita; la geometría no es más que álgebra dibujada.",
-   "dato": "Como las mujeres no podían estudiar en la École Polytechnique, consiguió los apuntes y mandó sus trabajos firmados como «Monsieur Le Blanc». Cuando Gauss descubrió que era una mujer, le escribió admirado por su valentía. En 1816 fue la primera mujer en ganar un premio de la Academia de Ciencias de París. Además, los «primos de Sophie Germain» llevan su nombre: un primo p tal que 2p + 1 también es primo, como 11 y 23."
+   "dato": "Como las mujeres no podían estudiar en la Escuela Politécnica, consiguió los apuntes y mandó sus trabajos firmados como «M. LeBlanc», el nombre de un estudiante real. Cuando Gauss descubrió que era una mujer, la admiró todavía más. En 1816 fue la primera mujer en ganar un premio de la Academia de Ciencias de París."
   },
   {
    "quien": "Al-Juarismi",
@@ -41,57 +44,61 @@
   {
    "quien": "Florence Nightingale",
    "frase": "",
-   "dato": "Además de enfermera fue estadística: diseñó un gráfico circular por sectores, el «diagrama de la rosa», para mostrar que en la guerra de Crimea morían más soldados por infecciones que por heridas. En 1858 fue la primera mujer en la Real Sociedad de Estadística de Londres."
+   "dato": "Además de enfermera fue estadística: diseñó un diagrama de áreas polares, que ella llamaba «coxcomb», para mostrar que en la guerra de Crimea morían muchos más soldados por enfermedades evitables que por heridas. En 1858 fue la primera mujer elegida en la Real Sociedad de Estadística."
   },
   {
    "quien": "Emmy Noether",
    "frase": "Mis métodos son maneras de trabajar y de pensar; por eso se han colado, anónimos, en todas partes.",
-   "dato": "Su teorema une la simetría con las leyes de la física: si algo no cambia con el tiempo, la energía se conserva. En Göttingen enseñó años sin sueldo, con sus clases anunciadas a nombre de Hilbert. Einstein la llamó el genio matemático más importante desde que las mujeres pudieron acceder a la educación superior."
+   "dato": "Su teorema une la simetría con lo que se conserva: si algo no cambia con el tiempo, la energía se conserva. En Göttingen sus clases se anunciaban a nombre de Hilbert. Einstein escribió que fue el genio matemático creativo más importante desde que las mujeres accedieron a la educación superior.",
+   "fuente_frase": "Carta a Helmut Hasse, 1931"
   },
   {
    "quien": "Pierre-Simon Laplace, sobre Euler",
-   "frase": "Lean a Euler, lean a Euler: él es el maestro de todos nosotros.",
-   "dato": "Leonhard Euler perdió casi por completo la vista y siguió trabajando: dictaba cálculos de memoria, y buena parte de su enorme obra la produjo estando ciego. Le debemos la notación f(x), la letra e y el uso de π."
+   "frase": "Lean a Euler: él es nuestro maestro en todo.",
+   "dato": "Leonhard Euler quedó casi ciego y siguió trabajando gracias a su memoria: casi la mitad de su obra la escribió en sus últimos años. Le debemos la notación f(x), e, i y el uso habitual de π.",
+   "atribuida": true
   },
   {
    "quien": "Maria Gaetana Agnesi",
    "frase": "",
-   "dato": "En 1748 publicó uno de los primeros libros que enseñaban el cálculo de principio a fin. Una curva lleva su nombre, la «bruja de Agnesi», por un error de traducción: la palabra italiana versiera se confundió con «bruja»."
+   "dato": "En 1748 publicó un libro que reunía el cálculo diferencial e integral con muchos ejemplos. Una curva lleva su nombre, la «bruja de Agnesi», por un error del traductor inglés: confundió «versiera», el nombre de la curva, con la palabra italiana para «bruja»."
   },
   {
    "quien": "Sofia Kovalévskaya",
    "frase": "Es imposible ser matemático sin ser también poeta del alma.",
-   "dato": "De niña, las paredes de su pieza quedaron empapeladas con apuntes de cálculo por falta de papel mural, y pasaba horas leyéndolas. Fue la primera mujer en doctorarse en matemática en una universidad europea moderna (1874) y la primera profesora titular de matemática del norte de Europa. También resolvió el giro de un tipo de trompo que hoy lleva su nombre, y con eso ganó el Premio Bordin de la Academia de París (1888)."
+   "dato": "De niña, las paredes de su pieza quedaron empapeladas con apuntes de cálculo de Ostrogradski porque faltó papel mural, y pasaba horas leyéndolos. Se doctoró en 1874 y fue la primera mujer con una cátedra en una universidad europea desde Laura Bassi y Maria Agnesi. En 1888 ganó el Premio Bordin de la Academia de París.",
+   "atribuida": true
   },
   {
    "quien": "Carl Friedrich Gauss",
    "frase": "Pocos, pero maduros.",
-   "dato": "Era su lema: publicar poco y solo lo terminado. A los 19 años demostró que se puede construir con regla y compás un polígono regular de 17 lados, algo que nadie había logrado en dos mil años. Le gustó tanto que pidió uno para su lápida."
+   "dato": "Era su lema: publicar poco y solo lo terminado. A los 18 años demostró que se puede construir con regla y compás un polígono regular de 17 lados, algo que nadie había logrado en dos mil años. Le dijo a un amigo que quería uno en su lápida; el escultor de su monumento en Brunswick grabó una estrella de 17 puntas.",
+   "fuente_frase": "Su lema"
   },
   {
    "quien": "Karen Uhlenbeck",
    "frase": "",
-   "dato": "En 2019 fue la primera mujer en ganar el Premio Abel, uno de los más altos de la matemática, por su trabajo en ecuaciones que describen formas y campos de la física. También impulsó un programa para que más mujeres se dediquen a la matemática."
+   "dato": "En 2019 fue la primera mujer en ganar el Premio Abel, uno de los más altos de la matemática, por su trabajo en análisis geométrico: superficies mínimas y ecuaciones de la física. También cofundó el programa Women and Mathematics en Princeton."
   },
   {
    "quien": "Ada Lovelace",
    "frase": "La máquina analítica teje patrones algebraicos, así como el telar de Jacquard teje flores y hojas.",
-   "dato": "En 1843 escribió el primer algoritmo pensado para una máquina, para calcular los números de Bernoulli con la máquina analítica de Babbage. Intuyó que esas máquinas podrían manejar música y símbolos, no solo números. Un lenguaje de programación lleva su nombre: Ada."
+   "dato": "En 1843 publicó notas que muchos consideran el primer programa: los pasos para que la máquina analítica de Babbage calculara los números de Bernoulli. Intuyó que esas máquinas podrían manejar música y símbolos, no solo números. Un lenguaje de programación lleva su nombre: Ada."
   },
   {
    "quien": "John Napier",
    "frase": "",
-   "dato": "Inventó los logaritmos (1614), que convierten multiplicaciones en sumas. Durante más de tres siglos, astrónomos y navegantes hicieron sus cuentas con sus tablas."
+   "dato": "Inventó los logaritmos (1614), que convierten multiplicaciones en sumas. Con las tablas en base 10 que después calculó Henry Briggs, astrónomos y navegantes hicieron sus cuentas durante más de tres siglos."
   },
   {
    "quien": "Dorothy Vaughan",
    "frase": "",
-   "dato": "Dirigió al grupo de «computadoras humanas» de la NACA, la antecesora de la NASA, y fue su primera supervisora afroamericana. Cuando llegaron las computadoras electrónicas, aprendió el lenguaje FORTRAN y se lo enseñó a su equipo."
+   "dato": "En 1949 fue la primera supervisora afroamericana de la NACA, la antecesora de la NASA, al frente del grupo de «computadoras humanas» de West Area Computing. Cuando llegaron los computadores, aprendió el lenguaje FORTRAN y se lo enseñó a su equipo."
   },
   {
    "quien": "Mary Somerville",
    "frase": "",
-   "dato": "Explicó la Mecánica celeste de Laplace para que más gente pudiera entenderla. Al reseñar uno de sus libros, en 1834, William Whewell usó por primera vez en inglés la palabra «scientist», científico."
+   "dato": "Explicó y amplió la Mecánica celeste de Laplace para que más gente pudiera entenderla. Al reseñar otro de sus libros, en 1834, William Whewell usó por primera vez por escrito la palabra inglesa «scientist», científico."
   },
   {
    "quien": "G. H. Hardy",
@@ -105,13 +112,14 @@
   },
   {
    "quien": "Katherine Johnson",
-   "frase": "Haz lo que te guste, y entonces darás lo mejor de ti.",
-   "dato": "Calculaba trayectorias de vuelo para la NASA. En 1962, antes de orbitar la Tierra, John Glenn pidió que ella revisara a mano los cálculos de la computadora: si ella decía que estaban bien, él estaba listo. También calculó trayectorias del Apolo 11."
+   "frase": "Me encantaba ir a trabajar, todos los días.",
+   "dato": "Calculaba trayectorias de vuelo para la NASA. En 1962, antes de orbitar la Tierra, John Glenn pidió que ella revisara a mano los cálculos del computador. Recibió la Medalla Presidencial de la Libertad en 2015."
   },
   {
    "quien": "René Descartes",
    "frase": "Pienso, luego existo.",
-   "dato": "Inventó las coordenadas cartesianas: ubicar un punto con dos números (x, y). Gracias a eso existen los gráficos, como la curva de progreso de esta app."
+   "dato": "Inventó las coordenadas cartesianas: ubicar un punto con dos números (x, y). Gracias a eso existen los gráficos, como la curva de progreso de esta app.",
+   "fuente_frase": "Discurso del método, 1637"
   },
   {
    "quien": "Shakuntala Devi",
@@ -121,35 +129,39 @@
   {
    "quien": "Hipatia de Alejandría",
    "frase": "",
-   "dato": "Hacia el año 400 dirigió en Alejandría una escuela donde enseñaba matemática, astronomía y filosofía, y comentó las obras de Diofanto y Apolonio. Es la primera matemática de la que tenemos noticias bastante seguras."
+   "dato": "Hacia el año 400 dirigió en Alejandría la escuela platónica, donde enseñaba matemática y filosofía. Ayudó a su padre, Teón, con su comentario al Almagesto de Ptolomeo. Se la considera la primera mujer que hizo un aporte sustancial a la matemática."
   },
   {
    "quien": "Alan Turing",
    "frase": "",
-   "dato": "En 1936 imaginó una máquina teórica que define qué se puede calcular, base de toda la computación. En la Segunda Guerra Mundial ayudó a descifrar los mensajes de la máquina Enigma."
+   "dato": "En 1936 imaginó una máquina teórica que define qué se puede calcular, base de toda la computación. En la Segunda Guerra Mundial ayudó a descifrar los mensajes de la máquina Enigma en Bletchley Park."
   },
   {
    "quien": "Alfréd Rényi",
-   "frase": "Un matemático es una máquina que convierte café en teoremas.",
-   "dato": "La popularizó su amigo Paul Erdős, que publicó cerca de 1.500 artículos con más de 500 coautores y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él."
+   "frase": "Un matemático es una máquina para convertir café en teoremas.",
+   "dato": "Se le suele atribuir esa frase, que popularizó su amigo Paul Erdős: Erdős publicó más de 1.500 artículos y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él.",
+   "atribuida": true
   },
   {
    "quien": "Julia Robinson",
    "frase": "Más que ser recordada como la primera mujer en esto o aquello, preferiría ser recordada, como debe ser un matemático, simplemente por los teoremas que he demostrado.",
-   "dato": "Fue la primera matemática elegida en la Academia Nacional de Ciencias de EE. UU. (1975) y la primera mujer en presidir la Sociedad Matemática Estadounidense (1983). Su trabajo fue clave para resolver el décimo problema de Hilbert."
+   "dato": "En 1975 fue la primera matemática elegida en la Academia Nacional de Ciencias de EE. UU., y en 1983 la primera mujer en presidir la Sociedad Matemática Estadounidense. Su trabajo fue clave para resolver el décimo problema de Hilbert.",
+   "fuente_frase": "Citada en su biografía de MacTutor"
   },
   {
    "quien": "Srinivasa Ramanujan",
-   "dato": "Aprendió casi solo con un libro de fórmulas. En 1913 le escribió a Hardy una carta con resultados asombrosos y Hardy lo invitó a Cambridge. Dejó unas 3.900 fórmulas, y algunas todavía se estudian."
+   "dato": "Aprendió casi solo, con un libro de fórmulas, y trabajaba como oficinista en el puerto de Madrás. En 1913 le escribió a Hardy una carta con resultados asombrosos y Hardy lo llevó a Cambridge. En 1918 fue elegido en la Royal Society."
   },
   {
    "quien": "Mary Cartwright",
-   "dato": "Durante la Segunda Guerra Mundial estudió con J. E. Littlewood unas ecuaciones de los radares y descubrió comportamientos impredecibles: fue de las primeras en ver lo que hoy llamamos caos. En 1947 fue la primera matemática elegida en la Royal Society."
+   "dato": "Desde 1938 estudió con J. E. Littlewood unas ecuaciones de la radio y el radar, y descubrió comportamientos impredecibles: fue de las primeras en ver lo que hoy llamamos caos. En 1947 fue la primera matemática elegida en la Royal Society."
   },
   {
    "quien": "Euclides",
    "frase": "No hay camino real hacia la geometría.",
-   "dato": "Sus Elementos, escritos hacia el año 300 a. C., fueron el libro de texto de geometría durante más de dos mil años. Ahí demostró que los números primos nunca se acaban."
+   "dato": "Sus Elementos, escritos en Alejandría, fueron el centro de la enseñanza de la matemática durante dos mil años. En ellos aparece la prueba de que los números primos nunca se acaban y el algoritmo para el máximo común divisor.",
+   "atribuida": true,
+   "nota": "Según Proclo, se la dijo al rey Ptolomeo."
   },
   {
    "quien": "Maryna Viazovska",
@@ -161,11 +173,11 @@
   },
   {
    "quien": "Grace Chisholm Young",
-   "dato": "En 1895 fue la primera mujer en obtener un doctorado en Alemania con el examen regular, en Göttingen. Con su esposo escribió un libro para enseñar geometría a niños doblando y recortando papel."
+   "dato": "En 1895 se doctoró en Göttingen con Felix Klein, cuando las universidades alemanas recién empezaban a admitir mujeres. Con su esposo escribió un libro para enseñar geometría a niños doblando papel."
   },
   {
    "quien": "Pitágoras",
-   "dato": "En su comunidad de Crotona estudiaban los números como la clave del mundo, y descubrieron que las notas que suenan bien juntas corresponden a proporciones simples. El teorema que lleva su nombre ya lo usaban los babilonios siglos antes."
+   "dato": "En su comunidad de Crotona, abierta a hombres y mujeres, estudiaban los números como la clave del mundo. El teorema que lleva su nombre ya lo conocían los babilonios unos mil años antes; quizás ellos fueron los primeros en demostrarlo."
   },
   {
    "quien": "Mary Everest Boole",
@@ -173,15 +185,77 @@
   },
   {
    "quien": "D. R. Kaprekar",
-   "dato": "Fue profesor de colegio en Devlali, India, y jugaba con los números por placer. En 1949 descubrió la constante 6174: casi todo número de cuatro cifras llega a ella en pocos pasos."
+   "dato": "Fue profesor de colegio en Devlali, India, durante más de treinta años, y jugaba con los números por placer. En 1946 descubrió la constante 6174: casi todo número de cuatro cifras llega a ella en pocos pasos."
   },
   {
    "quien": "Marjorie Lee Browne",
-   "dato": "En 1949 fue una de las primeras mujeres afroamericanas en doctorarse en matemática en EE. UU. Dedicó su carrera a formar profesores de matemática."
+   "dato": "En 1949 fue una de las dos primeras mujeres afroamericanas en doctorarse en matemática en EE. UU., junto con Evelyn Boyd Granville. Dedicó su carrera a formar profesores de matemática."
   },
   {
    "quien": "Eugenia Cheng",
    "dato": "Matemática y pianista, explica ideas abstractas con recetas de cocina. En su libro How to Bake Pi (2015), cada capítulo parte con una receta."
+  },
+  {
+   "quien": "Evelyn Boyd Granville",
+   "dato": "En 1949 se doctoró en matemática en Yale: fue una de las dos primeras mujeres afroamericanas en lograrlo en EE. UU. Programó computadores de IBM para seguir vehículos en el espacio y después dedicó años a formar profesoras de enseñanza básica."
+  },
+  {
+   "quien": "Pierre de Fermat",
+   "dato": "Era abogado y consejero del parlamento de Toulouse, y hacía matemática por cartas con otros sabios. Esa nota en un margen desafió a los matemáticos durante 357 años, hasta que Andrew Wiles la demostró en 1994.",
+   "frase": "He descubierto una demostración verdaderamente maravillosa, pero este margen es demasiado pequeño para contenerla.",
+   "fuente_frase": "Nota en su ejemplar de la Aritmética de Diofanto"
+  },
+  {
+   "quien": "Olga Taussky-Todd",
+   "dato": "Estudió en Viena, donde fue compañera de Kurt Gödel. Durante la Segunda Guerra Mundial resolvió problemas de aerodinámica con matrices en el Laboratorio Nacional de Física británico, y después fue profesora en Caltech. Escribió cerca de 300 artículos."
+  },
+  {
+   "quien": "Gladys West",
+   "dato": "En la base naval de Dahlgren programó los cálculos que modelan la forma exacta de la Tierra a partir de datos de satélites. Ese modelo fue una pieza clave para el GPS. En 2021 fue la primera mujer en recibir la Medalla Príncipe Felipe de la Real Academia de Ingeniería británica."
+  },
+  {
+   "quien": "Blaise Pascal",
+   "dato": "Entre los 19 y los 22 años construyó una de las primeras calculadoras mecánicas, la pascalina, para ayudar a su padre con las cuentas de impuestos. A los 16 ya había publicado un ensayo de geometría.",
+   "frase": "He hecho esta carta más larga de lo habitual porque no he tenido tiempo de hacerla más corta.",
+   "fuente_frase": "Cartas provinciales, 1656"
+  },
+  {
+   "quien": "Hanna Neumann",
+   "dato": "Se opuso a los nazis y por eso perdió su trabajo en Göttingen. Escribió su tesis en una casa rodante, a la luz de las velas. En 1964 fue la primera mujer en ocupar una cátedra en la Universidad Nacional de Australia."
+  },
+  {
+   "quien": "Mina Rees",
+   "dato": "Le dijeron que el departamento de matemática de Columbia no aceptaba mujeres en el doctorado, así que se doctoró en Chicago en 1931. Desde la Oficina de Investigación Naval impulsó la investigación matemática en EE. UU. En 1971 fue la primera mujer en presidir la Asociación Estadounidense para el Avance de la Ciencia."
+  },
+  {
+   "quien": "Évariste Galois",
+   "dato": "Murió a los 20 años, en 1832, después de un duelo. En vida le rechazaron o perdieron sus trabajos; Liouville los publicó en 1846, y hoy son la base de una rama entera del álgebra."
+  },
+  {
+   "quien": "Fan Chung",
+   "dato": "Mejoró un teorema importante de la teoría de Ramsey en una semana, cuando aún era estudiante. Trabajó veinte años en los laboratorios Bell y hoy tiene una cátedra de matemática de internet en la Universidad de California en San Diego."
+  },
+  {
+   "quien": "Cora Sadosky",
+   "dato": "Hija de dos matemáticos argentinos, renunció a la Universidad de Buenos Aires en 1966, en protesta por la Noche de los Bastones Largos. Fue presidenta de la Asociación para las Mujeres en la Matemática (1993–1995), que hoy entrega un premio con su nombre."
+  },
+  {
+   "quien": "Georg Cantor",
+   "dato": "Demostró que hay infinitos de distintos tamaños: los números naturales y los reales son ambos infinitos, pero no se pueden emparejar uno a uno. Muchos se opusieron a sus ideas; Hilbert las llamó lo mejor del genio matemático.",
+   "frase": "La esencia de la matemática está en su libertad.",
+   "fuente_frase": "Fundamentos de una teoría general de conjuntos, 1883"
+  },
+  {
+   "quien": "Shafi Goldwasser",
+   "dato": "En 2012 recibió el Premio Turing, el más alto de la computación, por fundar la criptografía moderna sobre la teoría de la complejidad. Con Silvio Micali y Charles Rackoff inventó las pruebas de conocimiento cero."
+  },
+  {
+   "quien": "Kurt Gödel",
+   "dato": "En 1931 demostró que en todo sistema matemático suficientemente rico hay afirmaciones verdaderas que no se pueden demostrar dentro del sistema. En Princeton fue uno de los amigos más cercanos de Einstein."
+  },
+  {
+   "quien": "Alberto Calderón",
+   "dato": "Se tituló de ingeniero civil en Buenos Aires y llegó a ser uno de los grandes analistas del siglo XX. Recibió el Premio Wolf (1989) y la Medalla Nacional de Ciencias de EE. UU. (1991), y dirigió 27 tesis de doctorado, entre ellas la de Cora Sadosky."
   }
  ],
  "fraseFinal": {

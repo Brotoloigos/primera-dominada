@@ -7,7 +7,7 @@
    "quien_es": "Creció en Irán, ganó dos medallas de oro en la Olimpiada Internacional de Matemática y fue profesora en la Universidad de Stanford.",
    "idea": {
     "titulo": "Los caminos más cortos sobre superficies curvas",
-    "texto": "Estudió superficies con forma de rosquilla de uno o varios hoyos, y los caminos más cortos que se pueden trazar sobre ellas, llamados geodésicas. Descubrió una fórmula para contar cuántas geodésicas cerradas hay de cada largo.\nTambién estudió billares: una bola que rebota para siempre dentro de una mesa con forma de polígono, y qué recorridos puede hacer.",
+    "texto": "Estudió superficies con forma de rosquilla de uno o varios hoyos, y los caminos más cortos que se pueden trazar sobre ellas, llamados geodésicas. Demostró que la cantidad de geodésicas cerradas simples de largo menor que L crece como una potencia de L, y encontró la fórmula exacta.\nTambién estudió sistemas dinámicos, entre ellos los billares matemáticos: una bola que rebota para siempre dentro de una mesa con forma de polígono.",
     "ejemplo": "Sobre una dona, un camino puede dar la vuelta por el hoyo o rodear el anillo. Cada forma de enrollarse tiene un camino más corto, como un elástico que se tensa."
    },
    "importa": "Unió la geometría, el álgebra y la probabilidad de maneras nuevas. Su forma de pensar dibujando inspiró a muchas personas a mirar los problemas con paciencia.",
@@ -16,7 +16,22 @@
     "a": "Un arco del círculo más grande que pasa por ambos. Por eso los aviones que van lejos parecen hacer una curva en el mapa."
    },
    "buscar": "Maryam Mirzakhani geodésicas",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Mirzakhani/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Maryam_Mirzakhani"
+    ],
+    [
+     "Entrevista, Clay Mathematics Institute (2008)",
+     "https://www.claymath.org/library/annual_report/ar2008/08Interview.pdf"
+    ]
+   ],
+   "mujer": true
   },
   "Arquímedes": {
    "anios": "c. 287–212 a. C.",
@@ -35,15 +50,26 @@
    "buscar": "método de exhaución Arquímedes",
    "conceptos": [
     "pi"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    ],
+    [
+     "Citas sobre la palanca (NYU)",
+     "https://math.nyu.edu/Archimedes/Lever/LeverQuotes.html"
+    ]
+   ],
+   "mujer": false
   },
   "Grace Hopper": {
    "anios": "1906–1992",
    "lugar": "Nueva York, EE. UU.",
-   "quien_es": "Doctora en matemática por Yale y contraalmirante de la Armada de Estados Unidos. Programó uno de los primeros computadores, el Harvard Mark I.",
+   "quien_es": "Doctora en matemática por Yale (1934) y contraalmirante de la Armada de Estados Unidos. Fue la tercera persona en programar el Harvard Mark I.",
    "idea": {
     "titulo": "Que las máquinas entiendan palabras",
-    "texto": "En los años cincuenta, programar era escribir largas listas de números. Grace Hopper pensó que el computador mismo podía traducir instrucciones parecidas al inglés a su idioma de ceros y unos. Así creó el compilador.\nMuchos le dijeron que no se podía. Ella lo hizo funcionar y después impulsó COBOL, un lenguaje que aún corre en bancos de todo el mundo.",
+    "texto": "En los años cincuenta, programar era escribir largas listas de números. Grace Hopper pensó que el computador mismo podía traducir instrucciones escritas con palabras a su idioma de ceros y unos. En 1952 ya tenía funcionando un compilador, el sistema A-0.\nMuchos le dijeron que no se podía. Después creó FLOW-MATIC, que fue la base de COBOL, un lenguaje que aún corre en bancos de todo el mundo.",
     "ejemplo": "Tú escribes algo como «SUMA SUELDO MÁS BONO». El compilador lo convierte en las instrucciones exactas que la máquina ejecuta."
    },
    "importa": "Toda app, incluida esta, se escribió en un lenguaje que un compilador traduce. Sin esa idea, programar seguiría siendo cosa de muy pocas personas.",
@@ -55,15 +81,30 @@
    "conceptos": [
     "binario",
     "algoritmo"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Hopper/"
+    ],
+    [
+     "Vassar College: Grace Hopper",
+     "https://www.vassar.edu/grace-hopper/achievements"
+    ],
+    [
+     "Quote Investigator: «perdón y permiso»",
+     "https://quoteinvestigator.com/2018/06/19/forgive/"
+    ]
+   ],
+   "mujer": true
   },
   "Sophie Germain": {
    "anios": "1776–1831",
    "lugar": "París, Francia",
-   "quien_es": "Aprendió sola, a escondidas de su familia, leyendo de noche a la luz de una vela. Se carteó con Gauss y Lagrange firmando con nombre de hombre.",
+   "quien_es": "Aprendió sola, contra la voluntad de su familia: sus padres le quitaban la calefacción y la ropa abrigada para que no estudiara de noche, y ella estudiaba igual, envuelta en frazadas y con velas escondidas. Se presentó ante Lagrange y Gauss con el nombre de un estudiante, «M. LeBlanc».",
    "idea": {
     "titulo": "Los primos de Sophie Germain",
-    "texto": "Trabajó en el último teorema de Fermat, que dice que xⁿ + yⁿ = zⁿ no tiene soluciones enteras positivas cuando n es mayor que 2. Logró probar un caso importante usando primos especiales: aquellos p para los que 2p + 1 también es primo.\nTambién estudió cómo vibran las placas elásticas, y por eso ganó el premio de la Academia de París en 1816.",
+    "texto": "Trabajó en el último teorema de Fermat, que dice que xⁿ + yⁿ = zⁿ no tiene soluciones enteras positivas cuando n es mayor que 2. Ideó un plan con primos auxiliares y demostró un caso del teorema para muchos primos; entre ellos, los p para los que 2p + 1 también es primo. Su resultado se conoció por una nota de Legendre.\nTambién estudió cómo vibran las superficies elásticas, y por eso ganó en 1816 el premio de la Academia de Ciencias de París.",
     "ejemplo": "11 es primo de Sophie Germain porque 2 · 11 + 1 = 23 también es primo. En cambio 7 no lo es: 2 · 7 + 1 = 15 = 3 · 5."
    },
    "importa": "Su estrategia para Fermat fue el avance más grande en más de un siglo, y sus primos hoy se usan en criptografía.",
@@ -74,12 +115,27 @@
    "buscar": "primos de Sophie Germain",
    "conceptos": [
     "primo"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Germain/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Sophie_Germain"
+    ],
+    [
+     "MAA Convergence: citas de Germain en contexto",
+     "https://old.maa.org/press/periodicals/convergence/quotations-in-context-germain"
+    ]
+   ],
+   "mujer": true
   },
   "Al-Juarismi": {
    "anios": "c. 780–850",
    "lugar": "Bagdad",
-   "quien_es": "Sabio persa de la Casa de la Sabiduría de Bagdad. Escribió sobre aritmética, astronomía y geografía.",
+   "quien_es": "Sabio de la Casa de la Sabiduría de Bagdad. Su familia probablemente venía de Corasmia, en Asia central. Escribió sobre aritmética, álgebra, astronomía y geografía, todo con palabras, sin símbolos.",
    "idea": {
     "titulo": "Resolver ecuaciones paso a paso",
     "texto": "Su libro explicaba cómo resolver ecuaciones con dos operaciones: al-jabr, pasar un término al otro lado para completar, y al-muqabala, equilibrar los dos lados. No usaba letras: lo explicaba todo con palabras y con dibujos de cuadrados.\nOtro libro suyo llevó a Europa los números indios, del 0 al 9, que hoy usamos en todo el mundo.",
@@ -94,12 +150,19 @@
    "conceptos": [
     "algoritmo",
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+    ]
+   ],
+   "mujer": false
   },
   "Florence Nightingale": {
    "anios": "1820–1910",
    "lugar": "nació en Florencia; vivió en Inglaterra",
-   "quien_es": "Fundadora de la enfermería moderna. Su padre le enseñó matemática, y ella la usó para salvar vidas.",
+   "quien_es": "Fundadora de la enfermería moderna. Su padre se ocupó de su educación y, con permiso de sus padres, tuvo tutores de matemática, entre ellos el matemático J. J. Sylvester.",
    "idea": {
     "titulo": "Datos que convencen",
     "texto": "En la guerra de Crimea anotó con cuidado de qué morían los soldados. Para que los políticos entendieran, inventó el diagrama de la rosa: cada mes es un sector, y el área de cada color muestra las muertes por cada causa.\nEl gráfico dejaba ver al tiro que la mayoría moría por infecciones evitables. Gracias a eso cambiaron las reglas de higiene de los hospitales.",
@@ -113,30 +176,52 @@
    "buscar": "diagrama de la rosa Nightingale",
    "conceptos": [
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"
+    ]
+   ],
+   "mujer": true
   },
   "Emmy Noether": {
    "anios": "1882–1935",
    "lugar": "Erlangen, Alemania",
-   "quien_es": "Le prohibieron ser profesora por ser mujer y enseñó años sin sueldo. En 1933, por ser judía, tuvo que dejar Alemania y siguió enseñando en Estados Unidos.",
+   "quien_es": "En Göttingen no la dejaban dar clases con su propio nombre por ser mujer: sus cursos se anunciaban como si fueran de David Hilbert. En 1933, por ser judía, los nazis la expulsaron y siguió enseñando en Bryn Mawr, Estados Unidos.",
    "idea": {
     "titulo": "Mirar las reglas, no los números",
     "texto": "Noether cambió la forma de hacer álgebra. En vez de calcular con números concretos, estudiaba estructuras: conjuntos con operaciones y las reglas que cumplen. Muchas cosas distintas resultaban ser la misma estructura.\nSu teorema más famoso une las simetrías con lo que se conserva: si algo no cambia al moverlo o al pasar el tiempo, hay una cantidad que se mantiene.",
     "ejemplo": "Las horas de un reloj: 9 + 5 = 2. Es una suma con sus propias reglas, y tiene la misma estructura que los giros de una figura. Noether estudiaba estructuras así."
    },
-   "importa": "Casi toda el álgebra moderna sigue su manera de pensar. Se la considera una de las matemáticas más importantes de la historia.",
+   "importa": "Casi toda el álgebra moderna sigue su manera de pensar. Al morir, Einstein escribió en el New York Times (1935) que había sido el genio matemático creativo más importante desde que las mujeres accedieron a la educación superior.",
    "pregunta": {
     "q": "En un reloj de 12 horas, ¿cuánto es 7 + 8?",
     "a": "3: das la vuelta al pasar las 12."
    },
    "buscar": "Emmy Noether álgebra abstracta",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/"
+    ],
+    [
+     "Carta de Einstein al New York Times (1935)",
+     "https://mathshistory.st-andrews.ac.uk/Obituaries/Noether_Emmy_Einstein/"
+    ],
+    [
+     "Citas de Noether (MacTutor)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/quotations/"
+    ]
+   ],
+   "mujer": true
   },
   "Pierre-Simon Laplace, sobre Euler": {
    "nombre": "Leonhard Euler",
    "anios": "1707–1783",
    "lugar": "Basilea, Suiza",
-   "quien_es": "El matemático más productivo de la historia: sus obras completas ocupan más de 70 volúmenes. La frase es de Laplace, que lo admiraba.",
+   "quien_es": "Quizás el matemático que más escribió en la historia. Casi ciego en sus últimos años, siguió trabajando gracias a una memoria prodigiosa. La frase es de Laplace, que lo admiraba.",
    "idea": {
     "titulo": "Los siete puentes y la fórmula más bella",
     "texto": "En Königsberg había siete puentes, y la gente se preguntaba si se podía pasear cruzando cada uno una sola vez. Euler demostró que no, sin probar caminos: contó cuántos puentes llegaban a cada zona. Así nació la teoría de grafos.\nTambién encontró la fórmula e^(iπ) + 1 = 0, que une los cinco números más importantes: 0, 1, π, e e i.",
@@ -151,18 +236,29 @@
    "conceptos": [
     "e",
     "algoritmo"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/"
+    ],
+    [
+     "Citas de Laplace (MacTutor)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/quotations/"
+    ]
+   ],
+   "mujer": false
   },
   "Maria Gaetana Agnesi": {
    "anios": "1718–1799",
    "lugar": "Milán, Italia",
-   "quien_es": "A los nueve años dio un discurso en latín a favor de que las mujeres estudiaran. Hablaba siete idiomas.",
+   "quien_es": "De niña ya dominaba el latín, el griego y el hebreo. A los nueve años recitó de memoria un discurso en latín, escrito por uno de sus tutores, a favor de que las mujeres estudiaran.",
    "idea": {
     "titulo": "Un libro para aprender cálculo",
-    "texto": "Escribió Instituciones analíticas (1748), uno de los primeros libros que enseñaban el cálculo completo, ordenado y con ejemplos. Lo hizo pensando en sus hermanos menores, y se usó en universidades de Europa.\nEn él aparece una curva, y = a³ / (x² + a²), que hoy se conoce como la bruja de Agnesi por un error de traducción.",
+    "texto": "Escribió Instituciones analíticas (1748), «para uso de la juventud italiana»: un libro que reunía y ordenaba el cálculo diferencial e integral con muchos ejemplos, y que se tradujo a otros idiomas.\nEn él aparece una curva, y = a³ / (x² + a²), que Agnesi llamaba la versiera. El traductor inglés, John Colson, la confundió con la palabra italiana para «bruja», y desde entonces se la conoce como la bruja de Agnesi.",
     "ejemplo": "Con a = 1, la curva es y = 1 / (x² + 1): vale 1 en el centro y baja hacia los lados como una campana suave."
    },
-   "importa": "Mostró que enseñar bien es también hacer matemática. La universidad de Bolonia la nombró profesora, algo excepcional para una mujer en su época. Dedicó la segunda mitad de su vida a cuidar a personas pobres y enfermas.",
+   "importa": "Mostró que enseñar bien es también hacer matemática. El papa la nombró profesora de la Universidad de Bolonia, aunque nunca fue a ejercer. Dedicó la segunda mitad de su vida a cuidar a mujeres ancianas y enfermas.",
    "pregunta": {
     "q": "En la curva y = 1 / (x² + 1), ¿cuál es el punto más alto?",
     "a": "El punto (0, 1): ahí x² vale 0 y el denominador es lo más chico posible."
@@ -170,18 +266,25 @@
    "buscar": "bruja de Agnesi curva",
    "conceptos": [
     "coordenadas"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Agnesi/"
+    ]
+   ],
+   "mujer": true
   },
   "Sofia Kovalévskaya": {
    "anios": "1850–1891",
    "lugar": "Moscú, Rusia",
-   "quien_es": "Como en Rusia las mujeres no podían ir a la universidad, se fue a Alemania y estudió en privado con Karl Weierstrass. También escribió novelas y memorias.",
+   "quien_es": "Como en Rusia las mujeres no podían ir a la universidad, se fue a Alemania y estudió en privado con Karl Weierstrass durante cuatro años. También escribió memorias, teatro y una novela.",
    "idea": {
     "titulo": "Ecuaciones que describen el cambio",
-    "texto": "Trabajó en ecuaciones diferenciales: ecuaciones donde la incógnita es una función que cambia. Demostró cuándo una de esas ecuaciones tiene una solución, en un teorema que hoy lleva su nombre junto al de Cauchy.\nEncontró además un caso nuevo de trompo cuyo movimiento se puede calcular exactamente. Por eso ganó el Premio Bordin.",
+    "texto": "Trabajó en ecuaciones diferenciales: ecuaciones donde la incógnita es una función que cambia. Demostró cuándo una de esas ecuaciones tiene solución, en un teorema que hoy lleva su nombre junto al de Cauchy.\nEncontró además un caso nuevo de cuerpo que gira en torno a un punto fijo, como un trompo, cuyo movimiento se puede calcular exactamente. Por eso ganó en 1888 el Premio Bordin, y la Academia subió el premio de 3.000 a 5.000 francos por la calidad del trabajo.",
     "ejemplo": "«La velocidad a la que algo crece es proporcional a lo que ya hay» es una ecuación diferencial. Su solución es el crecimiento exponencial, como el interés compuesto."
    },
-   "importa": "Fue la primera mujer en doctorarse en matemática en una universidad europea moderna y abrió camino a muchas otras.",
+   "importa": "Se doctoró en Göttingen en 1874, con la máxima distinción, y fue profesora en Estocolmo: la primera mujer con una cátedra en una universidad europea desde Laura Bassi y Maria Agnesi.",
    "pregunta": {
     "q": "¿Qué tienen en común un poema y una demostración?",
     "a": "Una respuesta posible: los dos buscan decir algo verdadero con muy pocas palabras, y cuando están bien hechos parecen inevitables."
@@ -189,15 +292,26 @@
    "buscar": "Sofia Kovalévskaya biografía",
    "conceptos": [
     "e"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Kovalevskaya/"
+    ],
+    [
+     "MacTutor: Sofia Kovalevskaya, cap. 13 (Premio Bordin)",
+     "https://mathshistory.st-andrews.ac.uk/Projects/Ellison/chapter-13/"
+    ]
+   ],
+   "mujer": true
   },
   "Carl Friedrich Gauss": {
    "anios": "1777–1855",
    "lugar": "Brunswick, Alemania",
-   "quien_es": "Lo llaman el príncipe de los matemáticos. Hijo de una familia pobre, su talento se notó desde muy niño.",
+   "quien_es": "Lo llaman el príncipe de los matemáticos. Hijo de una familia humilde, su talento se notó desde muy niño.",
    "idea": {
     "titulo": "Sumar de 1 a 100 en un minuto",
-    "texto": "Cuenta la historia que su profesor pidió sumar todos los números del 1 al 100 para tener al curso ocupado. Gauss vio que 1 + 100, 2 + 99, 3 + 98… siempre dan 101, y que hay 50 parejas. Respuesta: 50 · 101 = 5050.\nAños después demostró qué polígonos regulares se pueden construir con regla y compás, entre ellos el de 17 lados.",
+    "texto": "Cuenta la historia que su profesor pidió sumar todos los números del 1 al 100 para tener al curso ocupado. Gauss vio que 1 + 100, 2 + 99, 3 + 98… siempre dan 101, y que hay 50 parejas. Respuesta: 50 · 101 = 5050.\nA los 18 años demostró que se puede construir con regla y compás un polígono regular de 17 lados.",
     "ejemplo": "1 + 2 + … + n = n · (n + 1) / 2. Para n = 10: 10 · 11 / 2 = 55."
    },
    "importa": "Hizo aportes enormes a la teoría de números, la estadística (la campana de Gauss) y la geometría.",
@@ -208,12 +322,27 @@
    "buscar": "Gauss suma 1 a 100",
    "conceptos": [
     "triangular"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
+    ],
+    [
+     "Scientific American: el heptadecágono de Gauss",
+     "https://www.scientificamerican.com/article/why-this-great-mathematician-wanted-a-heptadecagon-on-his-tombstone/"
+    ],
+    [
+     "Citas de Gauss (MacTutor)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/quotations"
+    ]
+   ],
+   "mujer": false
   },
   "Karen Uhlenbeck": {
    "anios": "nació en 1942",
    "lugar": "Cleveland, EE. UU.",
-   "quien_es": "Pionera del análisis geométrico. Cofundó un programa en Princeton para apoyar a mujeres que hacen matemática.",
+   "quien_es": "Pionera del análisis geométrico. Cofundó en el Instituto de Estudios Avanzados de Princeton el programa Women and Mathematics, para apoyar a mujeres que hacen matemática.",
    "idea": {
     "titulo": "Burbujas y superficies mínimas",
     "texto": "Estudió superficies que gastan el mínimo posible, como una pompa de jabón dentro de un marco de alambre: siempre toma la forma de menor área. Encontró cómo se comportan esas superficies cuando parecen romperse o concentrarse en un punto, un fenómeno que se llama formación de burbujas.\nSus herramientas se usan para estudiar formas en cualquier número de dimensiones.",
@@ -225,7 +354,18 @@
     "a": "Porque la esfera es la forma que encierra un volumen con la menor superficie posible."
    },
    "buscar": "Karen Uhlenbeck superficies mínimas",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Uhlenbeck_Karen/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Karen_Uhlenbeck"
+    ]
+   ],
+   "mujer": true
   },
   "Ada Lovelace": {
    "anios": "1815–1852",
@@ -233,10 +373,10 @@
    "quien_es": "Hija del poeta Lord Byron. Su madre la hizo estudiar matemática desde niña. Trabajó con Charles Babbage en su máquina analítica.",
    "idea": {
     "titulo": "El primer programa",
-    "texto": "Babbage diseñó una máquina de engranajes que podía seguir instrucciones. Ada tradujo un artículo sobre ella y le agregó notas tres veces más largas que el texto. En la nota G escribió, paso a paso, cómo la máquina calcularía los números de Bernoulli: el primer programa publicado.\nAdemás vio algo que otros no vieron: si los símbolos pueden representar notas o letras, la máquina podría trabajar con cualquier cosa, no solo con números.",
+    "texto": "Babbage diseñó una máquina de engranajes que podía seguir instrucciones. Ada tradujo un artículo sobre ella y le agregó notas tres veces más largas que el texto (1843). En la nota G explicó, paso a paso, cómo la máquina calcularía los números de Bernoulli. Muchos lo consideran el primer programa publicado; Babbage había aportado las fórmulas, y ella las convirtió en una tabla de instrucciones.\nAdemás vio algo que otros no vieron: si los símbolos pueden representar notas o letras, la máquina podría trabajar con cualquier cosa, no solo con números. Escribió que podría componer música.",
     "ejemplo": "Un programa es una lista de pasos con repeticiones: «parte en 1; suma 2; anota; vuelve a sumar 2…» da 1, 3, 5, 7, los impares."
    },
-   "importa": "Anticipó en cien años la idea de un computador de uso general, como el teléfono en que lees esto.",
+   "importa": "Anticipó en cien años la idea de un computador de uso general. En 1979, un lenguaje de programación del Departamento de Defensa de EE. UU. recibió su nombre: Ada.",
    "pregunta": {
     "q": "Un programa parte en 1 y repite «suma 2». ¿Qué números da?",
     "a": "1, 3, 5, 7, 9…: los números impares."
@@ -244,7 +384,22 @@
    "buscar": "Ada Lovelace nota G",
    "conceptos": [
     "algoritmo"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Note_G"
+    ],
+    [
+     "AdaCore: historia del lenguaje Ada",
+     "https://adacore.com/about-ada/timeline-of-ada"
+    ]
+   ],
+   "mujer": true
   },
   "John Napier": {
    "anios": "1550–1617",
@@ -252,7 +407,7 @@
    "quien_es": "Noble escocés aficionado a la matemática. Además de los logaritmos, inventó unas varillas para multiplicar, los huesos de Napier.",
    "idea": {
     "titulo": "Multiplicar sumando",
-    "texto": "Un logaritmo responde la pregunta: ¿a qué número hay que elevar 10 para obtener este? Como 100 = 10² y 1000 = 10³, multiplicar 100 · 1000 es sumar los exponentes: 2 + 3 = 5, o sea 10⁵.\nCon tablas de logaritmos, cualquier multiplicación difícil se convertía en una suma fácil y en dos búsquedas en la tabla.",
+    "texto": "Un logaritmo responde la pregunta: ¿a qué potencia hay que elevar una base para obtener este número? En base 10, como 100 = 10² y 1000 = 10³, multiplicar 100 · 1000 es sumar los exponentes: 2 + 3 = 5, o sea 10⁵.\nLos logaritmos originales de Napier no usaban base 10. Henry Briggs lo visitó en 1615, conversaron cómo reescalarlos, y Briggs calculó después las tablas en base 10 que se usaron durante siglos.",
     "ejemplo": "log₁₀(1000) = 3, porque 10³ = 1000. Y log(a · b) = log(a) + log(b)."
    },
    "importa": "Durante más de tres siglos, astrónomos, navegantes e ingenieros calcularon con logaritmos. La regla de cálculo, la calculadora de antes, funciona con ellos.",
@@ -264,7 +419,18 @@
    "conceptos": [
     "logaritmo",
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/John_Napier"
+    ]
+   ],
+   "mujer": false
   },
   "Dorothy Vaughan": {
    "anios": "1910–2008",
@@ -272,7 +438,7 @@
    "quien_es": "Profesora de matemática que en 1943 entró a trabajar como computadora humana en el laboratorio de Langley. Su historia se cuenta en la película Talentos ocultos (2016).",
    "idea": {
     "titulo": "Calcular en equipo y prepararse para el cambio",
-    "texto": "Antes de los computadores electrónicos, los cálculos de los aviones los hacían equipos de mujeres con lápiz, papel y calculadoras mecánicas. Dorothy dirigió uno de esos equipos, formado por mujeres afroamericanas que trabajaban separadas por las leyes de segregación.\nCuando vio que llegaban los computadores IBM, aprendió el lenguaje FORTRAN por su cuenta y se lo enseñó a su equipo. Así ninguna quedó sin trabajo.",
+    "texto": "Antes de los computadores electrónicos, los cálculos de los aviones los hacían equipos de mujeres con lápiz, papel y calculadoras mecánicas. Desde 1949, Dorothy dirigió uno de esos equipos, el West Area Computing, formado por mujeres afroamericanas que trabajaban separadas por las leyes de segregación. Fue la primera supervisora negra de la NACA.\nCuando vio que llegaban los computadores, a comienzos de los sesenta, aprendió el lenguaje FORTRAN y se lo enseñó a su equipo.",
     "ejemplo": "Para evitar errores, un mismo cálculo lo hacían dos personas por separado. Si los resultados coincidían, se daba por bueno."
    },
    "importa": "Muestra que aprender algo nuevo a tiempo, y enseñarlo a otras, cambia el destino de un grupo completo.",
@@ -283,24 +449,50 @@
    "buscar": "Dorothy Vaughan NASA FORTRAN",
    "conceptos": [
     "algoritmo"
-   ]
+   ],
+   "fuentes": [
+    [
+     "NASA: Dorothy Vaughan",
+     "https://www.nasa.gov/people/dorothy-vaughan"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Dorothy_Vaughan"
+    ]
+   ],
+   "mujer": true
   },
   "Mary Somerville": {
    "anios": "1780–1872",
    "lugar": "Jedburgh, Escocia",
-   "quien_es": "Aprendió sola. Estudiaba de noche los Elementos de Euclides, y su padre llegó a esconderle las velas porque creía que estudiar le hacía mal.",
+   "quien_es": "Aprendió sola: leía todo libro que encontraba y estudiaba los Elementos de Euclides de noche, aunque sus padres temían que eso dañara su salud.",
    "idea": {
     "titulo": "Explicar para que otros entiendan",
-    "texto": "La Mecánica celeste de Laplace era un libro dificilísimo. Mary Somerville la tradujo y la explicó con tanta claridad que su versión se usó para enseñar en Cambridge.\nDespués escribió libros que conectaban las distintas ciencias entre sí. Al reseñar uno, en 1834, William Whewell inventó la palabra inglesa «scientist».",
+    "texto": "La Mecánica celeste de Laplace era un libro dificilísimo. Mary Somerville no solo la tradujo: la explicó y la amplió en El mecanismo de los cielos (1831).\nDespués escribió La conexión de las ciencias físicas (1834). En su reseña de ese libro, William Whewell usó por primera vez por escrito la palabra inglesa «scientist», científico.",
     "ejemplo": "Traducir una idea difícil a palabras simples sin perder lo exacto es un trabajo matemático en sí mismo, el mismo que hace una buena profesora."
    },
-   "importa": "Un colegio de la Universidad de Oxford lleva su nombre, y su rostro aparece en un billete escocés de 10 libras.",
+   "importa": "Un colegio de la Universidad de Oxford lleva su nombre desde 1879, por su apoyo a la educación de las mujeres. Desde 2017 su rostro aparece en el billete de 10 libras del Royal Bank of Scotland.",
    "pregunta": {
     "q": "¿Cómo aprendió si no la dejaban ir a la universidad?",
     "a": "Con libros, de noche y por su cuenta; después, conversando por carta con los científicos de su tiempo."
    },
    "buscar": "Mary Somerville biografía",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Somerville/"
+    ],
+    [
+     "Univ. de Kent: Whewell y la palabra «scientist»",
+     "https://blogs.kent.ac.uk/sciencecomma/2015/04/09/whewell-and-the-coining-of-scientist-in-the-quarterly-review/"
+    ],
+    [
+     "Numismatic News: billete de Somerville",
+     "https://www.numismaticnews.net/paper-money/somerville-graces-scotland-note"
+    ]
+   ],
+   "mujer": true
   },
   "G. H. Hardy": {
    "anios": "1877–1947",
@@ -320,7 +512,18 @@
    "conceptos": [
     "taxi",
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/"
+    ],
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/"
+    ]
+   ],
+   "mujer": false
   },
   "Ingrid Daubechies": {
    "anios": "nació en 1954",
@@ -328,7 +531,7 @@
    "quien_es": "Física y matemática. Fue la primera mujer en presidir la Unión Matemática Internacional (2011–2014).",
    "idea": {
     "titulo": "Descomponer señales en piezas",
-    "texto": "Una ondícula es una pequeña onda que empieza y termina. Con ondículas de distintos tamaños se puede describir cualquier señal: las grandes capturan la forma general y las chicas, los detalles.\nDaubechies construyó ondículas que son muy fáciles de calcular, y eso las volvió útiles en la práctica.",
+    "texto": "Una ondícula es una pequeña onda que empieza y termina. Con ondículas de distintos tamaños se puede describir cualquier señal: las grandes capturan la forma general y las chicas, los detalles.\nDaubechies construyó ondículas suaves que ocupan un tramo finito, y eso permitió procesar señales muy rápido. Sus ondículas son la base del formato de imágenes JPEG 2000.",
     "ejemplo": "Para guardar una foto en menos espacio, se guardan las piezas grandes y se descartan los detalles más finos, que el ojo casi no nota."
    },
    "importa": "Su trabajo está en la compresión de imágenes, en estudios médicos y hasta en la detección de falsificaciones de pinturas.",
@@ -337,7 +540,18 @@
     "a": "La foto ocupa mucho menos espacio y se ve casi igual. Así funciona comprimir."
    },
    "buscar": "ondículas Daubechies",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Daubechies/"
+    ],
+    [
+     "MAA: primera presidenta de la IMU",
+     "https://www.maa.org/news/math-news/imus-new-president-speaks-naturally-of-mathematics"
+    ]
+   ],
+   "mujer": true
   },
   "Katherine Johnson": {
    "anios": "1918–2020",
@@ -345,10 +559,10 @@
    "quien_es": "Entró a la secundaria a los diez años. Trabajó 33 años en la NACA y la NASA. En 2015 recibió la Medalla Presidencial de la Libertad.",
    "idea": {
     "titulo": "Geometría para llegar al espacio",
-    "texto": "Para que una nave vuelva a la Tierra en el lugar correcto, hay que saber exactamente dónde y cuándo encender los motores. Katherine calculaba esas trayectorias con geometría analítica: puntos, ángulos y curvas.\nCuando llegaron los computadores, los astronautas confiaban más en ella que en la máquina, y le pedían revisar los resultados.",
+    "texto": "Para que una nave vuelva a la Tierra en el lugar correcto, hay que saber exactamente dónde y cuándo encender los motores. Katherine calculaba esas trayectorias con geometría analítica: puntos, ángulos y curvas.\nEn 1962, antes de orbitar la Tierra, el astronauta John Glenn pidió que ella revisara a mano los cálculos del computador. Más tarde, sus cálculos ayudaron a sincronizar el módulo lunar del programa Apolo con la nave que lo esperaba en órbita.",
     "ejemplo": "Ubicar una nave es como ubicar un punto (x, y) en un gráfico, pero cambiando a cada segundo: cada punto nuevo depende del anterior."
    },
-   "importa": "Su trabajo hizo posible el primer vuelo orbital de EE. UU. y el viaje a la Luna. Su historia también se cuenta en Talentos ocultos.",
+   "importa": "Su trabajo fue clave en los primeros vuelos espaciales de EE. UU. En 2015 recibió la Medalla Presidencial de la Libertad. Su historia se cuenta en Talentos ocultos.",
    "pregunta": {
     "q": "Un satélite da una vuelta a la Tierra cada 90 minutos. ¿Cuántas vueltas da en un día?",
     "a": "16, porque un día tiene 1440 minutos y 1440 / 90 = 16."
@@ -356,12 +570,23 @@
    "buscar": "Katherine Johnson trayectorias NASA",
    "conceptos": [
     "coordenadas"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Johnson_Katherine/"
+    ],
+    [
+     "NASA: biografía de Katherine Johnson",
+     "https://www.nasa.gov/history/katherine-johnson-biography/"
+    ]
+   ],
+   "mujer": true
   },
   "René Descartes": {
    "anios": "1596–1650",
    "lugar": "La Haye, Francia",
-   "quien_es": "Filósofo y matemático. Se cuenta que tuvo la idea de las coordenadas mirando una mosca en el techo desde su cama.",
+   "quien_es": "Filósofo y matemático. Hay una leyenda, sin respaldo histórico, que dice que tuvo la idea de las coordenadas mirando una mosca en el techo.",
    "idea": {
     "titulo": "Unir el álgebra con el dibujo",
     "texto": "Si trazas dos rectas que se cruzan, cualquier punto queda descrito por dos números: cuánto se mueve a lo ancho (x) y cuánto a lo alto (y). Con eso, una ecuación se puede dibujar y un dibujo se puede escribir como ecuación.\nLa recta y = 2x pasa por (0, 0), (1, 2) y (2, 4). La circunferencia de radio 1 es x² + y² = 1.",
@@ -375,7 +600,14 @@
    "buscar": "plano cartesiano Descartes historia",
    "conceptos": [
     "coordenadas"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+    ]
+   ],
+   "mujer": false
   },
   "Shakuntala Devi": {
    "anios": "1929–2013",
@@ -394,18 +626,29 @@
    "buscar": "Shakuntala Devi trucos de cálculo",
    "conceptos": [
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "Guinness World Records: cálculo humano",
+     "https://www.guinnessworldrecords.com/world-records/67741-human-computation"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Shakuntala_Devi"
+    ]
+   ],
+   "mujer": true
   },
   "Hipatia de Alejandría": {
-   "anios": "c. 360–415",
+   "anios": "c. 370–415",
    "lugar": "Alejandría, Egipto",
-   "quien_es": "Hija del matemático Teón. Enseñaba en público y personas de muchos lugares iban a escucharla. Murió asesinada en 415, durante conflictos políticos y religiosos de la ciudad.",
+   "quien_es": "Hija del matemático Teón. Hacia el año 400 dirigía la escuela platónica de Alejandría, donde enseñaba matemática y filosofía. Murió asesinada por una turba cristiana en 415.",
    "idea": {
     "titulo": "Las cónicas: cortar un cono",
-    "texto": "Si cortas un cono con un plano, según la inclinación del corte aparecen cuatro curvas: la circunferencia, la elipse, la parábola y la hipérbola. Apolonio las había estudiado en un libro muy difícil, y Hipatia escribió comentarios para explicarlo.\nTambién comentó la Aritmética de Diofanto, sobre ecuaciones con soluciones enteras.",
+    "texto": "Si cortas un cono con un plano, según la inclinación del corte aparecen cuatro curvas: la circunferencia, la elipse, la parábola y la hipérbola. Apolonio las había estudiado en un libro muy difícil, y según una fuente antigua, Hipatia escribió un comentario sobre él.\nTambién ayudó a su padre con su comentario al Almagesto de Ptolomeo, y se le atribuye otro sobre la Aritmética de Diofanto.",
     "ejemplo": "El chorro de una manguera dibuja una parábola. La sombra de una pelota en el suelo, con el sol bajo, es una elipse."
    },
-   "importa": "Es la primera matemática de la que se conoce bastante. Su figura se volvió símbolo de la defensa del pensamiento libre.",
+   "importa": "Se la considera la primera mujer que hizo un aporte sustancial a la matemática. Su figura se volvió símbolo de la defensa del pensamiento libre.",
    "pregunta": {
     "q": "Si inclinas una linterna contra una pared, ¿qué forma toma la luz?",
     "a": "Pasa de circunferencia a elipse y después a parábola: son cortes de un cono."
@@ -413,12 +656,19 @@
    "buscar": "Hipatia secciones cónicas",
    "conceptos": [
     "coordenadas"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/"
+    ]
+   ],
+   "mujer": true
   },
   "Alan Turing": {
    "anios": "1912–1954",
    "lugar": "Londres, Inglaterra",
-   "quien_es": "Matemático y pionero de la computación. Fue perseguido por ser homosexual; en 2013 recibió un perdón póstumo, y hoy aparece en el billete de 50 libras.",
+   "quien_es": "Matemático y pionero de la computación. En 1952 fue condenado por ser homosexual; en 2013 recibió un perdón real póstumo, y desde 2021 aparece en el billete de 50 libras.",
    "idea": {
     "titulo": "¿Qué se puede calcular?",
     "texto": "Turing imaginó la máquina más simple posible: una cinta con símbolos, un cabezal que lee y escribe, y una tabla de reglas. Demostró que esa máquina puede hacer cualquier cálculo que haga cualquier computador.\nY demostró algo sorprendente: hay preguntas que ninguna máquina puede responder siempre, como decidir si cualquier programa se va a detener alguna vez.",
@@ -433,7 +683,18 @@
    "conceptos": [
     "algoritmo",
     "binario"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/"
+    ],
+    [
+     "NPR: el billete de 50 libras (2021)",
+     "https://www.npr.org/2021/03/25/981242121/new-u-k-currency-honors-alan-turing-pioneering-computer-scientist-and-code-break"
+    ]
+   ],
+   "mujer": false
   },
   "Alfréd Rényi": {
    "anios": "1921–1970",
@@ -441,7 +702,7 @@
    "quien_es": "Gran matemático húngaro de la probabilidad. Con Paul Erdős creó la teoría de las redes al azar.",
    "idea": {
     "titulo": "Redes al azar",
-    "texto": "Toma muchos puntos y, para cada par, lanza una moneda: si sale cara, los unes con una línea. Erdős y Rényi estudiaron cómo se ven esas redes al azar (1959).\nDescubrieron algo sorprendente: al aumentar poco a poco la probabilidad de unir puntos, de pronto aparece un grupo gigante conectado. No crece de a poco: aparece de golpe.",
+    "texto": "Toma muchos puntos y, para cada par, lanza una moneda: si sale cara, los unes con una línea. Erdős y Rényi estudiaron cómo se ven esas redes al azar (1960).\nUn resultado sorprendente: al aumentar poco a poco la probabilidad de unir puntos, de pronto aparece un grupo gigante conectado. No crece de a poco: aparece de golpe.",
     "ejemplo": "Con amistades pasa algo parecido: basta que cada persona conozca a unas pocas al azar para que casi todas queden conectadas por alguna cadena."
    },
    "importa": "Sus ideas se usan para estudiar internet, las redes sociales y la propagación de enfermedades.",
@@ -450,12 +711,23 @@
     "a": "1/8: hay 8 resultados posibles igual de probables y solo uno es cara-cara-cara."
    },
    "buscar": "Erdős Rényi redes aleatorias",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Renyi/"
+    ],
+    [
+     "Scientific American: Paul Erdős",
+     "https://www.scientificamerican.com/article/this-nomadic-eccentric-was-the-most-prolific-mathematician-in-history/"
+    ]
+   ],
+   "mujer": false
   },
   "Julia Robinson": {
    "anios": "1919–1985",
    "lugar": "San Luis, EE. UU.",
-   "quien_es": "De niña estuvo un año en cama por una enfermedad y se puso al día estudiando con una tutora. Más tarde fue la primera mujer en presidir la Sociedad Matemática Estadounidense.",
+   "quien_es": "De niña, una fiebre reumática la tuvo un año en cama y perdió dos años de colegio; una tutora la puso al día. En 1975 fue la primera matemática elegida en la Academia Nacional de Ciencias de EE. UU.",
    "idea": {
     "titulo": "El décimo problema de Hilbert",
     "texto": "Hilbert preguntó si existía un método que dijera, para cualquier ecuación con coeficientes enteros, si tiene soluciones enteras. Julia Robinson trabajó en el problema durante veinte años y encontró la pieza clave.\nEn 1970, Yuri Matiyasevich completó la prueba: ese método no existe. El resultado lleva los nombres de Davis, Putnam, Robinson y Matiyasevich.",
@@ -470,15 +742,26 @@
    "conceptos": [
     "algoritmo",
     "pitagoras"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Robinson_Julia/"
+    ],
+    [
+     "Memoria biográfica, National Academy of Sciences",
+     "https://www.nasonline.org/wp-content/uploads/2024/06/robinson-julia.pdf"
+    ]
+   ],
+   "mujer": true
   },
   "Srinivasa Ramanujan": {
    "anios": "1887–1920",
    "lugar": "Erode, India",
-   "quien_es": "Aprendió casi solo, con un libro de fórmulas. Fue invitado a Cambridge por Hardy y llegó a ser miembro de la Royal Society. Murió a los 32 años.",
+   "quien_es": "Aprendió casi solo, con un libro de fórmulas de G. S. Carr. Trabajaba como oficinista en el puerto de Madrás cuando le escribió a Hardy. Llegó a Cambridge en 1914 y fue elegido en la Royal Society en 1918. Murió a los 32 años.",
    "idea": {
     "titulo": "Fórmulas que parecían venir de otro mundo",
-    "texto": "Ramanujan encontraba fórmulas por intuición, sin demostrarlas, y casi siempre eran correctas. Halló series que calculan π con una rapidez asombrosa y fórmulas para contar particiones: las maneras de escribir un número como suma.\nSus cuadernos tenían unas 3.900 fórmulas, y los matemáticos todavía estudian algunas.",
+    "texto": "Ramanujan encontraba fórmulas por intuición, sin demostrarlas, y la mayoría resultaron correctas. Halló series que calculan π con una rapidez asombrosa y, con Hardy, una fórmula para contar particiones: las maneras de escribir un número como suma.\nSus cuadernos tenían miles de resultados, y los matemáticos todavía estudian algunos.",
     "ejemplo": "1729 es el menor número que se escribe como suma de dos cubos de dos maneras: 1³ + 12³ = 9³ + 10³."
    },
    "importa": "Sus ideas se usan hoy en teoría de números y hasta en física. Es el ejemplo de que el talento puede estar en cualquier parte.",
@@ -490,7 +773,18 @@
    "conceptos": [
     "taxi",
     "pi"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/"
+    ],
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/"
+    ]
+   ],
+   "mujer": false
   },
   "Mary Cartwright": {
    "anios": "1900–1998",
@@ -498,7 +792,7 @@
    "quien_es": "Primera mujer matemática elegida en la Royal Society (1947) y directora del Girton College de Cambridge.",
    "idea": {
     "titulo": "Las primeras huellas del caos",
-    "texto": "Durante la Segunda Guerra Mundial le pidieron estudiar unas ecuaciones que aparecían en los equipos de radar. Con J. E. Littlewood descubrió que, en ciertas condiciones, las soluciones se volvían impredecibles: pequeñísimos cambios daban resultados muy distintos.\nDécadas después, eso se llamó teoría del caos, y su trabajo fue reconocido como pionero.",
+    "texto": "En 1938 un memorándum del gobierno británico pidió ayuda con unas ecuaciones que aparecían en los equipos de radio y radar. Con J. E. Littlewood descubrió que, en ciertas condiciones, las soluciones se volvían impredecibles: pequeñísimos cambios daban resultados muy distintos.\nDécadas después eso se llamó teoría del caos, y su trabajo es considerado pionero.",
     "ejemplo": "Un error de 0,001 que se duplica diez veces llega a 0,001 · 1024 ≈ 1. Lo diminuto se vuelve enorme."
    },
    "importa": "La idea de que lo determinado puede ser impredecible cambió la forma de entender el clima, las poblaciones y muchos sistemas.",
@@ -509,10 +803,21 @@
    "buscar": "Mary Cartwright caos",
    "conceptos": [
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Cartwright/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Mary_Cartwright"
+    ]
+   ],
+   "mujer": true
   },
   "Euclides": {
-   "anios": "c. 300 a. C.",
+   "anios": "c. 325–265 a. C.",
    "lugar": "Alejandría, Egipto",
    "quien_es": "Maestro en Alejandría. De su vida se sabe muy poco; de su obra, muchísimo.",
    "idea": {
@@ -520,7 +825,7 @@
     "texto": "En los Elementos partió de unas pocas afirmaciones evidentes, los axiomas, y desde ahí demostró cientos de resultados, uno apoyado en el otro. Es el modelo de razonamiento matemático hasta hoy.\nAhí demostró que los números primos nunca se acaban, y explicó un método para hallar el máximo común divisor que aún usan los computadores: el algoritmo de Euclides.",
     "ejemplo": "Para el MCD de 48 y 18: 48 = 2 · 18 + 12; 18 = 1 · 12 + 6; 12 = 2 · 6. El último resto distinto de cero, 6, es el MCD."
    },
-   "importa": "Los Elementos fueron el libro de geometría durante más de dos mil años. Se dice que es el libro más editado después de la Biblia.",
+   "importa": "Los Elementos fueron el centro de la enseñanza de la matemática durante dos mil años. Puede que sea el libro más traducido y estudiado después de la Biblia.",
    "pregunta": {
     "q": "¿Cuál es el máximo común divisor de 48 y 18?",
     "a": "6. Con su algoritmo: 48 = 2 · 18 + 12, 18 = 1 · 12 + 6 y 12 = 2 · 6."
@@ -529,7 +834,14 @@
    "conceptos": [
     "primo",
     "algoritmo"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    ]
+   ],
+   "mujer": false
   },
   "Maryna Viazovska": {
    "anios": "nació en 1984",
@@ -546,7 +858,18 @@
     "a": "En pirámide: cada naranja en el hueco que dejan tres de abajo. Llenan cerca del 74 % del espacio."
    },
    "buscar": "Maryna Viazovska empaquetamiento de esferas",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Viazovska/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Maryna_Viazovska"
+    ]
+   ],
+   "mujer": true
   },
   "Leonardo de Pisa": {
    "anios": "c. 1170–c. 1250",
@@ -565,15 +888,22 @@
    "buscar": "Fibonacci Liber Abaci conejos",
    "conceptos": [
     "fibonacci"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"
+    ]
+   ],
+   "mujer": false
   },
   "Grace Chisholm Young": {
    "anios": "1868–1944",
    "lugar": "Haslemere, Inglaterra",
-   "quien_es": "Primera mujer en obtener un doctorado en Alemania con el examen regular (Göttingen, 1895). Estudió también medicina.",
+   "quien_es": "Se doctoró en Göttingen en 1895 bajo la dirección de Felix Klein. Su admisión fue parte de un experimento para aceptar mujeres en la universidad y necesitó permiso del gobierno. Más tarde estudió medicina.",
    "idea": {
     "titulo": "Geometría con papel",
-    "texto": "Junto a su esposo, William Young, escribió Un primer libro de geometría (1905) para niños: en vez de dibujar figuras planas, proponía doblar, cortar y armar papel para entender el espacio con las manos.\nEn su investigación estudió cómo se comportan las derivadas, y un teorema lleva su nombre junto a los de Denjoy y Saks.",
+    "texto": "Junto a su esposo, William Young, escribió Un primer libro de geometría (1905), sobre geometría con papel doblado para niños: en vez de dibujar figuras planas, proponía doblar papel para entender el espacio con las manos.\nEn su investigación estudió las derivadas de funciones arbitrarias, un trabajo que contribuyó al teorema de Denjoy, Young y Saks.",
     "ejemplo": "Doblar un cuadrado por sus dos diagonales marca el centro justo donde se cruzan los pliegues."
    },
    "importa": "Fue pionera en enseñar geometría tocando y construyendo, una idea que hoy se usa en muchas salas de clases.",
@@ -582,15 +912,26 @@
     "a": "Dos: las dos diagonales se cruzan en el centro."
    },
    "buscar": "Grace Chisholm Young geometría papel",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Chisholm_Young/"
+    ],
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Grace_Chisholm_Young"
+    ]
+   ],
+   "mujer": true
   },
   "Pitágoras": {
-   "anios": "c. 570–c. 495 a. C.",
+   "anios": "c. 570–c. 490 a. C.",
    "lugar": "Samos, Grecia",
    "quien_es": "Fundó en Crotona una comunidad que estudiaba los números como la clave para entender el mundo. Hombres y mujeres participaban en ella.",
    "idea": {
     "titulo": "Los números en los triángulos y la música",
-    "texto": "En un triángulo rectángulo, el cuadrado del lado largo es igual a la suma de los cuadrados de los otros dos: a² + b² = c². Los babilonios ya lo usaban siglos antes, pero la escuela de Pitágoras lo hizo famoso.\nTambién descubrieron que las notas que suenan bien juntas corresponden a proporciones simples: una cuerda de la mitad de largo suena una octava más aguda.",
+    "texto": "En un triángulo rectángulo, el cuadrado del lado largo es igual a la suma de los cuadrados de los otros dos: a² + b² = c². Los babilonios lo conocían unos mil años antes, pero quizás la escuela de Pitágoras fue la primera en demostrarlo.\nTambién notaron que las notas suenan armoniosas cuando los largos de las cuerdas están en razones de números enteros: una cuerda de la mitad de largo suena una octava más aguda.",
     "ejemplo": "Un triángulo de lados 3, 4 y 5 es rectángulo: 9 + 16 = 25. Los carpinteros lo usan para escuadrar."
    },
    "importa": "Es probablemente el teorema más conocido y más usado: está en la construcción, los mapas y las pantallas.",
@@ -602,7 +943,14 @@
    "conceptos": [
     "pitagoras",
     "potencias"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Pythagoras/"
+    ]
+   ],
+   "mujer": false
   },
   "Mary Everest Boole": {
    "anios": "1832–1916",
@@ -621,7 +969,14 @@
    "buscar": "curve stitching Mary Everest Boole",
    "conceptos": [
     "coordenadas"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Boole_Mary/"
+    ]
+   ],
+   "mujer": true
   },
   "D. R. Kaprekar": {
    "anios": "1905–1986",
@@ -629,7 +984,7 @@
    "quien_es": "Profesor de colegio en Devlali. No hizo carrera académica, pero los números lo apasionaban y publicó muchos descubrimientos.",
    "idea": {
     "titulo": "El número 6174",
-    "texto": "Toma un número de cuatro cifras que no sean todas iguales. Ordena sus cifras de mayor a menor y de menor a mayor, y resta. Repite con el resultado. En a lo más siete pasos llegas siempre a 6174, y ahí te quedas: 7641 − 1467 = 6174.\nKaprekar lo descubrió en 1949 jugando con los números, sin computador.",
+    "texto": "Toma un número de cuatro cifras que no sean todas iguales. Ordena sus cifras de mayor a menor y de menor a mayor, y resta; si quedan menos de cuatro cifras, completa con ceros adelante. Repite con el resultado. En a lo más siete pasos llegas a 6174, y ahí te quedas: 7641 − 1467 = 6174.\nKaprekar lo descubrió en 1946 jugando con los números, sin computador, y lo presentó en 1949.",
     "ejemplo": "3524: 5432 − 2345 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174."
    },
    "importa": "Muestra que la matemática se puede descubrir por curiosidad, en cualquier sala de clases.",
@@ -640,15 +995,22 @@
    "buscar": "constante de Kaprekar 6174",
    "conceptos": [
     "kaprekar"
-   ]
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Kaprekar/"
+    ]
+   ],
+   "mujer": false
   },
   "Marjorie Lee Browne": {
    "anios": "1914–1979",
    "lugar": "Memphis, EE. UU.",
-   "quien_es": "En 1949 fue una de las primeras mujeres afroamericanas en doctorarse en matemática en Estados Unidos.",
+   "quien_es": "En 1949 fue una de las dos primeras mujeres afroamericanas en doctorarse en matemática en Estados Unidos, junto con Evelyn Boyd Granville.",
    "idea": {
     "titulo": "Formar a quienes enseñan",
-    "texto": "Dedicó su carrera a la Universidad Central de Carolina del Norte. Además de investigar en topología, organizó cursos de verano para profesores de matemática de colegio y escribió materiales para ellos.\nTambién consiguió fondos para traer uno de los primeros computadores a su universidad.",
+    "texto": "Dedicó treinta años a la Universidad Central de Carolina del Norte. Además de investigar en topología, dirigió durante trece años cursos de verano para profesores de matemática de colegio.\nEn 1960 escribió el proyecto que consiguió una donación de IBM para el primer computador académico de su universidad.",
     "ejemplo": "Una profesora enseña a cientos de estudiantes en su vida. Formar a cien profesoras llega a decenas de miles."
    },
    "importa": "Abrió camino a las mujeres afroamericanas en la matemática y mejoró la enseñanza en muchos colegios.",
@@ -657,7 +1019,14 @@
     "a": "A 900. Y si forma a 10 profesoras que hacen lo mismo, a 9.000."
    },
    "buscar": "Marjorie Lee Browne matemática",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Browne/"
+    ]
+   ],
+   "mujer": true
   },
   "Eugenia Cheng": {
    "anios": "nació en 1976",
@@ -674,7 +1043,379 @@
     "a": "Por 1,5, porque 6 / 4 = 1,5. Es la misma relación para todos los ingredientes."
    },
    "buscar": "Eugenia Cheng How to Bake Pi",
-   "conceptos": []
+   "conceptos": [],
+   "fuentes": [
+    [
+     "Wikipedia (en inglés)",
+     "https://en.wikipedia.org/wiki/Eugenia_Cheng"
+    ],
+    [
+     "SAIC: Eugenia Cheng",
+     "https://www.saic.edu/profiles/faculty/eugenia-cheng"
+    ]
+   ],
+   "mujer": true
+  },
+  "Evelyn Boyd Granville": {
+   "anios": "1924–2023",
+   "lugar": "Washington D. C., EE. UU.",
+   "quien_es": "Cuando postuló a la universidad, le dijeron que no veían cómo «una niña pobre» podría pagarla. Su tía le financió el primer año y las becas, el resto.",
+   "idea": {
+    "titulo": "De la matemática pura al espacio y a la sala de clases",
+    "texto": "Su tesis en Yale fue sobre series de Laguerre en el plano complejo, una rama de la matemática pura. Después trabajó en el gobierno y en IBM, escribiendo programas para los primeros computadores y para el seguimiento de vehículos espaciales.\nMás tarde volvió a la docencia: enseñó análisis numérico y programación, y durante un año dio clases de matemática todos los días en una escuela básica de Los Ángeles. Escribió un libro de matemática para profesores.",
+    "ejemplo": "Seguir un satélite es repetir muchas veces el mismo cálculo: dónde está ahora y dónde estará en un instante más. Por eso los computadores fueron tan útiles."
+   },
+   "importa": "Unió la investigación, la computación y la enseñanza, y abrió camino a las mujeres afroamericanas en la matemática.",
+   "pregunta": {
+    "q": "Un satélite avanza 7,5 km cada segundo. ¿Cuánto avanza en un minuto?",
+    "a": "450 km, porque 7,5 · 60 = 450."
+   },
+   "buscar": "Evelyn Boyd Granville matemática",
+   "conceptos": [
+    "algoritmo"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Granville/"
+    ]
+   ],
+   "mujer": true
+  },
+  "Pierre de Fermat": {
+   "anios": "1601–1665",
+   "lugar": "Beaumont-de-Lomagne, Francia",
+   "quien_es": "Abogado y funcionario en Toulouse. Casi no publicó: sus ideas se conocen por cartas y por las notas que dejó en sus libros, que publicó su hijo después de su muerte.",
+   "idea": {
+    "titulo": "El último teorema y el nacimiento de la probabilidad",
+    "texto": "En el margen de su libro anotó que xⁿ + yⁿ = zⁿ no tiene soluciones con números enteros positivos cuando n es mayor que 2, y que tenía una prueba que no cabía en el margen. Nadie la encontró. Andrew Wiles lo demostró en 1994, con matemática que Fermat no podía conocer.\nEn 1654, en cartas con Blaise Pascal, resolvió cómo repartir justamente lo apostado en un juego interrumpido. Así nació la teoría de la probabilidad.",
+    "ejemplo": "Con n = 2 sí hay soluciones: 3² + 4² = 5². Con n = 3 no hay ninguna: no existen enteros positivos con x³ + y³ = z³."
+   },
+   "importa": "Sus preguntas impulsaron la teoría de números durante siglos, y su correspondencia con Pascal fundó la probabilidad.",
+   "pregunta": {
+    "q": "¿Por qué no basta probar muchos casos con un computador para demostrar el teorema de Fermat?",
+    "a": "Porque hay infinitos casos. Una demostración tiene que valer para todos, no solo para los que alcanzamos a revisar."
+   },
+   "buscar": "último teorema de Fermat historia Wiles",
+   "conceptos": [
+    "pitagoras",
+    "primo"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/"
+    ]
+   ],
+   "mujer": false
+  },
+  "Olga Taussky-Todd": {
+   "anios": "1906–1995",
+   "lugar": "Olmütz (hoy Olomouc, Chequia)",
+   "quien_es": "Desde los 15 años daba clases particulares. Se doctoró en Viena en 1930 y trabajó en Alemania, Inglaterra y Estados Unidos.",
+   "idea": {
+    "titulo": "Las matrices, tablas que trabajan",
+    "texto": "Una matriz es una tabla de números que se puede sumar y multiplicar con reglas propias. Olga Taussky-Todd mostró que las matrices sirven para resolver problemas muy distintos, desde la teoría de números hasta el diseño de aviones.\nEn la guerra estudió matrices que describían cómo vibran las alas de un avión, para saber cuándo esas vibraciones podían volverse peligrosas.",
+    "ejemplo": "La tabla [[2, 1], [1, 2]] multiplicada por el vector (1, 1) da (3, 3): el vector se estira al triple sin cambiar de dirección. Esos vectores especiales se llaman vectores propios."
+   },
+   "importa": "Se la considera una de las fundadoras de la teoría moderna de matrices, una herramienta que hoy usan la ingeniería, la estadística y la computación.",
+   "pregunta": {
+    "q": "Multiplica la matriz [[2, 0], [0, 3]] por el vector (1, 1). ¿Qué obtienes?",
+    "a": "(2, 3): la primera coordenada se duplica y la segunda se triplica."
+   },
+   "buscar": "Olga Taussky-Todd matrices",
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Taussky-Todd/"
+    ]
+   ],
+   "mujer": true
+  },
+  "Gladys West": {
+   "anios": "1930–2026",
+   "lugar": "Sutherland, Virginia, EE. UU.",
+   "quien_es": "Creció en una granja, cortando leña y cuidando animales, y caminaba tres millas para ir a la escuela. Estudió matemática con una beca y trabajó 42 años en la base naval de Dahlgren.",
+   "idea": {
+    "titulo": "Medir la forma de la Tierra",
+    "texto": "La Tierra no es una esfera perfecta: es un poco achatada y su gravedad varía de un lugar a otro. Para que un GPS sepa dónde estás, necesita un modelo muy preciso de esa forma, el geoide.\nGladys West dirigió un equipo que programó un computador IBM para calcular ese modelo con datos de satélites. Trabajaba con tarjetas perforadas, y muchas veces sus programas fallaban al principio y había que corregirlos.",
+    "ejemplo": "El GPS de tu teléfono calcula tu posición midiendo distancias a varios satélites; sin un buen modelo de la Tierra, el punto aparecería corrido."
+   },
+   "importa": "Su trabajo está detrás de cada mapa en un teléfono. Ella decía que solo hacía su trabajo; su aporte se conoció recién cuando era mayor.",
+   "pregunta": {
+    "q": "Si la Tierra fuera una esfera perfecta de radio 6.371 km, ¿cuánto mediría el ecuador?",
+    "a": "Cerca de 40.030 km, porque 2 · π · 6.371 ≈ 40.030."
+   },
+   "buscar": "Gladys West GPS geoide",
+   "conceptos": [
+    "pi",
+    "coordenadas"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/West_Gladys/"
+    ]
+   ],
+   "mujer": true
+  },
+  "Blaise Pascal": {
+   "anios": "1623–1662",
+   "lugar": "Clermont, Francia",
+   "quien_es": "Matemático, inventor y filósofo. Escribió los Pensamientos, uno de los libros más leídos de la literatura francesa.",
+   "idea": {
+    "titulo": "El triángulo de Pascal y la probabilidad",
+    "texto": "En el triángulo de Pascal cada número es la suma de los dos que tiene encima. Sus filas dicen de cuántas maneras se pueden elegir objetos: la fila 4 es 1, 4, 6, 4, 1.\nCon Fermat, en 1654, resolvió cómo repartir lo apostado en un juego que se interrumpe antes de terminar. Para eso contó todos los casos posibles, y así nació la probabilidad.",
+    "ejemplo": "¿De cuántas maneras eliges 2 sabores de helado entre 4? Mira la fila 4 del triángulo, posición 2: son 6 maneras."
+   },
+   "importa": "El triángulo de Pascal conecta el conteo, la probabilidad y el álgebra. Y su calculadora fue una antecesora de los computadores.",
+   "pregunta": {
+    "q": "Escribe la fila 5 del triángulo de Pascal.",
+    "a": "1, 5, 10, 10, 5, 1: cada número es la suma de los dos de arriba en la fila 4."
+   },
+   "buscar": "triángulo de Pascal propiedades",
+   "conceptos": [
+    "pascal"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/"
+    ]
+   ],
+   "mujer": false
+  },
+  "Hanna Neumann": {
+   "anios": "1914–1971",
+   "lugar": "Berlín, Alemania",
+   "quien_es": "En 1938 dejó Alemania para reunirse en Inglaterra con Bernhard Neumann, también matemático, con quien se casó. Fue famosa como profesora. Le gustaban el ciclismo, la botánica y la fotografía.",
+   "idea": {
+    "titulo": "Los grupos: el álgebra de las simetrías",
+    "texto": "Un grupo es un conjunto con una operación que cumple reglas simples, como los giros de una figura o las horas del reloj. Hanna Neumann estudió familias enteras de grupos que cumplen las mismas leyes.\nSu libro Variedades de grupos (1967) se volvió un clásico, y con colegas inventó una construcción que se usa hasta hoy, la extensión HNN, por las iniciales de Higman y de los dos Neumann.",
+    "ejemplo": "Los giros de un cuadrado que lo dejan igual son cuatro: 0°, 90°, 180° y 270°. Combinar dos giros siempre da otro de la lista: forman un grupo."
+   },
+   "importa": "Fue una de las grandes algebristas del siglo XX y formó a muchas generaciones de matemáticas y matemáticos en Australia.",
+   "pregunta": {
+    "q": "Si giras un cuadrado 90° y después 270°, ¿cómo queda?",
+    "a": "Igual que al principio: 90° + 270° = 360°, una vuelta completa."
+   },
+   "buscar": "Hanna Neumann teoría de grupos",
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Neumann_Hanna/"
+    ],
+    [
+     "ANU: Hanna Neumann",
+     "https://www.anu.edu.au/alumni/our-alumni/spotlight/inspirational-anu-women-hanna-neumann"
+    ]
+   ],
+   "mujer": true
+  },
+  "Mina Rees": {
+   "anios": "1902–1997",
+   "lugar": "Cleveland, EE. UU.",
+   "quien_es": "Fue la mejor alumna de su colegio en Nueva York. En el club de matemática tocaba ukelele a la hora de almuerzo, y en vacaciones pintaba al óleo.",
+   "idea": {
+    "titulo": "Hacer posible que otros investiguen",
+    "texto": "Después de la Segunda Guerra Mundial, Mina Rees dirigió la división de matemática de la Oficina de Investigación Naval de EE. UU. Desde ahí apoyó la investigación básica en matemática y el desarrollo de los primeros computadores.\nLuego fue decana y presidenta del centro de posgrado de la Universidad de la Ciudad de Nueva York.",
+    "ejemplo": "Una investigación puede tardar años en tener aplicaciones. Apoyarla a tiempo es como plantar un árbol: el fruto llega después."
+   },
+   "importa": "En 1983 recibió la Medalla de Bienestar Público de la Academia Nacional de Ciencias por su aporte a la matemática, la astronomía y la computación.",
+   "pregunta": {
+    "q": "Si un fondo apoya 5 proyectos por año durante 20 años, ¿cuántos proyectos apoya?",
+    "a": "100. A veces basta uno de ellos para cambiar una ciencia."
+   },
+   "buscar": "Mina Rees Office of Naval Research",
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Rees/"
+    ]
+   ],
+   "mujer": true
+  },
+  "Évariste Galois": {
+   "anios": "1811–1832",
+   "lugar": "Bourg-la-Reine, Francia",
+   "quien_es": "Joven, apasionado y muy activo en política. La noche antes del duelo anotó en un manuscrito que le quedaba algo por completar y no tenía tiempo.",
+   "idea": {
+    "titulo": "¿Cuándo se puede resolver una ecuación con una fórmula?",
+    "texto": "Para las ecuaciones de grado 2 existe una fórmula con raíces cuadradas; para las de grado 3 y 4 también, aunque más largas. Galois descubrió por qué para las de grado 5 no puede haber una fórmula general: depende de las simetrías entre sus soluciones.\nPara estudiar esas simetrías creó una herramienta nueva, los grupos, que hoy se usan en toda la matemática y la física.",
+    "ejemplo": "x² − 5x + 6 = 0 se resuelve con la fórmula de siempre: x = 2 o x = 3. Para x⁵ − x − 1 = 0 no existe una fórmula con raíces que dé sus soluciones."
+   },
+   "importa": "Su teoría explicó de una vez un problema de tres siglos y fundó la teoría de grupos.",
+   "pregunta": {
+    "q": "¿Qué soluciones tiene x² − 7x + 12 = 0?",
+    "a": "x = 3 y x = 4, porque 3 + 4 = 7 y 3 · 4 = 12."
+   },
+   "buscar": "teoría de Galois explicación sencilla",
+   "conceptos": [
+    "algoritmo"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Galois/"
+    ]
+   ],
+   "mujer": false
+  },
+  "Fan Chung": {
+   "anios": "nació en 1949",
+   "lugar": "Kaohsiung, Taiwán",
+   "quien_es": "Se doctoró en la Universidad de Pensilvania en 1974. Fue amiga cercana de Paul Erdős y, con su esposo, Ron Graham, reunió los problemas de grafos que Erdős dejó planteados.",
+   "idea": {
+    "titulo": "Escuchar a un grafo",
+    "texto": "Un grafo es un conjunto de puntos unidos por líneas, como una red de amistades o de computadores. Fan Chung estudió qué se puede saber de un grafo a partir de ciertos números que se calculan con su matriz, como si se escuchara su «sonido». Esa es la teoría espectral de grafos.\nTambién estudió grafos al azar que imitan cómo crecen internet y las redes de comunicación.",
+    "ejemplo": "En una red de amistades, unos pocos números pueden decir si la red está bien conectada o si tiene grupos casi aislados."
+   },
+   "importa": "Sus ideas se usan para entender y diseñar redes enormes, como internet.",
+   "pregunta": {
+    "q": "En un grupo de 5 personas donde todas se saludan entre sí, ¿cuántas líneas tiene el grafo?",
+    "a": "10, porque 5 · 4 / 2 = 10."
+   },
+   "buscar": "Fan Chung spectral graph theory",
+   "conceptos": [
+    "triangular"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Chung/"
+    ]
+   ],
+   "mujer": true
+  },
+  "Cora Sadosky": {
+   "anios": "1940–2010",
+   "lugar": "Buenos Aires, Argentina",
+   "quien_es": "Sus padres, Manuel Sadosky y Cora Ratto, eran matemáticos. Se doctoró en la Universidad de Chicago en 1965 con Alberto Calderón. En 1974 su familia tuvo que dejar Argentina y siguió trabajando en Venezuela y Estados Unidos.",
+   "idea": {
+    "titulo": "Análisis armónico: descomponer en ondas",
+    "texto": "El análisis armónico estudia cómo descomponer una señal o una función en ondas simples, y cómo ciertas operaciones actúan sobre esas ondas. Cora Sadosky trabajó en integrales singulares, operaciones que parecen infinitas pero que bien tratadas dan resultados útiles.\nEn Caracas, con Mischa Cotlar, desarrolló una colaboración muy productiva que dio lugar a más de cincuenta artículos.",
+    "ejemplo": "Un acorde musical se puede separar en las notas que lo forman. El análisis armónico hace lo mismo con funciones matemáticas."
+   },
+   "importa": "Es una de las matemáticas latinoamericanas más destacadas, y luchó por la libertad académica y por la participación de las mujeres.",
+   "pregunta": {
+    "q": "Si una nota suena a 440 vibraciones por segundo, ¿cuántas da su octava más aguda?",
+    "a": "880: subir una octava es duplicar la frecuencia."
+   },
+   "buscar": "Cora Sadosky matemática argentina",
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Sadosky/"
+    ]
+   ],
+   "mujer": true
+  },
+  "Georg Cantor": {
+   "anios": "1845–1918",
+   "lugar": "San Petersburgo, Rusia",
+   "quien_es": "Creció en Alemania y fue profesor en Halle. Fundó la teoría de conjuntos, el lenguaje en que hoy se escribe casi toda la matemática.",
+   "idea": {
+    "titulo": "Infinitos más grandes que otros",
+    "texto": "Dos conjuntos tienen el mismo tamaño si se pueden emparejar uno a uno. Cantor mostró que los números naturales se pueden emparejar con los pares, y hasta con las fracciones: todos esos infinitos son del mismo tamaño.\nPero los números reales no: cualquier lista de ellos deja alguno afuera. Hay un infinito más grande que otro.",
+    "ejemplo": "Empareja 1 con 2, 2 con 4, 3 con 6… Cada natural tiene su par y viceversa: hay tantos pares como naturales, aunque los pares parezcan la mitad."
+   },
+   "importa": "Cambió la forma de entender el infinito y dio a la matemática su lenguaje común.",
+   "pregunta": {
+    "q": "¿Hay más números naturales o números pares?",
+    "a": "La misma cantidad: el emparejamiento n ↔ 2n une cada natural con un par, sin que sobre ninguno."
+   },
+   "buscar": "Cantor infinitos de distinto tamaño",
+   "conceptos": [
+    "infinito"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/"
+    ]
+   ],
+   "mujer": false
+  },
+  "Shafi Goldwasser": {
+   "anios": "nació en 1959",
+   "lugar": "Nueva York, EE. UU.",
+   "quien_es": "Investigadora en el MIT y en el Instituto Weizmann de Israel. Ganó dos veces el Premio Gödel.",
+   "idea": {
+    "titulo": "Convencer sin revelar el secreto",
+    "texto": "Una prueba de conocimiento cero permite convencer a alguien de que sabes algo, por ejemplo una contraseña, sin revelarle nada de ese algo. Parece imposible, pero se logra con preguntas al azar que solo podría responder bien quien sabe el secreto.\nCon Micali también dio la primera definición rigurosa de qué significa que un cifrado sea seguro.",
+    "ejemplo": "Si alguien responde bien 20 preguntas al azar que un tramposo acertaría solo la mitad de las veces, la probabilidad de que sea un tramposo es (1/2)²⁰, menos de una en un millón."
+   },
+   "importa": "Sus ideas protegen hoy las compras por internet, las firmas digitales y muchas formas de privacidad.",
+   "pregunta": {
+    "q": "Si un tramposo acierta cada pregunta con probabilidad 1/2, ¿qué probabilidad tiene de acertar 10 seguidas?",
+    "a": "(1/2)¹⁰ = 1/1024, menos de una en mil."
+   },
+   "buscar": "Shafi Goldwasser zero-knowledge proofs",
+   "conceptos": [
+    "potencias",
+    "primo"
+   ],
+   "fuentes": [
+    [
+     "ACM: Premio Turing de Shafi Goldwasser",
+     "https://amturing.acm.org/award_recipient/goldwasser_8627889.cfm"
+    ]
+   ],
+   "mujer": true
+  },
+  "Kurt Gödel": {
+   "anios": "1906–1978",
+   "lugar": "Brünn (hoy Brno, Chequia)",
+   "quien_es": "Estudió en Viena, donde fue compañero de Olga Taussky. En 1940 llegó a Estados Unidos viajando por Rusia y Japón, y trabajó en el Instituto de Estudios Avanzados de Princeton.",
+   "idea": {
+    "titulo": "Los límites de la demostración",
+    "texto": "Antes de Gödel, muchos esperaban encontrar un conjunto de reglas desde el cual se pudiera demostrar toda verdad matemática. Gödel probó que eso es imposible: siempre quedarán afirmaciones que no se pueden demostrar ni refutar con esas reglas.\nY demostró además que un sistema así no puede probar, desde adentro, que no tiene contradicciones.",
+    "ejemplo": "La frase «esta frase no se puede demostrar» es la idea de su prueba: si se pudiera demostrar, sería falsa; si es verdadera, no se puede demostrar."
+   },
+   "importa": "Sus teoremas cambiaron la lógica, la filosofía y la computación, y se conectan con los límites que encontró Turing.",
+   "pregunta": {
+    "q": "¿Es verdadera o falsa la frase «esta frase es falsa»?",
+    "a": "Ninguna de las dos sin contradicción: es la paradoja del mentiroso. Gödel usó una idea parecida, pero con «demostrable» en vez de «verdadera»."
+   },
+   "buscar": "teoremas de incompletitud de Gödel explicación",
+   "conceptos": [
+    "algoritmo"
+   ],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Godel/"
+    ]
+   ],
+   "mujer": false
+  },
+  "Alberto Calderón": {
+   "anios": "1920–1998",
+   "lugar": "Mendoza, Argentina",
+   "quien_es": "Estudió ingeniería en la Universidad de Buenos Aires. Su talento matemático llamó la atención de Antoni Zygmund, que lo llevó a la Universidad de Chicago.",
+   "idea": {
+    "titulo": "Integrales singulares",
+    "texto": "Algunas operaciones del análisis, como ciertas integrales, parecen dar infinito porque la función se dispara en un punto. Calderón y Zygmund desarrollaron una teoría para tratarlas con rigor y obtener resultados útiles.\nEsa teoría se convirtió en una herramienta central para estudiar las ecuaciones que describen el calor, las ondas y muchos fenómenos.",
+    "ejemplo": "La función 1/x se dispara cerca de 0, pero si sumas un poco a cada lado de 0, las partes positivas y negativas se cancelan."
+   },
+   "importa": "La escuela de Calderón y Zygmund formó a decenas de matemáticas y matemáticos en América Latina, Estados Unidos y Europa.",
+   "pregunta": {
+    "q": "¿Cuánto vale 1/x cuando x = 0,001? ¿Y cuando x = −0,001?",
+    "a": "1000 y −1000: crecen sin límite cerca de 0, pero con signos opuestos."
+   },
+   "buscar": "Alberto Calderón matemático argentino",
+   "conceptos": [],
+   "fuentes": [
+    [
+     "MacTutor (Univ. de St Andrews)",
+     "https://mathshistory.st-andrews.ac.uk/Biographies/Calderon/"
+    ]
+   ],
+   "mujer": false
   }
  },
  "conceptos": [
@@ -830,6 +1571,24 @@
    "ejemplo": "1³ + 12³ = 1 + 1728 = 1729 y 9³ + 10³ = 729 + 1000 = 1729.",
    "curiosidad": "Por esa historia, a los números que se escriben de varias maneras como suma de cubos se les llama números taxicab.",
    "herramienta": "taxi"
+  },
+  {
+   "id": "pascal",
+   "nombre": "El triángulo de Pascal",
+   "corto": "Cada número es la suma de los dos de arriba",
+   "que": "Se arma partiendo con un 1 arriba; cada número es la suma de los dos que tiene encima. La fila n cuenta de cuántas maneras se pueden elegir k objetos entre n. Esos números se llaman combinaciones y se escriben C(n, k).",
+   "ejemplo": "Fila 4: 1, 4, 6, 4, 1. Hay C(4, 2) = 6 maneras de elegir 2 objetos entre 4.",
+   "curiosidad": "Matemáticos de China, India y Persia lo conocían siglos antes que Pascal; en China se lo llama triángulo de Yang Hui. Si pintas sus números impares, aparece un fractal: el triángulo de Sierpinski.",
+   "herramienta": "pascal"
+  },
+  {
+   "id": "infinito",
+   "nombre": "El infinito de Cantor",
+   "corto": "Infinitos más grandes que otros",
+   "que": "Dos conjuntos tienen el mismo tamaño si se pueden emparejar uno a uno, sin que sobre nadie. Con esa idea, Cantor mostró que los naturales, los pares y las fracciones son igual de numerosos, pero los números reales son más: cualquier lista de reales deja alguno afuera.",
+   "ejemplo": "Su argumento diagonal (1891): escribe una lista de decimales y arma un número que difiera del primero en la primera cifra, del segundo en la segunda, y así. Ese número no está en la lista.",
+   "curiosidad": "El hotel infinito de Hilbert: si está lleno y llega un huésped, cada persona se cambia de la pieza n a la n + 1, y queda libre la pieza 1.",
+   "herramienta": null
   }
  ]
 }

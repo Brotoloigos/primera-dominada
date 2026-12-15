@@ -6,17 +6,17 @@ OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 CASOS=[('primo','2026','2 · 1013'),('primo','97','97 es primo'),('divisores','28','¡Es perfecto!'),('divisores','12','abundante'),('fibonacci','10','1, 1, 2, 3, 5, 8, 13, 21, 34, 55'),
  ('triangular','100','5.050'),('potencias','2','1.024'),('binario','13','1101'),('capicua','57','363'),('factorial','5','120'),('pitagoras','3','5'),
- ('kaprekar','3524','3 pasos'),('pi','1000','3,14'),('e','365','2,714'),('logaritmo','1000','≈ 3'),('coordenadas','-2','segundo cuadrante'),('algoritmo','48','Máximo común divisor: 6'),('taxi','1729','9³ + 10³')]
+ ('kaprekar','3524','3 pasos'),('pi','1000','3,14'),('e','365','2,714'),('logaritmo','1000','≈ 3'),('coordenadas','-2','segundo cuadrante'),('algoritmo','48','Máximo común divisor: 6'),('taxi','1729','9³ + 10³'),('pascal','4','1, 4, 6, 4, 1')]
 with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844})
     ctx.add_init_script('if(!sessionStorage.getItem("i")){sessionStorage.setItem("i","1");localStorage.setItem("tdh-templo-v1",JSON.stringify({modo:"dominada",tab:"programa",trato:"f",activos:["primera-dominada"],hojaAuto:true}))}')
     pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     ap=json.load(open(os.path.join(os.path.dirname(__file__),'..','temas','aprende.json')));th=json.load(open(os.path.join(os.path.dirname(__file__),'..','temas','pizarra-matematica.json')))
-    ok(len(th['frases'])==36 and all(f['quien'] in ap['mentes'] for f in th['frases']),'36 mentes, cada una con su ficha')
+    ok(len(th['frases'])==50 and all(f['quien'] in ap['mentes'] and ap['mentes'][f['quien']].get('fuentes') for f in th['frases']),'50 mentes, cada una con su ficha y fuentes')
     ok(all(c in {x['id'] for x in ap['conceptos']} for m in ap['mentes'].values() for c in m['conceptos']),'los conceptos citados existen')
     pg.goto(B+'#/aprende');pg.wait_for_selector('.ap-cards')
-    ok(pg.locator('a.ap-card[href^="#/aprende/c/"]').count()==17,'17 conceptos para explorar')
-    ok(pg.locator('.ap-card.lock').count()==36,'sin hojas, las mentes esperan bloqueadas')
+    ok(pg.locator('a.ap-card[href^="#/aprende/c/"]').count()==19,'19 conceptos para explorar')
+    ok(pg.locator('.ap-card.lock').count()==50,'sin hojas, las mentes esperan bloqueadas')
     for cid,v,esp in CASOS:
         pg.goto(B+f'#/aprende/c/{cid}');pg.wait_for_selector('.tool-out');pg.fill('.tool [data-tin="0"]',v);pg.wait_for_timeout(80)
         out=pg.inner_text('.tool-out');ok(esp in out,f'herramienta {cid} con {v}: «{esp}»'+('' if esp in out else ' → '+out[:80]))
@@ -35,6 +35,7 @@ with sync_playwright() as p:
     ok(pg.locator('#dom-tabs a[href="#/aprende"]').count()==1,'Aprende está en las pestañas')
     pg.goto(B+'#/cuaderno');pg.wait_for_selector('.mentes');ok(pg.locator('.mentes a.mt[href="#/aprende/m/0"]').count()==1,'en el cuaderno, la mente desbloqueada abre su ficha')
     pg.goto(B+'#/aprende/m/7');pg.wait_for_selector('.ficha-ap');ok('Leonhard Euler' in pg.inner_text('#v-app h1') and 'Laplace' in pg.inner_text('.ap-frase'),'la frase de Laplace lleva a la ficha de Euler')
+    w=sum(1 for f in th['frases'] if ap['mentes'][f['quien']].get('mujer'));ok(w/len(th['frases'])>=0.6,'al menos 60 %% de mujeres (%d de %d)'%(w,len(th['frases'])))
     ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
     b.close()
 print(f"\n{R['ok']} bien, {R['fail']} mal");sys.exit(1 if R['fail'] else 0)
