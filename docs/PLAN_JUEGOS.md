@@ -37,21 +37,27 @@ demostraciones para ordenar, con lo que se hizo esta noche y lo que queda.
 | Letra | Pixelify solo en títulos grandes; letreros, globos y etiquetas en Nunito. Exponentes con superíndice en todo el texto de los ejercicios. |
 | Pruebas | `p16_clase.py`: miniaturas dibujadas, barra fija, pista destacada, solución tras 3 intentos, repaso final y el paso «piénsalo» del detective. |
 
-## 3. Lo que queda (en orden)
+## 3. Segunda tanda (Carlos aprobó el estilo, 01:30)
 
-1. **Paso de los personajes al resto de las historias**: revisar una por una que el villano
-   adulto quede bien parado junto a la puerta (ahora miden ~46 px de alto) y que en el final
-   Clara no pase «a través» del personaje.
-2. **Objetos de la escena del juego más grandes**: con figuras adultas los objetos quedan
-   chicos; subirlos a ~20 px y usar dos repisas.
-3. **Modo clase en el escape room**: cuenta regresiva opcional (20, 30, 45 min) y pantalla
-   para proyectar con el código final tapado.
-4. **Detective con explicación elegida**: tres razones para escoger (una correcta y dos del
-   mismo tema), para que «piénsalo» también se corrija.
-5. **Olimpiada y demostraciones con la misma piel**: una cabecera pixelada por sección,
-   como la del detective.
-6. **Galería de diseño** (`#/estudio/estilo`, oculta): todos los personajes y escenas en una
-   hoja para revisar el estilo de un vistazo antes de agregar historias.
+Hecho:
+- **Final sin choques**: en el final animado el personaje se queda a la izquierda, mirando a
+  Clara, y ella sale hacia la puerta sin pasarle por encima; el globo apunta al personaje.
+- **Modo clase**: «Reloj» en el paso 3 (sin límite, 15, 20, 30 o 45 min). El tiempo corre hacia
+  atrás, se pone naranjo en los últimos 2 minutos y rojo con «+» si se pasan; pasarse resta
+  una estrella y el resultado dice «de 20 min (se pasaron)».
+- **Olimpiada y demostraciones con la misma piel**: cabecera en pixel art con Clara en la
+  pizarra y el contador de resueltos.
+- Letras nuevas para las pizarras: `! / a b n √ ( ) .`.
+
+Descartado por ahora:
+- **Elegir la explicación en el detective**: cada explicación nombra los números de su caso,
+  así que la correcta se reconoce sin pensar. Queda el paso «¿qué regla se rompió?».
+- **Agrandar los objetos de la escena**: con píxeles del mismo tamaño no caben seis objetos
+  más grandes; a la escala de Clara se ven como muebles reales.
+
+Pendiente:
+1. Pantalla para proyectar el escape room en la sala con el código final tapado.
+2. Galería de diseño (`#/estudio/estilo`, oculta) con todos los personajes y escenas.
 
 ## 4. Cómo se mide que funcionó
 - En la primera pantalla de Estudia se entiende qué es y cómo se juega (prueba con Fernanda).
