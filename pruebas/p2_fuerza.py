@@ -3,13 +3,14 @@ import sys,os
 OUT=os.environ.get("CAPTURAS","/tmp")
 import json,sys
 from playwright.sync_api import sync_playwright
+SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/'
 R={'ok':0,'fail':0}
 def ok(c,m):
     R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 ids=[p['id'] for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','programas','indice.json')))['programas']]
 with sync_playwright() as p:
-    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
+    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},permissions=['clipboard-read','clipboard-write'],accept_downloads=True);ctx.add_init_script(SIN)
     pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(BASE);pg.wait_for_selector('.modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib');pg.wait_for_timeout(400)
     ok(pg.locator('details.lib').count()==7,'biblioteca con 7 categorías')

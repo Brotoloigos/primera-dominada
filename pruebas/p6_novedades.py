@@ -1,11 +1,12 @@
 """Corolario, respaldo en archivo, recordatorios, hitos, proyección, resumen y certificado."""
 import json,sys,os
 from playwright.sync_api import sync_playwright
+SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
-    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},accept_downloads=True);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},accept_downloads=True);ctx.add_init_script(SIN);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B);pg.wait_for_selector('.modo')
     ok('F = m' not in pg.inner_html('#v-app') and 'φ' in pg.inner_html('#v-app'),'portada solo con matemática (φ, sin F = m · a)')
     pg.click('#v-app .estilo[data-e="cuaderno"]');pg.wait_for_timeout(150);pg.screenshot(path=OUT+'/n_portada.png')

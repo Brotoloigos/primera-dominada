@@ -26,7 +26,7 @@ const NOTA=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 
 const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
 if(R.estilo==='tierno'){R.estilo='cuaderno';saveR()}
 const estilo=()=>R.estilo==='cuaderno'?'cuaderno':'pizarra';
-function applyEstilo(){document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML());document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML())}
+function applyEstilo(){document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML());document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML()+hojaAjHTML())}
 function estilosHTML(){const t=estilo();return `<button type="button" class="estilo" data-e="pizarra" aria-pressed="${t==='pizarra'}"><span class="sw sw-p"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="cuaderno" aria-pressed="${t==='cuaderno'}"><span class="sw sw-c"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cuaderno</button>`}
 function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
 document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e)});
@@ -107,6 +107,7 @@ function route(){
  if(a==='p'&&isLogro(b)){if(window.TDHDom&&TDHDom.current()!==b)TDHDom.load(b);const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(b)){R.activos.push(b);saveR()}show(false);document.title=LOGROS[b].nombre;window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
  show(true);scrollTo(0,0);
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
+ if(a==='cuaderno')return viewCuaderno();
  if(a==='c'&&b)return viewC(decodeURIComponent(b),Q.get('comp')==='1');
  return viewHome();
 }
@@ -129,7 +130,7 @@ const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · E
 async function viewHome(){
  document.title='El Templo del Hierro';
  V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle las dominadas a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
- <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div></div></section>
+ <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div><p style="margin:16px 0 0"><a class="btn ghost" href="#/cuaderno">Tu cuaderno · ${R.hojas.length} ${R.hojas.length===1?'hoja':'hojas'}</a></p></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><div data-respaldo></div><p style="margin:14px 0 0"><a class="link" href="#/modo">Usar solo dominadas</a></p></div></section>${footer}`;applyEstilo();
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
@@ -225,7 +226,7 @@ async function viewF(id){
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
   if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderWeek();return}};
  V.onchange=e=>{const t=e.target;
-  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();stat();renderWeek();draw();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));TDHAnimo(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion')}return}
+  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();stat();renderWeek();draw();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));const dd=daysOf(p,st).find(x=>dkey(x)===t.dataset.fdone);let kg=0;if(dd)dd.ejercicios.forEach(e=>e.series.forEach(l=>{const v=kgFor(l,e,st);if(v)kg+=v*l.series*(+l.reps||0)}));TDHFin(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion',{p:id,k:t.dataset.fdone,t:dd?`${p.nombre} · semana ${dd.semana}, día ${dd.dia}`:p.nombre,kg:Math.round(kg)})}return}
   if(t.dataset.flog){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save()}};
  V.oninput=e=>{const t=e.target;if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
  $('f-xl').onclick=async()=>{const msg=x=>$('f-msg').textContent=x;msg('Preparando planilla…');
@@ -316,10 +317,10 @@ const HITOS_S={1:'Primera sesión registrada. Todo teorema empieza con una prime
 const HITOS_T={1000:'Ya moviste una tonelada en total.',1729:'1.729 kg: el número del taxi de Ramanujan, el menor que es suma de dos cubos de dos maneras.',2718:'2.718 kg: las primeras cifras de e, el número de Euler.',3141:'3.141 kg: las primeras cifras de π.',6174:'6.174 kg: la constante de Kaprekar. Toma cuatro cifras no todas iguales, ordénalas de mayor a menor y de menor a mayor, réstalas y repite: siempre llegas a 6174.',10000:'Diez toneladas: 10⁴ kg.',65536:'65.536 kg: 2¹⁶.',100000:'Cien toneladas: 10⁵ kg.'};
 function sesionesTotal(){let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k)continue;if(k==='tdh-primera-dominada-v2'||k.startsWith('tdh-logro-')||k.startsWith('tdh-fuerza-')){const s=load(k);if(s&&s.done)n+=Object.keys(s.done).length}}return n}
 function tonTotal(){let t=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('tdh-fuerza-')){const s=load(k);if(s&&s.ton)t+=s.ton}}return t}
-function hitoNuevo(){R.hitos=R.hitos||{s:{},t:{}};const n=sesionesTotal(),t=tonTotal();let out=null;
- Object.keys(HITOS_T).map(Number).filter(v=>v<=t&&!R.hitos.t[v]).forEach(v=>{R.hitos.t[v]=today();out={n:v>=10000?(v/1000)+' t':kgf(v),txt:HITOS_T[v]}});
+function hitoNuevo(){R.hitos=R.hitos||{s:{},t:{}};const n=sesionesTotal(),t=tonTotal();let out=null,tt=null;
+ Object.keys(HITOS_T).map(Number).filter(v=>v<=t&&!R.hitos.t[v]).forEach(v=>{R.hitos.t[v]=today();tt=HITOS_T[v];out={n:v>=10000?(v/1000)+' t':kgf(v),txt:HITOS_T[v]}});
  if(HITOS_S[n]&&!R.hitos.s[n]){R.hitos.s[n]=today();out={n:String(n),txt:HITOS_S[n]}}
- if(out)saveR();return out}
+ if(out){if(tt)out.ton=tt;saveR()}return out}
 function hitosLista(){R.hitos=R.hitos||{s:{},t:{}};const l=[];Object.entries(R.hitos.s).forEach(([k,d])=>l.push({d,txt:HITOS_S[k]}));Object.entries(R.hitos.t).forEach(([k,d])=>l.push({d,txt:HITOS_T[k]}));return l.filter(x=>x.txt).sort((a,b)=>a.d<b.d?-1:1)}
 const hitoSvg=n=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 13 43 24 C42 36 33 43 22 43 C11 42 5 34 5 23 C6 13 14 6 27 6" fill="none" stroke="var(--acc-b)" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="30" text-anchor="middle" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-weight="700" font-size="${n.length>3?12:n.length>2?16:20}">${esc(n)}</text></svg>`;
 
@@ -396,6 +397,129 @@ window.TDHShare={cert:()=>abrirCompartir('cert'),resumen:()=>abrirCompartir('res
 document.addEventListener('click',e=>{const sl=e.target.closest('[data-start-logro]');if(sl){TDHApp.startLogro(sl.dataset.startLogro);return}if(e.target.closest('[data-share-resumen]'))TDHShare.resumen();else if(e.target.closest('[data-cert-btn]'))TDHShare.cert()});
 
 function tonDe(p,st){let t=0;daysOf(p,st).forEach(d=>{if(!st.done[dkey(d)])return;d.ejercicios.forEach(e=>e.series.forEach(l=>{const k=kgFor(l,e,st);if(k)t+=k*l.series*(+l.reps||0)}))});return Math.round(t)}
+
+/* ---------- cuaderno: una hoja por cada sesión terminada ---------- */
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+const NUM={1:'El 1 no es primo ni compuesto: es la unidad. Todo teorema empieza con una primera línea.',
+ 2:'El 2 es el único número primo par.',
+ 3:'El 3 es triangular (1 + 2) y es el primer primo impar.',
+ 4:'4 = 2². Y con 4 colores basta para pintar cualquier mapa sin que dos países vecinos queden del mismo color: lo demostraron Appel y Haken en 1976.',
+ 5:'El 5 es primo, está en la sucesión de Fibonacci y es la cantidad de sólidos platónicos que existen.',
+ 6:'El 6 es el primer número perfecto: sus divisores 1, 2 y 3 suman justo 6.',
+ 7:'El 7 es primo y además 2³ − 1: un primo de Mersenne.',
+ 8:'8 = 2³, y está en la sucesión de Fibonacci.',
+ 9:'9 = 3², y también 1³ + 2³ = 9.',
+ 10:'El 10 es triangular: 1 + 2 + 3 + 4. Así se ordenan los palos del bowling.',
+ 11:'El 11 es primo y capicúa: se lee igual al revés.',
+ 12:'El 12 es el primer número abundante: sus divisores 1, 2, 3, 4 y 6 suman 16, más que él.',
+ 13:'El 13 es primo y está en la sucesión de Fibonacci.',
+ 14:'14 = 1² + 2² + 3²: con 14 naranjas se arma una pirámide de base cuadrada de tres pisos.',
+ 15:'El 15 es triangular: 1 + 2 + 3 + 4 + 5, como las bolas de pool dentro del triángulo.',
+ 16:'16 = 2⁴ = 4². Es el único caso en que intercambiar una base y un exponente distintos da lo mismo.',
+ 17:'Con regla y compás se puede dibujar un polígono regular de 17 lados. Gauss lo demostró a los 19 años y pidió ese polígono para su tumba.',
+ 18:'El 18 es el único número que es el doble de la suma de sus cifras: 2 × (1 + 8) = 18.',
+ 20:'Un icosaedro tiene 20 caras: es el sólido platónico con más caras.',
+ 21:'El 21 está en la sucesión de Fibonacci y es triangular: 1 + 2 + … + 6.',
+ 23:'Con solo 23 personas en una sala, ya es más probable que no que dos estén de cumpleaños el mismo día: la paradoja del cumpleaños.',
+ 24:'24 = 4! = 4 · 3 · 2 · 1: las maneras distintas de ordenar cuatro cosas.',
+ 25:'25 = 5² = 3² + 4²: el triángulo de Pitágoras más famoso.',
+ 26:'El 26 es el único número que está justo entre un cuadrado (25) y un cubo (27). Lo demostró Fermat.',
+ 27:'27 = 3³: las piezas de un cubo de Rubik de 3 × 3 × 3.',
+ 28:'El 28 es el segundo número perfecto: 1 + 2 + 4 + 7 + 14 = 28.',
+ 31:'31 = 2⁵ − 1, otro primo de Mersenne.',
+ 32:'32 = 2⁵: si doblas una hoja por la mitad cinco veces, quedan 32 capas.',
+ 34:'El 34 está en la sucesión de Fibonacci, y es lo que suma cada fila, columna y diagonal de un cuadrado mágico de 4 × 4.',
+ 36:'36 es cuadrado y triangular a la vez: 6² y 1 + 2 + … + 8.',
+ 42:'Según la Guía del autoestopista galáctico, 42 es la respuesta a la pregunta fundamental de la vida, el universo y todo lo demás.',
+ 45:'45 es triangular: 1 + 2 + … + 9, la suma de todas las cifras.',
+ 55:'El 55 está en la sucesión de Fibonacci y es triangular: 1 + 2 + … + 10.',
+ 60:'Los babilonios contaban en base 60, y por eso una hora tiene 60 minutos. El 60 se divide por 1, 2, 3, 4, 5 y 6.',
+ 64:'64 = 2⁶ = 8²: las casillas de un tablero de ajedrez.',
+ 70:'El 70 es el menor número raro: sus divisores suman más que él, pero ningún grupo de ellos suma justo 70.',
+ 72:'La regla del 72: divide 72 por el interés anual y sabrás, aproximadamente, en cuántos años se duplica un ahorro.',
+ 73:'El 73 es el primo número 21; al revés, 37, es el primo número 12; y 21 = 7 × 3.',
+ 81:'81 = 3⁴ = 9².',
+ 89:'El 89 está en la sucesión de Fibonacci y es primo.',
+ 100:'100 = 1³ + 2³ + 3³ + 4³.',
+ 120:'120 = 5!: las maneras de ordenar cinco cosas.',
+ 127:'127 = 2⁷ − 1, un primo de Mersenne.',
+ 144:'144 = 12². Fuera del 1, es el único número de Fibonacci que es un cuadrado.',
+ 153:'153 = 1³ + 5³ + 3³: es igual a la suma de los cubos de sus cifras.',
+ 220:'220 y 284 son números amigos: los divisores de cada uno suman el otro.',
+ 284:'284 y 220 son números amigos: los divisores de cada uno suman el otro.',
+ 365:'365 = 10² + 11² + 12² = 13² + 14². Un año entero en cinco cuadrados.',
+ 496:'El 496 es el tercer número perfecto.',
+ 720:'720 = 6!: las maneras de ordenar seis cosas.'};
+function factores(n){const f=[];let m=n;for(let p=2;p*p<=m;p++){let e=0;while(m%p===0){m/=p;e++}if(e)f.push([p,e])}if(m>1)f.push([m,1]);return f}
+const ndiv=n=>{let c=0;for(let i=1;i*i<=n;i++)if(n%i===0)c+=i*i===n?1:2;return c};
+const FIBS=(()=>{const a=[1,2];while(a[a.length-1]<1e7)a.push(a[a.length-1]+a[a.length-2]);return new Set(a)})();
+function propiedad(n){
+ if(NUM[n])return NUM[n];
+ const l=[],f=factores(n),r=Math.round(Math.sqrt(n)),c=Math.round(Math.cbrt(n)),tk=(Math.sqrt(8*n+1)-1)/2,s=String(n);
+ if(f.length===1&&f[0][1]===1)l.push(`El ${n} es primo: solo se divide por 1 y por sí mismo.`);
+ if(f.length===1&&f[0][0]===2)l.push(`${n} = 2${sup(f[0][1])}.`);
+ else if(r*r===n)l.push(`${n} es un cuadrado perfecto: ${r}².`);
+ else if(c*c*c===n)l.push(`${n} es un cubo perfecto: ${c}³.`);
+ if(Number.isInteger(tk))l.push(`El ${n} es triangular: 1 + 2 + … + ${tk}.`);
+ if(FIBS.has(n))l.push(`El ${n} está en la sucesión de Fibonacci.`);
+ if(s.length>1&&s===[...s].reverse().join(''))l.push(`El ${n} es capicúa.`);
+ if(!l.length)l.push(`${n} = ${f.map(([p,e])=>p+(e>1?sup(e):'')).join(' · ')}, y tiene ${ndiv(n)} divisores.`);
+ return l.slice(0,2).join(' ')+` En binario se escribe ${n.toString(2)}.`}
+const hojaOn=()=>R.hojaAuto!==false;
+if(!Array.isArray(R.hojas)){R.hojas=[];const n=sesionesTotal();for(let i=1;i<=n;i++)R.hojas.push({n:i,f:null,t:'Antes del cuaderno'});saveR()}
+const mentes=()=>TH&&TH.frases?TH.frases:[];
+const menteDe=n=>{const m=mentes();return m.length?m[(n-1)%m.length]:null};
+const fechaL=f=>{if(!f)return '';const [y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})};
+function hojaNueva(ctx,sem){if(R.hojas.some(x=>x.p===ctx.p&&x.k===ctx.k&&x.f===today()))return null;
+ const h={n:R.hojas.length+1,f:today(),p:ctx.p,k:ctx.k,t:ctx.t};if(ctx.kg)h.kg=ctx.kg;if(sem)h.sem=1;R.hojas.push(h);saveR();return h}
+window.TDHFin=async(kind,ctx)=>{const h=ctx?hojaNueva(ctx,kind==='semana'):null;
+ if(!h||!hojaOn()){TDHAnimo(kind);return}
+ const hi=hitoNuevo();if(hi&&hi.ton){h.ton=hi.ton;saveR()}
+ await tema();abrirHoja(h,false)};
+const circ=(n,big)=>`<svg class="hj-circ" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 10 C92 10 112 32 110 62 C108 94 86 112 56 110 C26 108 9 88 10 58 C11 30 32 12 68 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><text x="60" y="${big?78:76}" text-anchor="middle" fill="currentColor" style="font-family:Caveat,cursive" font-weight="700" font-size="${String(n).length>3?36:String(n).length>2?46:58}">${n}</text></svg>`;
+function hojaHTML(h,tapa){
+ const m=menteDe(h.n),total=mentes().length,q=ACERTIJOS[(h.n-1)%ACERTIJOS.length],dia=h.f?h.f.split('-').map(Number):null;
+ const pag=`<div class="hj-page"><div class="hj-top"><span class="hand">Hoja ${h.n}</span><span>${esc(h.f?fechaL(h.f):'Antes del cuaderno')}</span></div>
+ ${h.t&&h.f?`<p class="hj-t">${esc(h.t)}</p>`:''}
+ <div class="hj-num">${circ(h.n)}<p>${esc(propiedad(h.n))}</p></div>
+ ${h.sem||h.kg||h.ton?`<ul class="hj-extra">${h.sem?'<li>Semana completa. Otra demostrada.</li>':''}${h.kg?`<li>Hoy moviste ${kgf(h.kg)} kg.</li>`:''}${h.ton?`<li>${esc(h.ton)}</li>`:''}</ul>`:''}
+ ${m?`<div class="hj-mente"><p class="hj-lab">Se desbloqueó · mente ${((h.n-1)%total)+1} de ${total}</p>${m.frase?`<p class="quote">“${esc(m.frase)}”</p>`:''}<p class="who">${esc(m.quien)}</p><p class="fact">${m.frase?'':'<b>¿Sabías que…?</b> '}${esc(m.dato)}</p></div>`:''}
+ <div class="hj-q"><p class="hj-lab">Para pensar de vuelta a casa</p><p>${esc(q[0])}</p><button type="button" class="link" data-hj-ans>Ver respuesta</button><p class="ans" hidden>${esc(q[1])}</p></div>
+ <div class="tools"><a class="btn" href="#/cuaderno">Ver mi cuaderno</a><button type="button" class="btn ghost" data-hj-x>Cerrar</button></div></div>`;
+ const cover=tapa&&dia?`<button type="button" class="hj-cover" aria-label="Arrancar la hoja ${h.n} y ver lo que trae"><span class="hj-band"><span>Hoja ${h.n}</span></span><span class="hj-dn">${dia[2]}</span><span class="hj-mo">${esc((d=>d.toLocaleDateString('es-CL',{weekday:'long'})+' · '+d.toLocaleDateString('es-CL',{month:'long'}))(new Date(dia[0],dia[1]-1,dia[2])))}</span><span class="hj-ct">${esc(h.t||'')}</span><span class="hj-hint">Toca para arrancar la hoja</span></button>`:'';
+ return `<div class="hj-in${tapa?'':' vista'}" role="dialog" aria-modal="true" aria-label="Hoja ${h.n} de tu cuaderno">${pag}${cover}</div>`}
+function abrirHoja(h,vista){let el=$('hoja');if(!el){el=document.createElement('div');el.id='hoja';document.body.appendChild(el)}
+ el.innerHTML=hojaHTML(h,!vista);el.hidden=false;document.body.classList.add('hj-abierta');const t=el.querySelector('.hj-cover')||el.querySelector('[data-hj-x]');t&&t.focus({preventScroll:true})}
+function cerrarHoja(){const el=$('hoja');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';document.body.classList.remove('hj-abierta')}}
+document.addEventListener('click',e=>{const el=$('hoja');if(!el||el.hidden||!el.contains(e.target))return;
+ const cv=e.target.closest('.hj-cover');if(cv){const fin=()=>{cv.remove();el.querySelector('.hj-in').classList.add('vista');const x=el.querySelector('[data-hj-x]');x&&x.focus({preventScroll:true})};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)fin();else{cv.classList.add('tear');setTimeout(fin,650)}return}
+ if(e.target.closest('[data-hj-ans]')){const b=e.target.closest('[data-hj-ans]');b.nextElementSibling.hidden=false;b.remove();return}
+ if(e.target.closest('[data-hj-x]')||e.target===el)cerrarHoja()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarHoja()});
+addEventListener('hashchange',cerrarHoja);
+const hojaAjHTML=()=>`<label class="chk" style="margin-top:10px"><input type="checkbox" data-hoja-aj ${hojaOn()?'checked':''}> Hoja del cuaderno al terminar cada sesión</label>`;
+document.addEventListener('change',e=>{if(e.target.matches('input[data-hoja-aj]')){R.hojaAuto=e.target.checked;saveR();document.querySelectorAll('input[data-hoja-aj]').forEach(x=>x.checked=hojaOn())}});
+const lunes=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function racha(){const S=new Set(R.hojas.filter(h=>h.f).map(h=>{const [y,m,d]=h.f.split('-').map(Number);return ymd(lunes(new Date(y,m-1,d)))}));
+ let w=lunes(new Date()),n=0;if(!S.has(ymd(w)))w.setDate(w.getDate()-7);while(S.has(ymd(w))){n++;w.setDate(w.getDate()-7)}return n}
+async function viewCuaderno(){
+ await tema();document.title='Tu cuaderno';const H=R.hojas,total=mentes().length,des=Math.min(H.length,total);
+ const back=R.modo==='dominada'?'#/p/'+curLogro():'#/';
+ const porDia={};H.forEach(h=>{if(h.f)(porDia[h.f]=porDia[h.f]||[]).push(h.n)});
+ const hoy=today(),ini=lunes(new Date());ini.setDate(ini.getDate()-7*11);
+ let cal='<span></span>'+['L','M','M','J','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('');
+ for(let w=0;w<12;w++){const d0=new Date(ini);d0.setDate(d0.getDate()+7*w);const prev=new Date(d0);prev.setDate(prev.getDate()-7);
+  cal+=`<span class="cm">${w===0||prev.getMonth()!==d0.getMonth()?esc(d0.toLocaleDateString('es-CL',{month:'short'}).replace('.','')):''}</span>`;
+  for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=ymd(d),l=porDia[k];
+   cal+=`<span class="c${l?' on':''}${k===hoy?' hoy':''}${k>hoy?' fut':''}" title="${esc(fechaL(k))}${l?' · hoja '+l.join(', '):''}">${l?l[l.length-1]:d.getDate()}</span>`}}
+ V.innerHTML=`<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="${back}" class="back">← Volver</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>Tu cuaderno</h1><p class="lead">Una hoja por cada sesión que terminas. Cada una trae su número, una mente de la matemática y algo para pensar.</p>
+ <div class="stat" id="cu-stat"><div><b>${H.length}</b><span>${H.length===1?'hoja':'hojas'}</span></div><div><b>${des} de ${total}</b><span>mentes desbloqueadas</span></div><div><b>${racha()}</b><span>semanas seguidas</span></div></div></div></header>
+ <section class="band"><div class="wrap cuad"><div><h2>Calendario</h2><p class="sub">Las últimas doce semanas. Cada día entrenado muestra el número de su hoja.</p><div class="cal">${cal}</div></div>
+ <div><h2>Hojas</h2>${H.length?`<div class="minis">${H.slice().reverse().map(h=>{const m=menteDe(h.n);return `<button type="button" class="mini" data-hoja="${h.n}"><span class="hand">${h.n}</span><span class="mf">${esc(h.f?fechaL(h.f):'Antes del cuaderno')}</span>${m?`<span class="mm">${esc(m.quien)}</span>`:''}</button>`}).join('')}</div>`:'<p class="note">Todavía no hay hojas. Marca una sesión como hecha y aparece la primera.</p>'}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Mentes del cuaderno</h2><p class="sub">${des===total?'Colección completa. Las hojas que vienen repasan a estas mismas mentes.':`Cada hoja desbloquea una. Te faltan ${total-des}.`}</p><div class="mentes">${mentes().map((m,i)=>i<des?`<button type="button" class="mt" data-hoja="${i+1}"><b>${esc(m.quien)}</b><span>hoja ${i+1}</span></button>`:`<span class="mt lock"><b>?</b><span>hoja ${i+1}</span></span>`).join('')}</div>${hojaAjHTML()}</div></section>${footer}`;applyEstilo();
+ V.onclick=e=>{const b=e.target.closest('[data-hoja]');if(b){const h=R.hojas[+b.dataset.hoja-1];if(h)abrirHoja(h,true)}}}
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);

@@ -3,10 +3,11 @@ import sys,os
 OUT=os.environ.get("CAPTURAS","/tmp")
 import sys
 from playwright.sync_api import sync_playwright
+SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});pg.add_init_script(SIN);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B);pg.wait_for_selector('.modo');pg.click('#v-app .estilo[data-e="cuaderno"]');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
     pg.wait_for_selector('#v-app input[data-acert]');ok(pg.locator('#v-app input[data-acert]').is_checked(),'acertijo activado por defecto en Ajustes')
     pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#weeks button')

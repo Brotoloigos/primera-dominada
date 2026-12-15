@@ -223,7 +223,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();if(t.checked&&window.TDHAnimo){const W=plan(),wi=+t.dataset.id.split('-')[0];TDHAnimo(weekOk(W,wi)?'semana':'sesion')}return}
+ if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();if(t.checked&&window.TDHAnimo){const W=plan(),[wi,dj]=t.dataset.id.split('-').map(Number),kind=weekOk(W,wi)?'semana':'sesion',dd=days(W[wi])[dj];window.TDHFin?TDHFin(kind,{p:PROG.id,k:t.dataset.id,t:`${PROG.titulo||PROG.nombre} · ${W[wi].p===TP?'la prueba':'semana '+(wi+1)}, ${dd?dd.n.toLowerCase():''}`}):TDHAnimo(kind)}return}
  if(t.id==='win'){lockIn();if(t.checked){S.qed=today();const W=plan(),i=S.sel;S.done[i+'-0']=S.done[i+'-0']||true;save();all();celebrate()}else{S.qed=null;save();all()}return}
  if(t.matches('input[data-log]')){const [id,k]=t.dataset.log.split('|');lockIn();S.log[id]=S.log[id]||{};if(t.value==='')delete S.log[id][k];else S.log[id][k]=+t.value;save();renderStat(plan());drawChart();renderQs();return}
 });
