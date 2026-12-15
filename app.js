@@ -1096,59 +1096,63 @@ const CORTE=t=>t.length<=20?t:t.split(/ (?:de|del|con) /)[0].slice(0,20);
 const OSC=(c,k)=>mezcla(c,'#000000',k),CLA=(c,k)=>mezcla(c,'#ffffff',k);
 const CONTORNO='#5a3a4a';
 /* Estilo «tierno»: personajes chibi (cabeza grande, cuerpo chico), ojos con brillo, mejillas y contorno ciruela */
-function persona(o,frame){const W=22,H=34,oy=3,G=Array.from({length:H},()=>Array(W).fill(null));
- const set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<W&&y>=0&&y<H&&c)G[y][x]=c};const fila=(y,a,b,c)=>{for(let x=a;x<=b;x++)set(x,y,c)};
- const piel=o.piel||'#f6cfae',pelo=o.pelo||'#5a4a6a',ropa=o.ropa||'#7fa8d8',int=o.interior||CLA(ropa,.6),pan=o.pantalon||'#6a7aa8',zap=o.zapatos||'#5a3a4a';
- const anda=frame==='paso1'?1:frame==='paso2'?-1:0,alegre=frame==='alegre',parpadea=frame==='parpadeo',cx=11;
- /* capa */
- if(o.capa)for(let y=oy+15;y<=oy+28;y++){const w=Math.round(5+(y-oy-15)*.35);fila(y,cx-w,cx+w,o.capa)}
- /* cola de caballo con rulos, a la izquierda */
- if(o.peinado==='cola'){[[3,1,4],[4,0,4],[5,0,4],[6,0,3],[7,1,3],[8,1,4],[9,1,4],[10,2,4],[11,2,3]].forEach(([y,a,b])=>fila(oy+y,a,b,pelo));if(o.cinta){fila(oy+3,3,5,o.cinta);set(4,oy+2,o.cinta);set(2,oy+2,o.cinta)}}
- if(o.peinado==='largo')for(let y=oy+7;y<=oy+19;y++){fila(y,2,4,pelo);fila(y,18,20,pelo)}
- /* piernas cortitas y zapatos redondos */
- const pie=(x0,alza)=>{for(let y=oy+25;y<=oy+27-alza;y++)fila(y,x0,x0+2,pan);fila(oy+28-alza,x0-1,x0+3,zap);fila(oy+29-alza,x0,x0+3,OSC(zap,.15))};
- if(o.falda)for(let y=oy+22;y<=oy+25;y++)fila(y,cx-4-(y-oy-22),cx+4+(y-oy-22),o.falda);
- pie(8,anda===1?1:0);pie(12,anda===-1?1:0);
- /* cuerpo redondito */
- for(let y=oy+16;y<=oy+25;y++){const w=y<oy+18?3:4;fila(y,cx-w,cx+w,ropa)}
- if(o.abrigo)for(let y=oy+22;y<=oy+26;y++)fila(y,cx-5,cx+5,ropa);
- for(let y=oy+16;y<=oy+22;y++)fila(y,cx,cx+1,int);
- if(o.parches){fila(oy+19,cx-3,cx-2,'#f2c14e');fila(oy+20,cx-3,cx-2,'#f2c14e');fila(oy+22,cx+3,cx+4,'#8fb4e0')}
- /* bracitos */
- const brazo=(x,arriba,dy)=>{if(arriba){for(let y=oy+11;y<=oy+17;y++)fila(y,x,x+1,ropa);fila(oy+9,x,x+1,piel);fila(oy+10,x,x+1,piel)}else{for(let y=oy+17+dy;y<=oy+21+dy;y++)fila(y,x,x+1,ropa);fila(oy+22+dy,x,x+1,piel)}};
- brazo(cx-6,alegre,anda);brazo(cx+5,alegre,-anda);
- /* cabeza grande */
- for(let y=0;y<=15;y++){const dy=y-7.5,w=Math.sqrt(Math.max(0,1-(dy*dy)/(8.2*8.2)))*7.6;fila(oy+y,Math.round(cx+.5-w),Math.round(cx+.5+w),piel)}
- /* pelo: casco con flequillo festoneado */
- if(o.peinado!=='calvo'){for(let y=0;y<=6;y++){const dy=y-7,w=Math.sqrt(Math.max(0,1-(dy*dy)/(7.6*7.6)))*8;fila(oy+y-1,Math.round(cx+.5-w),Math.round(cx+.5+w),pelo)}
-  [[5,4,6],[6,4,5],[6,9,10],[5,8,12],[6,15,17],[5,14,18]].forEach(([y,a,b])=>fila(oy+y,a,b,pelo));for(let y=oy+6;y<=oy+11;y++){set(cx-8,y,pelo);set(cx+8,y,pelo);if(y<oy+10){set(cx-7,y,pelo);set(cx+7,y,pelo)}}}
- else{fila(oy+4,cx-7,cx-5,pelo);fila(oy+4,cx+5,cx+7,pelo)}
- const brillo=o.peloL||CLA(pelo,.4);fila(oy,cx-3,cx-1,brillo);set(cx-4,oy+1,brillo);set(cx+3,oy+1,brillo);set(cx+4,oy+1,brillo);
- /* ojos grandes con brillo */
- const oj=o.ojos||'#3a2a4a';
- if(parpadea){fila(oy+10,cx-4,cx-2,oj);fila(oy+10,cx+2,cx+4,oj)}
- else for(const ex of[cx-4,cx+2]){for(let y=oy+8;y<=oy+11;y++)fila(y,ex,ex+1,oj);set(ex,oy+8,'#ffffff');set(ex+1,oy+10,CLA(oj,.35))}
- /* mejillas y boca */
- fila(oy+12,cx-6,cx-5,'#f3a0a8');fila(oy+12,cx+5,cx+6,'#f3a0a8');
- if(o.colmillos){set(cx-1,oy+13,'#ffffff');set(cx+1,oy+13,'#ffffff');set(cx,oy+13,'#c0606a')}
- else if(alegre){fila(oy+13,cx-1,cx+1,'#c0606a');set(cx,oy+14,'#e88a8a')}else{set(cx-1,oy+13,'#c0606a');set(cx+1,oy+13,'#c0606a');set(cx,oy+14,'#c0606a')}
- if(o.barba){fila(oy+13,cx-5,cx+5,o.barba);fila(oy+14,cx-4,cx+4,o.barba);fila(oy+15,cx-2,cx+2,o.barba);set(cx,oy+13,'#c0606a')}
- if(o.costura){fila(oy+2,cx-2,cx+2,'#6a8a64');set(cx-1,oy+1,'#6a8a64');set(cx+1,oy+3,'#6a8a64')}
- /* sombreros, ajustados a la cabeza grande */
- const S=o.sombrero,ys=oy-2;
- if(S==='copa'){for(let y=ys-6;y<=ys;y++)fila(y,cx-4,cx+4,'#3a2a4a');fila(ys+1,cx-7,cx+7,'#3a2a4a');fila(ys-1,cx-4,cx+4,'#d0546e')}
- if(S==='cazador'){for(let y=ys;y<=ys+3;y++)fila(y,cx-7,cx+7,'#b98a5a');fila(ys+4,cx-8,cx+9,'#8a6a45');set(cx-3,ys+1,'#8a6a45');set(cx+2,ys,'#8a6a45')}
- if(S==='yelmo'||S==='bacia'){for(let y=ys-1;y<=ys+3;y++)fila(y,cx-6-(y-ys+1),cx+6+(y-ys+1),'#e8bf5a');fila(ys+4,cx-9,cx+9,'#c89a3a')}
- if(S==='corona'){fila(ys+2,cx-5,cx+5,'#f2c14e');[cx-5,cx,cx+5].forEach(a=>{set(a,ys+1,'#f2c14e');set(a,ys,'#f2c14e')});set(cx,ys+2,'#e88aa8')}
- if(S==='cuernos'){[[cx-8,ys+3],[cx-9,ys+2],[cx-9,ys+1],[cx-8,ys],[cx+8,ys+3],[cx+9,ys+2],[cx+9,ys+1],[cx+8,ys]].forEach(([a,b])=>{set(a,b,'#fff4e0');set(a,b+1,'#fff4e0')})}
- if(S==='capitan'){for(let y=ys;y<=ys+3;y++)fila(y,cx-7,cx+7,'#3a5a8c');fila(ys+4,cx-7,cx+9,'#2a3f66');fila(ys+1,cx-1,cx+1,'#f2c14e')}
- if(S==='nemes'){for(let y=ys+1;y<=ys+5;y++)fila(y,cx-8,cx+8,y%2?'#5a9ad8':'#f2c14e');for(let y=ys+6;y<=ys+18;y++){fila(y,cx-9,cx-7,y%2?'#5a9ad8':'#f2c14e');fila(y,cx+7,cx+9,y%2?'#5a9ad8':'#f2c14e')}}
- if(S==='turbante'){for(let y=ys;y<=ys+4;y++)fila(y,cx-7,cx+7,y%2?'#fff4e0':'#eadfcf');fila(ys+2,cx-1,cx+1,'#e88aa8')}
- if(S==='pirata'){for(let y=ys;y<=ys+3;y++)fila(y,cx-8,cx+8,'#3a2a4a');set(cx,ys+1,'#fff4e0')}
- /* sombreado suave y contorno ciruela */
- const F=G.map(r=>r.slice());for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=G[y][x];if(!c||c==='#ffffff')continue;if(x+1>=W||!G[y][x+1])F[y][x]=OSC(c,.14);else if(x===0||!G[y][x-1])F[y][x]=CLA(c,.16)}
+function persona(o,frame){/* figura adulta: cabeza chica (unas 5 cabezas de alto), sombreado en tres tonos y contorno teñido */
+ const W=18,oy=8,alto=o.grande?2:0,H=oy+43+alto,G=Array.from({length:H},()=>Array(W).fill(null)),Z=Array.from({length:H},()=>Array(W).fill(0));
+ const set=(x,y,c,z=1)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<W&&y>=0&&y<H&&c){G[y][x]=c;Z[y][x]=z}};const fila=(y,a,b,c,z)=>{for(let x=a;x<=b;x++)set(x,y,c,z)};
+ const piel=o.piel||'#f2cfb3',pelo=o.pelo||'#4a3a4a',ropa=o.ropa||'#6f8fae',int=o.interior||CLA(ropa,.55),pan=o.pantalon||'#3e3a52',zap=o.zapatos||'#4a3238',fem=o.figura==='f';
+ const anda=frame==='paso1'?1:frame==='paso2'?-1:0,alegre=frame==='alegre',parpadea=frame==='parpadeo',cx=9,g=o.grande?1:0;
+ /* zonas: 1 fondo (capa, pelo de atrás), 2 piernas, 3 cuerpo, 4 brazos, 5 cabeza, 6 pelo y sombrero */
+ if(o.capa)for(let y=oy+11;y<=oy+37+alto;y++){const w=Math.round(5+g+(y-oy-11)*.12);fila(y,cx-w,cx+w-1,o.capa,1)}
+ if(o.peinado==='cola'){[[1,-6,-4],[2,-7,-5],[3,-8,-6],[4,-8,-6],[5,-8,-6],[6,-8,-6],[7,-8,-7],[8,-8,-7],[9,-7,-6],[10,-7,-6],[11,-7,-7],[12,-6,-6]].forEach(([y,a,b])=>fila(oy+y,cx+a,cx+b,pelo,1));if(o.cinta){set(cx-6,oy+2,o.cinta,6);set(cx-7,oy+1,o.cinta,6);set(cx-5,oy+1,o.cinta,6)}}
+ if(o.peinado==='largo')for(let y=oy+3;y<=oy+14;y++){fila(y,cx-5,cx-4,pelo,1);fila(y,cx+3,cx+4,pelo,1)}
+ /* piernas largas */
+ const top=oy+24+alto,fin=oy+39+alto;
+ const pierna=(x0,alza,lado)=>{for(let y=top;y<=fin-alza;y++){const dx=alza&&y>fin-6?lado:0;fila(y,x0+dx,x0+2+dx,pan,2)}const dx=alza?lado:0;fila(fin+1-alza,x0-(lado<0?1:0)+dx,x0+2+(lado>0?1:0)+dx,zap,2);fila(fin+2-alza,x0-(lado<0?1:0)+dx,x0+2+(lado>0?1:0)+dx,OSC(zap,.25),2)};
+ if(o.falda)for(let y=top-2;y<=top+9;y++){const w=4+Math.floor((y-top+2)/3);fila(y,cx-w,cx+w-1,o.falda,3)}
+ pierna(cx-4,anda===1?1:0,-1);pierna(cx,anda===-1?1:0,1);
+ /* torso: hombros, cintura y cadera */
+ for(let y=oy+11;y<=top+1;y++){const k=y-oy-11;let w=k<1?4:fem?(k<6?5:k<10?4:5):5;w+=g;fila(y,cx-w,cx+w-1,ropa,3)}
+ for(let y=oy+11;y<=oy+20;y++)fila(y,cx-1,cx,int,3);set(cx-2,oy+11,int,3);set(cx+1,oy+11,int,3);
+ fila(top-1,cx-4-g,cx+3+g,OSC(ropa,.35),3);
+ if(o.abrigo)for(let y=top;y<=oy+33+alto;y++){fila(y,cx-5-g,cx-3,ropa,3);fila(y,cx+2,cx+4+g,ropa,3)}
+ if(o.parches){fila(oy+15,cx-4,cx-3,'#d9b45a',3);fila(oy+16,cx-4,cx-3,'#d9b45a',3);fila(oy+21,cx+2,cx+3,'#7f9fc0',3)}
+ if(o.bolso){for(let k=0;k<12;k++)set(cx+3-k*.6,oy+11+k,'#6a4632',3);fila(oy+23,cx-6,cx-4,'#8a5a3c',3);fila(oy+24,cx-6,cx-4,'#8a5a3c',3)}
+ /* brazos */
+ const brazo=(x,arriba,dy)=>{if(arriba){for(let y=oy+3;y<=oy+12;y++)fila(y,x,x+1,ropa,4);fila(oy+1,x,x+1,piel,4);fila(oy+2,x,x+1,piel,4)}else{for(let y=oy+12;y<=oy+22+dy;y++)fila(y,x,x+1,ropa,4);fila(oy+23+dy,x,x+1,piel,4);fila(oy+24+dy,x,x+1,piel,4)}};
+ brazo(cx-6-g,false,anda);brazo(cx+4+g+(alegre?1:0),alegre,-anda);
+ /* cuello y cabeza */
+ fila(oy+9,cx-1,cx,OSC(piel,.12),5);fila(oy+10,cx-1,cx,OSC(piel,.12),5);
+ for(let y=0;y<=8;y++){const w=y===0||y===8?2:y===7?3:4;fila(oy+y,cx-w,cx+w-1,piel,5)}
+ /* pelo */
+ if(o.peinado!=='calvo'){fila(oy-1,cx-3,cx+2,pelo,6);fila(oy,cx-4,cx+3,pelo,6);fila(oy+1,cx-5,cx+4,pelo,6);fila(oy+2,cx-5,cx+4,pelo,6);
+  if(fem||o.peinado==='cola'||o.peinado==='largo'){fila(oy+3,cx-5,cx-1,pelo,6);set(cx+3,oy+3,pelo,6);for(let y=oy+3;y<=oy+6;y++){set(cx-5,y,pelo,6);set(cx+4,y,pelo,6)}}
+  else{set(cx-4,oy+3,pelo,6);set(cx+3,oy+3,pelo,6);set(cx-5,oy+3,pelo,6);set(cx+4,oy+3,pelo,6);set(cx-4,oy+4,pelo,6);set(cx+3,oy+4,pelo,6)}
+  const br=o.peloL||CLA(pelo,.35);fila(oy,cx-2,cx-1,br,6);set(cx-3,oy+1,br,6)}
+ /* cara sencilla: ojos de un píxel, cejas, boca */
+ const oj=o.ojos||'#2e2230';
+ if(parpadea){set(cx-2,oy+5,oj,5);set(cx+1,oy+5,oj,5)}
+ else{set(cx-2,oy+4,oj,5);set(cx-2,oy+5,oj,5);set(cx+1,oy+4,oj,5);set(cx+1,oy+5,oj,5);if(fem){set(cx-3,oy+4,oj,5);set(cx+2,oy+4,oj,5)}}
+ set(cx-3,oy+6,mezcla(piel,'#e07a8a',.2),5);set(cx+2,oy+6,mezcla(piel,'#e07a8a',.2),5);
+ if(o.colmillos){set(cx-1,oy+7,'#8a3040',5);set(cx,oy+7,'#ffffff',5)}else if(alegre){set(cx-1,oy+7,'#b0505e',5);set(cx,oy+7,'#b0505e',5)}else{set(cx-1,oy+7,OSC(piel,.3),5);set(cx,oy+7,OSC(piel,.3),5)}
+ if(o.barba){fila(oy+6,cx-4,cx-3,o.barba,6);fila(oy+6,cx+2,cx+3,o.barba,6);fila(oy+7,cx-3,cx-2,o.barba,6);fila(oy+7,cx+1,cx+2,o.barba,6);fila(oy+8,cx-2,cx+1,o.barba,6);fila(oy+9,cx-1,cx,o.barba,6)}
+ if(o.costura){fila(oy+1,cx-1,cx+1,'#4f6a4a',6);set(cx,oy,'#4f6a4a',6);set(cx,oy+2,'#4f6a4a',6)}
+ /* sombreros */
+ const S=o.sombrero,ys=oy-1;
+ if(S==='copa'){for(let y=ys-6;y<=ys;y++)fila(y,cx-3,cx+2,'#2e2434',6);fila(ys-1,cx-3,cx+2,'#9c3a50',6);fila(ys+1,cx-5,cx+4,'#2e2434',6)}
+ if(S==='cazador'){for(let y=ys-1;y<=ys+1;y++)fila(y,cx-4,cx+3,'#9a7650',6);fila(ys+2,cx-5,cx+5,'#7a5a3c',6);set(cx-2,ys,'#7a5a3c',6)}
+ if(S==='yelmo'||S==='bacia'){for(let y=ys-2;y<=ys+1;y++)fila(y,cx-3-(y-ys+2),cx+2+(y-ys+2),'#d9b45a',6);fila(ys+2,cx-6,cx+5,'#b08a3a',6)}
+ if(S==='corona'){fila(ys,cx-3,cx+2,'#e8bf5a',6);[cx-3,cx,cx+2].forEach(a=>set(a,ys-1,'#e8bf5a',6));set(cx-1,ys,'#c0506a',6)}
+ if(S==='cuernos'){[[cx-5,ys+1],[cx-6,ys],[cx-6,ys-1],[cx+4,ys+1],[cx+5,ys],[cx+5,ys-1]].forEach(([a,b])=>set(a,b,'#efe3cf',6))}
+ if(S==='capitan'){for(let y=ys-1;y<=ys+1;y++)fila(y,cx-4,cx+3,'#2e4a72',6);fila(ys+2,cx-4,cx+5,'#1f3352',6);set(cx,ys,'#e8bf5a',6)}
+ if(S==='nemes'){for(let y=ys-1;y<=ys+2;y++)fila(y,cx-5,cx+4,y%2?'#4f86bf':'#e8bf5a',6);for(let y=ys+3;y<=ys+12;y++){fila(y,cx-6,cx-5,y%2?'#4f86bf':'#e8bf5a',6);fila(y,cx+4,cx+5,y%2?'#4f86bf':'#e8bf5a',6)}}
+ if(S==='turbante'){for(let y=ys-2;y<=ys+1;y++)fila(y,cx-5,cx+4,y%2?'#efe3cf':'#ddd0bc',6);set(cx,ys-1,'#c0506a',6)}
+ if(S==='pirata'){for(let y=ys-1;y<=ys+1;y++)fila(y,cx-5,cx+4,'#2e2434',6);set(cx,ys,'#efe3cf',6)}
+ /* sombreado: luz desde la izquierda, sombra en el borde derecho y entre piezas */
+ const F=G.map(r=>r.slice());for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=G[y][x];if(!c||c==='#ffffff')continue;const d=G[y][x+1],i=G[y][x-1];
+  if(!d||(Z[y][x+1]>Z[y][x]&&Z[y][x]>1))F[y][x]=OSC(c,.22);else if(x+2<W&&!G[y][x+2]&&Z[y][x]>2)F[y][x]=OSC(c,.1);else if(!i)F[y][x]=CLA(c,.14);
+  if(Z[y][x]===4&&Z[y][x+1]===3&&G[y][x+1]===c)F[y][x]=OSC(c,.3);if(Z[y][x]===3&&Z[y][x-1]===4&&G[y][x-1]===c)F[y][x]=OSC(c,.18)}
  const cv=document.createElement('canvas');cv.width=W+2;cv.height=H+2;const x=cv.getContext('2d');
- for(let y=0;y<H;y++)for(let X=0;X<W;X++){if(F[y][X])continue;if(F[y][X-1]||F[y][X+1]||(F[y-1]&&F[y-1][X])||(F[y+1]&&F[y+1][X])){x.fillStyle=CONTORNO;x.fillRect(X+1,y+1,1,1)}}
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){if(F[y][X])continue;const v=F[y][X-1]||F[y][X+1]||(F[y-1]&&F[y-1][X])||(F[y+1]&&F[y+1][X]);if(v){x.fillStyle=mezcla(v,'#2a1d2a',.72);x.fillRect(X+1,y+1,1,1)}}
  for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(F[y][X]){x.fillStyle=F[y][X];x.fillRect(X+1,y+1,1,1)}
  return cv}
 /* criaturas especiales: el dibujo chico agrandado al doble, con sombreado y contorno */
@@ -1157,17 +1161,18 @@ function agrandado(n){const S=SP[n],rows=S.f.quieta,P=S.p,W=Math.max(...rows.map
  const cv=document.createElement('canvas');cv.width=W+2;cv.height=H+2;const x=cv.getContext('2d');
  for(let y=0;y<H;y++)for(let X=0;X<W;X++){if(G[y][X])continue;if(G[y][X-1]||G[y][X+1]||(G[y-1]&&G[y-1][X])||(G[y+1]&&G[y+1][X])){x.fillStyle=CONTORNO;x.fillRect(X+1,y+1,1,1)}}
  for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(G[y][X]){const der=!G[y][X+1];x.fillStyle=der?OSC(G[y][X],.2):G[y][X];x.fillRect(X+1,y+1,1,1)}return cv}
-const CLARA={piel:'#f8d2b4',pelo:'#8a4a3a',peloL:'#c9805e',peinado:'cola',cinta:'#ff8fb0',ropa:'#f08aa0',interior:'#fff4e0',pantalon:'#7a8ac0',zapatos:'#fff4e0',ojos:'#4a2e3e'};
-const PJX={conde:{piel:'#f2ecfa',pelo:'#3a2a4a',peinado:'corto',ropa:'#4a3a5e',interior:'#ffffff',capa:'#c0405a',pantalon:'#4a3a5e',zapatos:'#3a2a4a',ojos:'#b03a5a',colmillos:true},
- criatura:{piel:'#b8d8a8',pelo:'#4a3a5a',peinado:'corto',ropa:'#a07a5a',interior:'#f2c14e',pantalon:'#6a5a7a',zapatos:'#4a3a5a',parches:true,costura:true,abrigo:true}};
+const CLARA={figura:'f',piel:'#f2cfb3',pelo:'#7a3e2e',peloL:'#b8684a',peinado:'cola',cinta:'#e8a0b4',ropa:'#b8495e',interior:'#efe3cf',pantalon:'#3e3a52',zapatos:'#5a3a30',ojos:'#2e2230',abrigo:true,bolso:true};
+const PJX={conde:{piel:'#ece4f2',pelo:'#2a2234',peinado:'corto',ropa:'#3a3048',interior:'#efe3cf',capa:'#8e2a40',pantalon:'#2e2838',zapatos:'#1f1a26',ojos:'#8e2a40',colmillos:true,abrigo:true},
+ criatura:{piel:'#a9c49c',pelo:'#2e2834',peinado:'corto',ropa:'#6e5a48',interior:'#c8a15a',pantalon:'#4a4250',zapatos:'#2e2834',parches:true,costura:true,abrigo:true,grande:true}};
 const CACHE_P={};
 const persona_c=fr=>CACHE_P['clara'+fr]||(CACHE_P['clara'+fr]=persona(CLARA,fr));
 const PASTEL=c=>mezcla(c,'#efd8ff',.14);
 const DESTELLOS=(x,tt,lista)=>lista.forEach(([a,b],k)=>{const f=(Math.floor(tt/220)+k)%4;if(f===3)return;const c=['#fff4e0','#ffd0e0','#fff8b0'][k%3];rect(x,c,a,b,1,1);if(f>0){rect(x,c,a-1,b,3,1);rect(x,c,a,b-1,1,3)}if(f===2){rect(x,c+'88',a-2,b,5,1);rect(x,c+'88',a,b-2,1,5)}});
 function figura(spec,frame){const k=JSON.stringify(spec)+frame;if(CACHE_P[k])return CACHE_P[k];let cv;
  if(spec.tipo&&PJX[spec.tipo])cv=persona(PJX[spec.tipo],frame);else if(spec.tipo&&SP[spec.tipo])cv=agrandado(spec.tipo);
- else cv=persona({piel:spec.piel||'#f0c49c',pelo:spec.pelo||'#3b3245',peinado:spec.barba?'corto':(spec.pelo==='#f4ede1'||spec.pelo==='#b9b2a8'?'corto':'corto'),ropa:spec.ropa||'#3c7fa8',barba:spec.barba,sombrero:spec.sombrero,capa:spec.capa,abrigo:/^(#7b5a3a|#3b3245|#1d3a5c|#a7774a)$/.test(spec.ropa||'')},frame);
+ else cv=persona({figura:spec.figura,falda:spec.falda,piel:spec.piel||'#f0c49c',pelo:spec.pelo||'#3b3245',peinado:spec.peinado||'corto',ropa:spec.ropa||'#3c7fa8',barba:spec.barba,sombrero:spec.sombrero,capa:spec.capa,abrigo:/^(#7b5a3a|#3b3245|#1d3a5c|#a7774a)$/.test(spec.ropa||'')},frame);
  return CACHE_P[k]=cv}
+window.TDHPx={persona:(o,f)=>persona(o,f),figura:(s,f)=>figura(s,f),CLARA};
 /* objetos de escena con la misma receta (puerta, cofre, candado) */
 function objeto(tipo,abierto){const k=tipo+abierto;if(CACHE_P[k])return CACHE_P[k];const W=tipo==='puerta'?14:tipo==='cofre'?14:6,H=tipo==='puerta'?24:tipo==='cofre'?10:7,G=Array.from({length:H},()=>Array(W).fill(null));const set=(x,y,c)=>{if(x>=0&&x<W&&y>=0&&y<H)G[y][x]=c};
  if(tipo==='puerta'){for(let y=0;y<H;y++){const w=y<4?Math.round(Math.sqrt(16-(4-y)*(4-y))*1.7):7;for(let x=7-w;x<7+w;x++)set(x,y,abierto?'#fff3c4':(x===3||x===7||x===10?'#6b4630':'#8a5a3c'))}if(abierto)for(let y=3;y<H;y++){set(0,y,'#6b4630');set(1,y,'#8a5a3c')}else{set(10,13,'#f2c14e');set(10,14,'#f2c14e');[5,18].forEach(y=>{for(let x=1;x<4;x++)set(x,y,'#3b3245')})}}
@@ -1212,7 +1217,7 @@ function escenaJuegoPx(cont,H,est){armaEscena(H);const e=H.esc||PXCONF[H.id]||PX
  const cv=cont.querySelector('canvas.px'),capa=cont.querySelector('.px-capa'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
  const fondo=document.createElement('canvas');fondo.width=PXW;fondo.height=PXH;cieloPx(fondo.getContext('2d'),PASTEL(e.cielo[0]),PASTEL(e.cielo[1]));
  const n=est.objs.length;const pos=k=>{const[l,t]=LUG[k%LUG.length];const im=iconoPx(est.objs[k].ic);return{x:l-Math.round(im.width/2),y:t==='s'?SUELO-im.height+1:56-im.height,im,cx:l,top:t==='s'?SUELO-im.height:56-im.height}};
- const etiquetas=()=>{const k=est.i;capa.innerHTML=est.objs.map((o,j)=>{const p=pos(j);return `<button type="button" class="px-obj${j<est.i?' ok':j===k?' meta':''}" data-obj="${j}" style="left:${(p.cx/PXW*100).toFixed(2)}%;top:${((p.top+p.im.height/2)/PXH*100).toFixed(2)}%" aria-label="${esc(o.n)}${j<est.i?', abierto':j===k?', el que toca':', cerrado'}"></button>`}).join('')+`<p class="px-etq">${k<n?'Ahora: '+esc(est.objs[k].n):'Ahora: la puerta final'}</p>`};
+ const etiquetas=()=>{const k=est.i;capa.innerHTML=est.objs.map((o,j)=>{const p=pos(j);return `<button type="button" class="px-obj${j<est.i?' ok':j===k?' meta':''}" data-obj="${j}" style="left:${(p.cx/PXW*100).toFixed(2)}%;top:${((p.top+p.im.height/2)/PXH*100).toFixed(2)}%" aria-label="${esc(o.n)}${j<est.i?', abierto':j===k?', el que toca':', cerrado'}"></button>`}).join('')+`<p class="px-etq">${k<n?'Ahora: '+esc(est.objs[k].n):est.abierto?'¡Puerta abierta!':'Ahora: la puerta final'}</p>`};
  etiquetas();cont._etq=etiquetas;
  const t0=performance.now();
  const pinta=now=>{if(!document.body.contains(cv))return;const tt=now-t0;x.drawImage(fondo,0,0);(e.deco||[]).forEach(d=>PDECO[d]&&PDECO[d](x,tt));
@@ -1226,11 +1231,65 @@ function escenaJuegoPx(cont,H,est){armaEscena(H);const e=H.esc||PXCONF[H.id]||PX
    if(j===est.i){const b=Math.round(Math.abs(Math.sin(tt/250))*3);const ax=p.cx,ay=p.top-6-b;[[0,0,7],[1,1,5],[2,2,3],[3,3,1]].forEach(([dy,dx,w])=>{rect(x,CONTORNO,ax-dx-1,ay+dy-1,w+2,3);});[[0,0,7],[1,1,5],[2,2,3],[3,3,1]].forEach(([dy,dx,w])=>rect(x,'#f2c14e',ax-dx-3+3-0,ay+dy,w,1))}});
   const fin=est.i>=n,pa=objeto('puerta',est.abierto);x.drawImage(pa,140,SUELO-pa.height+1);if(!est.abierto)x.drawImage(objeto('candado',false),149,SUELO-14);
   if(fin&&!est.abierto){const b=Math.round(Math.abs(Math.sin(tt/250))*3);[[0,0,7],[1,1,5],[2,2,3],[3,3,1]].forEach(([dy,dx,w])=>{rect(x,CONTORNO,147-dx-1,SUELO-31+dy-1-b,w+2,3)});[[0,0,7],[1,1,5],[2,2,3],[3,3,1]].forEach(([dy,dx,w])=>rect(x,'#f2c14e',147-dx-3,SUELO-31+dy-b,w,1))}
-  const cla=persona_c(Math.floor(tt/140)%24===0?'parpadeo':'quieta');rect(x,'#00000040',100,SUELO,18,2);x.drawImage(cla,97,SUELO-cla.height+2-Math.floor(tt/520)%2);DESTELLOS(x,tt,[[30,20],[120,26],[70,12]]);
+  const cla=persona_c(Math.floor(tt/140)%24===0?'parpadeo':'quieta');rect(x,'#00000040',99,SUELO,15,2);x.drawImage(cla,97,SUELO-cla.height+2-Math.floor(tt/520)%2);DESTELLOS(x,tt,[[30,20],[120,26],[70,12]]);
   if(pjs){const im=figura(pjs,'quieta'),fl=['gato','fantasma','loro'].includes(pjs.tipo)?8+Math.round(Math.sin(tt/300)*2):0;x.save();x.translate(122+im.width,SUELO-im.height+2-fl);x.scale(-1,1);x.drawImage(im,0,0);x.restore()}
   if(e.fx0==='lluvia'||(PXCONF[H.id]||{}).fx0==='lluvia'){for(let k=0;k<40;k++){const X=(k*29+Math.floor(tt/16)*3)%PXW,Y=(k*41+Math.floor(tt/16)*5)%PXH;rect(x,'#bfe3ef55',X,Y,1,3)}}
   requestAnimationFrame(pinta)};requestAnimationFrame(pinta)}
 
+/* letras de 3 × 5 para escribir en pizarras y teclados */
+const FT={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111','x':'000101010101000','+':'000010111010000','=':'000111000111000','?':'111001011000010','-':'000000111000000','·':'000000010000000'};
+function pxTexto(x,t,a,b,c){[...t].forEach((ch,k)=>{const f=FT[ch];if(!f)return;[...f].forEach((v,i)=>{if(v==='1')rect(x,c,a+k*4+i%3,b+Math.floor(i/3),1,1)})})}
+/* la sala cerrada: la imagen de portada del escape room */
+function salaPx(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const fondo=document.createElement('canvas');fondo.width=PXW;fondo.height=PXH;const f=fondo.getContext('2d');
+ /* pared con papel a rayas, más oscura arriba */
+ for(let y=0;y<72;y++)for(let X=0;X<PXW;X++){const t=y/72,th=BAYER[y%4][X%4]/16,base=(t*3+th)>2.2?'#6a5680':(t*3+th)>1.2?'#5e4a74':'#514066';rect(f,X%12<2?mezcla(base,'#ffffff',.06):base,X,y,1,1)}
+ rect(f,'#3a2c44',0,70,PXW,3);rect(f,'#8a7398',0,69,PXW,1);
+ for(let y=73;y<PXH;y++)for(let X=0;X<PXW;X++){const fila=Math.floor((y-73)/5),off=fila%2?11:0;rect(f,(X+off)%22===0||(y-73)%5===0?'#6a4632':(y<78?'#9a6e50':'#8a6248'),X,y,1,1)}
+ /* estante con libros */
+ rect(f,CONTORNO,5,27,38,46);rect(f,'#7a5038',6,28,36,44);[38,52,66].forEach(y=>{rect(f,'#5a3a28',7,y,34,2)});let s=7;const ran=()=>(s=s*16807%2147483647)/2147483647;
+ [[29,38],[40,52],[54,66]].forEach(([a,b])=>{let X=8;while(X<39){const w=2+Math.floor(ran()*2),h=b-a-2-Math.floor(ran()*4),c=['#c0506a','#4f86bf','#d9b45a','#6a9a72','#9a6abf','#efe3cf'][Math.floor(ran()*6)];if(X+w>40)break;rect(f,c,X,b-h,w,h);rect(f,mezcla(c,'#000000',.25),X+w-1,b-h,1,h);X+=w+(ran()<.2?2:0)}});
+ /* pizarra con una ecuación */
+ rect(f,CONTORNO,51,9,52,29);rect(f,'#8a5a3c',52,10,50,27);rect(f,'#2f4a40',54,12,46,23);pxTexto(f,'2x+3=11',57,15,'#e8f0e4');pxTexto(f,'x=?',57,24,'#f2c14e');rect(f,'#e8f0e4',90,33,4,1);
+ /* puerta con cadenas */
+ rect(f,CONTORNO,117,21,31,52);rect(f,'#8a5a3c',118,22,29,50);rect(f,'#6b4630',121,26,10,18);rect(f,'#6b4630',134,26,10,18);rect(f,'#6b4630',121,48,10,20);rect(f,'#6b4630',134,48,10,20);rect(f,'#a0704c',118,22,1,50);
+ for(let k=0;k<26;k++){const a=119+k,b1=30+Math.round(k*1.4),b2=66-Math.round(k*1.4);[[a,b1],[a,b2]].forEach(([p,q])=>{rect(f,k%3===0?'#5a5f6a':'#b9c0ca',p,q,1,2)})}
+ /* teclado */
+ rect(f,CONTORNO,150,37,9,15);rect(f,'#4a4f5a',151,38,7,13);rect(f,'#1d2a24',152,39,5,4);for(let r=0;r<3;r++)for(let c=0;c<2;c++)rect(f,'#c8ccd4',152+c*3,44+r*2,2,1);
+ /* cofre con candado */
+ const co=objeto('cofre',false);f.drawImage(co,48,73-co.height+1);f.drawImage(objeto('candado',false),53,73-co.height-3);
+ rect(f,'#00000030',46,73,18,2);rect(f,'#00000030',117,73,31,2);
+ let t0=performance.now();const pinta=now=>{if(!document.body.contains(cv))return;const tt=now-t0;x.drawImage(fondo,0,0);
+  /* lámpara y su luz */
+  rect(x,'#2a1d2a',79,0,1,5);rect(x,CONTORNO,74,5,11,4);rect(x,'#d9b45a',75,6,9,2);for(let y=9;y<72;y++){const w=Math.round(4+(y-9)*.45);for(let X=79-w;X<=80+w;X++)if(BAYER[y%4][X%4]<3)rect(x,'#fff3c422',X,y,1,1)}
+  /* reloj de pared */
+  const rx=26,ry=14;x.drawImage(iconoPx('reloj'),rx-8,ry-8);const a=tt/1000*Math.PI/2;for(let r=1;r<=4;r++)rect(x,'#c0506a',Math.round(rx+Math.sin(a)*r),Math.round(ry-Math.cos(a)*r),1,1);
+  /* candado grande que tiembla de a ratos */
+  const sac=Math.floor(tt/90)%30<4?(Math.floor(tt/90)%2?1:-1):0,cd=objeto('candado',false);x.save();x.translate(128+sac,40);x.scale(2,2);x.drawImage(cd,0,0);x.restore();
+  /* el teclado parpadea */
+  if(Math.floor(tt/500)%2)pxTexto(x,'?',153,39,'#7fd1a0');
+  /* Clara pensando */
+  const cl=persona_c(Math.floor(tt/140)%26===0?'parpadeo':'quieta');rect(x,'#00000040',85,73,15,2);x.drawImage(cl,83,73-cl.height+2);
+  const by=10-Math.round(Math.abs(Math.sin(tt/400))*2);rect(x,CONTORNO,98,by,11,10);rect(x,'#fff8ee',99,by+1,9,8);rect(x,'#fff8ee',97,by+10,2,2);rect(x,'#fff8ee',95,by+13,1,1);pxTexto(x,'?',102,by+2,'#c0506a');
+  DESTELLOS(x,tt,[[112,18],[60,44],[150,30]]);requestAnimationFrame(pinta)};requestAnimationFrame(pinta)}
+/* miniatura fija de cada historia: su cielo, su decorado, Clara y quien la espera */
+function miniPx(cv,H){armaEscena(H);const e=H.esc||PXCONF[H.id]||PXCONF.observatorio,pjs=e.pj||(PXCONF[H.id]||{}).pj,x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+ cieloPx(x,PASTEL(e.cielo[0]),PASTEL(e.cielo[1]));(e.deco||[]).forEach(d=>{try{PDECO[d]&&PDECO[d](x,1200)}catch(_){}});
+ if(e.suelo){rect(x,e.suelo,0,SUELO,PXW,PXH-SUELO);rect(x,mezcla(e.suelo,'#ffffff',.12),0,SUELO,PXW,1)}else rect(x,'#00000033',0,SUELO,PXW,PXH-SUELO);
+ const pa=objeto('puerta',false);x.drawImage(pa,136,SUELO-pa.height+1);x.drawImage(objeto('candado',false),145,SUELO-14);
+ const cl=persona_c('quieta');rect(x,'#00000040',56,SUELO,15,2);x.drawImage(cl,54,SUELO-cl.height+2);
+ if(pjs){const im=figura(pjs,'quieta'),fl=['gato','fantasma','loro'].includes(pjs.tipo)?8:0;x.save();x.translate(92+im.width,SUELO-im.height+2-fl);x.scale(-1,1);x.drawImage(im,0,0);x.restore()}}
+/* la oficina del detective: Clara con sombrero revisa una hoja con lupa */
+function detectivePx(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const W=cv.width,Hh=cv.height,cla=persona(Object.assign({},CLARA,{sombrero:'cazador'}),'quieta');
+ const fondo=document.createElement('canvas');fondo.width=W;fondo.height=Hh;const f=fondo.getContext('2d');
+ for(let y=0;y<Hh;y++)for(let X=0;X<W;X++){const th=BAYER[y%4][X%4]/16;rect(f,(y/Hh*2+th)>1.4?'#3e5a6a':'#35505f',X,y,1,1)}
+ rect(f,CONTORNO,104,6,30,22);rect(f,'#e8dcc4',105,7,28,20);[[108,10,16],[108,14,20],[108,18,12],[108,22,18]].forEach(([a,b,w])=>rect(f,'#8a7a6a',a,b,w,1));rect(f,'#c0506a',126,17,5,1);rect(f,'#c0506a',126,19,5,1);
+ rect(f,'#7a5038',0,46,W,Hh-46);rect(f,'#9a6e50',0,46,W,2);rect(f,'#5a3a28',0,Hh-2,W,2);
+ rect(f,CONTORNO,34,36,40,12);rect(f,'#fff8ee',35,37,38,10);[[38,39,20],[38,42,28],[38,45,14]].forEach(([a,b,w])=>rect(f,'#7a6a80',a,b,w,1));rect(f,'#c0506a',60,44,8,2);
+ rect(f,CONTORNO,10,38,8,10);rect(f,'#d9b45a',11,39,6,8);rect(f,'#efe3cf',12,36,1,3);
+ const t0=performance.now();const pinta=now=>{if(!document.body.contains(cv))return;const tt=now-t0;x.drawImage(fondo,0,0);
+  x.drawImage(cla,78,Hh-cla.height+14);
+  const lx=Math.round(46+Math.sin(tt/900)*12),ly=40+Math.round(Math.cos(tt/700)*2);for(let a=0;a<6.3;a+=.18){rect(x,'#5a3a28',Math.round(lx+Math.cos(a)*5),Math.round(ly+Math.sin(a)*5),1,1)}for(let y=-4;y<=4;y++)for(let X=-4;X<=4;X++)if(X*X+y*y<=16&&BAYER[(y+8)%4][(X+8)%4]<5)rect(x,'#bfe3ef66',lx+X,ly+y,1,1);for(let k=0;k<5;k++)rect(x,'#5a3a28',lx+4+k,ly+4+k,2,2);
+  requestAnimationFrame(pinta)};requestAnimationFrame(pinta)}
 /* ---------- Presentaciones en pixel art: lienzo de 160 × 100 escalado sin suavizar ---------- */
 const PXW=160,PXH=100,SUELO=86;
 const hex=c=>{c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');return[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]};
@@ -1369,7 +1428,7 @@ function cinePx(H,modo,listo,datos){armaEscena(H);const e=H.esc||PXCONF[H.id]||P
 const EST=()=>{const e=R.estudio=R.estudio||{};for(const k of['u','dem','tj','pz','ol','ru'])e[k]=e[k]||{};e.rep=e.rep||[];return e};
 let ACT=null;
 function nuevoProblema(u,l){ACT={u:u.id,l,p:u.gen(l),int:0,visto:false}}
-const menos=s=>esc(s).replace(/(^|[^\w])-(?=\d|√|\()/g,'$1−');
+const menos=s=>esc(s).replace(/(^|[^\w])-(?=\d|√|\()/g,'$1−').replace(/\^\(([^()]{1,14})\)/g,'<sup>$1</sup>').replace(/\^([−-]?[\d.]+|[a-zπ])/g,'<sup>$1</sup>');
 /* repaso espaciado: lo que costó vuelve en 1, 3, 7 y 14 días */
 const INTERV=[1,3,7,14];
 const pendientes=()=>EST().rep.filter(r=>r.d<=today());
@@ -1472,26 +1531,28 @@ async function viewEstudio(id,sub){const back=PREV&&!PREV.startsWith('#/estudio'
   document.title='Estudia';
   V.innerHTML=cab('Estudia','Elige tu nivel y después el tema. Cada ejercicio trae pista y solución paso a paso, y todo funciona sin internet.',back,'Volver')+`<section class="band"><div class="wrap">
   ${rp||tjD?`<a class="est-banner" href="#/estudio/${rp?'repaso':'tarjetas'}"><span>Para hoy</span><b>${[rp?`${rp} ${rp===1?'ejercicio':'ejercicios'} para repasar`:'',tjD?`${tjD} ${tjD===1?'tarjeta':'tarjetas'}`:''].filter(Boolean).join(' · ')}</b><span class="est-ir">Empezar →</span></a>`:''}
-${(()=>{const L=DE().escapes;if(!L.length)return '';const h=L[Math.floor(Math.random()*L.length)];armaEscena(h);const S=ESCENAS[h.id]||ESCENAS.observatorio,C=CINE[h.id]||{};return `<a class="esc-hero" href="#/estudio/escape"><div class="esc-hero-img"><svg viewBox="0 0 360 230" aria-hidden="true">${S.fondo}${S.obj.slice(0,4).map(o=>`<g transform="translate(${o.x} ${o.y})">${ICON[o.ic](false)}<g transform="translate(13 10) scale(.55)">${CAND_G()}</g></g>`).join('')}<g transform="translate(${S.puerta[0]} ${S.puerta[1]})">${ICON.puertaFinal(false)}</g><g transform="translate(104 204) scale(1.55)">${CHICA}</g>${C.villano?`<g transform="translate(262 ${C.vy||200}) scale(1.55)">${C.villano}</g>`:''}</svg></div><div class="esc-hero-txt"><span class="esc-hero-k">Escape room matemático · ${L.length} historias</span><b>¡Escapa con Clara!</b><span class="esc-hero-hoy">Hoy la espera: ${esc(h.t)}</span><span>Castillos, laberintos, submarinos y bibliotecas: cada candado se abre resolviendo un problema. Para jugar en la pantalla o imprimir para la sala.</span><span class="btn coral">Elegir una historia →</span></div></a>`})()}
+${(()=>{const L=DE().escapes;if(!L.length)return '';return `<a class="esc-hero" href="#/estudio/escape"><div class="esc-hero-img"><canvas class="px" width="160" height="100" data-sala role="img" aria-label="Clara frente a una puerta con cadenas y un candado"></canvas></div><div class="esc-hero-txt"><span class="esc-hero-k">Escape room matemático</span><b>¿Logras salir de la sala?</b><ol class="esc-pasos"><li><i>1</i><span>Elige una de las ${L.length} historias.</span></li><li><i>2</i><span>Cada problema resuelto abre un candado.</span></li><li><i>3</i><span>Con todos los códigos se abre la puerta.</span></li></ol><span class="btn coral">Jugar ahora</span></div></a>`})()}
   <p class="esc-hero-mas"><a class="link" href="#/estudio/detective">Detective de errores →</a> <a class="link" href="#/estudio/guia">Hacer una guía →</a></p>
   <h2 class="est-h">¿Qué nivel?</h2><div class="niv-sel" role="group" aria-label="Nivel">${[1,2,3].map(k=>`<button type="button" class="niv" data-tier="${k}" aria-pressed="${k===tier}"><b>${T[k].t}</b><span>${T[k].d}</span></button>`).join('')}</div>
   <h2 class="est-h" data-temas-t></h2><div class="ap-cards" data-temas></div>
   <h2 class="est-h">Para recordar y leer</h2><div class="ap-cards">${otra('#/estudio/repaso','Repaso','Lo que costó vuelve en 1, 3, 7 y 14 días',e.rep.length?`${e.rep.length} en la lista`:'')}${otra('#/estudio/tarjetas','Tarjetas','Conceptos, mentes e identidades','')}${otra('#/aprende','Aprende','Las mentes del cuaderno y los conceptos','')}${otra('#/estudio/rutas','Rutas de lectura','Fichas en orden, con preguntas','')}</div>
   <h2 class="est-h">Para tu clase</h2><p class="sub">Actividades para proyectar o imprimir, distintas cada vez y con su pauta.</p><div class="ap-cards">${otra('#/estudio/escape','Escape room','Una historia con candados que se abren resolviendo','')}${otra('#/estudio/detective','Detective de errores','Encontrar el paso equivocado y explicar por qué',e.det?`${e.det} resueltos`:'')}${otra('#/estudio/guia','Hacer una guía','Hoja de ejercicios con pauta','')}</div>
   <h2 class="est-h">Herramientas</h2><div class="ap-cards">${otra('#/estudio/graficar','Graficador','Dibuja funciones y compáralas','')}</div>
-  <p style="margin-top:22px"><a class="link" href="#/estudio/todo">Ver todo junto →</a></p></div></section>${footer}`;applyEstilo();pinta();
+  <p style="margin-top:22px"><a class="link" href="#/estudio/todo">Ver todo junto →</a></p></div></section>${footer}`;applyEstilo();pinta();{const c=V.querySelector('[data-sala]');c&&salaPx(c)}
   V.onclick=ev=>{const b=ev.target.closest('[data-tier]');if(!b)return;e.tier=+b.dataset.tier;saveR();pinta()}}
 
  function vDetective(){const temas=e.detT||[];let C=casoDetective(temas),malos=0,hecho=false;
   const filtro=()=>`<div class="chips-c" role="group" aria-label="Temas">${['Todos',...TEMAS_DET].map(t=>`<button type="button" class="chip-c${(t==='Todos'?!temas.length:temas.includes(t))?' on':''}" data-det-t="${esc(t)}" aria-pressed="${t==='Todos'?!temas.length:temas.includes(t)}">${esc(t)}</button>`).join('')}</div>`;
-  pagina('Detective de errores','Cada caso es la solución de un alumno con un error escondido. Encuentra el primer paso que está mal y explica por qué.',`${filtro()}<div data-det></div>
+  pagina('Detective de errores','Cada caso es la solución de un alumno con un error escondido. Encuentra el primer paso que está mal y explica por qué.',`<div class="det-ofi"><canvas class="px" width="160" height="60" data-det-px aria-hidden="true"></canvas><p class="det-cont" data-det-n-res>${e.det?`${e.det} ${e.det===1?'caso resuelto':'casos resueltos'}`:'Primer caso'}</p></div>${filtro()}<div data-det></div>
    <details class="est-teo" style="margin-top:22px"><summary>Imprimir una hoja de casos para la clase</summary><form class="guia-form" data-det-hoja><label>Casos<input type="number" min="3" max="12" value="6" data-det-n></label><div class="btns"><button class="btn coral" type="submit">Armar la hoja</button></div></form></details><div data-g-out></div>`);
-  const pinta=()=>{malos=0;hecho=false;V.querySelector('[data-det]').innerHTML=`<div class="pr-card"><p class="note" style="margin:0">${esc(C.tema)}</p><p class="pr-q">${menos(C.q)}</p><p class="hj-lab">Así lo resolvió ${esc(C.quien)}</p><ol class="det-lista">${C.pasos.map((s,i)=>`<li><button type="button" class="pz-paso det-paso" data-det-p="${i}">${menos(s)}</button></li>`).join('')}</ol><p class="note" style="margin:0">Toca el paso donde está el error.</p><p class="pr-msg" aria-live="polite"></p><div class="pr-sol" hidden><p class="hj-lab">El error</p><p>${menos(C.por)}</p><p class="hj-lab" style="margin-top:8px">Así debió ser</p><ol>${C.bien.map(s=>`<li>${menos(s)}</li>`).join('')}</ol></div><div class="btns"><button type="button" class="btn ghost" data-det-ver>Ver dónde está</button><button type="button" class="link" data-det-otro>Otro caso →</button></div></div>`};pinta();
-  const revela=bien=>{hecho=true;const b=V.querySelectorAll('[data-det-p]')[C.mal];b.classList.add('det-mal');V.querySelector('.pr-sol').hidden=false;V.querySelector('[data-det-ver]').hidden=true;const m=V.querySelector('.pr-msg');
-   if(bien){e.det=(e.det||0)+1;saveR();m.className='pr-msg bien';m.textContent=(malos?'¡Ahí está!':'¡Lo encontraste a la primera!')+` Error en el paso ${C.mal+1}. Casos resueltos: ${e.det}.`}else{m.className='pr-msg';m.textContent=`El error está en el paso ${C.mal+1}.`}};
+  {const c=V.querySelector('[data-det-px]');c&&detectivePx(c)}
+  const pinta=()=>{malos=0;hecho=false;V.querySelector('[data-det]').innerHTML=`<div class="pr-card"><p class="note" style="margin:0">${esc(C.tema)}</p><p class="pr-q">${menos(C.q)}</p><p class="hj-lab">Así lo resolvió ${esc(C.quien)}</p><ol class="det-lista">${C.pasos.map((s,i)=>`<li><button type="button" class="pz-paso det-paso" data-det-p="${i}">${menos(s)}</button></li>`).join('')}</ol><p class="note" style="margin:0">Toca el paso donde está el error.</p><p class="pr-msg" aria-live="polite"></p><div class="det-piensa" hidden><p><b>Antes de mirar:</b> ¿qué regla se rompió en ese paso? Dilo en voz alta o escríbelo.</p><div class="btns"><button type="button" class="btn coral" data-det-exp>Ver la explicación</button></div></div><div class="pr-sol" hidden><p class="hj-lab">El error</p><p>${menos(C.por)}</p><p class="hj-lab" style="margin-top:8px">Así debió ser</p><ol>${C.bien.map(s=>`<li>${menos(s)}</li>`).join('')}</ol></div><div class="btns"><button type="button" class="btn ghost" data-det-ver>Ver dónde está</button><button type="button" class="link" data-det-otro>Otro caso →</button></div></div>`};pinta();
+  const revela=bien=>{hecho=true;const b=V.querySelectorAll('[data-det-p]')[C.mal];b.classList.add('det-mal');V.querySelector(bien?'.det-piensa':'.pr-sol').hidden=false;V.querySelector('[data-det-ver]').hidden=true;const m=V.querySelector('.pr-msg');
+   if(bien){e.det=(e.det||0)+1;saveR();m.className='pr-msg bien';m.textContent=(malos?'¡Ahí está!':'¡Lo encontraste a la primera!')+` El error está en el paso ${C.mal+1}.`;const cn=V.querySelector('[data-det-n-res]');cn&&(cn.textContent=`${e.det} ${e.det===1?'caso resuelto':'casos resueltos'}`)}else{m.className='pr-msg';m.textContent=`El error está en el paso ${C.mal+1}.`}};
   V.onclick=ev=>{const t=ev.target;const f=t.closest('[data-det-t]');if(f){const v=f.dataset.detT;let T=e.detT||[];T=v==='Todos'?[]:T.includes(v)?T.filter(x=>x!==v):[...T,v];e.detT=T;saveR();temas.length=0;temas.push(...T);V.querySelectorAll('[data-det-t]').forEach(b=>{const on=b.dataset.detT==='Todos'?!T.length:T.includes(b.dataset.detT);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});C=casoDetective(T);pinta();return}
    const pb=t.closest('[data-det-p]');if(pb&&!hecho){const i=+pb.dataset.detP;if(i===C.mal){revela(true)}else{malos++;pb.classList.add('det-ok');const m=V.querySelector('.pr-msg');m.className='pr-msg mal';m.textContent=i<C.mal?'Ese paso está bien. Sigue buscando más adelante.':'Ese paso sigue bien desde lo anterior: el error empezó antes.'}return}
    if(t.closest('[data-det-ver]')){revela(false);return}
+   if(t.closest('[data-det-exp]')){V.querySelector('.det-piensa').hidden=true;V.querySelector('.pr-sol').hidden=false;return}
    if(t.closest('[data-det-otro]')){C=casoDetective(temas);pinta();return}
    if(t.closest('[data-g-imp]'))window.print()};
   V.onsubmit=ev=>{ev.preventDefault();const n=Math.max(3,Math.min(12,+V.querySelector('[data-det-n]').value||6)),L=[],vis=new Set();for(let k=0;L.length<n&&k<n*40;k++){const c=casoDetective(temas);if(vis.has(c.q))continue;vis.add(c.q);L.push(c)}
@@ -1499,12 +1560,14 @@ ${(()=>{const L=DE().escapes;if(!L.length)return '';const h=L[Math.floor(Math.ra
     <article class="hoja pauta"><h2>Pauta · Detective de errores</h2><ol class="hoja-ej">${L.map(c=>`<li><p><b>Paso ${c.mal+1}.</b> ${menos(c.por)}</p><p class="hoja-pasos">${c.bien.map(menos).join(' · ')}</p></li>`).join('')}</ol></article></div>`;V.querySelector('.guia').scrollIntoView({behavior:'smooth'})}}
 
  function vEscape(){const D=DE(),G=Object.assign({tema:'observatorio',u:['lineales','sistemas','logaritmos','sucesiones'],l:'1',n:5},e.escape||{}),U=UNI_ESCAPE.map(id=>UNIDADES.find(x=>x.id===id)).filter(Boolean);
-  pagina('Escape room','Una historia con candados: cada código es la respuesta de un problema y el último candado se abre con el último dígito de cada código. Se puede jugar en la pantalla o imprimir para la sala.',`<form class="guia-form" data-esc>
-   <fieldset><legend>Historia</legend>${[['','Historia de la matemática'],['lit','Inspiradas en la literatura']].map(([g,tt])=>`<p class="esc-grupo">${tt}</p><div class="esc-temas">${D.escapes.filter(x=>(x.grupo||'')===g).map(x=>`<label class="esc-tema"><input type="radio" name="esc-t" value="${x.id}" ${G.tema===x.id?'checked':''}><b>${esc(x.t)}</b><span>${esc(x.lema)}</span></label>`).join('')}</div>`).join('')}</fieldset>
-   <fieldset><legend>Temas de los candados</legend><div class="guia-us">${U.map(u=>`<label class="chk"><input type="checkbox" value="${u.id}" ${G.u.includes(u.id)?'checked':''}> ${esc(u.nombre)}</label>`).join('')}</div></fieldset>
-   <div class="guia-fila"><label>Nivel<select data-esc-l><option value="1">Básico</option><option value="2">Medio</option><option value="3">Desafío</option></select></label><label>Candados<input type="number" min="3" max="6" data-esc-n value="${G.n}"></label></div>
-   <div class="btns"><button class="btn coral" type="submit" data-modo="jugar">Jugar en la pantalla</button><button class="btn ghost" type="submit" data-modo="imprimir">Imprimir para la sala</button></div></form><p class="pr-msg" data-g-msg aria-live="polite"></p><div data-g-out></div>`);
+  pagina('Escape room','Clara queda encerrada y cada candado se abre con la respuesta de un problema. Elige la historia, los temas y la dificultad; se juega en la pantalla o se imprime para la sala.',`<form class="guia-form" data-esc>
+   <h2 class="esc-paso"><i>1</i>Elige la historia</h2>${[['','Historia de la matemática'],['lit','Inspiradas en la literatura']].map(([g,tt])=>`<p class="esc-grupo">${tt}</p><div class="esc-temas">${D.escapes.filter(x=>(x.grupo||'')===g).map(x=>`<label class="esc-tema"><input type="radio" name="esc-t" value="${x.id}" ${G.tema===x.id?'checked':''}><canvas class="px" width="160" height="100" data-mini="${x.id}" aria-hidden="true"></canvas><b>${esc(x.t)}</b><span>${esc(x.lema)}</span></label>`).join('')}</div>`).join('')}
+   <h2 class="esc-paso"><i>2</i>¿Qué se resuelve en los candados?</h2><fieldset><legend class="sr">Temas de los candados</legend><div class="guia-us">${U.map(u=>`<label class="chk"><input type="checkbox" value="${u.id}" ${G.u.includes(u.id)?'checked':''}> ${esc(u.nombre)}</label>`).join('')}</div></fieldset>
+   <h2 class="esc-paso"><i>3</i>Dificultad y largo</h2><div class="guia-fila"><label>Nivel<select data-esc-l><option value="1">Básico</option><option value="2">Medio</option><option value="3">Desafío</option></select></label><label>Candados<input type="number" min="3" max="6" data-esc-n value="${G.n}"></label></div>
+   <div class="btns esc-ir"><span class="esc-ir-t" data-esc-sel></span><button class="btn coral" type="submit" data-modo="jugar">Jugar</button><button class="btn ghost" type="submit" data-modo="imprimir">Imprimir</button></div></form><p class="pr-msg" data-g-msg aria-live="polite"></p><div data-g-out></div>`);
   V.querySelector('[data-esc-l]').value=G.l;
+  V.querySelectorAll('[data-mini]').forEach(c=>{const h=D.escapes.find(x=>x.id===c.dataset.mini);try{h&&miniPx(c,h)}catch(_){}});
+  const sel=()=>{const v=(V.querySelector('input[name=esc-t]:checked')||{}).value,h=D.escapes.find(x=>x.id===v);V.querySelector('[data-esc-sel]').textContent=h?h.t:''};sel();V.querySelector('[data-esc]').addEventListener('change',sel);
   const lee=()=>{const f=V.querySelector('[data-esc]');return{tema:(f.querySelector('input[name=esc-t]:checked')||{}).value||'observatorio',u:[...f.querySelectorAll('.guia-us input:checked')].map(i=>i.value),l:V.querySelector('[data-esc-l]').value,n:Math.max(3,Math.min(6,+V.querySelector('[data-esc-n]').value||5))}};
   V.onsubmit=ev=>{ev.preventDefault();const cfg=lee(),m=V.querySelector('[data-g-msg]');if(!cfg.u.length){m.className='pr-msg mal';m.textContent='Elige al menos un tema.';return}
    e.escape=cfg;saveR();const L=armaEscape(cfg.u,+cfg.l,cfg.n);if(L.length<cfg.n){m.className='pr-msg mal';m.textContent='Con esos temas y ese nivel no alcancé a armar todos los candados con códigos enteros. Prueba sumando otro tema.';return}m.textContent='';
@@ -1517,7 +1580,7 @@ ${(()=>{const L=DE().escapes;if(!L.length)return '';const h=L[Math.floor(Math.ra
     <article class="hoja pauta"><h2>Pauta para la profesora · ${esc(H.t)}</h2><ol class="hoja-ej">${L.map(k=>`<li><p><b>${k.p.ins.map((l,j)=>esc(l)+' = '+nf(k.ans[j])).join('; ')}</b> <span class="hoja-pasos">(${esc(k.u.nombre)})</span></p><p class="hoja-pasos">${k.p.pasos.map(menos).join(' ')}</p></li>`).join('')}</ol><p><b>Código final: ${fc}</b> (último dígito de cada primer valor, en orden).</p><p class="hoja-pasos">Sugerencia: recorta cada candado y entrégalo en un sobre cuando el equipo muestre el código anterior.</p></article></div>`;
    V.querySelector('.guia').scrollIntoView({behavior:'smooth'});V.onclick=ev=>{if(ev.target.closest('[data-g-imp]'))window.print()}}
   function jugar(H,L){armaEscena(H);window.TDHEstudio&&(TDHEstudio._escape=L.map(k=>k.ans));try{history.replaceState(null,'','#/estudio/escape/juego')}catch(_){}scrollTo(0,0);cinePx(H,'intro',()=>{jugarJuego(H,L);scrollTo(0,0)})}
-  function jugarJuego(H,L){let i=0,pen=0,pistas=0,abierto=false,errores=0,tFin=null;const t0=Date.now(),fc=finalCod(L),ES=ESCENAS[H.id]||ESCENAS.observatorio;
+  function jugarJuego(H,L){let i=0,pen=0,pistas=0,abierto=false,errores=0,tFin=null;const E=L.map(()=>0);const t0=Date.now(),fc=finalCod(L),ES=ESCENAS[H.id]||ESCENAS.observatorio;
    window.TDHEstudio&&(TDHEstudio._escape=L.map(k=>k.ans));
    try{history.replaceState(null,'','#/estudio/escape/juego')}catch(_){}
    const montar=()=>{document.title=H.t;V.innerHTML=`<section class="esc-juego esc-${H.id}"><div class="esc-barra"><a href="#/estudio/escape" class="esc-salir">← Salir</a><b>${esc(H.t)}</b><span class="esc-reloj" aria-live="off">00:00</span></div>
@@ -1528,13 +1591,13 @@ ${(()=>{const L=DE().escapes;if(!L.length)return '';const h=L[Math.floor(Math.ra
    const EJ={objs,i:0,abierto:false};const escena=()=>{EJ.i=i;EJ.abierto=abierto;const c=V.querySelector('[data-escena]');if(!c.querySelector('canvas.px'))escenaJuegoPx(c,H,EJ);else c._etq()};
    const inv=()=>{V.querySelector('[data-inv]').innerHTML=objs.slice(0,i).map((o,k)=>`<span class="esc-item${k===i-1?' nuevo':''}">${ICON_MINI}${esc(o.item)}</span>`).join('')||'<span class="note">Vacío por ahora</span>'};
    const panel=()=>{const P=V.querySelector('[data-panel]');
-    if(abierto){const est=errores+pistas===0?3:errores+pistas<=2?2:1;P.innerHTML=`<div class="esc-fin"><div class="confeti" aria-hidden="true">${Array.from({length:36},(_,k)=>`<i style="left:${(k*37)%100}%;animation-delay:${(k%9)*.12}s;background:${['var(--coral)','#f2c14e','#7fa37a','#6f8fd8','#e48aa0'][k%5]}"></i>`).join('')}</div><p class="esc-fin-t">¡Escaparon!</p><p class="esc-estrellas" aria-label="${est} de 3 estrellas">${'★'.repeat(est)}<span>${'★'.repeat(3-est)}</span></p><p>${esc(H.fin)}</p><p class="esc-tiempo">Tiempo: ${mmss(seg())}${pen?` · incluye ${pen/60} min de pistas`:''}</p><div class="btns"><button type="button" class="btn coral" data-esc-otra>Jugar otra vez</button></div></div>`;return}
-    if(i<n){const k=L[i],o=objs[i];P.innerHTML=`${i===0?`<p class="esc-intro">${esc(H.intro)}</p>`:''}<div class="pr-card esc-lock"><div class="esc-lock-top"><div class="esc-cand">${CAND_SVG}</div><div><p class="hj-lab">Candado ${i+1} de ${n} · ${esc(o.n)}</p><p class="esc-cap">${esc(H.caps[i%H.caps.length])}</p></div></div><p class="pr-q">${menos(k.p.q).replace(/\n/g,'<br>')}</p><form class="pr-in" data-esc-c>${k.p.ins.map((l,j)=>`<label>${esc(l)} =<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="${j}"></label>`).join('')}<div class="btns"><button class="btn coral" type="submit">Abrir</button><button type="button" class="btn ghost" data-esc-pista>Pista (+1 min)</button></div></form><p class="pr-msg" aria-live="polite"></p><div class="pr-pista" hidden><p class="hj-lab">Pista</p><p>${menos(k.p.pista)}</p></div></div>`}
+    if(abierto){const est=errores+pistas===0?3:errores+pistas<=2?2:1;P.innerHTML=`<div class="esc-fin"><div class="confeti" aria-hidden="true">${Array.from({length:36},(_,k)=>`<i style="left:${(k*37)%100}%;animation-delay:${(k%9)*.12}s;background:${['var(--coral)','#f2c14e','#7fa37a','#6f8fd8','#e48aa0'][k%5]}"></i>`).join('')}</div><p class="esc-fin-t">¡Escaparon!</p><p class="esc-estrellas" aria-label="${est} de 3 estrellas">${'★'.repeat(est)}<span>${'★'.repeat(3-est)}</span></p><p>${esc(H.fin)}</p><p class="esc-tiempo">Tiempo: ${mmss(seg())}${pen?` · incluye ${pen/60} min de pistas`:''}</p><div class="btns"><button type="button" class="btn coral" data-esc-otra>Jugar otra vez</button></div><details class="esc-repaso"><summary>Repasar los ${n} problemas</summary><ol>${L.map((k,j)=>`<li><p>${menos(k.p.q).replace(/\n/g,'<br>')}</p><p><b>${k.p.ins.map((l,jj)=>esc(l)+' = '+nf(k.ans[jj])).join('; ')}</b>${E[j]?` · ${E[j]} ${E[j]===1?'intento fallido':'intentos fallidos'}`:''}</p><p class="note">${k.p.pasos.map(menos).join(' ')}</p></li>`).join('')}</ol></details></div>`;return}
+    if(i<n){const k=L[i],o=objs[i];P.innerHTML=`${i===0?`<p class="esc-intro">${esc(H.intro)}</p>`:''}<div class="pr-card esc-lock"><div class="esc-lock-top"><div class="esc-cand">${CAND_SVG}</div><div><p class="hj-lab">Candado ${i+1} de ${n} · ${esc(o.n)}</p><p class="esc-cap">${esc(H.caps[i%H.caps.length])}</p></div></div><p class="pr-q">${menos(k.p.q).replace(/\n/g,'<br>')}</p><form class="pr-in" data-esc-c>${k.p.ins.map((l,j)=>`<label>${esc(l)} =<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="${j}"></label>`).join('')}<div class="btns"><button class="btn coral" type="submit">Abrir</button><button type="button" class="btn ghost" data-esc-pista>Pista (+1 min)</button><button type="button" class="btn ghost" data-esc-sol hidden>Ver cómo se resuelve (+2 min)</button></div></form><p class="pr-msg" aria-live="polite"></p><div class="pr-pista" hidden><p class="hj-lab">Pista</p><p>${menos(k.p.pista)}</p></div><div class="pr-sol" hidden><p class="hj-lab">Cómo se resuelve</p><ol>${k.p.pasos.map(p=>`<li>${menos(p)}</li>`).join('')}</ol><p class="note">Ahora escriban el código para abrir el candado.</p></div></div>`}
     else P.innerHTML=`<div class="pr-card esc-lock"><div class="esc-lock-top"><div class="esc-cand grande">${CAND_SVG}</div><div><p class="hj-lab">La puerta final</p><p class="esc-cap">${esc(H.final)}</p></div></div><div class="esc-codigos">${L.map((k,j)=>`<span><small>${j+1}</small>${nf(k.ans[0])}</span>`).join('')}</div><form class="pr-in" data-esc-c><label>Código =<input type="text" inputmode="numeric" autocomplete="off" data-ans="0" class="esc-teclas" maxlength="${n}"></label><div class="btns"><button class="btn coral" type="submit">Abrir la puerta</button></div></form><p class="pr-msg" aria-live="polite"></p></div>`};
    const todo=()=>{escena();inv();panel()};todo();
-   const sacude=t=>{errores++;const m=V.querySelector('.pr-msg');m.className='pr-msg mal';m.textContent=t;const c=V.querySelector('.esc-lock');c.classList.remove('sacude');void c.offsetWidth;c.classList.add('sacude')};
-   const enlazar=()=>{V.onclick=ev=>{const t=ev.target;if(t.closest('[data-esc-pista]')){const pp=V.querySelector('.pr-pista');if(pp.hidden){pp.hidden=false;pen+=60;pistas++}return}
-    if(t.closest('[data-esc-otra]')){vEscape();scrollTo(0,0);return}
+   const sacude=t=>{errores++;if(i<n){E[i]++;const bp=V.querySelector('[data-esc-pista]'),pp=V.querySelector('.pr-pista');if(E[i]>=2&&bp&&pp&&pp.hidden)bp.classList.add('llama');if(E[i]>=3){const bs=V.querySelector('[data-esc-sol]');bs&&(bs.hidden=false)}}const m=V.querySelector('.pr-msg');m.className='pr-msg mal';m.textContent=t;const c=V.querySelector('.esc-lock');c.classList.remove('sacude');void c.offsetWidth;c.classList.add('sacude')};
+   const enlazar=()=>{V.onclick=ev=>{const t=ev.target;if(t.closest('[data-esc-pista]')){const pp=V.querySelector('.pr-pista');if(pp.hidden){pp.hidden=false;pen+=60;pistas++;t.closest('[data-esc-pista]').classList.remove('llama')}return}
+    if(t.closest('[data-esc-otra]')){vEscape();scrollTo(0,0);return}if(t.closest('[data-esc-sol]')){const ps=V.querySelector('.pr-sol');if(ps.hidden){ps.hidden=false;pen+=120;pistas+=2;t.closest('[data-esc-sol]').hidden=true}return}
     if(t.closest('[data-obj]')){const p=V.querySelector('[data-panel]');p.scrollIntoView({behavior:'smooth',block:'start'})}};
    V.onsubmit=ev=>{ev.preventDefault();const f=ev.target,vals=[...f.querySelectorAll('[data-ans]')].map(x=>x.value.trim());
     if(i<n){const k=L[i];let v;try{v=vals.map(x=>numero(x))}catch(err){sacude(err.message);return}

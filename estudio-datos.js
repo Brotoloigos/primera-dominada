@@ -139,7 +139,7 @@ escapes:[
   caps:['La puerta del templo tiene un candado de bronce y un problema tallado.','En la arena hay un cofre medio enterrado.','Un reloj de sol marca una sombra extraña. Su base tiene un código.','En la pared, un papiro con números antiguos.','Una estatua de un león con alas guarda la siguiente llave.','El portal del camino a Tebas pide un último código.'],
   final:'El portal tiene una cerradura con símbolos y números. La Esfinge sonríe: «El último dígito de cada respuesta, en orden».',
   fin:'El portal se abre y el camino a Tebas queda libre. La Esfinge, contenta, ya está pensando en su próximo acertijo. ¡Escaparon!',
-  esc:{cielo:['#f9d77e','#f2b26b'],deco:['sol','dunas','columnas'],suelo:'#d4a05e',fx:'destello',pj:{sombrero:'nemes',piel:'#c8963e',ropa:'#f2c14e',pelo:'#5e3b26'},
+  esc:{cielo:['#f9d77e','#f2b26b'],deco:['sol','dunas','columnas'],suelo:'#d4a05e',fx:'destello',pj:{figura:'f',sombrero:'nemes',piel:'#c8963e',ropa:'#f2c14e',pelo:'#5e3b26'},
    obj:[['puerta','La puerta del templo','Escarabajo de bronce'],['cofre','El cofre en la arena','Collar de cuentas'],['reloj','El reloj de sol','Sombra medida'],['pergamino','El papiro','Papiro con números'],['estatua','El león con alas','Pluma dorada'],['puerta','El portal a Tebas','Llave del camino']],
    subs:['Clara camina por el desierto rumbo a la ciudad de Tebas.','El viento levanta arena y aparece un templo de piedra.','¡Bum! Las puertas del templo se cierran. Hay candados por todas partes.','La Esfinge sonríe: «Quien quiera pasar, que resuelva. Yo tengo todo el día».']}},
  {id:'alibaba',grupo:'lit',t:'La cueva de Alí Babá',lema:'«¡Ábrete, sésamo!»… pero esta vez la cueva pide números.',
