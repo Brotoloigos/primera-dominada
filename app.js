@@ -115,7 +115,7 @@ function route(){
  document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;delete V.dataset.tab;
  const [hp,qs]=h.split('?');const [,a,b,c]=hp.split('/');const Q=new URLSearchParams(qs||'');
  setTimeout(applyEstilo,0);
- if(a!=='cuaderno'&&a!=='modo'&&a!=='aprende')PREV=h;
+ if(a!=='cuaderno'&&a!=='modo'&&a!=='aprende'&&a!=='estudio')PREV=h;
  if(a==='modo')return viewModo();
  if(!R.modo&&!a)return viewModo();
  if(R.modo==='dominada'&&!a){location.replace('#/p/'+curLogro());return}
@@ -124,6 +124,7 @@ function route(){
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
  if(a==='cuaderno')return viewCuaderno();
  if(a==='aprende')return viewAprende(b,c);
+ if(a==='estudio')return viewEstudio(b);
  if(a==='c'&&b)return viewC(decodeURIComponent(b),Q.get('comp')==='1');
  return viewHome();
 }
@@ -663,12 +664,171 @@ async function viewAprende(tipo,id){await Promise.all([tema(),aprende()]);const 
   </div></section>${footer}`;applyEstilo();const t=V.querySelector('.tool');if(t)herrCalc(t);return}
  document.title='Aprende';const nd=desbloq();
  V.innerHTML=cab('',`Aprende`,'Las ideas detrás de tus hojas: quiénes fueron estas mentes, qué descubrieron y conceptos para probar tú misma.'.replace('tú misma',g('tú misma','tú mismo','con tus propias manos')))+`<section class="band"><div class="wrap">
-  <h2>Conceptos</h2><p class="sub">Cada uno trae algo para probar: escribe un número y mira qué pasa.</p>
+  <a class="est-banner" href="#/estudio"><b>Estudio</b><span>Ecuaciones, sistemas, logaritmos, trigonometría e identidades: ejercicios que se generan solos, con pistas y solución paso a paso.</span><span class="est-ir">Practicar →</span></a>
+  <h2 style="margin-top:32px">Conceptos</h2><p class="sub">Cada uno trae algo para probar: escribe un número y mira qué pasa.</p>
   <div class="ap-cards">${AP.conceptos.map(c=>`<a class="ap-card" href="#/aprende/c/${c.id}"><b>${esc(c.nombre)}</b><span>${esc(c.corto)}</span></a>`).join('')}</div>
   <h2 style="margin-top:36px">Mentes</h2><p class="sub">${nd?`Llevas ${nd} de ${mentes().length}. Cada hoja de tu cuaderno desbloquea una.`:'Cada hoja de tu cuaderno desbloquea una. Termina tu primera sesión y aparece la primera.'}</p>
   <div class="ap-cards">${mentes().map((f,j)=>{const a=AP.mentes[f.quien]||{};return j<nd?`<a class="ap-card" href="#/aprende/m/${j}"><b>${esc(a.nombre||f.quien)}</b><span>${esc(a.idea?a.idea.titulo:'')}</span></a>`:`<span class="ap-card lock"><b>?</b><span>hoja ${j+1}</span></span>`}).join('')}</div>
   </div></section>${footer}`;applyEstilo()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ap-ans]');if(b){b.nextElementSibling.hidden=false;b.remove()}});
+/* ---------- Estudio: ejercicios generados, pistas y soluciones paso a paso ---------- */
+/* Evaluador de expresiones propio (sin eval): números, + − · / ^, raíces, π, e, sen, cos, tan, sec, csc, cot, ln, log, x */
+const NOMBRES=['cosec','cotg','raiz','sqrt','sen','sin','cos','tan','sec','csc','cot','abs','log','tg','ln','pi','e','x'];
+const FN={sen:Math.sin,sin:Math.sin,cos:Math.cos,tan:Math.tan,tg:Math.tan,sec:t=>1/Math.cos(t),csc:t=>1/Math.sin(t),cosec:t=>1/Math.sin(t),cot:t=>1/Math.tan(t),cotg:t=>1/Math.tan(t),raiz:Math.sqrt,sqrt:Math.sqrt,ln:Math.log,log:Math.log10,abs:Math.abs};
+function compilar(src){
+ let s0=String(src).toLowerCase().replace(/\s+/g,'');
+ s0=s0.includes(',')?s0.replace(/\.(?=\d{3}(?!\d))/g,'').replace(/,/g,'.'):s0.replace(/(^|[^\d.])([1-9]\d{0,2}(?:\.\d{3})+)(?![\d.])/g,(m,p,n)=>p+n.replace(/\./g,''));
+ const s=s0.replace(/[·×∙]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/π/g,'pi').replace(/[θα]/g,'x').replace(/√/g,'raiz');
+ if(!s)throw new Error('Escribe una respuesta.');
+ const T=[];let i=0;
+ while(i<s.length){const c=s[i];
+  if(/[0-9.]/.test(c)){const m=s.slice(i).match(/^\d*\.?\d+|^\d+\.?/);T.push({t:'n',v:parseFloat(m[0])});i+=m[0].length;continue}
+  if(/[a-z]/.test(c)){const n=NOMBRES.find(n=>s.startsWith(n,i));if(!n)throw new Error('No reconozco «'+s.slice(i).match(/^[a-z]+/)[0]+'».');T.push(n in FN?{t:'f',v:n}:{t:'id',v:n});i+=n.length;continue}
+  if('+-*/^()'.includes(c)){T.push({t:c});i++;continue}
+  throw new Error('No reconozco el símbolo «'+c+'».')}
+ let p=0;const ve=()=>T[p],toma=t=>{if(ve()&&ve().t===t){p++;return true}return false};
+ const empieza=k=>k&&(k.t==='n'||k.t==='id'||k.t==='f'||k.t==='(');
+ function expr(){let f=term();for(;;){if(toma('+')){const a=f,b=term();f=x=>a(x)+b(x)}else if(toma('-')){const a=f,b=term();f=x=>a(x)-b(x)}else return f}}
+ function term(){let f=unario();for(;;){if(toma('*')){const a=f,b=unario();f=x=>a(x)*b(x)}else if(toma('/')){const a=f,b=unario();f=x=>a(x)/b(x)}else if(empieza(ve())){const a=f,b=potencia();f=x=>a(x)*b(x)}else return f}}
+ function unario(){if(toma('-')){const a=unario();return x=>-a(x)}if(toma('+'))return unario();return potencia()}
+ function potencia(){const b=atomo();if(toma('^')){const e=unario();return x=>Math.pow(b(x),e(x))}return b}
+ function atomo(){const k=ve();if(!k)throw new Error('Falta algo al final.');p++;
+  if(k.t==='n')return ()=>k.v;
+  if(k.t==='id'){if(k.v==='x')return x=>x;if(k.v==='pi')return ()=>Math.PI;return ()=>Math.E}
+  if(k.t==='('){const a=expr();if(!toma(')'))throw new Error('Falta cerrar un paréntesis.');return a}
+  if(k.t==='f'){const g=FN[k.v];let ex=null;if(toma('^'))ex=atomo();let a;
+   if(ve()&&ve().t==='('){p++;a=expr();if(!toma(')'))throw new Error('Falta cerrar un paréntesis.')}
+   else{a=atomo();if(ve()&&ve().t==='id'&&ve().v==='x'){const c=a;p++;a=x=>c(x)*x}}
+   return ex?x=>Math.pow(g(a(x)),ex(x)):x=>g(a(x))}
+  throw new Error('Hay un «'+k.t+'» fuera de lugar.')}
+ const f=expr();if(p<T.length)throw new Error('Sobra algo en la expresión.');return f}
+const numero=src=>{const f=compilar(src);const a=f(0.731),b=f(1.917);if(!Number.isFinite(a))throw new Error('Eso no da un número.');if(Math.abs(a-b)>1e-12)throw new Error('La respuesta no debe tener x: escribe un número.');return a};
+function iguales(l,r,deg){const fl=compilar(l),fr=compilar(r);let ok=0;for(let k=0;k<60&&ok<24;k++){const x=-3+6*Math.random(),a=fl(x),b=fr(x);if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a)>1e6||Math.abs(b)>1e6)continue;if(Math.abs(a-b)>1e-7*(1+Math.abs(a)))return{ok:false,x,a,b};ok++}return ok?{ok:true,n:ok}:{ok:null}}
+/* utilidades de formato */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const riNo0=(a,b)=>{let v;do v=ri(a,b);while(!v);return v};
+const pn=n=>n<0?'('+nf(n)+')':nf(n);
+const sg=n=>n<0?'− '+nf(-n):'+ '+nf(n);
+function poli(c,v='x'){const g=c.length-1;let s='';c.forEach((k,i)=>{if(!k)return;const e=g-i,abs=Math.abs(k),coef=(abs===1&&e>0)?'':nf(abs),pot=e===0?'':e===1?v:v+sup(e);s+=(s?(k<0?' − ':' + '):(k<0?'−':''))+coef+pot});return s||'0'}
+const fr=(n,d)=>{const g=(a,b)=>b?g(b,a%b):Math.abs(a);const k=g(n,d)||1;n/=k;d/=k;if(d<0){n=-n;d=-d}return d===1?nf(n):`${n<0?'−':''}${Math.abs(n)}/${d}`};
+const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+const refAng=(f,a)=>f==='tan'?(a%180>90?180-a%180:a%180):a<=90?a:a<=180?180-a:a<=270?a-180:360-a;
+const decimales=s=>{const m=String(s).replace(',', '.').match(/\.(\d+)/);return m?m[1].length:0};
+/* valores exactos de trigonometría */
+const EXACTOS={0:[0,1,0],30:['1/2','√3/2','√3/3'],45:['√2/2','√2/2','1'],60:['√3/2','1/2','√3'],90:['1','0',null]};
+function trigExacto(f,ang){const red=((ang%360)+360)%360,ref=[0,30,45,60,90].includes(red)?red:red<=90?red:red<=180?180-red:red<=270?red-180:360-red;
+ const base=EXACTOS[ref];const i={sen:0,cos:1,tan:2}[f];let v=base[i];if(v===null)return null;v=String(v);
+ const q=red<90?1:red<180?2:red<270?3:4,signo={sen:[1,1,-1,-1],cos:[1,-1,-1,1],tan:[1,-1,1,-1]}[f][q-1];
+ return (signo<0&&v!=='0'?'−':'')+v}
+const RAD={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+/* ---------- unidades ---------- */
+const UNIDADES=[
+ {id:'lineales',nombre:'Ecuaciones lineales',corto:'Despejar x paso a paso',
+  teoria:['Una ecuación es una balanza: lo que haces a un lado, lo haces al otro.','Para despejar x, deshaz las operaciones en orden inverso: primero sumas y restas, después multiplicaciones y divisiones.','Con paréntesis, primero distribuye: a(x + b) = ax + ab.','Comprueba siempre reemplazando tu respuesta en la ecuación original.'],
+  gen(l){if(l===1){const a=ri(2,9),x=ri(-10,10),b=riNo0(-20,20),c=a*x+b;return{q:`Resuelve: ${a}x ${sg(b)} = ${nf(c)}`,ins:['x'],ans:[x],pista:`Primero deja sola la expresión ${a}x: ${b>0?'resta':'suma'} ${nf(Math.abs(b))} a ambos lados.`,pasos:[`${b>0?'Resta':'Suma'} ${nf(Math.abs(b))} a ambos lados: ${a}x = ${nf(c-b)}.`,`Divide ambos lados por ${a}: x = ${nf(c-b)} / ${a} = ${nf(x)}.`,`Comprueba: ${a} · (${nf(x)}) ${sg(b)} = ${nf(c)}. ✓`]}}
+   if(l===2){let x,a,b,c,d;do{x=ri(-8,8);a=ri(2,7);b=riNo0(-6,6);do c=ri(1,9);while(c===a);d=a*(x+b)-c*x}while(!d);return{q:`Resuelve: ${a}(x ${sg(b)}) = ${c===1?'':c}x ${sg(d)}`,ins:['x'],ans:[x],pista:`Distribuye el ${a} en el paréntesis y junta las x a un lado.`,pasos:[`Distribuye: ${a}x ${sg(a*b)} = ${c===1?'':c}x ${sg(d)}.`,`Resta ${c===1?'':c}x a ambos lados: ${a-c}x ${sg(a*b)} = ${nf(d)}.`,`${a*b>0?'Resta':'Suma'} ${nf(Math.abs(a*b))}: ${a-c}x = ${nf(d-a*b)}.`,`Divide por ${a-c}: x = ${nf(x)}.`]}}
+   let a,b,x,k,p,q;do{do{a=ri(2,6);b=ri(2,6)}while(a===b);x=ri(-9,9);k=ri(-3,3);p=a*k-x;q=x-b*(x+p)/a}while(!p||!q);
+   return{q:`Resuelve: (x ${sg(p)}) / ${a} = (x ${sg(-q)}) / ${b}`,ins:['x'],ans:[x],pista:`Multiplica en cruz: ${b}(x ${sg(p)}) = ${a}(x ${sg(-q)}).`,pasos:[`Multiplica en cruz: ${b}(x ${sg(p)}) = ${a}(x ${sg(-q)}).`,`Distribuye: ${b}x ${sg(b*p)} = ${a}x ${sg(-a*q)}.`,`Agrupa: ${b-a}x = ${nf(-a*q-b*p)}.`,`Divide por ${b-a}: x = ${nf(x)}.`]}}},
+ {id:'cuadraticas',nombre:'Ecuaciones cuadráticas',corto:'ax² + bx + c = 0',
+  teoria:['Forma general: ax² + bx + c = 0, con a ≠ 0.','Discriminante: Δ = b² − 4ac. Si Δ > 0 hay dos soluciones reales; si Δ = 0, una; si Δ < 0, ninguna real.','Fórmula: x = (−b ± √Δ) / (2a).','Atajo cuando a = 1: busca dos números que sumen −b y multipliquen c; esas son las soluciones.'],
+  gen(l){if(l===1){let r1,r2;do{r1=ri(-9,9);r2=ri(-9,9)}while(r1===r2);const b=-(r1+r2),c=r1*r2;return{q:`Resuelve: ${poli([1,b,c])} = 0`,ins:['x₁','x₂'],ans:[r1,r2],orden:false,pista:`Busca dos números que sumen ${nf(-b)} y cuyo producto sea ${nf(c)}.`,pasos:[`Δ = b² − 4ac = ${nf(b*b)} − 4 · ${pn(c)} = ${nf(b*b-4*c)}, y √Δ = ${nf(Math.abs(r1-r2))}.`,`x = (${nf(-b)} ± ${nf(Math.abs(r1-r2))}) / 2.`,`Soluciones: x = ${nf(Math.max(r1,r2))} y x = ${nf(Math.min(r1,r2))}.`,`Comprueba: ${nf(r1)} + ${pn(r2)} = ${nf(-b)} y ${pn(r1)} · ${pn(r2)} = ${nf(c)}. ✓`]}}
+   if(l===2){const a=ri(2,5);let r1,r2;do{r1=ri(-6,6);r2=ri(-6,6)}while(r1===r2);const b=-a*(r1+r2),c=a*r1*r2;return{q:`Resuelve: ${poli([a,b,c])} = 0`,ins:['x₁','x₂'],ans:[r1,r2],orden:false,pista:`Todos los coeficientes son múltiplos de ${a}: divide la ecuación por ${a} primero.`,pasos:[`Divide por ${a}: ${poli([1,b/a,c/a])} = 0.`,`Δ = ${nf((b/a)**2)} − 4 · ${pn(c/a)} = ${nf((b/a)**2-4*c/a)}.`,`x = (${nf(-b/a)} ± ${nf(Math.abs(r1-r2))}) / 2, o sea x = ${nf(Math.max(r1,r2))} o x = ${nf(Math.min(r1,r2))}.`]}}
+   let b,c,D;do{b=ri(-6,6);c=ri(-6,6);D=b*b-4*c}while(D<=0||Number.isInteger(Math.sqrt(D)));const s1=(-b+Math.sqrt(D))/2,s2=(-b-Math.sqrt(D))/2;
+   return{q:`Resuelve: ${poli([1,b,c])} = 0. Puedes escribir raíces, por ejemplo (−1 + √5)/2.`,ins:['x₁','x₂'],ans:[s1,s2],orden:false,pista:`Aquí no hay números enteros que sirvan: usa la fórmula. Δ = ${nf(b*b)} − 4 · ${pn(c)}.`,pasos:[`Δ = b² − 4ac = ${nf(b*b)} − ${pn(4*c)} = ${nf(D)}.`,`x = (${nf(-b)} ± √${nf(D)}) / 2.`,`Soluciones: x ≈ ${s1.toLocaleString('es-CL',{maximumFractionDigits:4})} y x ≈ ${s2.toLocaleString('es-CL',{maximumFractionDigits:4})}.`]}}},
+ {id:'sistemas',nombre:'Sistemas de ecuaciones',corto:'Dos ecuaciones, dos incógnitas',
+  teoria:['Un sistema de dos ecuaciones lineales se resuelve por sustitución, igualación o reducción.','Reducción: multiplica una o ambas ecuaciones para que, al sumarlas, se elimine una incógnita.','Si las rectas se cortan en un punto, ese punto (x, y) es la solución.','Comprueba en las dos ecuaciones, no solo en una.'],
+  gen(l){const R=l===1?4:l===2?7:12;let a1,b1,a2,b2,D;do{a1=riNo0(-R,R);b1=riNo0(-R,R);a2=riNo0(-R,R);b2=riNo0(-R,R);D=a1*b2-a2*b1}while(!D||(l===1&&Math.abs(a1)!==1&&Math.abs(b1)!==1));
+   const x=ri(-8,8),y=ri(-8,8),c1=a1*x+b1*y,c2=a2*x+b2*y,ec=(a,b,c)=>`${poli([a,0]).replace(' + 0','')}${b<0?' − ':' + '}${Math.abs(b)===1?'':nf(Math.abs(b))}y = ${nf(c)}`;
+   return{q:`Resuelve el sistema:\n${ec(a1,b1,c1)}\n${ec(a2,b2,c2)}`,ins:['x','y'],ans:[x,y],orden:true,pista:`Multiplica la primera ecuación por ${nf(b2)} y la segunda por ${nf(b1)}, y réstalas: se elimina la y.`,
+    pasos:[`Determinante: ${pn(a1)} · ${pn(b2)} − ${pn(a2)} · ${pn(b1)} = ${nf(D)}.`,`x = (${pn(c1)} · ${pn(b2)} − ${pn(c2)} · ${pn(b1)}) / ${pn(D)} = ${nf(x)}.`,`y = (${pn(a1)} · ${pn(c2)} − ${pn(a2)} · ${pn(c1)}) / ${pn(D)} = ${nf(y)}.`,`Comprueba: ${pn(a1)} · ${pn(x)} ${sg(b1)} · ${pn(y)} = ${nf(c1)} ✓ y ${pn(a2)} · ${pn(x)} ${sg(b2)} · ${pn(y)} = ${nf(c2)} ✓.`]}}},
+ {id:'logaritmos',nombre:'Potencias y logaritmos',corto:'Ecuaciones exponenciales y logarítmicas',
+  teoria:['log_b(N) = k significa bᵏ = N.','log_b(M · N) = log_b M + log_b N;  log_b(M / N) = log_b M − log_b N;  log_b(Mⁿ) = n · log_b M.','Para resolver bˣ = N, escribe N como potencia de b, o aplica logaritmo: x = log N / log b.','En una ecuación logarítmica, revisa el dominio: lo que está dentro del logaritmo debe ser positivo.'],
+  gen(l){const b=[2,3,5,10][ri(0,l===1?3:2)];if(l===1){const k=ri(1,b===10?5:6),N=b**k;return Math.random()<.5?{q:`Calcula: log${sub(b)}(${nf(N)})`,ins:['valor'],ans:[k],pista:`¿A qué potencia hay que elevar ${b} para obtener ${nf(N)}?`,pasos:[`${b}${sup(k)} = ${nf(N)}, así que log${sub(b)}(${nf(N)}) = ${k}.`]}:{q:`Resuelve: ${b}ˣ = ${nf(N)}`,ins:['x'],ans:[k],pista:`Escribe ${nf(N)} como potencia de ${b}.`,pasos:[`${nf(N)} = ${b}${sup(k)}.`,`Como las bases son iguales, los exponentes también: x = ${k}.`]}}
+   if(l===2){const n=ri(2,5),k=ri(-3,3);return Math.random()<.5?{q:`Resuelve: ${b}^(x ${sg(k)}) = ${nf(b**n)}`,ins:['x'],ans:[n-k],pista:`Escribe ${nf(b**n)} como potencia de ${b} e iguala exponentes.`,pasos:[`${nf(b**n)} = ${b}${sup(n)}.`,`x ${sg(k)} = ${n}, entonces x = ${n-k}.`]}:{q:`Resuelve: log${sub(b)}(x) = ${n}`,ins:['x'],ans:[b**n],pista:`Por definición, x = ${b} elevado a ${n}.`,pasos:[`log${sub(b)}(x) = ${n} significa x = ${b}${sup(n)} = ${nf(b**n)}.`]}}
+   let i,j;do{i=ri(2,5);j=ri(0,4)}while(j>=i);const X=2**i,d=X-2**j,n=i+j;
+   return{q:`Resuelve: log₂(x) + log₂(x − ${d}) = ${n}`,ins:['x'],ans:[X],pista:'Junta los logaritmos en uno solo con la propiedad del producto, y no olvides revisar el dominio.',pasos:[`log₂(x(x − ${d})) = ${n}, así que x(x − ${d}) = 2${sup(n)} = ${nf(2**n)}.`,`x² − ${d}x − ${nf(2**n)} = 0, que da x = ${X} o x = ${nf(-(2**j))}.`,`La negativa no sirve: log₂ de un número negativo no existe. Solución: x = ${X}.`]}}},
+ {id:'trigonometria',nombre:'Trigonometría',corto:'Valores exactos, triángulos y ecuaciones',
+  teoria:['En un triángulo rectángulo: sen θ = opuesto / hipotenusa, cos θ = adyacente / hipotenusa, tan θ = opuesto / adyacente.','Valores exactos: sen 30° = 1/2, sen 45° = √2/2, sen 60° = √3/2; cos 30° = √3/2, cos 60° = 1/2; tan 45° = 1.','Radianes: 180° = π, así que 30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2.','Signos por cuadrante: seno positivo en I y II; coseno en I y IV; tangente en I y III.'],
+  gen(l){if(l===1){const f=['sen','cos','tan'][ri(0,2)];let a;do a=[0,30,45,60,90][ri(0,4)];while(f==='tan'&&a===90);const v=trigExacto(f,a);return{q:`Calcula el valor exacto de ${f} ${a}°. Puedes escribir raíces: √3/2.`,ins:[`${f} ${a}°`],ans:[numero(v.replace('−','-'))],pista:'Piensa en el triángulo equilátero partido por la mitad (30° y 60°) o en el cuadrado partido por su diagonal (45°).',pasos:[`${f} ${a}° = ${v}.`]}}
+   if(l===2){if(Math.random()<.5){const f=['sen','cos','tan'][ri(0,2)];let a;do a=[120,135,150,210,225,240,300,315,330][ri(0,8)];while(false);const v=trigExacto(f,a);const rad=Math.random()<.5;return{q:`Calcula el valor exacto de ${f}(${rad?RAD[a]:a+'°'}).`,ins:['valor'],ans:[numero(v.replace('−','-'))],pista:`Busca el ángulo de referencia y el signo según el cuadrante. ${rad?RAD[a]+' = '+a+'°.':''}`,pasos:[`${rad?RAD[a]+' = '+a+'°. ':''}El ángulo de referencia es ${a<180?180-a:a<270?a-180:360-a}°, y ${a}° está en el cuadrante ${a<180?'II':a<270?'III':'IV'}.`,`${f}(${a}°) = ${v}.`]}}
+    const h=ri(5,20),t=ri(20,70),op=h*Math.sin(t*Math.PI/180);return{q:`En un triángulo rectángulo, la hipotenusa mide ${h} cm y un ángulo agudo mide ${t}°. ¿Cuánto mide el cateto opuesto a ese ángulo? Redondea a dos decimales.`,ins:['cm'],ans:[Math.round(op*100)/100],tol:.011,pista:'El cateto opuesto se relaciona con la hipotenusa a través del seno.',pasos:[`sen ${t}° = opuesto / ${h}.`,`opuesto = ${h} · sen ${t}° ≈ ${h} · ${Math.sin(t*Math.PI/180).toLocaleString('es-CL',{maximumFractionDigits:4})} ≈ ${(Math.round(op*100)/100).toLocaleString('es-CL')} cm.`]}}
+   const C=[['sen','1/2',30,150],['sen','√2/2',45,135],['sen','√3/2',60,120],['sen','−1/2',210,330],['cos','1/2',60,300],['cos','√2/2',45,315],['cos','−1/2',120,240],['cos','√3/2',30,330],['tan','1',45,225],['tan','√3',60,240]][ri(0,9)];
+   return{q:`Encuentra los ángulos x entre 0° y 360° (sin incluir 360°) tales que ${C[0]} x = ${C[1]}. Responde en grados.`,ins:['x₁','x₂'],ans:[C[2],C[3]],orden:false,pista:`Primero busca el ángulo agudo con ${C[0]} igual a ${C[1].replace('−','')}; después piensa en qué cuadrantes el ${C[0]} tiene ese signo.`,pasos:[`El ángulo de referencia es ${refAng(C[0],C[2])}°.`,`${C[0]} es ${C[1].startsWith('−')?'negativo':'positivo'} en dos cuadrantes, que dan x = ${C[2]}° y x = ${C[3]}°.`]}}},
+ {id:'identidades',nombre:'Identidades trigonométricas',corto:'Demostrar, con pistas y comprobación numérica',
+  teoria:['Identidad fundamental: sen²x + cos²x = 1.','Cocientes: tan x = sen x / cos x; cot x = cos x / sen x; sec x = 1 / cos x; csc x = 1 / sen x.','Ángulo doble: sen 2x = 2 sen x cos x; cos 2x = cos²x − sen²x = 1 − 2sen²x = 2cos²x − 1.','Suma: sen(a + b) = sen a cos b + cos a sen b; cos(a + b) = cos a cos b − sen a sen b.','Estrategia: parte del lado más complicado, escribe todo en senos y cosenos y simplifica hasta llegar al otro lado.'],
+  identidad:true},
+ {id:'sucesiones',nombre:'Sucesiones y series',corto:'Progresiones aritméticas y geométricas',
+  teoria:['Aritmética: cada término suma una diferencia d. aₙ = a₁ + (n − 1)d.','Suma aritmética: Sₙ = n(a₁ + aₙ) / 2, la idea de Gauss.','Geométrica: cada término se multiplica por una razón r. aₙ = a₁ · rⁿ⁻¹.','Suma geométrica (r ≠ 1): Sₙ = a₁(rⁿ − 1) / (r − 1).'],
+  gen(l){if(l===1){const a=ri(-10,20),d=riNo0(-5,9),n=ri(10,40),an=a+(n-1)*d;return{q:`En una progresión aritmética, a₁ = ${nf(a)} y la diferencia es d = ${nf(d)}. Calcula a${String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('')}.`,ins:['valor'],ans:[an],pista:'Desde a₁ hasta el término n hay n − 1 saltos de tamaño d.',pasos:[`aₙ = a₁ + (n − 1)d = ${nf(a)} + ${n-1} · ${pn(d)} = ${nf(an)}.`]}}
+   if(l===2){const a=ri(1,15),d=ri(1,8),n=ri(10,50),an=a+(n-1)*d,S=n*(a+an)/2;return{q:`Suma los primeros ${n} términos de la progresión ${nf(a)}, ${nf(a+d)}, ${nf(a+2*d)}, …`,ins:['suma'],ans:[S],pista:'Calcula primero el último término, y después usa la idea de Gauss: emparejar el primero con el último.',pasos:[`Diferencia d = ${d}; último término a${n} = ${nf(a)} + ${n-1} · ${d} = ${nf(an)}.`,`S = ${n} · (${nf(a)} + ${nf(an)}) / 2 = ${nf(S)}.`]}}
+   const a=ri(1,5),r=[2,3,-2][ri(0,2)],n=ri(4,9),S=a*(r**n-1)/(r-1);return{q:`Suma los primeros ${n} términos de la progresión geométrica ${a}, ${a*r}, ${a*r*r}, …`,ins:['suma'],ans:[S],pista:'Identifica la razón r dividiendo un término por el anterior, y usa la fórmula de la suma geométrica.',pasos:[`Razón r = ${r}.`,`S = ${a} · (${r<0?'('+r+')':r}${sup(n).replace('-','')} − 1) / (${r} − 1) = ${a} · (${nf(r**n)} − 1) / ${nf(r-1)} = ${nf(S)}.`]}}},
+ {id:'probabilidad',nombre:'Probabilidad',corto:'Dados, monedas y urnas',
+  teoria:['Si todos los resultados son igual de probables: P = casos favorables / casos posibles.','P(no A) = 1 − P(A).','Dos sucesos independientes: P(A y B) = P(A) · P(B).','Sin reposición, los casos cambian después de cada extracción.'],
+  gen(l){if(l===1){const E=[['un número par',3],['un número mayor que 4',2],['un múltiplo de 3',2],['un número primo',3],['un 6',1],['un número menor que 3',2]][ri(0,5)];return{q:`Lanzas un dado común. ¿Cuál es la probabilidad de sacar ${E[0]}? Escribe una fracción, como 1/6.`,ins:['P'],ans:[E[1]/6],pista:'Cuenta cuántas caras cumplen la condición; el dado tiene 6 caras.',pasos:[`Casos favorables: ${E[1]}. Casos posibles: 6.`,`P = ${E[1]}/6 = ${fr(E[1],6)}.`]}}
+   if(l===2){const k=ri(2,12),f=6-Math.abs(7-k);return{q:`Lanzas dos dados. ¿Cuál es la probabilidad de que la suma sea ${k}?`,ins:['P'],ans:[f/36],pista:'Hay 36 resultados posibles. Haz una lista de los pares (primer dado, segundo dado) que suman lo pedido.',pasos:[`Hay ${f} ${f===1?'par que suma':'pares que suman'} ${k}.`,`P = ${f}/36 = ${fr(f,36)}.`]}}
+   const r=ri(2,7),z=ri(2,7),t=r+z;return{q:`Una bolsa tiene ${r} bolitas rojas y ${z} azules. Sacas dos, una después de otra, sin devolver la primera. ¿Cuál es la probabilidad de que las dos sean rojas?`,ins:['P'],ans:[r*(r-1)/(t*(t-1))],pista:'Multiplica la probabilidad de que la primera sea roja por la de que la segunda también lo sea, sabiendo que ya sacaste una roja.',pasos:[`Primera roja: ${r}/${t}.`,`Segunda roja, quedando ${r-1} rojas de ${t-1}: ${r-1}/${t-1}.`,`P = ${r}/${t} · ${r-1}/${t-1} = ${fr(r*(r-1),t*(t-1))}.`]}}}];
+const IDENT=[
+ {id:'pit',l:'sen(x)^2+cos(x)^2',r:'1',txt:'sen²x + cos²x = 1',nivel:'Básica',pista:'Ubica el punto (cos x, sen x) en el círculo de radio 1.',pasos:['El punto P = (cos x, sen x) está en el círculo de centro en el origen y radio 1.','Con el eje x, P forma un triángulo rectángulo de catetos |cos x| y |sen x| e hipotenusa 1.','Por Pitágoras: cos²x + sen²x = 1². ∎']},
+ {id:'tan2',l:'1+tan(x)^2',r:'sec(x)^2',txt:'1 + tan²x = sec²x',nivel:'Básica',pista:'Divide la identidad fundamental por cos²x.',pasos:['Parte de sen²x + cos²x = 1.','Divide todo por cos²x (con cos x ≠ 0): sen²x / cos²x + 1 = 1 / cos²x.','Como sen x / cos x = tan x y 1 / cos x = sec x: tan²x + 1 = sec²x. ∎']},
+ {id:'cot2',l:'1+cot(x)^2',r:'csc(x)^2',txt:'1 + cot²x = csc²x',nivel:'Básica',pista:'Ahora divide la identidad fundamental por sen²x.',pasos:['Parte de sen²x + cos²x = 1 y divide por sen²x (con sen x ≠ 0).','1 + cos²x / sen²x = 1 / sen²x.','O sea, 1 + cot²x = csc²x. ∎']},
+ {id:'tancos',l:'tan(x)*cos(x)',r:'sen(x)',txt:'tan x · cos x = sen x',nivel:'Básica',pista:'Escribe la tangente como cociente.',pasos:['tan x · cos x = (sen x / cos x) · cos x.','Se simplifica cos x (con cos x ≠ 0) y queda sen x. ∎']},
+ {id:'prod',l:'(1-cos(x))*(1+cos(x))',r:'sen(x)^2',txt:'(1 − cos x)(1 + cos x) = sen²x',nivel:'Básica',pista:'Es una suma por su diferencia.',pasos:['(1 − cos x)(1 + cos x) = 1 − cos²x, por suma por diferencia.','De sen²x + cos²x = 1 se obtiene 1 − cos²x = sen²x. ∎']},
+ {id:'sen2',l:'sen(2x)',r:'2sen(x)cos(x)',txt:'sen 2x = 2 sen x cos x',nivel:'Media',pista:'Usa la fórmula del seno de una suma con a = b = x.',pasos:['sen(a + b) = sen a cos b + cos a sen b.','Con a = b = x: sen 2x = sen x cos x + cos x sen x = 2 sen x cos x. ∎']},
+ {id:'cos2',l:'cos(2x)',r:'1-2sen(x)^2',txt:'cos 2x = 1 − 2 sen²x',nivel:'Media',pista:'Primero escribe cos 2x con la fórmula del coseno de una suma, y después reemplaza cos²x.',pasos:['cos 2x = cos(x + x) = cos²x − sen²x.','Reemplaza cos²x = 1 − sen²x: cos 2x = 1 − sen²x − sen²x = 1 − 2sen²x. ∎']},
+ {id:'cuad',l:'(sen(x)+cos(x))^2',r:'1+sen(2x)',txt:'(sen x + cos x)² = 1 + sen 2x',nivel:'Media',pista:'Desarrolla el cuadrado de un binomio.',pasos:['(sen x + cos x)² = sen²x + 2 sen x cos x + cos²x.','sen²x + cos²x = 1, y 2 sen x cos x = sen 2x.','Queda 1 + sen 2x. ∎']},
+ {id:'secos',l:'sec(x)-cos(x)',r:'sen(x)tan(x)',txt:'sec x − cos x = sen x · tan x',nivel:'Media',pista:'Escribe sec x como 1 / cos x y usa denominador común.',pasos:['sec x − cos x = 1/cos x − cos x = (1 − cos²x) / cos x.','1 − cos²x = sen²x, así que queda sen²x / cos x.','sen²x / cos x = sen x · (sen x / cos x) = sen x · tan x. ∎']},
+ {id:'tancot',l:'tan(x)+cot(x)',r:'sec(x)csc(x)',txt:'tan x + cot x = sec x · csc x',nivel:'Media',pista:'Escribe todo en senos y cosenos y suma las fracciones.',pasos:['tan x + cot x = sen x / cos x + cos x / sen x.','Con denominador común: (sen²x + cos²x) / (sen x cos x) = 1 / (sen x cos x).','1 / (sen x cos x) = (1 / cos x) · (1 / sen x) = sec x · csc x. ∎']},
+ {id:'cuarta',l:'sen(x)^4-cos(x)^4',r:'sen(x)^2-cos(x)^2',txt:'sen⁴x − cos⁴x = sen²x − cos²x',nivel:'Media',pista:'sen⁴x − cos⁴x es una diferencia de cuadrados.',pasos:['sen⁴x − cos⁴x = (sen²x − cos²x)(sen²x + cos²x).','El segundo factor vale 1.','Queda sen²x − cos²x. ∎']},
+ {id:'frac',l:'cos(x)/(1-sen(x))',r:'(1+sen(x))/cos(x)',txt:'cos x / (1 − sen x) = (1 + sen x) / cos x',nivel:'Desafío',pista:'Multiplica arriba y abajo del lado izquierdo por (1 + sen x).',pasos:['cos x / (1 − sen x) · (1 + sen x)/(1 + sen x) = cos x (1 + sen x) / (1 − sen²x).','1 − sen²x = cos²x, así que queda cos x (1 + sen x) / cos²x.','Simplifica un cos x: (1 + sen x) / cos x. ∎']},
+ {id:'tanmitad',l:'(1-cos(2x))/sen(2x)',r:'tan(x)',txt:'(1 − cos 2x) / sen 2x = tan x',nivel:'Desafío',pista:'Reemplaza cos 2x por 1 − 2sen²x y sen 2x por 2 sen x cos x.',pasos:['1 − cos 2x = 1 − (1 − 2sen²x) = 2sen²x.','sen 2x = 2 sen x cos x.','El cociente es 2sen²x / (2 sen x cos x) = sen x / cos x = tan x. ∎']},
+ {id:'triple',l:'sen(3x)',r:'3sen(x)-4sen(x)^3',txt:'sen 3x = 3 sen x − 4 sen³x',nivel:'Desafío',pista:'Escribe 3x = 2x + x y usa el seno de una suma; después todo en sen x.',pasos:['sen 3x = sen(2x + x) = sen 2x cos x + cos 2x sen x.','= 2 sen x cos²x + (1 − 2sen²x) sen x.','Con cos²x = 1 − sen²x: 2 sen x (1 − sen²x) + sen x − 2sen³x.','= 2 sen x − 2sen³x + sen x − 2sen³x = 3 sen x − 4 sen³x. ∎']}];
+/* ---------- estado y vistas ---------- */
+const EST=()=>{R.estudio=R.estudio||{u:{},dem:{}};return R.estudio};
+let ACT=null;
+function nuevoProblema(u,l){ACT={u:u.id,l,p:u.gen(l),int:0,visto:false}}
+const menos=s=>esc(s).replace(/(^|[^\w])-(?=\d|√|\()/g,'$1−');
+function probHTML(){const p=ACT.p;return `<div class="pr-card"><p class="pr-q">${menos(p.q).replace(/\n/g,'<br>')}</p><form class="pr-in" data-pr>${p.ins.map((l,i)=>`<label>${esc(l)} =<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="${i}"></label>`).join('')}<div class="btns"><button class="btn coral" type="submit">Comprobar</button><button type="button" class="btn ghost" data-pr-pista>Pista</button><button type="button" class="btn ghost" data-pr-sol>Ver solución</button><button type="button" class="link" data-pr-otro>Otro ejercicio →</button></div></form><p class="pr-msg" aria-live="polite"></p><div class="pr-pista" hidden><p class="hj-lab">Pista</p><p>${menos(p.pista)}</p></div><div class="pr-sol" hidden><p class="hj-lab">Solución paso a paso</p><ol>${p.pasos.map(s=>`<li>${menos(s)}</li>`).join('')}</ol></div></div>`}
+function revisar(form){const p=ACT.p,vals=[...form.querySelectorAll('[data-ans]')].map(i=>i.value.trim()),msg=V.querySelector('.pr-msg');let nums;
+ try{nums=vals.map(v=>numero(v))}catch(e){msg.className='pr-msg mal';msg.textContent=e.message;return}
+ const cerca=(v,a,s)=>Math.abs(v-a)<=Math.max(p.tol||1e-6*(1+Math.abs(a)),decimales(s)>=2?0.5*10**-decimales(s):0);
+ let ok;if(p.orden===false){ok=nums.length===2&&((cerca(nums[0],p.ans[0],vals[0])&&cerca(nums[1],p.ans[1],vals[1]))||(cerca(nums[0],p.ans[1],vals[0])&&cerca(nums[1],p.ans[0],vals[1])))}else ok=nums.every((v,i)=>cerca(v,p.ans[i],vals[i]));
+ ACT.int++;const e=EST(),u=e.u[ACT.u]=e.u[ACT.u]||{ok:0,racha:0,mejor:0};
+ if(ok){if(!ACT.resuelto){ACT.resuelto=true;if(!ACT.visto){u.ok++;u.racha++;u.mejor=Math.max(u.mejor,u.racha)}saveR()}msg.className='pr-msg bien';msg.textContent=ACT.visto?'Correcto. La próxima, intenta sin mirar la solución.':['¡Correcto!','¡Exacto!','Q.E.D.','¡Muy bien!'][ri(0,3)]+(u.racha>2&&!ACT.visto?` Llevas ${u.racha} seguidos.`:'');V.querySelector('.pr-sol').hidden=false;pintaMarcador()}
+ else{u.racha=0;saveR();msg.className='pr-msg mal';msg.textContent=ACT.int===1?'Todavía no. Revisa tus cuentas o pide una pista.':ACT.int===2?'Casi: mira la pista y vuelve a intentar.':'Revisa la solución paso a paso; con ella el próximo sale.';pintaMarcador()}}
+function pintaMarcador(){const el=V.querySelector('.pr-marc');if(!el||!ACT)return;const u=EST().u[ACT.u]||{ok:0,racha:0,mejor:0};el.textContent=`Resueltos: ${u.ok} · Racha: ${u.racha} · Mejor racha: ${u.mejor}`}
+function identHTML(){const e=EST();return `<div class="ident-lista">${IDENT.map(d=>`<details class="ident" data-id="${d.id}"><summary><span class="ident-t">${esc(d.txt)}</span><span class="tag">${d.nivel}</span>${e.dem[d.id]?'<span class="ident-ok" aria-label="Demostrada">✓</span>':''}</summary>
+ <div class="ident-in"><p>Demuestra que es verdadera para todo x donde ambos lados existen.</p><div class="btns"><button type="button" class="btn ghost" data-id-pista>Pista</button><button type="button" class="btn ghost" data-id-sol>Ver demostración</button><button type="button" class="btn ghost" data-id-num>Comprobar con números</button></div>
+ <div class="pr-pista" hidden><p class="hj-lab">Pista</p><p>${esc(d.pista)}</p></div><div class="pr-sol" hidden><p class="hj-lab">Demostración</p><ol>${d.pasos.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div><p class="pr-msg" aria-live="polite"></p>
+ <label class="chk"><input type="checkbox" data-id-dem ${e.dem[d.id]?'checked':''}> La demostré en mi cuaderno</label></div></details>`).join('')}</div>
+ <div class="pr-card"><p class="hj-lab">Comprobador de identidades</p><p>Escribe dos expresiones en x y la app las compara en muchos valores al azar. Usa sen, cos, tan, sec, csc, cot, √ o raiz, ^ para potencias y π.</p>
+ <form class="ident-libre" data-libre><label>Lado izquierdo<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-izq value="sen(x)^2"></label><label>Lado derecho<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-der value="(1-cos(2x))/2"></label><button class="btn coral" type="submit">Comparar</button></form><p class="pr-msg" data-libre-msg aria-live="polite"></p>
+ <p class="note">Una comprobación con números convence, pero no demuestra: para demostrar hay que razonar para todo x.</p></div>`}
+const msgIguales=(r)=>r.ok===true?`Coinciden en los ${r.n} valores de x que probé. Muy probablemente es una identidad; ahora toca demostrarla.`:r.ok===false?`No son iguales: con x = ${r.x.toLocaleString('es-CL',{maximumFractionDigits:4})}, el lado izquierdo da ${r.a.toLocaleString('es-CL',{maximumFractionDigits:6})} y el derecho ${r.b.toLocaleString('es-CL',{maximumFractionDigits:6})}.`:'No pude evaluar las expresiones en ningún punto: revisa que estén bien escritas.';
+async function viewEstudio(id){const back=PREV&&!PREV.startsWith('#/estudio')&&!PREV.startsWith('#/aprende')?PREV:(R.modo==='dominada'?'#/p/'+curLogro():'#/');
+ const cab=(t,lead,atras,txt)=>`<header class="band board"><div class="wrap"><p style="margin:0 0 6px"><a href="${atras}" class="back">← ${txt}</a></p><h1>${esc(t)}</h1>${lead?`<p class="lead">${esc(lead)}</p>`:''}</div></header>`;
+ const u=UNIDADES.find(x=>x.id===id);
+ if(!u){document.title='Estudio';const e=EST();
+  V.innerHTML=cab('Estudio','Ejercicios para practicar con calma: cada uno se genera al azar, trae una pista y su solución paso a paso. Tú eliges el nivel.','#/aprende','Aprende')+`<section class="band"><div class="wrap"><div class="ap-cards">${UNIDADES.map(x=>{const s=e.u[x.id];const n=x.identidad?Object.keys(e.dem).length:(s?s.ok:0);return `<a class="ap-card" href="#/estudio/${x.id}"><b>${esc(x.nombre)}</b><span>${esc(x.corto)}</span><span class="est-n">${x.identidad?`${n} de ${IDENT.length} demostradas`:n?`${n} ${n===1?'resuelto':'resueltos'}`:'Sin empezar'}</span></a>`}).join('')}</div>
+  <p class="note" style="margin-top:18px">Las respuestas aceptan fracciones (3/4), decimales con coma (0,75) y raíces (√2/2 o raiz(2)/2).</p></div></section>${footer}`;applyEstilo();return}
+ document.title=u.nombre;
+ V.innerHTML=cab(u.nombre,u.corto,'#/estudio','Estudio')+`<section class="band"><div class="wrap est">
+  <details class="est-teo" open><summary>Lo esencial</summary><ul>${u.teoria.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+  ${u.identidad?identHTML():`<div class="est-ctl"><div class="seg2" role="group" aria-label="Nivel">${['Básico','Medio','Desafío'].map((n,i)=>`<button type="button" data-nivel="${i+1}" aria-pressed="${(ACT&&ACT.u===u.id?ACT.l:1)===i+1}">${n}</button>`).join('')}</div><p class="pr-marc note"></p></div><div data-prob></div>`}
+  </div></section>${footer}`;applyEstilo();
+ const pinta=()=>{const c=V.querySelector('[data-prob]');if(c){c.innerHTML=probHTML();pintaMarcador()}};
+ if(!u.identidad){if(!ACT||ACT.u!==u.id)nuevoProblema(u,1);pinta()}
+ V.onclick=e=>{const t=e.target;
+  const nv=t.closest('[data-nivel]');if(nv){nuevoProblema(u,+nv.dataset.nivel);V.querySelectorAll('[data-nivel]').forEach(b=>b.setAttribute('aria-pressed',b===nv));pinta();return}
+  if(t.closest('[data-pr-otro]')){nuevoProblema(u,ACT.l);pinta();V.querySelector('[data-ans]').focus({preventScroll:true});return}
+  if(t.closest('[data-pr-pista]')){V.querySelector('.pr-card .pr-pista').hidden=false;return}
+  if(t.closest('[data-pr-sol]')){ACT.visto=true;V.querySelector('.pr-card .pr-sol').hidden=false;return}
+  const id2=t.closest('.ident');if(id2){const d=IDENT.find(x=>x.id===id2.dataset.id);
+   if(t.closest('[data-id-pista]')){id2.querySelector('.pr-pista').hidden=false;return}
+   if(t.closest('[data-id-sol]')){id2.querySelector('.pr-sol').hidden=false;return}
+   if(t.closest('[data-id-num]')){const r=iguales(d.l,d.r);const m=id2.querySelector('.pr-msg');m.className='pr-msg '+(r.ok?'bien':'mal');m.textContent=msgIguales(r);return}}};
+ V.onchange=e=>{const c=e.target.closest('[data-id-dem]');if(c){const d=c.closest('.ident').dataset.id,es=EST();if(c.checked)es.dem[d]=today();else delete es.dem[d];saveR();const s=c.closest('.ident').querySelector('summary');const k=s.querySelector('.ident-ok');if(c.checked&&!k)s.insertAdjacentHTML('beforeend','<span class="ident-ok" aria-label="Demostrada">✓</span>');if(!c.checked&&k)k.remove()}};
+ V.onsubmit=e=>{e.preventDefault();const f=e.target;if(f.matches('[data-pr]'))revisar(f);else if(f.matches('[data-libre]')){const m=V.querySelector('[data-libre-msg]');try{const r=iguales(f.querySelector('[data-izq]').value,f.querySelector('[data-der]').value);m.className='pr-msg '+(r.ok?'bien':'mal');m.textContent=msgIguales(r)}catch(err){m.className='pr-msg mal';m.textContent=err.message}}}}
+window.TDHEstudio={compilar,numero,iguales,UNIDADES,IDENT};
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);
