@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844});pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B);pg.wait_for_selector('.modo')
     ok(pg.locator('#v-app input[data-nombre]').count()==1 and pg.locator('#v-app [data-trato]').count()==3,'la bienvenida pregunta nombre y trato')
-    ok(pg.locator('#v-app .estilo[data-e]').count()==3 and pg.locator('#v-app .acento').count()==5,'tres estilos y cinco acentos')
+    ok(pg.locator('#v-app .estilo[data-e]').count()==4 and pg.locator('#v-app .acento[data-acento]').count()==5,'cuatro estilos y cinco acentos')
     pg.fill('#v-app input[data-nombre]','Valentina');pg.locator('#v-app input[data-nombre]').press('Tab');pg.click('#v-app [data-trato="f"]')
     ok(pg.inner_text('.bv-h1')=='Bienvenida, Valentina','saludo de bienvenida en femenino con su nombre')
     pg.click('#v-app [data-trato="n"]');ok(pg.inner_text('.bv-h1')=='Te damos la bienvenida, Valentina','trato neutro');pg.click('#v-app [data-trato="f"]')
