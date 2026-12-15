@@ -95,12 +95,14 @@ function weekIntensity(w){let s=0,n=0;w.days.forEach(d=>d.ejercicios.forEach(e=>
 
 /* ---------- vistas ---------- */
 function show(app){VD.hidden=app;V.hidden=!app}
+let PREV=null;
 function route(){
  const h=location.hash||'#/';
  if(!h.startsWith('#/'))return; // anclas internas (fichas de la dominada)
- document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;
+ document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=null;delete V.dataset.tab;
  const [hp,qs]=h.split('?');const [,a,b]=hp.split('/');const Q=new URLSearchParams(qs||'');
  setTimeout(applyEstilo,0);
+ if(a!=='cuaderno'&&a!=='modo')PREV=h;
  if(a==='modo')return viewModo();
  if(!R.modo&&!a)return viewModo();
  if(R.modo==='dominada'&&!a){location.replace('#/p/'+curLogro());return}
@@ -193,8 +195,8 @@ async function viewF(id){
  if(st.sel==null||!wl.some(w=>w.w===st.sel))st.sel=curWeekF(p,st);
  const save=()=>store(fkey(id),st);
  V.innerHTML=header(esc(p.nombre),`${esc(p.categoria)} · ${st.dias} días por semana · <a href="#/c/${encodeURIComponent(id)}" class="back">Ajustes y máximos</a>`,`<div class="stat" id="f-stat"></div><div class="fig" id="f-fig" style="min-height:190px;margin-top:18px" role="img" aria-label="Intensidad media de cada semana"></div>`)+
- `<section class="band"><div class="wrap"><div class="weeks" id="f-weeks" role="tablist" aria-label="Semanas"></div><div id="f-week"></div></div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button><button class="btn ghost" data-share-resumen>Compartir mi resumen</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p><div data-recordar></div></div></section>${footer}`;applyEstilo();
+ `<div class="band tabsb"><div class="wrap" id="f-tabs"></div></div><section class="band" data-pane="hoy"><div class="wrap" id="f-hoy"></div></section><section class="band" data-pane="programa"><div class="wrap"><div class="weeks" id="f-weeks" role="tablist" aria-label="Semanas"></div><div id="f-week"></div></div></section>
+ <section class="band" data-pane="programa" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button><button class="btn ghost" data-share-resumen>Compartir mi resumen</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p><div data-recordar></div></div></section>${footer}`;applyEstilo();
  const stat=()=>{const r=totalsF(p,st),cw=curWeekF(p,st),lab=p.etiquetasSemana[cw-1]||'';$('f-stat').innerHTML=`<div><b>${r.d} / ${r.t}</b><span>sesiones hechas</span></div><div><b>Semana ${cw}</b><span>${esc(lab)}</span></div>${p.maximos.map(k=>`<div><b>${kgf(st.maxes[k])} kg</b><span>${LIFTS[k].toLowerCase()}</span></div>`).join('')}`};
  const fig=$('f-fig');
  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const vals=wl.map(weekIntensity),mxv=Math.max(...vals.filter(v=>v!=null),.01),mn=Math.min(...vals.filter(v=>v!=null),mxv)-.08;
@@ -202,11 +204,7 @@ async function viewF(id){
   fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${wl.map((w,i)=>{const v=vals[i];const h=v==null?6:Math.max(6,(H-m.t-m.b)*(v-mn)/(mxv-mn));const x=m.l+i*bw+3,y=H-m.b-h;const done=w.days.every(d=>st.done[dkey(d)]);
    return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-6)}" height="${h}" rx="3" fill="${done?'var(--acc-b)':'var(--on-board)'}" fill-opacity="${done?1:(w.w===cw?.55:.22)}"/>${bw>34&&v!=null?`<text x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle" font-size="12" fill="var(--on-board)" fill-opacity=".8">${Math.round(v*100)}%</text>`:''}${bw>26?`<text x="${x+(bw-6)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--on-board)" fill-opacity=".7">${w.w}</text>`:''}`}).join('')}</svg>`};
  new ResizeObserver(draw).observe(fig);
- function renderWeek(){
-  $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
-  const w=wl.find(x=>x.w===st.sel);const comp=st.comp&&st.comp.on?st.comp:null;const dn=comp&&window.TDHDom?TDHDom.next():null;
-  const fr=th.frases&&th.frases.length?th.frases[(st.sel-1+mo)%th.frases.length]:null;
-  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><button type="button" class="more" id="f-more">Otro dato →</button></div>`:'')+`<div class="days">${w.days.map(d=>{const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
+ function dayHTML(d){const comp=st.comp&&st.comp.on?st.comp:null,dn=comp&&window.TDHDom?TDHDom.next():null;const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
    const compBlock=comp&&comp.dias.includes(d.dia)?`<details class="compb" open><summary>Primero: ${esc(LOGROS[curLogro()].nombre)}</summary>${dn?`<p class="note" style="margin:6px 0">${esc(dn.title)}</p>${dn.ex.map(e=>`<div class="ln2"><span>${esc(e.name)}</span><b>${esc(e.dose)}</b><button type="button" class="rest" data-rest="${e.rest}" data-name="${esc(e.name)}">⏱ ${e.rest>=60&&e.rest%60===0?e.rest/60+' min':e.rest+' s'}</button></div>`).join('')}<div class="tools" style="margin-top:8px"><button class="btn ghost" data-domdone="1">Complemento hecho</button><a class="link" href="#/p/${curLogro()}">Abrir →</a></div>`:`<p class="note">Completaste ${esc(LOGROS[curLogro()].nombre)} ∎</p>`}</details>`:'';
    return `<div class="day ${st.done[k]?'done':''}"><h4><span>Día ${d.dia} · ${esc(d.titulo)}</span>${st.done[k]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${compBlock}
    ${d.ejercicios.map((e,ei)=>{const ws=e.series.map(l=>kgFor(l,e,st));let wu='';if(e.base&&ws[0]&&firstBase){firstBase=false;const ww=warm(ws[0],+st.paso||2.5);if(ww.length)wu=`<p class="note wu2">Calentamiento: ${ww.map(([w,r])=>kgf(w)+'×'+r).join(' · ')}</p>`}
@@ -216,17 +214,30 @@ async function viewF(id){
     <div class="row2"><button type="button" class="rest" data-rest="${rest}" data-name="${esc(e.nombre)}">⏱ Descanso ${rest%60?rest+' s':rest/60+' min'}</button><label class="lg"><input type="number" inputmode="decimal" min="0" step="0.5" data-flog="${k}|${ei}" value="${lg[ei]??''}" aria-label="${esc(e.nombre)}: kilos usados"> kg usados</label></div>
     ${fi?`<details class="ficha"><summary>Cómo se hace</summary>${fi.claves?`<p><b>${fi.claves.map(esc).join(' · ')}</b></p>`:''}<ol>${fi.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${fi.errores.length?`<p class="note">Errores comunes:</p><ul>${fi.errores.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`}).join('')}
    <label class="chk"><input type="checkbox" data-fdone="${k}" ${st.done[k]?'checked':''}> Sesión hecha</label>
-   <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}).join('')}</div>`;
+   <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}
+ function renderHoyF(){const el=$('f-hoy');if(!el)return;const r=totalsF(p,st),nx=ds.slice().sort((x,y)=>x.semana-y.semana||x.dia-y.dia).find(d=>!st.done[dkey(d)]),hh=hojaHoy(id),lab=d=>`Semana ${d.semana} · Día ${d.dia}`;
+  let h=`<p class="hoy-k">${esc(hoyFecha())} · ${r.d} de ${r.t} sesiones hechas</p>`;
+  if(hh&&st.done[hh.k]){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button></div></div>`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`}
+  else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p>${teaserHTML()}<div class="days one">${dayHTML(nx)}</div>`;
+  else h+='<div class="hoy-ok"><span class="hand">∎</span><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Puedes repetirlo o elegir otro desde el inicio.</p></div></div>';
+  el.innerHTML=h}
+ function renderTab(){const t=tabDe(!!st.started);V.dataset.tab=t;$('f-tabs').innerHTML=tabsHTML(t);if(t==='hoy'){$('f-week').innerHTML='';$('f-weeks').innerHTML='';renderHoyF()}else{$('f-hoy').innerHTML='';renderWeek()}}
+ function renderWeek(){
+  $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
+  const w=wl.find(x=>x.w===st.sel);
+  const fr=th.frases&&th.frases.length?th.frases[(st.sel-1+mo)%th.frases.length]:null;
+  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><button type="button" class="more" id="f-more">Otro dato →</button></div>`:'')+`<div class="days">${w.days.map(dayHTML).join('')}</div>`;
   const wb=$('f-weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft;if(l<wb.scrollLeft||l+b.offsetWidth>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
  }
- stat();renderWeek();{const r=totalsF(p,st);fillRecordar({id,nombre:p.nombre,dias:st.dias,restantes:r.t-r.d})}
+ stat();renderTab();{const r=totalsF(p,st);fillRecordar({id,nombre:p.nombre,dias:st.dias,restantes:r.t-r.d})}
  V.onclick=e=>{const t=e.target;
   if(t.id==='f-more'){mo++;renderWeek();return}
   const wbtn=t.closest('#f-weeks button');if(wbtn){st.sel=+wbtn.dataset.w;save();renderWeek();return}
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
-  if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderWeek();return}};
+  if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderTab();return}
+  const vt=t.closest('[data-vtab]');if(vt){R.tab=vt.dataset.vtab;saveR();renderTab();scrollTo(0,0);return}};
  V.onchange=e=>{const t=e.target;
-  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();stat();renderWeek();draw();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));const dd=daysOf(p,st).find(x=>dkey(x)===t.dataset.fdone);let kg=0;if(dd)dd.ejercicios.forEach(e=>e.series.forEach(l=>{const v=kgFor(l,e,st);if(v)kg+=v*l.series*(+l.reps||0)}));TDHFin(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion',{p:id,k:t.dataset.fdone,t:dd?`${p.nombre} · semana ${dd.semana}, día ${dd.dia}`:p.nombre,kg:Math.round(kg)})}return}
+  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));const dd=daysOf(p,st).find(x=>dkey(x)===t.dataset.fdone);let kg=0;if(dd)dd.ejercicios.forEach(e=>e.series.forEach(l=>{const v=kgFor(l,e,st);if(v)kg+=v*l.series*(+l.reps||0)}));TDHFin(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion',{p:id,k:t.dataset.fdone,t:dd?`${p.nombre} · semana ${dd.semana}, día ${dd.dia}`:p.nombre,kg:Math.round(kg)})}stat();renderTab();draw();return}
   if(t.dataset.flog){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save()}};
  V.oninput=e=>{const t=e.target;if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
  $('f-xl').onclick=async()=>{const msg=x=>$('f-msg').textContent=x;msg('Preparando planilla…');
@@ -492,7 +503,7 @@ function abrirHoja(h,vista){let el=$('hoja');if(!el){el=document.createElement('
  el.innerHTML=hojaHTML(h,!vista);el.hidden=false;document.body.classList.add('hj-abierta');const t=el.querySelector('.hj-cover')||el.querySelector('[data-hj-x]');t&&t.focus({preventScroll:true})}
 function cerrarHoja(){const el=$('hoja');if(el&&!el.hidden){el.hidden=true;el.innerHTML='';document.body.classList.remove('hj-abierta')}}
 document.addEventListener('click',e=>{const el=$('hoja');if(!el||el.hidden||!el.contains(e.target))return;
- const cv=e.target.closest('.hj-cover');if(cv){const fin=()=>{cv.remove();el.querySelector('.hj-in').classList.add('vista');const x=el.querySelector('[data-hj-x]');x&&x.focus({preventScroll:true})};
+ const cv=e.target.closest('.hj-cover');if(cv){const fin=()=>{cv.remove();const hi=el.querySelector('.hj-in');if(!hi)return;hi.classList.add('vista');const x=el.querySelector('[data-hj-x]');x&&x.focus({preventScroll:true})};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)fin();else{cv.classList.add('tear');setTimeout(fin,650)}return}
  if(e.target.closest('[data-hj-ans]')){const b=e.target.closest('[data-hj-ans]');b.nextElementSibling.hidden=false;b.remove();return}
  if(e.target.closest('[data-hj-x]')||e.target===el)cerrarHoja()});
@@ -506,7 +517,7 @@ function racha(){const S=new Set(R.hojas.filter(h=>h.f).map(h=>{const [y,m,d]=h.
  let w=lunes(new Date()),n=0;if(!S.has(ymd(w)))w.setDate(w.getDate()-7);while(S.has(ymd(w))){n++;w.setDate(w.getDate()-7)}return n}
 async function viewCuaderno(){
  await tema();document.title='Tu cuaderno';const H=R.hojas,total=mentes().length,des=Math.min(H.length,total);
- const back=R.modo==='dominada'?'#/p/'+curLogro():'#/';
+ const back=PREV&&PREV!=='#/cuaderno'?PREV:(R.modo==='dominada'?'#/p/'+curLogro():'#/');
  const porDia={};H.forEach(h=>{if(h.f)(porDia[h.f]=porDia[h.f]||[]).push(h.n)});
  const hoy=today(),ini=lunes(new Date());ini.setDate(ini.getDate()-7*11);
  let cal='<span></span>'+['L','M','M','J','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('');
@@ -521,8 +532,21 @@ async function viewCuaderno(){
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Mentes del cuaderno</h2><p class="sub">${des===total?'Colección completa. Las hojas que vienen repasan a estas mismas mentes.':`Cada hoja desbloquea una. Te faltan ${total-des}.`}</p><div class="mentes">${mentes().map((m,i)=>i<des?`<button type="button" class="mt" data-hoja="${i+1}"><b>${esc(m.quien)}</b><span>hoja ${i+1}</span></button>`:`<span class="mt lock"><b>?</b><span>hoja ${i+1}</span></span>`).join('')}</div>${hojaAjHTML()}</div></section>${footer}`;applyEstilo();
  V.onclick=e=>{const b=e.target.closest('[data-hoja]');if(b){const h=R.hojas[+b.dataset.hoja-1];if(h)abrirHoja(h,true)}}}
 
+/* ---------- pestañas Hoy / Programa ---------- */
+let TAB0=null;
+const tabDe=started=>{if(R.tab==='hoy'||R.tab==='programa')return R.tab;if(!TAB0)TAB0=started?'hoy':'programa';return TAB0};
+const tabsHTML=t=>`<nav class="vtabs" aria-label="Vista"><button type="button" data-vtab="hoy" aria-selected="${t==='hoy'}">Hoy</button><button type="button" data-vtab="programa" aria-selected="${t==='programa'}">Programa</button><a href="#/cuaderno" aria-selected="false">Cuaderno</a></nav>`;
+function hojaHoy(pid){for(let i=R.hojas.length-1;i>=0;i--){const h=R.hojas[i];if(h.f!==today())break;if(h.p===pid)return h}return null}
+function teaserHTML(){const n=R.hojas.length+1,m=menteDe(n),nueva=n<=mentes().length;
+ return `<div class="hoy-teaser">${circ(n)}<p><b>Al terminar arrancas la hoja ${n}.</b> ${m?(nueva?`Trae una mente nueva. Pista: su nombre empieza con «${esc([...m.quien][0])}».`:`Vuelve ${esc(m.quien)}, con un número nuevo.`):''}</p></div>`}
+const hoyFecha=()=>new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+Object.assign(window.TDHApp,{tab:tabDe,setTab:t=>{R.tab=t;saveR()},hojaHoy,teaser:teaserHTML,tabs:tabsHTML});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ver-hoja]');if(b){const h=R.hojas[+b.dataset.verHoja-1];if(h)tema().then(()=>abrirHoja(h,true))}});
+
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);
 setTimeout(()=>clearInterval(waitDom),15000);
 applyEstilo();route();
+/* las frases llegan aparte: al tenerlas, la dominada repinta su Hoy con la pista de la mente */
+tema().then(()=>{if(window.TDHDom&&TDHDom.ready()&&$('hoy')&&$('hoy').innerHTML)TDHDom.refresh()});
 }

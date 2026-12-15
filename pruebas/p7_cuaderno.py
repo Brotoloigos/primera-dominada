@@ -44,8 +44,8 @@ with sync_playwright() as p:
     # programa de fuerza: la hoja dice cuántos kilos movió
     pg.goto(B+'#/modo');pg.reload();pg.wait_for_selector('.modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
     pg.goto(B+'#/c/cubano');pg.wait_for_selector('#c-go')
-    pg.fill('#c-sentadilla','100');pg.fill('#c-banca','70');pg.fill('#c-peso_muerto','120');pg.click('#c-go');pg.wait_for_selector('#f-week .day')
-    pg.locator('input[data-fdone]').first.check();pg.wait_for_selector('#hoja .hj-cover')
+    pg.fill('#c-sentadilla','100');pg.fill('#c-banca','70');pg.fill('#c-peso_muerto','120');pg.click('#c-go');pg.wait_for_selector('#f-tabs [data-vtab]');pg.wait_for_timeout(200)
+    pg.locator('#v-app input[data-fdone]').first.click();pg.wait_for_selector('#hoja .hj-cover')
     pg.click('#hoja .hj-cover');pg.wait_for_selector('#hoja .hj-in.vista')
     t=pg.inner_text('#hoja');ok('Hoja 4' in t and 'Hoy moviste' in t and 'kg' in t,'la hoja de fuerza dice los kilos movidos')
     ok('Cubano' in t or 'cubano' in t,'la hoja nombra el programa')

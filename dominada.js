@@ -86,6 +86,13 @@ function testPanel(W,i){
  return `<div class="panel"><h4>Todavía no sale, y es normal</h4><p>${esc(PROG.prueba.siNoSale.texto)}</p><div class="btns"><button class="btn" id="morecasi">Sumar dos semanas y otra prueba</button></div></div>`;
 }
 
+function dayCard(W,i,j){const w=W[i],d=days(w)[j];const id=i+'-'+j,lg=S.log[id]||{};return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>
+ <details class="wu"><summary>Calentamiento · 5 min</summary><ul>${WU.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+ ${d.ex.map(([k,dose,rest,det])=>{const m=EX[k].m;return `<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d${dose.length>16?' long':''}">${dose}</span>${det?`<span class="det">${esc(det)}</span>`:''}<div class="row2"><button type="button" class="rest" data-rest="${restSec(rest)}" data-name="${esc(exName(k))}">⏱ Descanso ${rest}</button>${m?`<label class="lg"><input type="number" inputmode="decimal" min="0" step="${m[0]==='kg'?'0.5':'1'}" data-log="${id}|${k}" value="${lg[k]??''}" aria-label="${esc(exName(k))}: ${m[1]}"> ${m[1]}</label>`:''}</div></div>`}).join('')}
+ ${d.note?`<p class="note" style="margin:4px 0 0">${d.note}</p>`:''}
+ ${w.p===TP?`<label class="chk"><input type="checkbox" id="win" ${S.qed?'checked':''}> ${esc(PROG.objetivo.texto)}</label>`:''}
+ <label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label>
+ <input type="text" data-n="${id}" placeholder="Notas (cómo te sentiste, qué costó…)" value="${esc(S.notes[id]||'')}"></div>`}
 function renderWeeks(){
  const W=plan();
  if(S.sel==null||S.sel>=W.length)S.sel=curWeek(W);
@@ -94,13 +101,7 @@ function renderWeeks(){
  const title=w.p===TP?PROG.prueba.nombre:`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?` · semana ${w.k+1}: un poco más`:'');
  const L=locked();
  $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div>
- <div class="days">${days(w).map((d,j)=>{const id=i+'-'+j,lg=S.log[id]||{};return `<div class="day ${S.done[id]?'done':''}"><h4>${d.n}${S.done[id]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>
- <details class="wu"><summary>Calentamiento · 5 min</summary><ul>${WU.map(x=>`<li>${x}</li>`).join('')}</ul></details>
- ${d.ex.map(([k,dose,rest,det])=>{const m=EX[k].m;return `<div class="ex"><a href="#t-${k}">${exName(k)}</a><span class="d${dose.length>16?' long':''}">${dose}</span>${det?`<span class="det">${esc(det)}</span>`:''}<div class="row2"><button type="button" class="rest" data-rest="${restSec(rest)}" data-name="${esc(exName(k))}">⏱ Descanso ${rest}</button>${m?`<label class="lg"><input type="number" inputmode="decimal" min="0" step="${m[0]==='kg'?'0.5':'1'}" data-log="${id}|${k}" value="${lg[k]??''}" aria-label="${esc(exName(k))}: ${m[1]}"> ${m[1]}</label>`:''}</div></div>`}).join('')}
- ${d.note?`<p class="note" style="margin:4px 0 0">${d.note}</p>`:''}
- ${w.p===TP?`<label class="chk"><input type="checkbox" id="win" ${S.qed?'checked':''}> ${esc(PROG.objetivo.texto)}</label>`:''}
- <label class="chk"><input type="checkbox" data-id="${id}" ${S.done[id]?'checked':''}> Sesión hecha</label>
- <input type="text" data-n="${id}" placeholder="Notas (cómo te sentiste, qué costó…)" value="${esc(S.notes[id]||'')}"></div>`}).join('')}</div>`;
+ <div class="days">${days(w).map((_,j)=>dayCard(W,i,j)).join('')}</div>`;
  const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
 }
 
@@ -181,7 +182,23 @@ function drawChart(){
 }
 new ResizeObserver(drawChart).observe(ch);
 
-function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderWeeks();renderTabs();draw();drawChart();window.TDHApp&&TDHApp.domRendered()}
+const curTab=()=>window.TDHApp&&TDHApp.tab?TDHApp.tab(!!S.started):'programa';
+function renderPane(){const t=curTab(),v=$('v-dom');if(v)v.dataset.tab=t;const tb=$('dom-tabs');if(tb&&window.TDHApp&&TDHApp.tabs)tb.innerHTML=TDHApp.tabs(t);
+ if(t==='hoy'){$('week').innerHTML='';$('weeks').innerHTML='';renderHoy()}else{$('hoy').innerHTML='';renderWeeks()}}
+function renderHoy(){const W=plan(),el=$('hoy');if(!el)return;const {t,d}=totals(W);
+ let ni=-1,nj=-1;for(let i=0;i<W.length&&ni<0;i++){const n=days(W[i]).length;for(let j=0;j<n;j++)if(!S.done[i+'-'+j]){ni=i;nj=j;break}}
+ const A=window.TDHApp||{},hh=A.hojaHoy?A.hojaHoy(PROG.id):null;
+ const lab=(i,j)=>(W[i].p===TP?'La prueba':'Semana '+(i+1))+' · '+days(W[i])[j].n;
+ const fase=i=>W[i].p===TP?PROG.prueba.nombre:`Fase ${W[i].p+1} · ${PH[W[i].p].n}`;
+ let h=`<p class="hoy-k">${esc(new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'}))} · ${d} de ${t} sesiones hechas</p>`;
+ if(S.qed){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Demostrado</h2><p>Lo lograste el ${fdate(S.qed)}.</p>${PROG.siguiente?`<button type="button" class="btn coral" data-start-logro="${esc(PROG.siguiente.id)}">${esc(PROG.siguiente.texto)}</button>`:''}</div></div>`;el.innerHTML=h;return}
+ if(!S.started)h+=`<p class="hoy-nota">Antes de tu primera sesión, responde las preguntas de la pestaña Programa: con ellas se arma tu plan. <button type="button" class="link" data-vtab="programa">Ir a las preguntas</button></p>`;
+ if(hh&&S.done[hh.k]){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button></div></div>`;
+  if(ni>=0)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(ni,nj)}</summary><div class="days one">${dayCard(W,ni,nj)}</div></details>`}
+ else if(ni>=0)h+=`<h2 class="hoy-h">${lab(ni,nj)}</h2><p class="sub" style="margin-bottom:0">${esc(fase(ni))}</p>${A.teaser?A.teaser():''}${checkPanel(W,ni)}${testPanel(W,ni)}<div class="days one">${dayCard(W,ni,nj)}</div>`;
+ else h+=testPanel(W,W.length-1)||'<p class="note">Terminaste todas las sesiones del plan.</p>';
+ el.innerHTML=h}
+function all(){const W=plan();renderQs();renderResult(W);renderStat(W);renderPane();renderTabs();draw();drawChart();window.TDHApp&&TDHApp.domRendered()}
 let mo=0;
 
 /* temporizador */
@@ -205,6 +222,8 @@ function celebrate(){
 document.addEventListener('click',e=>{
  const t=e.target;
  const q=t.closest('.seg button');if(q&&!locked()){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
+ const tl=t.closest('#hoy .ex a[href^="#t-"]');if(tl){e.preventDefault();const ex=tl.closest('.ex'),ya=ex.querySelector('.tec-in');if(ya){ya.remove();return}const c=$(tl.getAttribute('href').slice(1));if(c)ex.insertAdjacentHTML('beforeend',`<div class="card tec-in">${c.innerHTML}</div>`);return}
+ const vt=t.closest('#v-dom [data-vtab]');if(vt){window.TDHApp&&TDHApp.setTab(vt.dataset.vtab);renderPane();scrollTo(0,0);return}
  const w=t.closest('.weeks button');if(w){S.sel=+w.dataset.w;save();renderWeeks();return}
  if(t.id==='more'){mo++;renderWeeks();return}
  const r=t.closest('.rest');if(r){startT(+r.dataset.rest,r.dataset.name);return}
@@ -223,7 +242,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();all();if(t.checked&&window.TDHAnimo){const W=plan(),[wi,dj]=t.dataset.id.split('-').map(Number),kind=weekOk(W,wi)?'semana':'sesion',dd=days(W[wi])[dj];window.TDHFin?TDHFin(kind,{p:PROG.id,k:t.dataset.id,t:`${PROG.titulo||PROG.nombre} · ${W[wi].p===TP?'la prueba':'semana '+(wi+1)}, ${dd?dd.n.toLowerCase():''}`}):TDHAnimo(kind)}return}
+ if(t.matches('input[data-id]')){lockIn();if(t.checked)S.done[t.dataset.id]=true;else delete S.done[t.dataset.id];save();if(t.checked&&window.TDHAnimo){const W=plan(),[wi,dj]=t.dataset.id.split('-').map(Number),kind=weekOk(W,wi)?'semana':'sesion',dd=days(W[wi])[dj];window.TDHFin?TDHFin(kind,{p:PROG.id,k:t.dataset.id,t:`${PROG.titulo||PROG.nombre} · ${W[wi].p===TP?'la prueba':'semana '+(wi+1)}, ${dd?dd.n.toLowerCase():''}`}):TDHAnimo(kind)}all();return}
  if(t.id==='win'){lockIn();if(t.checked){S.qed=today();const W=plan(),i=S.sel;S.done[i+'-0']=S.done[i+'-0']||true;save();all();celebrate()}else{S.qed=null;save();all()}return}
  if(t.matches('input[data-log]')){const [id,k]=t.dataset.log.split('|');lockIn();S.log[id]=S.log[id]||{};if(t.value==='')delete S.log[id][k];else S.log[id][k]=+t.value;save();renderStat(plan());drawChart();renderQs();return}
 });

@@ -252,6 +252,28 @@ body.hj-abierta{overflow:hidden}
 .mt span{font-size:12px;color:var(--mut)}
 .mt.lock{border-style:dashed;border-color:var(--line);cursor:default}
 .mt.lock b{color:var(--mut)}
+/* pestañas Hoy / Programa */
+.tabsb{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.vtabs{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px;width:max-content;max-width:100%}
+.vtabs button,.vtabs a{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 18px;border-radius:999px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.vtabs [aria-selected=true]{background:var(--coral);color:#fff}
+[data-tab=hoy] [data-pane=programa],[data-tab=programa] [data-pane=hoy]{display:none}
+#v-dom[data-tab=hoy] #d-lead,#v-dom[data-tab=hoy] #fig,#v-dom[data-tab=hoy] #inst-btn,#v-app[data-tab=hoy] #f-fig{display:none}
+#v-dom[data-tab=hoy] .top{grid-template-columns:minmax(0,1fr)}
+.hoy-k{margin:0 0 6px;color:var(--mut);font-size:15px}
+.hoy-h{margin:0;font-size:clamp(28px,7vw,40px)}
+.hoy-nota{background:var(--soft);border-radius:var(--r);padding:12px 14px;font-size:15px;margin:8px 0 16px}
+.hoy-nota .link{padding:0 0 0 4px;min-height:0}
+.hoy-teaser{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;margin:16px 0;padding:10px 14px;border-radius:var(--r);background:var(--soft)}
+.hoy-teaser svg{width:60px;height:60px;color:var(--coral)}
+.hoy-teaser p{margin:0;font-size:15px;line-height:1.45}
+.hoy-ok{display:flex;gap:16px;align-items:flex-start;padding:18px;border:2px solid var(--coral);border-radius:var(--r);margin:8px 0 20px}
+.hoy-ok .hand{font-size:52px;color:var(--coral);line-height:.9}
+.hoy-ok h2{margin:0 0 4px}
+.hoy-ok p{margin:0 0 12px}
+.hoy-next summary{cursor:pointer;font-weight:700;color:var(--coral);min-height:44px;display:flex;align-items:center}
+.tec-in{margin-top:10px;grid-column:1/-1}
+.days.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin-top:16px}
 </style>
 </head><body>
 
@@ -268,9 +290,10 @@ body.hj-abierta{overflow:hidden}
     <div class="fig" id="fig" role="img" aria-label="Curva de progreso por fases hasta la primera dominada"></div>
   </div>
 </header>
-
+<div class="band tabsb"><div class="wrap" id="dom-tabs"></div></div>
 <main>
-<section class="band"><div class="wrap">
+<section class="band" data-pane="hoy"><div class="wrap" id="hoy"></div></section>
+<section data-pane="programa" class="band"><div class="wrap">
   <h2>Hipótesis</h2>
   <p class="sub" id="hsub">Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.</p>
   <div class="qs" id="qs"></div>
@@ -278,14 +301,14 @@ body.hj-abierta{overflow:hidden}
   <div id="dom-link"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section data-pane="programa" class="band" style="padding-top:0"><div class="wrap">
   <h2>Demostración</h2>
   <p class="sub">Dos semanas por fase. Toca el descanso de cada ejercicio para iniciar el temporizador, anota tus segundos o kilos y marca la sesión al terminar.</p>
   <div class="weeks" id="weeks" role="tablist" aria-label="Semanas"></div>
   <div id="week"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section data-pane="programa" class="band" style="padding-top:0"><div class="wrap">
   <h2>Tu progreso</h2>
   <p class="sub">Lo que anotas en cada sesión, en el tiempo.</p>
   <div class="tabs" id="mtabs"></div>
@@ -293,14 +316,14 @@ body.hj-abierta{overflow:hidden}
   <div id="proj"></div>
 </div></section>
 
-<section class="band" style="background:var(--soft)"><div class="wrap">
+<section data-pane="programa" class="band" style="background:var(--soft)"><div class="wrap">
   <h2>Lema: la técnica</h2>
   <p class="sub">Cómo hacer cada ejercicio. La calidad vale más que las repeticiones.</p>
   <div class="tec" id="tec"></div>
   <p class="safe">Si sientes dolor en el hombro o el codo (no cansancio, dolor), detente ese día. Descansa al menos un día entre sesiones. Ante cualquier molestia que persista, consulta a un profesional.</p>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section data-pane="programa" class="band"><div class="wrap">
   <h2>Llevártelo</h2>
   <p class="sub">Tu progreso queda guardado en este teléfono. Baja el plan como planilla o guarda un código de respaldo por si cambias de teléfono.</p>
   <div class="tools">
@@ -324,6 +347,6 @@ body.hj-abierta{overflow:hidden}
 <div id="qed" hidden></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="dominada.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="dominada.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body></html>

@@ -2,7 +2,7 @@
 import sys,os
 OUT=os.environ.get("CAPTURAS","/tmp")
 from playwright.sync_api import sync_playwright
-SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
+SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;r.tab="programa";localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 R={'ok':0,'fail':0}
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/'
 def ok(c,m):
