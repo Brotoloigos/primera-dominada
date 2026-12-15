@@ -59,6 +59,20 @@ Pendiente:
 1. Pantalla para proyectar el escape room en la sala con el código final tapado.
 2. Galería de diseño (`#/estudio/estilo`, oculta) con todos los personajes y escenas.
 
+## 3c. Tercera y cuarta tanda (15-12-2026, madrugada)
+
+- **Objetos a escala**: íconos redibujados a 1,7× con la misma rejilla (`rejillaK`), puerta final
+  más alta que Clara, cofres y candados nuevos; el objeto que toca brilla con un halo.
+- **Estilo «Pixel» para toda la app de la Fernanda** (Cuaderno, Aprende, Estudia y la dominada):
+  quinto estilo y el principal (paso único `R.pixel1`); franja de arriba con un paisaje pixelado
+  de cerros y nubes (de noche, luna y estrellas), títulos en Pixelify Sans 500 (la 700 deforma la
+  «C»), tarjetas con borde y sombra recta. Los otros cuatro estilos siguen a elección.
+- **Sonidos suaves** sintetizados (sin archivos): abrir candado, error, pista, escapar, logro.
+  Botón de parlante en la barra del juego y en Logros; queda guardado.
+- **Logros**: 12 medallas pixeladas (historias, estrellas, reloj, detective, olimpiada,
+  demostraciones), aviso al ganarlas, página `#/estudio/logros` y fila en Estudia. Cada
+  historia ganada muestra sus estrellas en la lista.
+
 ## 4. Cómo se mide que funcionó
 - En la primera pantalla de Estudia se entiende qué es y cómo se juega (prueba con Fernanda).
 - Elegir y empezar una historia: tres toques, sin bajar hasta el final.
