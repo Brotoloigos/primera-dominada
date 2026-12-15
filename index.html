@@ -563,6 +563,17 @@ input.esc-teclas{font-size:26px!important;letter-spacing:.3em;width:8em!importan
 .humo{opacity:0}
 .cine.villano .humo{animation:humo 1s ease-out forwards;transform-box:fill-box;transform-origin:center}
 @keyframes humo{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(2)}}
+.esc-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:var(--r);overflow:hidden;background:#1d1622;color:#f4ede1;text-decoration:none;margin:4px 0 8px;box-shadow:0 6px 24px #0002}
+.esc-hero-img{line-height:0}.esc-hero-img svg{width:100%;height:100%;object-fit:cover;display:block}
+.esc-hero-txt{display:grid;gap:8px;align-content:center;padding:18px 20px}
+.esc-hero-txt b{font-size:clamp(20px,3.2vw,26px);line-height:1.2;color:#fff}
+.esc-hero-txt span{color:#d9cfe0;line-height:1.45}
+.esc-hero-hoy{color:#fff!important;font-weight:700}
+.esc-hero-k{font-weight:800;color:#f2c14e!important;font-size:14px}
+.esc-hero .btn{justify-self:start;color:#fff!important;margin-top:4px}
+.esc-hero:hover .btn{filter:brightness(1.08)}
+.esc-hero-mas{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 0}
+@media(max-width:700px){.esc-hero{grid-template-columns:1fr}}
 .esc-temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px}
 .esc-tema{display:grid;gap:2px;padding:10px 12px;border:2px solid var(--line);border-radius:var(--r);cursor:pointer}
 .esc-tema input{position:absolute;opacity:0;pointer-events:none}

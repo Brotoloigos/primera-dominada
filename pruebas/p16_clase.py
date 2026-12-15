@@ -21,6 +21,8 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('if(!localStorage.getItem("tdh-templo-v1"))localStorage.setItem("tdh-templo-v1",JSON.stringify({modo:"completa",estilo:"jardin",trato:"f",activos:[],hojas:[]}))')
     pg.goto(B+'#/estudio');pg.wait_for_selector('.niv-sel')
+    ok(pg.locator('a.esc-hero').count()==1 and pg.evaluate('''()=>{const a=document.querySelector('a.esc-hero'),b=document.querySelector('.niv-sel');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)}'''),'el escape room es lo primero en Estudia, con una escena y su botón')
+    pg.screenshot(path=OUT+'/c_estudia.png')
     ok(pg.locator('a.ap-card[href="#/estudio/escape"]').count()==1 and pg.locator('a.ap-card[href="#/estudio/detective"]').count()==1,'Estudia tiene «Para tu clase» con escape room y detective de errores')
     r=pg.evaluate(JS)
     ok(not r['err'],'detective: %d casos generados, cada error comprobado con números (y derivadas con derivada numérica)%s'%(r['n'],'' if not r['err'] else ' → '+' | '.join(r['err'][:5])))
