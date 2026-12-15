@@ -1,0 +1,57 @@
+"""Para tu clase: detective de errores (cada caso con un solo error, comprobado con números) y escape room
+(candados con códigos enteros, en pantalla e impreso)."""
+import sys,os
+from playwright.sync_api import sync_playwright
+B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
+OUT=os.environ.get('CAPTURAS','/tmp')
+def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
+JS=r'''(()=>{const E=TDHEstudio,out={err:[],n:0,temas:new Set()};const near=(a,b)=>Math.abs(a-b)<=1e-6*(1+Math.abs(b));
+ E.DETECTIVE.forEach((d,j)=>{for(let k=0;k<300;k++){const c=d.gen();out.n++;out.temas.add(d.tema);
+  const txt=c.q+c.pasos.join(' ')+c.por+c.bien.join(' ');if(/NaN|undefined|Infinity|\[object/.test(txt))out.err.push('texto '+j+': '+txt.slice(0,120));
+  if(!(c.mal>=0&&c.mal<c.pasos.length)||!c.bien.length||!c.por)out.err.push('estructura '+j);
+  (c.ok||[]).forEach(([x,v])=>{const r=E.compilar(x)(0);if(!near(r,v))out.err.push('ok '+j+': '+x+' = '+r+' ≠ '+v)});
+  if(c.mal_){const r=E.compilar(c.mal_[0])(0);if(near(r,c.mal_[1]))out.err.push('el error no es error '+j+': '+c.q)}
+  if(c.deriv){const [f,d1,d2]=c.deriv.map(s=>E.compilar(s));let distinto=false;for(let x=-1.9;x<2;x+=.37){const h=1e-5,n=(f(x+h)-f(x-h))/(2*h);if(Math.abs(n-d1(x))>1e-4*(1+Math.abs(n)))out.err.push('derivada correcta mal '+j+' en '+x);if(Math.abs(n-d2(x))>1e-3*(1+Math.abs(n)))distinto=true}if(!distinto)out.err.push('la derivada del alumno no está mal '+j)}
+  if(!c.ok&&!c.deriv)out.err.push('sin comprobación '+j)}});
+ ['observatorio','biblioteca','maquina'].forEach(()=>{for(let l=1;l<=3;l++){const L=E.armaEscape(['lineales','sistemas','logaritmos','sucesiones','combinatoria','modular'],l,6);if(L.length!==6)out.err.push('escape nivel '+l+': '+L.length+' candados');L.forEach(k=>{if(!k.ans.every(Number.isInteger))out.err.push('código no entero '+k.p.q)});if(E.finalCod(L).length!==6)out.err.push('código final')}});
+ out.temas=[...out.temas];return out})()'''
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.add_init_script('if(!localStorage.getItem("tdh-templo-v1"))localStorage.setItem("tdh-templo-v1",JSON.stringify({modo:"completa",estilo:"jardin",trato:"f",activos:[],hojas:[]}))')
+    pg.goto(B+'#/estudio');pg.wait_for_selector('.niv-sel')
+    ok(pg.locator('a.ap-card[href="#/estudio/escape"]').count()==1 and pg.locator('a.ap-card[href="#/estudio/detective"]').count()==1,'Estudia tiene «Para tu clase» con escape room y detective de errores')
+    r=pg.evaluate(JS)
+    ok(not r['err'],'detective: %d casos generados, cada error comprobado con números (y derivadas con derivada numérica)%s'%(r['n'],'' if not r['err'] else ' → '+' | '.join(r['err'][:5])))
+    ok(len(r['temas'])>=8,'casos de %d temas: %s'%(len(r['temas']),', '.join(r['temas'])))
+    # detective en pantalla
+    pg.goto(B+'#/estudio/detective');pg.wait_for_selector('[data-det-p]')
+    pg.click('[data-det-t="Probabilidad"]');ok('Probabilidad' in pg.inner_text('[data-det] .note'),'el filtro de temas trae un caso del tema elegido')
+    mal=pg.evaluate('''()=>{const t=[...document.querySelectorAll('[data-det-p]')].map(b=>b.textContent);return t.findIndex(s=>/ \+ \d+\/6 =/.test(s))}''')
+    otro=0 if mal!=0 else 1
+    pg.click(f'[data-det-p="{otro}"]');ok(pg.locator('.pr-msg.mal').count()==1,'tocar un paso correcto avisa que siga buscando')
+    pg.click(f'[data-det-p="{mal}"]');ok(pg.locator('.pr-msg.bien').count()==1 and pg.locator('[data-det] .pr-sol').is_visible(),'tocar el paso con error lo confirma y muestra por qué y cómo debió ser')
+    pg.screenshot(path=OUT+'/c_detective.png',full_page=True)
+    pg.click('[data-det-t="Todos"]');pg.click('details.est-teo summary');pg.fill('[data-det-n]','6');pg.click('[data-det-hoja] button[type=submit]');pg.wait_for_selector('.hoja')
+    ok(pg.locator('.hoja').first.locator('.hoja-ej > li').count()==6 and pg.locator('.hoja.pauta .hoja-ej > li').count()==6,'hoja imprimible de 6 casos con pauta')
+    # escape room en pantalla
+    pg.goto(B+'#/estudio/escape');pg.wait_for_selector('[data-esc]')
+    ok(pg.locator('.esc-tema').count()==3,'tres historias para elegir')
+    pg.click('.esc-tema:has(input[value="biblioteca"])');pg.fill('[data-esc-n]','4');pg.click('button[data-modo="jugar"]');pg.wait_for_selector('[data-panel] .pr-card')
+    ok('Hipatia' in pg.inner_text('#v-app') and pg.locator('[data-escena] .obj').count()==5 and pg.locator('.obj.meta').count()==1,'empieza la historia: escena con 4 objetos con candado y la puerta final')
+    pg.fill('[data-ans="0"]','99999');pg.click('[data-esc-c] button[type=submit]');ok(pg.locator('.pr-msg.mal').count()==1,'un código equivocado no abre')
+    A=pg.evaluate('TDHEstudio._escape')
+    for k in A:
+        for j,v in enumerate(k): pg.fill(f'[data-ans="{j}"]',str(v))
+        pg.click('[data-esc-c] button[type=submit]');pg.wait_for_timeout(1100)
+    ok('La puerta final' in pg.inner_text('#v-app') and pg.locator('[data-escena] .obj.abierto').count()==4 and pg.locator('.esc-item').count()==4,'los cuatro candados se abren con sus códigos y dejan objetos en el inventario')
+    fc=''.join(str(abs(k[0]))[-1] for k in A);pg.fill('[data-ans="0"]',fc);pg.click('[data-esc-c] button[type=submit]');pg.wait_for_timeout(900)
+    ok('Escaparon' in pg.inner_text('#v-app') and 'Tiempo:' in pg.inner_text('#v-app'),'el candado final (último dígito de cada código) abre la puerta')
+    ok(pg.locator('.esc-estrellas').count()==1 and pg.locator('.puerta-f.abierto').count()==1,'la puerta final se abre y hay estrellas según las pistas y errores')
+    pg.screenshot(path=OUT+'/c_escape.png',full_page=True)
+    # escape room impreso
+    pg.click('[data-esc-otra]');pg.wait_for_selector('[data-esc]');pg.fill('[data-esc-n]','5');pg.click('button[data-modo="imprimir"]');pg.wait_for_selector('.hoja')
+    ok(pg.locator('.hoja').count()==8 and 'Código final' in pg.inner_text('.hoja.pauta'),'versión impresa: portada, 5 candados, candado final y pauta')
+    pg.emulate_media(media='print');pg.screenshot(path=OUT+'/c_escape_impreso.png',full_page=True);pg.emulate_media(media='screen')
+    ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
+    b.close()
+print(f"\n{R['ok']} bien, {R['fail']} mal");sys.exit(1 if R['fail'] else 0)
