@@ -9,13 +9,13 @@ def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});pg.add_init_script(SIN);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B);pg.wait_for_selector('.modo')
-    ok(pg.locator('#v-app .estilo').count()==2 and 'Cuaderno' in pg.inner_text('#v-app .estilos'),'pantalla inicial ofrece Pizarra y Cuaderno')
+    ok(pg.locator('#v-app .estilo').count()==3 and 'Acuarela' in pg.inner_text('#v-app .estilos') and 'Cuaderno' in pg.inner_text('#v-app .estilos'),'pantalla inicial ofrece Pizarra, Cuaderno y Acuarela')
     pg.click('#v-app .estilo[data-e="cuaderno"]');pg.wait_for_timeout(200);ok(pg.evaluate('document.documentElement.dataset.estilo')=='cuaderno','elige Cuaderno');pg.screenshot(path=OUT+'/c_modo.png')
     pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
-    ok(pg.locator('#v-app [data-estilos] .estilo').count()==2,'estilo también en Ajustes del inicio');pg.screenshot(path=OUT+'/c_home.png')
+    ok(pg.locator('#v-app [data-estilos] .estilo').count()==3,'estilo también en Ajustes del inicio');pg.screenshot(path=OUT+'/c_home.png')
     # dominada: elegir complemento sin programas
     pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#weeks button')
-    ok(pg.locator('#v-dom [data-estilos] .estilo').count()==2,'estilo en la dominada')
+    ok(pg.locator('#v-dom [data-estilos] .estilo').count()==3,'estilo en la dominada')
     pg.click('#qs button[data-k="mode"][data-v="add"]');pg.wait_for_timeout(300)
     ok('¿A qué rutina de la app la sumas?' in pg.inner_text('#dom-link'),'complemento pregunta a qué rutina se suma')
     # crear cubano sin complemento, volver

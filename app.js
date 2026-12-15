@@ -25,16 +25,25 @@ const TICK=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L4
 const NOTA=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 13 43 24 C42 36 33 43 22 43 C11 42 5 34 5 23 C6 13 14 6 27 6" fill="none" stroke="var(--acc-b)" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="31" text-anchor="middle" fill="var(--acc-b)" style="font-family:Caveat,cursive" font-weight="700" font-size="21">7,0</text></svg>`;
 const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
 if(R.estilo==='tierno'){R.estilo='cuaderno';saveR()}
-const estilo=()=>R.estilo==='cuaderno'?'cuaderno':'pizarra';
-function applyEstilo(){document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo();document.documentElement.dataset.estilo=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent=t==='cuaderno'?'Estilo: cuaderno':'Estilo: pizarra');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML());document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML()+hojaAjHTML())}
-function estilosHTML(){const t=estilo();return `<button type="button" class="estilo" data-e="pizarra" aria-pressed="${t==='pizarra'}"><span class="sw sw-p"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pizarra</button><button type="button" class="estilo" data-e="cuaderno" aria-pressed="${t==='cuaderno'}"><span class="sw sw-c"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cuaderno</button>`}
+const ESTILOS=['pizarra','cuaderno','acuarela'];
+const estilo=()=>ESTILOS.includes(R.estilo)?R.estilo:'pizarra';
+const ACENTOS=[['','Del estilo',null],['terracota','Terracota','#b0553d'],['salvia','Salvia','#4d7759'],['ciruela','Ciruela','#8a4a7c'],['tinta','Tinta','#2f5d9a']];
+const trato=()=>['f','m','n'].includes(R.trato)?R.trato:'n';
+const g=(f,m,n)=>({f,m,n})[trato()];
+function applyEstilo(){document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo(),de=document.documentElement;de.dataset.estilo=t;if(R.acento)de.dataset.acento=R.acento;else delete de.dataset.acento;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':t==='acuarela'?'#eaf0e5':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent='Estilo: '+t);document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML()+acentosHTML());document.querySelectorAll('[data-personal]').forEach(c=>{if(!c.innerHTML)c.innerHTML=personalHTML()});document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML()+hojaAjHTML())}
+function estilosHTML(){const t=estilo(),b=(e,sw,ic,l)=>`<button type="button" class="estilo" data-e="${e}" aria-pressed="${t===e}"><span class="sw ${sw}">${ic}</span>${l}</button>`;return b('pizarra','sw-p','<svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>','Pizarra')+b('cuaderno','sw-c','<svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','Cuaderno')+b('acuarela','sw-a','<svg viewBox="0 0 20 20" width="20" height="20"><path d="M6 17 C7 11 10 7 15 4 M8 12 C5 11 4 9 4.5 7 C7 7.5 8 9.5 8 12Z M10 9 C12 9.5 14 8.5 14.5 6.5" fill="none" stroke="#4d7759" stroke-width="1.8" stroke-linecap="round"/></svg>','Acuarela')}
+function acentosHTML(){const v=R.acento||'';return `<div class="acentos" role="group" aria-label="Color de acento">${ACENTOS.map(([k,l,c])=>`<button type="button" class="acento" data-acento="${k}" aria-pressed="${v===k}"><i style="background:${c||'conic-gradient(#d94a2f 0 33%,#c8372d 0 66%,#b0553d 0)'}"></i>${l}</button>`).join('')}</div>`}
+function personalHTML(){return `<label class="campo">Tu nombre<input type="text" data-nombre maxlength="30" autocomplete="given-name" placeholder="Opcional" value="${esc(R.nombre||'')}"></label><p class="campo-l">Cómo te hablo</p><div class="seg2" data-tratos>${[['f','En femenino'],['m','En masculino'],['n','Neutro']].map(([v,l])=>`<button type="button" data-trato="${v}" aria-pressed="${trato()===v}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">Se usa en los saludos y en las figuras de los ejercicios.</p>`}
 function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
-document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(estilo()==='cuaderno'?'pizarra':'cuaderno');const h=location.hash||'#/';const m=h.match(/^#\/p\/([a-z0-9-]+)/);if(h.startsWith('#/')&&!(m&&isLogro(m[1])))route()}});
-const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.'],
+document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e);
+ const ac=e.target.closest('.acento[data-acento]');if(ac){R.acento=ac.dataset.acento||undefined;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
+ const tr=e.target.closest('[data-trato]');if(tr){R.trato=tr.dataset.trato;saveR();document.querySelectorAll('[data-trato]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.trato===R.trato));window.TDHDom&&TDHDom.refresh();pintaBienv()}});
+document.addEventListener('change',e=>{const n=e.target.closest('input[data-nombre]');if(n){R.nombre=n.value.trim();saveR();document.querySelectorAll('input[data-nombre]').forEach(x=>{if(x!==n)x.value=R.nombre});pintaBienv()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(ESTILOS[(ESTILOS.indexOf(estilo())+1)%ESTILOS.length]);const h=location.hash||'#/';const m=h.match(/^#\/p\/([a-z0-9-]+)/);if(h.startsWith('#/')&&!(m&&isLogro(m[1])))route()}});
+const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.','Si hoy costó, igual viniste. Eso es lo que construye.','No tenía que ser perfecto: tenía que ser hecho. Y lo hiciste.'],
  semana:['Semana completa. Tómate un momento para notarlo.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
 let tT=null;
-window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const hi=hitoNuevo();if(hi){el.innerHTML=hitoSvg(hi.n)+`<p>${esc(hi.txt)}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},7000);return}const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()==='cuaderno'?NOTA:QEDG):(estilo()==='cuaderno'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
+window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const hi=hitoNuevo();if(hi){el.innerHTML=hitoSvg(hi.n)+`<p>${esc(hi.txt)}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},7000);return}const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()!=='pizarra'?NOTA:QEDG):(estilo()!=='pizarra'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
 document.addEventListener('click',e=>{if(e.target.closest('#toast'))$('toast').hidden=true});
 
 /* ---------- acertijo del descanso ---------- */
@@ -115,17 +124,20 @@ function route(){
 }
 addEventListener('hashchange',route);
 
+function pintaBienv(){const h=document.querySelector('#v-app .bv-h1');if(h)h.textContent=R.nombre?`${g('Bienvenida','Bienvenido','Te damos la bienvenida')}, ${R.nombre}`:'El Templo del Hierro'}
 function viewModo(){
  show(true);scrollTo(0,0);document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1>El Templo del Hierro</h1><p class="lead">¿Cómo quieres usarla? Puedes cambiarlo cuando quieras.</p></div><div class="ill">${ILL}</div></div></header>
- <section class="band"><div class="wrap"><div class="modos">
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">Antes de empezar, hazla tuya: tu nombre, cómo se ve y cómo quieres usarla. Todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
+ <section class="band"><div class="wrap bienv">
+ <div class="paso"><h2>Tú</h2><div data-personal></div></div>
+ <div class="paso"><h2>Cómo se ve</h2><p class="note" style="margin:0">El estilo y el color de acento cambian al tiro.</p><div class="estilos" data-estilos></div></div>
+ <div class="paso"><h2>Cómo quieres usarla</h2><div class="modos">
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
  <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo dominadas</b><span>De cero a tu primera dominada, y después de una a cinco. Sin nada más en la pantalla.</span></button>
- </div>
- <h3 style="margin:28px 0 4px;font-size:19px">Estilo</h3><p class="note" style="margin:0">Cómo se ve la app. Se cambia al tiro y puedes volver cuando quieras.</p><div class="estilos" data-estilos></div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo dominadas':'la app completa'}.</p>`:''}</div></section>${footer}`;applyEstilo();
+ </div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo dominadas':'la app completa'}.</p>`:''}</div>
+ </div></section>${footer}`;applyEstilo();pintaBienv();
  V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;const lg=curLogro();if(R.modo==='dominada'&&!R.activos.includes(lg))R.activos.push(lg);saveR();location.hash=R.modo==='dominada'?'#/p/'+lg:'#/'});
 }
-
 function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="#/" class="back">← El Templo del Hierro</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
 const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>`;
 
@@ -134,7 +146,7 @@ async function viewHome(){
  V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle las dominadas a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div><p style="margin:16px 0 0"><a class="btn ghost" href="#/cuaderno">Tu cuaderno · ${R.hojas.length} ${R.hojas.length===1?'hoja':'hojas'}</a></p></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><h3 style="margin:8px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><div data-respaldo></div><p style="margin:14px 0 0"><a class="link" href="#/modo">Usar solo dominadas</a></p></div></section>${footer}`;applyEstilo();
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><div data-personal></div><h3 style="margin:22px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><div data-respaldo></div><p style="margin:14px 0 0"><a class="link" href="#/modo">Usar solo dominadas</a></p></div></section>${footer}`;applyEstilo();
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
  // mis programas
  const mine=[];
@@ -216,8 +228,8 @@ async function viewF(id){
    <label class="chk"><input type="checkbox" data-fdone="${k}" ${st.done[k]?'checked':''}> Sesión hecha</label>
    <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}
  function renderHoyF(){const el=$('f-hoy');if(!el)return;const r=totalsF(p,st),nx=ds.slice().sort((x,y)=>x.semana-y.semana||x.dia-y.dia).find(d=>!st.done[dkey(d)]),hh=hojaHoy(id),lab=d=>`Semana ${d.semana} · Día ${d.dia}`;
-  let h=`<p class="hoy-k">${esc(hoyFecha())} · ${r.d} de ${r.t} sesiones hechas</p>`;
-  if(hh&&st.done[hh.k]){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button></div></div>`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`}
+  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho);
+  if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`}
   else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p>${teaserHTML()}<div class="days one">${dayHTML(nx)}</div>`;
   else h+='<div class="hoy-ok"><span class="hand">∎</span><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Puedes repetirlo o elegir otro desde el inicio.</p></div></div>';
   el.innerHTML=h}
@@ -235,6 +247,7 @@ async function viewF(id){
   const wbtn=t.closest('#f-weeks button');if(wbtn){st.sel=+wbtn.dataset.w;save();renderWeek();return}
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
   if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderTab();return}
+  const ra=t.closest('[data-reabrir]');if(ra){delete st.done[ra.dataset.reabrir];st.ton=tonDe(p,st);save();stat();renderTab();draw();return}
   const vt=t.closest('[data-vtab]');if(vt){R.tab=vt.dataset.vtab;saveR();renderTab();scrollTo(0,0);return}};
  V.onchange=e=>{const t=e.target;
   if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));const dd=daysOf(p,st).find(x=>dkey(x)===t.dataset.fdone);let kg=0;if(dd)dd.ejercicios.forEach(e=>e.series.forEach(l=>{const v=kgFor(l,e,st);if(v)kg+=v*l.series*(+l.reps||0)}));TDHFin(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion',{p:id,k:t.dataset.fdone,t:dd?`${p.nombre} · semana ${dd.semana}, día ${dd.dia}`:p.nombre,kg:Math.round(kg)})}stat();renderTab();draw();return}
@@ -542,6 +555,26 @@ function teaserHTML(){const n=R.hojas.length+1,m=menteDe(n),nueva=n<=mentes().le
 const hoyFecha=()=>new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
 Object.assign(window.TDHApp,{tab:tabDe,setTab:t=>{R.tab=t;saveR()},hojaHoy,teaser:teaserHTML,tabs:tabsHTML});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ver-hoja]');if(b){const h=R.hojas[+b.dataset.verHoja-1];if(h)tema().then(()=>abrirHoja(h,true))}});
+
+/* ---------- Hoy: saludo, cuidado y planta ---------- */
+function saludo(){const hr=new Date().getHours(),s=hr<5?'Buenas noches':hr<12?'Buenos días':hr<20?'Buenas tardes':'Buenas noches';return R.nombre?`${s}, ${R.nombre}`:s}
+const CUIDA_PRE=['La constancia le gana al apuro.','Hoy no tiene que ser perfecto: tiene que ser hecho.','Técnica primero, números después.','Escucha a tu cuerpo: cansancio sí, dolor no.','Una sesión a la vez. Así se demuestran los teoremas largos.'];
+const CUIDA_POST=['Ahora: agua, algo rico y dormir bien. La fuerza se construye descansando.','Lo más importante de hoy ya está hecho. El resto es descansar.','Tus músculos crecen mientras descansas. Date ese regalo.','Mañana puedes notar los músculos: es normal y se pasa.'];
+const diaN=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
+function cuidado(hecho){if(hecho)return CUIDA_POST[diaN()%CUIDA_POST.length];
+ const l=R.hojas.filter(h=>h.f).map(h=>h.f).sort().pop();
+ if(!R.hojas.length)return 'Primera sesión: tómala con calma y fíjate en la técnica. Lo demás llega solo.';
+ if(l){const [y,m,d]=l.split('-').map(Number),dias=Math.round((new Date().setHours(12,0,0,0)-new Date(y,m-1,d,12))/864e5);
+  if(dias===1)return 'Entrenaste ayer. Si sientes el cuerpo cargado, descansar hoy también es parte del plan.';
+  if(dias>=7)return `Volver también es parte del plan. ${g('Bienvenida de vuelta','Bienvenido de vuelta','Qué bueno verte de nuevo')}: hoy, suave y con buena técnica.`}
+ return CUIDA_PRE[diaN()%CUIDA_PRE.length]}
+function planta(d,t,flor){const n=Math.max(0,Math.min(d,16)),H=40+56*Math.min(1,t?d/t:0),top=104-H,nueva=R.hojas.length&&R.hojas[R.hojas.length-1].f===today();
+ let lv='';for(let i=0;i<n;i++){const y=100-(i+1)*(H/(n+1)),s=i%2?1:-1,len=10+Math.min(6,i*.5);
+  lv+=`<path class="${nueva&&i===n-1?'nueva':''}" d="M40 ${y} q ${s*len*.55} ${-len*.75} ${s*len} ${-len*.25} q ${-s*len*.45} ${len*.6} ${-s*len} ${len*.25}Z" fill="var(--leaf)" fill-opacity=".85" stroke="var(--leaf)" stroke-width="1" style="transform-origin:40px ${y}px"/>`}
+ const cima=flor?[0,72,144,216,288].map(r=>`<ellipse cx="40" cy="${top-7}" rx="5" ry="9" fill="var(--acc-b)" fill-opacity=".9" transform="rotate(${r} 40 ${top})"/>`).join('')+`<circle cx="40" cy="${top}" r="4" fill="var(--sun)"/>`:`<ellipse cx="40" cy="${top-3}" rx="3.6" ry="6" fill="var(--acc-b)" fill-opacity=".85"/>`;
+ return `<svg class="planta" viewBox="0 0 80 140" role="img" aria-label="Tu planta: ${d} ${d===1?'hoja':'hojas'}, una por sesión"><path d="M40 104 C ${38} ${104-H*.4} ${43} ${104-H*.7} 40 ${top}" fill="none" stroke="var(--leaf)" stroke-width="2.4" stroke-linecap="round"/>${lv}${cima}<path d="M24 106 L56 106 L52 132 Q40 136 28 132Z" fill="var(--petal)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.4"/><path d="M22 104 L58 104" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></svg>`}
+function hoyTop(d,t,flor,hecho){return `<div class="hoy-top"><div><p class="hoy-hola">${esc(saludo())}</p><p class="hoy-k">${esc(hoyFecha())} · ${d} de ${t} sesiones hechas</p><p class="hoy-cuida">${esc(cuidado(hecho))}</p></div>${planta(d,t,flor)}</div>`}
+Object.assign(window.TDHApp,{hoyTop,trato});
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);

@@ -129,7 +129,10 @@ const FIG={
  curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
  hollow:ln(4,90,96,90,'var(--on-board-soft)')+`<path d="M24,70 Q50,86 82,66" fill="none"/>`+hd(17,64)+ln(24,70,4,60)+ln(82,66,95,60)
 };
-const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}</svg>`;
+const CABEZA={colgada:[50,30,1],escap:[50,30,1],isoarr:[50,15,1],neg:[50,15,1],banda:[50,30,1],iso3:[50,30,1],single:[50,15,1],media:[50,30,1],escalera:[50,15,1],remo:[22,44,1],curl:[46,14,1],hollow:[17,64,-1]};
+const cola=k=>{const c=CABEZA[k];if(!c)return'';const [x,y,s]=c;return `<path d="M${x+5*s},${y-5} C${x+16*s},${y-7} ${x+18*s},${y+5} ${x+13*s},${y+18}" stroke-width="3.4"/><circle cx="${x+8*s}" cy="${y-6}" r="2.4" fill="${K}" stroke="none"/>`};
+const mujer=()=>!!(window.TDHApp&&TDHApp.trato&&TDHApp.trato()==='f');
+const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}${mujer()?cola(k):''}</svg>`;
 function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(e.fig)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div></div>`).join('')}
 
 /* curva del encabezado */
@@ -145,7 +148,7 @@ function draw(){
  let g='';for(let i=0;i<=n;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t+ph}" stroke="var(--on-board)" stroke-opacity=".08"/>`;
  for(let l=1;l<=TP;l++)g+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(l)}" y2="${y(l)}" stroke="var(--on-board)" stroke-opacity=".08"/>`;
  const cw=curWeek(W),cx=x(cw)+pw/n/2,cy=pts[cw*2][1];
- const tier=document.documentElement.dataset.estilo==='cuaderno';let fl='';if(tier)W.forEach((w,i)=>{if(weekOk(W,i)){const fx=(x(i)+x(i+1))/2,fy=pts[i*2][1]-14;fl+=flower(fx,fy,Math.min(1,pw/n/26))}});
+ const tier=(document.documentElement.dataset.estilo||'pizarra')!=='pizarra';let fl='';if(tier)W.forEach((w,i)=>{if(weekOk(W,i)){const fx=(x(i)+x(i+1))/2,fy=pts[i*2][1]-14;fl+=flower(fx,fy,Math.min(1,pw/n/26))}});
  fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${g}
  <line x1="${m.l}" x2="${m.l+pw}" y1="${y(TP+1)}" y2="${y(TP+1)}" stroke="var(--on-board)" stroke-dasharray="6 6" stroke-opacity=".6"/>
  <text x="${m.l+pw}" y="${y(TP+1)-10}" text-anchor="end" fill="var(--on-board)" font-family="Caveat" font-size="22">${esc(PROG.metaCurva||'Meta')}</text>
@@ -190,10 +193,10 @@ function renderHoy(){const W=plan(),el=$('hoy');if(!el)return;const {t,d}=totals
  const A=window.TDHApp||{},hh=A.hojaHoy?A.hojaHoy(PROG.id):null;
  const lab=(i,j)=>(W[i].p===TP?'La prueba':'Semana '+(i+1))+' · '+days(W[i])[j].n;
  const fase=i=>W[i].p===TP?PROG.prueba.nombre:`Fase ${W[i].p+1} · ${PH[W[i].p].n}`;
- let h=`<p class="hoy-k">${esc(new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'}))} · ${d} de ${t} sesiones hechas</p>`;
+ const hecho=!!(hh&&S.done[hh.k]);let h=A.hoyTop?A.hoyTop(d,t,!!S.qed,hecho):'';
  if(S.qed){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Demostrado</h2><p>Lo lograste el ${fdate(S.qed)}.</p>${PROG.siguiente?`<button type="button" class="btn coral" data-start-logro="${esc(PROG.siguiente.id)}">${esc(PROG.siguiente.texto)}</button>`:''}</div></div>`;el.innerHTML=h;return}
  if(!S.started)h+=`<p class="hoy-nota">Antes de tu primera sesión, responde las preguntas de la pestaña Programa: con ellas se arma tu plan. <button type="button" class="link" data-vtab="programa">Ir a las preguntas</button></p>`;
- if(hh&&S.done[hh.k]){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button></div></div>`;
+ if(hecho){const [hi,hj]=hh.k.split('-').map(Number);h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${W[hi]&&days(W[hi])[hj]?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayCard(W,hi,hj)}</div></details>`:''}`;
   if(ni>=0)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(ni,nj)}</summary><div class="days one">${dayCard(W,ni,nj)}</div></details>`}
  else if(ni>=0)h+=`<h2 class="hoy-h">${lab(ni,nj)}</h2><p class="sub" style="margin-bottom:0">${esc(fase(ni))}</p>${A.teaser?A.teaser():''}${checkPanel(W,ni)}${testPanel(W,ni)}<div class="days one">${dayCard(W,ni,nj)}</div>`;
  else h+=testPanel(W,W.length-1)||'<p class="note">Terminaste todas las sesiones del plan.</p>';
@@ -213,7 +216,7 @@ $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;$(
 
 /* celebración */
 function celebrate(){
- const ce=Object.assign({titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},THEME.celebracion||{},PROG.celebracion||{}),sy=document.documentElement.dataset.estilo==='cuaderno'?['✓','π','7,0','∞','√2','✓','Σ','x=1','φ','∎','✓','Δ']:(ce.simbolos||[]);
+ const ce=Object.assign({titulo:'¡Logrado!',texto:'Objetivo cumplido el {fecha}.',subtexto:'',simbolos:[]},THEME.celebracion||{},PROG.celebracion||{}),sy=(document.documentElement.dataset.estilo||'pizarra')!=='pizarra'?['✓','π','7,0','∞','√2','✓','Σ','x=1','φ','∎','✓','Δ']:(ce.simbolos||[]);
  $('qed').innerHTML=sy.map((s,i)=>`<span class="s" style="left:${(i*8.3+3)%100}%;animation-duration:${7+(i%5)*1.6}s;animation-delay:${-(i*1.3)}s">${s}</span>`).join('')+`<div class="in"><div class="big">∎</div><h2>${esc(ce.titulo)}</h2><p style="font-size:20px">${esc(ce.texto.replace('{fecha}',fdate(S.qed)))}</p><p style="opacity:.8">${esc(ce.subtexto||'')}</p><div class="btns" style="justify-content:center;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn coral" data-cert>Ver mi certificado</button>${PROG.siguiente?`<button class="btn ghost" data-siguiente="${esc(PROG.siguiente.id)}" style="color:inherit;border-color:currentColor">${esc(PROG.siguiente.texto)} →</button>`:''}<button class="btn ghost" id="qclose" style="color:inherit;border-color:currentColor">Cerrar</button></div></div>`;
  $('qed').hidden=false;
 }
@@ -223,6 +226,7 @@ document.addEventListener('click',e=>{
  const t=e.target;
  const q=t.closest('.seg button');if(q&&!locked()){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
  const tl=t.closest('#hoy .ex a[href^="#t-"]');if(tl){e.preventDefault();const ex=tl.closest('.ex'),ya=ex.querySelector('.tec-in');if(ya){ya.remove();return}const c=$(tl.getAttribute('href').slice(1));if(c)ex.insertAdjacentHTML('beforeend',`<div class="card tec-in">${c.innerHTML}</div>`);return}
+ const ra=t.closest('#v-dom [data-reabrir]');if(ra){delete S.done[ra.dataset.reabrir];save();all();return}
  const vt=t.closest('#v-dom [data-vtab]');if(vt){window.TDHApp&&TDHApp.setTab(vt.dataset.vtab);renderPane();scrollTo(0,0);return}
  const w=t.closest('.weeks button');if(w){S.sel=+w.dataset.w;save();renderWeeks();return}
  if(t.id==='more'){mo++;renderWeeks();return}
@@ -284,7 +288,7 @@ window.TDHDom={
  markNext:()=>{const n=window.TDHDom.next();if(!n)return;lockIn();S.done[n.i+'-'+n.j]=true;save();all()},
  asComplement:(nd)=>{if(!PROG||!S)return;const qm=PROG.evaluacion.preguntas.find(q=>q.rol==='modo'),qd=PROG.evaluacion.preguntas.find(q=>q.rol==='diasPorSemana');if(qm){const o=qm.opciones.find(o=>o.quitaAccesorios);if(o)S.a[qm.id]=o.valor}if(qd&&!S.started){const o=qd.opciones.find(o=>+o.valor===nd)||qd.opciones[0];S.a[qd.id]=o.valor}save();all()},
  modo:()=>{if(!PROG||!S)return null;const q=PROG.evaluacion.preguntas.find(q=>q.rol==='modo');const o=q&&q.opciones.find(o=>o.valor===S.a[q.id]);return o?(o.quitaAccesorios?'complemento':'completa'):null},
- refresh:()=>{if(PROG&&S)all()},
+ refresh:()=>{if(PROG&&S){renderTec();all()}},
  current:()=>PROG?PROG.id:null,
  load:id=>boot(id),
  summary:()=>{if(!PROG||!S)return null;const W=plan(),r=totals(W),mk=MAIN,sr=mk?series(mk):[];const ds=Object.keys(S.done).length;return{id:PROG.id,nombre:PROG.nombre,dias:nd(),titulo:PROG.titulo||PROG.nombre,teorema:PROG.teorema,started:S.started,qed:S.qed,d:r.d,t:r.t,weeksDone:W.filter((_,i)=>weekOk(W,i)).length,weeks:W.length,metric:mk?{nombre:METRICS[0][1],unidad:METRICS[0][2],serie:sr.map(s=>s.v),primero:sr.length?sr[0].v:null,mejor:best(mk),texto:unit(mk,best(mk))}:null,sesiones:ds}}
