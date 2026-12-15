@@ -18,7 +18,7 @@ JS=r'''(()=>{const E=TDHEstudio,out={err:[],n:0,temas:new Set()};const near=(a,b
  const H=window.TDHDatosEstudio.escapes;out.hist=H.length;out.lit=H.filter(h=>h.grupo==='lit').length;H.forEach(h=>{E.armaEscena(h);const S=E.ESCENAS[h.id],C=E.CINE[h.id];if(!S||!C){out.err.push('sin escena o presentación: '+h.id);return}if(h.caps.length!==6||S.obj.length<6)out.err.push('capítulos u objetos: '+h.id);S.obj.forEach(o=>{if(!E.ICON[o.ic])out.err.push('ícono '+o.ic+' en '+h.id)});const fin=C.pasos[C.pasos.length-1].t;if(fin>10000)out.err.push('presentación de '+fin+' ms: '+h.id);if(!C.pasos.some(p=>p.on&&p.on.includes('nota')&&/«[^»]+»/.test(p.sub)))out.err.push('sin frase: '+h.id);if(/undefined|NaN/.test(JSON.stringify(h)+S.fondo))out.err.push('texto raro: '+h.id)});
  return out})()'''
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    b=getattr(p,os.environ.get('NAVEGADOR','chromium')).launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('if(!localStorage.getItem("tdh-templo-v1"))localStorage.setItem("tdh-templo-v1",JSON.stringify({modo:"completa",estilo:"jardin",trato:"f",activos:[],hojas:[]}))')
     pg.goto(B+'#/estudio');pg.wait_for_selector('.niv-sel')
     ok(pg.locator('a.esc-hero').count()==1 and pg.locator('a.esc-hero canvas[data-sala]').count()==1 and pg.evaluate('''()=>{const a=document.querySelector('a.esc-hero'),b=document.querySelector('.niv-sel');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)}'''),'el escape room es lo primero en Estudia, con una escena y su botón')

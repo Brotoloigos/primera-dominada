@@ -6,7 +6,7 @@ on:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,4 +27,34 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: capturas
+          path: capturas
+  safari:
+    name: Safari (WebKit, como en el iPhone)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar WebKit
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps webkit
+      - name: Juegos y estrés en WebKit
+        env:
+          NAVEGADOR: webkit
+          RAPIDO: '1'
+          CAPTURAS: ${{ github.workspace }}/capturas
+        run: |
+          mkdir -p capturas
+          python -m http.server 8767 --bind 127.0.0.1 &
+          sleep 2
+          python pruebas/p16_clase.py http://localhost:8767/
+          python pruebas/p17_estres.py http://localhost:8767/
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-safari
           path: capturas
