@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});pg.add_init_script(SIN);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(B);pg.wait_for_selector('.modo');ok(pg.locator('.modo').count()==2,'primera vez: elegir cómo usarla');pg.screenshot(path=OUT+'/modo.png')
     pg.click('.modo[data-m="dominada"]');pg.wait_for_timeout(500);ok(pg.locator('#v-dom').is_visible(),'solo dominada abre la dominada')
-    ok(pg.inner_text('#v-dom .back')=='← Cambiar a la app completa','enlace para cambiar a la completa')
+    ok(pg.inner_text('#v-dom .back')=='← Inicio y ajustes','enlace al inicio y ajustes')
     pg.goto(B);pg.reload();pg.wait_for_timeout(800);ok(pg.locator('#v-dom').is_visible(),'al volver a abrir va directo a la dominada')
     pg.click('#v-dom .back');pg.wait_for_selector('.modo');ok('solo dominadas' in pg.inner_text('#v-app'),'muestra el modo actual')
     pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib');ok(pg.locator('details.lib').count()==7,'completa abre el inicio con la biblioteca')

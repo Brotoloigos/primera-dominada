@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Templo">
-<script>try{var r=JSON.parse(localStorage.getItem("tdh-templo-v1")||"{}");if(r.estilo)document.documentElement.dataset.estilo=(r.estilo==="tierno"?"cuaderno":r.estilo);if(r.acento)document.documentElement.dataset.acento=r.acento}catch(e){}</script>
+<script>try{var r=JSON.parse(localStorage.getItem("tdh-templo-v1")||"{}");document.documentElement.dataset.estilo=r.estilo?(r.estilo==="tierno"?"cuaderno":r.estilo):"acuarela";if(r.acento)document.documentElement.dataset.acento=r.acento}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -314,6 +314,22 @@ body.hj-abierta{overflow:hidden}
 .planta{width:84px;height:118px;display:block}
 @media(prefers-reduced-motion:no-preference){.planta .nueva{animation:brota .9s .3s ease both;transform-box:fill-box}}
 @keyframes brota{from{transform:scale(0);opacity:0}}
+/* recorrido: más claro */
+#v-dom[data-tab=hoy] #stat,#v-app[data-tab=hoy] #f-stat,[data-tab=hoy] .board .estilo-btn{display:none}
+[data-tab=hoy] .board h1{font-size:clamp(26px,7vw,38px)}
+[data-tab=hoy] .board{padding-block:20px 18px}
+.hoy-tick{width:48px;height:48px;flex:0 0 auto}
+.empieza{flex-basis:100%;margin-top:6px}
+span.empieza{font-weight:700;color:var(--coral)}
+.pn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-size:16px;font-family:var(--font);margin-right:10px;vertical-align:3px}
+.inst-card{border:2px dashed var(--coral);border-radius:var(--r);padding:14px 16px;background:var(--bg);margin:0 0 18px}
+.inst-t{margin:0 0 6px;font-weight:800;font-size:17px}
+.inst-card ol{margin:0 0 8px;padding-left:22px;display:grid;gap:4px}
+.inst-card p{margin:0 0 6px}
+.ic-share{width:16px;height:19px;vertical-align:-3px;color:#2f7cf6}
+.inst-card .link{padding:4px 0;min-height:36px}
+.inst-mini{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 14px;border-width:1.5px}
+.inst-mini p{margin:0;font-size:15px;flex:1 1 220px}
 </style>
 </head><body>
 
@@ -387,6 +403,6 @@ body.hj-abierta{overflow:hidden}
 <div id="qed" hidden></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="dominada.js?v=18"></script>
-<script src="app.js?v=18"></script>
+<script src="dominada.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body></html>

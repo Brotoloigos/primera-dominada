@@ -26,13 +26,13 @@ const NOTA=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 C36 5 44 
 const QEDG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="var(--acc-b)"/></svg>`;
 if(R.estilo==='tierno'){R.estilo='cuaderno';saveR()}
 const ESTILOS=['pizarra','cuaderno','acuarela'];
-const estilo=()=>ESTILOS.includes(R.estilo)?R.estilo:'pizarra';
-const ACENTOS=[['','Del estilo',null],['terracota','Terracota','#b0553d'],['salvia','Salvia','#4d7759'],['ciruela','Ciruela','#8a4a7c'],['tinta','Tinta','#2f5d9a']];
+const estilo=()=>ESTILOS.includes(R.estilo)?R.estilo:'acuarela';
+const ACENTOS=[['','Original',null],['terracota','Terracota','#b0553d'],['salvia','Salvia','#4d7759'],['ciruela','Ciruela','#8a4a7c'],['tinta','Tinta','#2f5d9a']];
 const trato=()=>['f','m','n'].includes(R.trato)?R.trato:'n';
 const g=(f,m,n)=>({f,m,n})[trato()];
 function applyEstilo(){document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo(),de=document.documentElement;de.dataset.estilo=t;if(R.acento)de.dataset.acento=R.acento;else delete de.dataset.acento;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='cuaderno'?'#fbf8f1':t==='acuarela'?'#eaf0e5':'#22332d';document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent='Estilo: '+t);document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML()+acentosHTML());document.querySelectorAll('[data-personal]').forEach(c=>{if(!c.innerHTML)c.innerHTML=personalHTML()});document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=acertHTML()+hojaAjHTML())}
 function estilosHTML(){const t=estilo(),b=(e,sw,ic,l)=>`<button type="button" class="estilo" data-e="${e}" aria-pressed="${t===e}"><span class="sw ${sw}">${ic}</span>${l}</button>`;return b('pizarra','sw-p','<svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>','Pizarra')+b('cuaderno','sw-c','<svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','Cuaderno')+b('acuarela','sw-a','<svg viewBox="0 0 20 20" width="20" height="20"><path d="M6 17 C7 11 10 7 15 4 M8 12 C5 11 4 9 4.5 7 C7 7.5 8 9.5 8 12Z M10 9 C12 9.5 14 8.5 14.5 6.5" fill="none" stroke="#4d7759" stroke-width="1.8" stroke-linecap="round"/></svg>','Acuarela')}
-function acentosHTML(){const v=R.acento||'';return `<div class="acentos" role="group" aria-label="Color de acento">${ACENTOS.map(([k,l,c])=>`<button type="button" class="acento" data-acento="${k}" aria-pressed="${v===k}"><i style="background:${c||'conic-gradient(#d94a2f 0 33%,#c8372d 0 66%,#b0553d 0)'}"></i>${l}</button>`).join('')}</div>`}
+function acentosHTML(){const v=R.acento||'';return `<div class="acentos" role="group" aria-label="Color de acento">${ACENTOS.map(([k,l,c])=>`<button type="button" class="acento" data-acento="${k}" aria-pressed="${v===k}"><i style="background:${c||'radial-gradient(circle at 35% 35%,#fff 0 18%,transparent 19%),linear-gradient(135deg,#d94a2f,#b0553d)'}"></i>${l}</button>`).join('')}</div>`}
 function personalHTML(){return `<label class="campo">Tu nombre<input type="text" data-nombre maxlength="30" autocomplete="given-name" placeholder="Opcional" value="${esc(R.nombre||'')}"></label><p class="campo-l">Cómo te hablo</p><div class="seg2" data-tratos>${[['f','En femenino'],['m','En masculino'],['n','Neutro']].map(([v,l])=>`<button type="button" data-trato="${v}" aria-pressed="${trato()===v}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">Se usa en los saludos y en las figuras de los ejercicios.</p>`}
 function setEstilo(t){R.estilo=t;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
 document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]');if(b)setEstilo(b.dataset.e);
@@ -115,7 +115,7 @@ function route(){
  if(a==='modo')return viewModo();
  if(!R.modo&&!a)return viewModo();
  if(R.modo==='dominada'&&!a){location.replace('#/p/'+curLogro());return}
- if(a==='p'&&isLogro(b)){if(window.TDHDom&&TDHDom.current()!==b)TDHDom.load(b);const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Cambiar a la app completa':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(b)){R.activos.push(b);saveR()}show(false);document.title=LOGROS[b].nombre;window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
+ if(a==='p'&&isLogro(b)){if(window.TDHDom&&TDHDom.current()!==b)TDHDom.load(b);const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Inicio y ajustes':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(b)){R.activos.push(b);saveR()}show(false);document.title=LOGROS[b].nombre;window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
  show(true);scrollTo(0,0);
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
  if(a==='cuaderno')return viewCuaderno();
@@ -127,11 +127,11 @@ addEventListener('hashchange',route);
 function pintaBienv(){const h=document.querySelector('#v-app .bv-h1');if(h)h.textContent=R.nombre?`${g('Bienvenida','Bienvenido','Te damos la bienvenida')}, ${R.nombre}`:'El Templo del Hierro'}
 function viewModo(){
  show(true);scrollTo(0,0);document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">Antes de empezar, hazla tuya: tu nombre, cómo se ve y cómo quieres usarla. Todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
- <section class="band"><div class="wrap bienv">
- <div class="paso"><h2>Tú</h2><div data-personal></div></div>
- <div class="paso"><h2>Cómo se ve</h2><p class="note" style="margin:0">El estilo y el color de acento cambian al tiro.</p><div class="estilos" data-estilos></div></div>
- <div class="paso"><h2>Cómo quieres usarla</h2><div class="modos">
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">Tu entrenamiento de fuerza, con un poco de matemática y mucho cariño. Antes de empezar, hazla tuya: son tres pasos y todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
+ <section class="band"><div class="wrap bienv">${instalarHTML('bienvenida')}
+ <div class="paso"><h2><span class="pn">1</span>Tú</h2><div data-personal></div></div>
+ <div class="paso"><h2><span class="pn">2</span>Cómo se ve</h2><p class="note" style="margin:0">El estilo y el color de acento cambian al tiro.</p><div class="estilos" data-estilos></div></div>
+ <div class="paso"><h2><span class="pn">3</span>Cómo quieres usarla</h2><p class="note" style="margin:0 0 10px">Toca una para entrar.</p><div class="modos">
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
  <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo dominadas</b><span>De cero a tu primera dominada, y después de una a cinco. Sin nada más en la pantalla.</span></button>
  </div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo dominadas':'la app completa'}.</p>`:''}</div>
@@ -228,10 +228,10 @@ async function viewF(id){
    <label class="chk"><input type="checkbox" data-fdone="${k}" ${st.done[k]?'checked':''}> Sesión hecha</label>
    <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}
  function renderHoyF(){const el=$('f-hoy');if(!el)return;const r=totalsF(p,st),nx=ds.slice().sort((x,y)=>x.semana-y.semana||x.dia-y.dia).find(d=>!st.done[dkey(d)]),hh=hojaHoy(id),lab=d=>`Semana ${d.semana} · Día ${d.dia}`;
-  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho);
-  if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`}
+  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho)+instalarHTML('hoy');
+  if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`}
   else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p>${teaserHTML()}<div class="days one">${dayHTML(nx)}</div>`;
-  else h+='<div class="hoy-ok"><span class="hand">∎</span><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Puedes repetirlo o elegir otro desde el inicio.</p></div></div>';
+  else h+='<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Puedes repetirlo o elegir otro desde el inicio.</p></div></div>';
   el.innerHTML=h}
  function renderTab(){const t=tabDe(!!st.started);V.dataset.tab=t;$('f-tabs').innerHTML=tabsHTML(t);if(t==='hoy'){$('f-week').innerHTML='';$('f-weeks').innerHTML='';renderHoyF()}else{$('f-hoy').innerHTML='';renderWeek()}}
  function renderWeek(){
@@ -532,15 +532,15 @@ async function viewCuaderno(){
  await tema();document.title='Tu cuaderno';const H=R.hojas,total=mentes().length,des=Math.min(H.length,total);
  const back=PREV&&PREV!=='#/cuaderno'?PREV:(R.modo==='dominada'?'#/p/'+curLogro():'#/');
  const porDia={};H.forEach(h=>{if(h.f)(porDia[h.f]=porDia[h.f]||[]).push(h.n)});
- const hoy=today(),ini=lunes(new Date());ini.setDate(ini.getDate()-7*11);
+ const hoy=today(),ini=lunes(new Date()),pri=H.filter(x=>x.f).map(x=>x.f).sort()[0];let nS=4;if(pri){const [y,m,dd]=pri.split('-').map(Number);nS=Math.min(12,Math.max(4,Math.round((ini-lunes(new Date(y,m-1,dd)))/6048e5)+1))}ini.setDate(ini.getDate()-7*(nS-1));
  let cal='<span></span>'+['L','M','M','J','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('');
- for(let w=0;w<12;w++){const d0=new Date(ini);d0.setDate(d0.getDate()+7*w);const prev=new Date(d0);prev.setDate(prev.getDate()-7);
+ for(let w=0;w<nS;w++){const d0=new Date(ini);d0.setDate(d0.getDate()+7*w);const prev=new Date(d0);prev.setDate(prev.getDate()-7);
   cal+=`<span class="cm">${w===0||prev.getMonth()!==d0.getMonth()?esc(d0.toLocaleDateString('es-CL',{month:'short'}).replace('.','')):''}</span>`;
   for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=ymd(d),l=porDia[k];
    cal+=`<span class="c${l?' on':''}${k===hoy?' hoy':''}${k>hoy?' fut':''}" title="${esc(fechaL(k))}${l?' · hoja '+l.join(', '):''}">${l?l[l.length-1]:d.getDate()}</span>`}}
  V.innerHTML=`<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="${back}" class="back">← Volver</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>Tu cuaderno</h1><p class="lead">Una hoja por cada sesión que terminas. Cada una trae su número, una mente de la matemática y algo para pensar.</p>
  <div class="stat" id="cu-stat"><div><b>${H.length}</b><span>${H.length===1?'hoja':'hojas'}</span></div><div><b>${des} de ${total}</b><span>mentes desbloqueadas</span></div><div><b>${racha()}</b><span>semanas seguidas</span></div></div></div></header>
- <section class="band"><div class="wrap cuad"><div><h2>Calendario</h2><p class="sub">Las últimas doce semanas. Cada día entrenado muestra el número de su hoja.</p><div class="cal">${cal}</div></div>
+ <section class="band"><div class="wrap cuad"><div><h2>Calendario</h2><p class="sub">Cada día entrenado muestra el número de su hoja.</p><div class="cal">${cal}</div></div>
  <div><h2>Hojas</h2>${H.length?`<div class="minis">${H.slice().reverse().map(h=>{const m=menteDe(h.n);return `<button type="button" class="mini" data-hoja="${h.n}"><span class="hand">${h.n}</span><span class="mf">${esc(h.f?fechaL(h.f):'Antes del cuaderno')}</span>${m?`<span class="mm">${esc(m.quien)}</span>`:''}</button>`}).join('')}</div>`:'<p class="note">Todavía no hay hojas. Marca una sesión como hecha y aparece la primera.</p>'}</div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Mentes del cuaderno</h2><p class="sub">${des===total?'Colección completa. Las hojas que vienen repasan a estas mismas mentes.':`Cada hoja desbloquea una. Te faltan ${total-des}.`}</p><div class="mentes">${mentes().map((m,i)=>i<des?`<button type="button" class="mt" data-hoja="${i+1}"><b>${esc(m.quien)}</b><span>hoja ${i+1}</span></button>`:`<span class="mt lock"><b>?</b><span>hoja ${i+1}</span></span>`).join('')}</div>${hojaAjHTML()}</div></section>${footer}`;applyEstilo();
  V.onclick=e=>{const b=e.target.closest('[data-hoja]');if(b){const h=R.hojas[+b.dataset.hoja-1];if(h)abrirHoja(h,true)}}}
@@ -575,6 +575,23 @@ function planta(d,t,flor){const n=Math.max(0,Math.min(d,16)),H=40+56*Math.min(1,
  return `<svg class="planta" viewBox="0 0 80 140" role="img" aria-label="Tu planta: ${d} ${d===1?'hoja':'hojas'}, una por sesión"><path d="M40 104 C ${38} ${104-H*.4} ${43} ${104-H*.7} 40 ${top}" fill="none" stroke="var(--leaf)" stroke-width="2.4" stroke-linecap="round"/>${lv}${cima}<path d="M24 106 L56 106 L52 132 Q40 136 28 132Z" fill="var(--petal)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.4"/><path d="M22 104 L58 104" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></svg>`}
 function hoyTop(d,t,flor,hecho){return `<div class="hoy-top"><div><p class="hoy-hola">${esc(saludo())}</p><p class="hoy-k">${esc(hoyFecha())} · ${d} de ${t} sesiones hechas</p><p class="hoy-cuida">${esc(cuidado(hecho))}</p></div>${planta(d,t,flor)}</div>`}
 Object.assign(window.TDHApp,{hoyTop,trato});
+
+/* ---------- instalar en la pantalla de inicio ---------- */
+const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const esMovil=esIOS||/Android|Mobile/.test(navigator.userAgent);
+const instalada=()=>!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+let BIP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;document.querySelectorAll('[data-inst-go]').forEach(b=>b.hidden=false)});
+addEventListener('appinstalled',()=>{document.querySelectorAll('.inst-card').forEach(c=>c.remove())});
+const COMPARTIR='<svg class="ic-share" viewBox="0 0 20 24" aria-label="Compartir"><path d="M10 15 V2 M5.5 6.5 L10 2 L14.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10 H3.5 V22 H16.5 V10 H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function instalarHTML(lugar){if(!esMovil||instalada())return'';if(lugar==='hoy'&&R.instNo&&Date.now()-R.instNo<7*864e5)return'';
+ const no=lugar==='hoy'?'<button type="button" class="link" data-inst-no>Ahora no</button>':'';
+ if(lugar==='hoy')return `<div class="inst-card inst-mini"><p>${esIOS?`Agrégala a tu inicio: ${COMPARTIR} <b>Compartir</b> → <b>«Agregar a inicio»</b>.`:'Instálala: menú ⋮ → <b>«Instalar app»</b>.'}</p>${!esIOS&&BIP?'<button type="button" class="btn coral" data-inst-go>Instalar</button>':''}${no}</div>`;
+ if(esIOS)return `<div class="inst-card"><p class="inst-t">Tenla a un toque, como una app</p><ol><li>Toca ${COMPARTIR} <b>Compartir</b>, abajo en Safari.</li><li>Elige <b>«Agregar a inicio»</b>.</li><li>Ábrela desde el ícono nuevo.</li></ol><p class="note">Mejor antes de anotar: la app de la pantalla de inicio guarda su progreso aparte de Safari.</p>${no}</div>`;
+ return `<div class="inst-card"><p class="inst-t">Instálala en tu teléfono</p><p>Queda con su ícono y funciona sin internet.</p><div class="btns"><button type="button" class="btn coral" data-inst-go ${BIP?'':'hidden'}>Instalar</button>${no}</div><p class="note" ${BIP?'hidden':''}>En el menú ⋮ del navegador, elige «Instalar app» o «Agregar a pantalla de inicio».</p></div>`}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-inst-no]')){R.instNo=Date.now();saveR();e.target.closest('.inst-card').remove();return}
+ if(e.target.closest('[data-inst-go]')&&BIP){BIP.prompt();try{await BIP.userChoice}catch(x){}BIP=null}});
+Object.assign(window.TDHApp,{instalar:instalarHTML});
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);

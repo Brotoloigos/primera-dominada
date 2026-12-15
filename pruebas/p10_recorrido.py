@@ -1,0 +1,42 @@
+"""Recorrido de primera vez, como en un iPhone: bienvenida, instalar, preguntas, empezar, primera sesión, hoja, cuaderno y sin internet."""
+import sys,os
+from playwright.sync_api import sync_playwright
+B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
+OUT=os.environ.get('CAPTURAS','/tmp')
+def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
+UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'
+with sync_playwright() as p:
+    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':664},user_agent=UA,is_mobile=True,has_touch=True)
+    pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(B);pg.wait_for_selector('.modo')
+    ok(pg.get_attribute('html','data-estilo')=='acuarela','la primera impresión es cálida: estilo Acuarela')
+    ok(pg.locator('#v-app .inst-card').count()==1 and 'Agregar a inicio' in pg.inner_text('#v-app .inst-card'),'en iPhone, la bienvenida explica cómo dejarla en el inicio')
+    ok(pg.locator('#v-app .pn').count()==3,'la bienvenida son tres pasos numerados')
+    pg.fill('#v-app input[data-nombre]','Valentina');pg.locator('#v-app input[data-nombre]').press('Enter');pg.tap('#v-app [data-trato="f"]')
+    pg.tap('.modo[data-m="dominada"]');pg.wait_for_selector('#qs .q')
+    ok(pg.get_attribute('#v-dom','data-tab')=='programa','sin plan todavía, abre donde están las preguntas')
+    ok(pg.locator('#qs button[aria-pressed=true]').count()==0,'las preguntas parten sin respuesta marcada')
+    ok('faltan' in pg.inner_text('#result') and pg.locator('#empezar').count()==0,'dice cuántas respuestas faltan')
+    for q in pg.locator('#qs .q').all(): q.locator('button').first.tap()
+    ok(pg.locator('#empezar').is_visible(),'con todo respondido aparece «Empezar mi plan»')
+    pg.tap('#empezar');pg.wait_for_selector('#hoy .hoy-h')
+    ok(pg.get_attribute('#v-dom','data-tab')=='hoy','«Empezar mi plan» la lleva a Hoy')
+    ok('Valentina' in pg.inner_text('#hoy .hoy-hola') and pg.locator('#hoy .hoy-nota').count()==0,'Hoy la saluda y ya no pide responder preguntas')
+    ok(pg.locator('#hoy .inst-mini').count()==1,'en Hoy, instalar es solo una línea')
+    y=pg.locator('#hoy .day').bounding_box()['y'];ok(y<664+250,'la sesión empieza cerca del primer pantallazo (y=%d)'%y)
+    pg.tap('#hoy [data-inst-no]');ok(pg.locator('#hoy .inst-mini').count()==0,'«Ahora no» la quita')
+    pg.locator('#hoy .rest').first.tap();ok(pg.locator('#timer').is_visible(),'el descanso se inicia con un toque');pg.tap('#tstop')
+    for i in pg.locator('#hoy input[data-log]').all(): i.fill('6')
+    pg.locator('#hoy input[data-id]').first.tap();pg.wait_for_selector('#hoja .hj-cover');pg.tap('#hoja .hj-cover');pg.wait_for_selector('#hoja .hj-in.vista');pg.wait_for_timeout(700)
+    ok('Hoja 1' in pg.inner_text('#hoja'),'terminar la sesión regala la hoja 1');pg.tap('#hoja [data-hj-x]')
+    ok('Hoy ya entrenaste' in pg.inner_text('#hoy') and pg.locator('#hoy .hoy-tick').count()==1,'Hoy celebra con un visto bueno')
+    pg.tap('#dom-tabs a[href="#/cuaderno"]');pg.wait_for_selector('#cu-stat')
+    ok(pg.locator('.cal .cm').count()<=6,'el calendario no se llena de semanas vacías al empezar')
+    pg.tap('#v-app a.back');pg.wait_for_selector('#hoy .hoy-hola')
+    # sin internet: la app ya visitada sigue abriendo
+    pg.wait_for_timeout(1500);ctx.set_offline(True);pg.reload();pg.wait_for_selector('#hoy .hoy-hola',timeout=10000)
+    ok('Hoy ya entrenaste' in pg.inner_text('#hoy'),'sin internet, abre igual con todo lo anotado')
+    ctx.set_offline(False)
+    ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
+    b.close()
+print(f"\n{R['ok']} bien, {R['fail']} mal");sys.exit(1 if R['fail'] else 0)

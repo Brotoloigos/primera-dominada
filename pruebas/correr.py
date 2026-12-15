@@ -16,7 +16,8 @@ if len(sys.argv)>1: base=sys.argv[1]
 else: _,base=servidor()
 os.environ.setdefault('CAPTURAS',tempfile.mkdtemp(prefix='capturas-'))
 fallas=[]
-for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'p[0-9]_*.py'))):
+import re
+for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'p[0-9]*_*.py')),key=lambda x:int(re.match(r'p(\d+)_',os.path.basename(x)).group(1))):
     nombre=os.path.basename(f);print(f'\n=== {nombre} ===',flush=True)
     r=subprocess.run([sys.executable,f,base],timeout=900)
     if r.returncode: fallas.append(nombre)

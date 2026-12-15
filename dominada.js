@@ -58,12 +58,13 @@ function lockIn(){if(!locked()){S.weeks=gen(S.a);S.started=today()}}
 
 function renderQs(){
  const L=locked();
- $('qs').innerHTML=Q.map(q=>`<div class="q"><span class="t">${q.t}</span><div class="seg">${q.o.map(([v,l])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${S.a[q.k]===v}" ${L?'disabled':''}>${l}</button>`).join('')}</div></div>`).join('');
+ const tq=S.tq||{};$('qs').innerHTML=Q.map(q=>`<div class="q"><span class="t">${q.t}</span><div class="seg">${q.o.map(([v,l])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${(L||tq[q.k])&&S.a[q.k]===v}" ${L?'disabled':''}>${l}</button>`).join('')}</div></div>`).join('');
  $('hsub').textContent=L?`Tu plan está en marcha desde el ${fdate(S.started)}. Para cambiar estas respuestas, usa “Empezar de nuevo” al final de la página.`:'Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.';
 }
 function renderResult(W){
  const p=PH[Math.min(W[0].p,TP-1)],mn=role('modo');
- $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${W[0].p+1} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${mn&&mn.nota?mn.nota:p.d}</span>`;
+ const falta=locked()?0:Q.filter(q=>!(S.tq||{})[q.k]).length;
+ $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${W[0].p+1} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${mn&&mn.nota?mn.nota:p.d}</span>${locked()?'':falta?`<span class="empieza">Te ${falta===1?'falta 1 respuesta':'faltan '+falta+' respuestas'} para armar tu plan.</span>`:'<button type="button" class="btn coral empieza" id="empezar">Empezar mi plan</button>'}`;
 }
 function renderStat(W){
  const {t,d}=totals(W),cur=curWeek(W),bn=MAIN?best(MAIN):0,ml=METRICS[0];
@@ -193,10 +194,10 @@ function renderHoy(){const W=plan(),el=$('hoy');if(!el)return;const {t,d}=totals
  const A=window.TDHApp||{},hh=A.hojaHoy?A.hojaHoy(PROG.id):null;
  const lab=(i,j)=>(W[i].p===TP?'La prueba':'Semana '+(i+1))+' · '+days(W[i])[j].n;
  const fase=i=>W[i].p===TP?PROG.prueba.nombre:`Fase ${W[i].p+1} · ${PH[W[i].p].n}`;
- const hecho=!!(hh&&S.done[hh.k]);let h=A.hoyTop?A.hoyTop(d,t,!!S.qed,hecho):'';
- if(S.qed){h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Demostrado</h2><p>Lo lograste el ${fdate(S.qed)}.</p>${PROG.siguiente?`<button type="button" class="btn coral" data-start-logro="${esc(PROG.siguiente.id)}">${esc(PROG.siguiente.texto)}</button>`:''}</div></div>`;el.innerHTML=h;return}
- if(!S.started)h+=`<p class="hoy-nota">Antes de tu primera sesión, responde las preguntas de la pestaña Programa: con ellas se arma tu plan. <button type="button" class="link" data-vtab="programa">Ir a las preguntas</button></p>`;
- if(hecho){const [hi,hj]=hh.k.split('-').map(Number);h+=`<div class="hoy-ok"><span class="hand">∎</span><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${W[hi]&&days(W[hi])[hj]?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayCard(W,hi,hj)}</div></details>`:''}`;
+ const hecho=!!(hh&&S.done[hh.k]);let h=(A.hoyTop?A.hoyTop(d,t,!!S.qed,hecho):'')+(A.instalar?A.instalar('hoy'):'');
+ if(S.qed){h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Demostrado</h2><p>Lo lograste el ${fdate(S.qed)}.</p>${PROG.siguiente?`<button type="button" class="btn coral" data-start-logro="${esc(PROG.siguiente.id)}">${esc(PROG.siguiente.texto)}</button>`:''}</div></div>`;el.innerHTML=h;return}
+ if(!S.started)h+=`<p class="hoy-nota">Tu plan todavía no empieza. Responde las preguntas de Programa y toca «Empezar mi plan»: así queda a tu medida. <button type="button" class="link" data-vtab="programa">Ir a las preguntas</button></p>`;
+ if(hecho){const [hi,hj]=hh.k.split('-').map(Number);h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${W[hi]&&days(W[hi])[hj]?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayCard(W,hi,hj)}</div></details>`:''}`;
   if(ni>=0)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(ni,nj)}</summary><div class="days one">${dayCard(W,ni,nj)}</div></details>`}
  else if(ni>=0)h+=`<h2 class="hoy-h">${lab(ni,nj)}</h2><p class="sub" style="margin-bottom:0">${esc(fase(ni))}</p>${A.teaser?A.teaser():''}${checkPanel(W,ni)}${testPanel(W,ni)}<div class="days one">${dayCard(W,ni,nj)}</div>`;
  else h+=testPanel(W,W.length-1)||'<p class="note">Terminaste todas las sesiones del plan.</p>';
@@ -224,8 +225,9 @@ function celebrate(){
 /* eventos */
 document.addEventListener('click',e=>{
  const t=e.target;
- const q=t.closest('.seg button');if(q&&!locked()){S.a[q.dataset.k]=q.dataset.v;S.sel=null;save();all();return}
+ const q=t.closest('.seg button');if(q&&!locked()){S.a[q.dataset.k]=q.dataset.v;S.tq=S.tq||{};S.tq[q.dataset.k]=1;S.sel=null;save();all();return}
  const tl=t.closest('#hoy .ex a[href^="#t-"]');if(tl){e.preventDefault();const ex=tl.closest('.ex'),ya=ex.querySelector('.tec-in');if(ya){ya.remove();return}const c=$(tl.getAttribute('href').slice(1));if(c)ex.insertAdjacentHTML('beforeend',`<div class="card tec-in">${c.innerHTML}</div>`);return}
+ if(t.id==='empezar'){lockIn();save();window.TDHApp&&TDHApp.setTab('hoy');all();scrollTo(0,0);return}
  const ra=t.closest('#v-dom [data-reabrir]');if(ra){delete S.done[ra.dataset.reabrir];save();all();return}
  const vt=t.closest('#v-dom [data-vtab]');if(vt){window.TDHApp&&TDHApp.setTab(vt.dataset.vtab);renderPane();scrollTo(0,0);return}
  const w=t.closest('.weeks button');if(w){S.sel=+w.dataset.w;save();renderWeeks();return}
