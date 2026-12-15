@@ -132,6 +132,56 @@
    "quien": "Alfréd Rényi",
    "frase": "Un matemático es una máquina que convierte café en teoremas.",
    "dato": "La popularizó su amigo Paul Erdős, que publicó cerca de 1.500 artículos con más de 500 coautores y vivía con una maleta, alojándose en casas de colegas. Hoy los matemáticos calculan su «número de Erdős»: cuántos pasos de coautoría los separan de él."
+  },
+  {
+   "quien": "Julia Robinson",
+   "frase": "Más que ser recordada como la primera mujer en esto o aquello, preferiría ser recordada, como debe ser un matemático, simplemente por los teoremas que he demostrado.",
+   "dato": "Fue la primera matemática elegida en la Academia Nacional de Ciencias de EE. UU. (1975) y la primera mujer en presidir la Sociedad Matemática Estadounidense (1983). Su trabajo fue clave para resolver el décimo problema de Hilbert."
+  },
+  {
+   "quien": "Srinivasa Ramanujan",
+   "dato": "Aprendió casi solo con un libro de fórmulas. En 1913 le escribió a Hardy una carta con resultados asombrosos y Hardy lo invitó a Cambridge. Dejó unas 3.900 fórmulas, y algunas todavía se estudian."
+  },
+  {
+   "quien": "Mary Cartwright",
+   "dato": "Durante la Segunda Guerra Mundial estudió con J. E. Littlewood unas ecuaciones de los radares y descubrió comportamientos impredecibles: fue de las primeras en ver lo que hoy llamamos caos. En 1947 fue la primera matemática elegida en la Royal Society."
+  },
+  {
+   "quien": "Euclides",
+   "frase": "No hay camino real hacia la geometría.",
+   "dato": "Sus Elementos, escritos hacia el año 300 a. C., fueron el libro de texto de geometría durante más de dos mil años. Ahí demostró que los números primos nunca se acaban."
+  },
+  {
+   "quien": "Maryna Viazovska",
+   "dato": "En 2016 demostró cuál es la forma más apretada de empaquetar esferas en 8 dimensiones, con una prueba de pocas páginas. En 2022 fue la segunda mujer en ganar la Medalla Fields."
+  },
+  {
+   "quien": "Leonardo de Pisa",
+   "dato": "Más conocido como Fibonacci. En su Liber Abaci (1202) convenció a Europa de usar los números del 0 al 9 en vez de los romanos. Ahí aparece el problema de los conejos que da 1, 1, 2, 3, 5, 8…"
+  },
+  {
+   "quien": "Grace Chisholm Young",
+   "dato": "En 1895 fue la primera mujer en obtener un doctorado en Alemania con el examen regular, en Göttingen. Con su esposo escribió un libro para enseñar geometría a niños doblando y recortando papel."
+  },
+  {
+   "quien": "Pitágoras",
+   "dato": "En su comunidad de Crotona estudiaban los números como la clave del mundo, y descubrieron que las notas que suenan bien juntas corresponden a proporciones simples. El teorema que lleva su nombre ya lo usaban los babilonios siglos antes."
+  },
+  {
+   "quien": "Mary Everest Boole",
+   "dato": "Educadora que inventó el bordado de curvas: unir puntos con hilo, siempre en línea recta, hasta que aparece una curva. Era sobrina de George Everest, el del monte Everest."
+  },
+  {
+   "quien": "D. R. Kaprekar",
+   "dato": "Fue profesor de colegio en Devlali, India, y jugaba con los números por placer. En 1949 descubrió la constante 6174: casi todo número de cuatro cifras llega a ella en pocos pasos."
+  },
+  {
+   "quien": "Marjorie Lee Browne",
+   "dato": "En 1949 fue una de las primeras mujeres afroamericanas en doctorarse en matemática en EE. UU. Dedicó su carrera a formar profesores de matemática."
+  },
+  {
+   "quien": "Eugenia Cheng",
+   "dato": "Matemática y pianista, explica ideas abstractas con recetas de cocina. En su libro How to Bake Pi (2015), cada capítulo parte con una receta."
   }
  ],
  "fraseFinal": {

@@ -101,7 +101,7 @@ function renderWeeks(){
  const i=S.sel,w=W[i],q=w.p===TP||!MATH.length?HILB:MATH[(i+mo)%MATH.length];
  const title=w.p===TP?PROG.prueba.nombre:`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?` · semana ${w.k+1}: un poco más`:'');
  const L=locked();
- $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p>${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div>
+ $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p><div class="mx-acc">${w.p===TP||!MATH.length?'':`<a class="more" href="#/aprende/m/${(i+mo)%MATH.length}">Leer más</a>`}${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div></div>
  <div class="days">${days(w).map((_,j)=>dayCard(W,i,j)).join('')}</div>`;
  const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
 }

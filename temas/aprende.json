@@ -1,0 +1,835 @@
+{
+ "formato": "templo-aprende/1",
+ "mentes": {
+  "Maryam Mirzakhani": {
+   "anios": "1977–2017",
+   "lugar": "Teherán, Irán",
+   "quien_es": "Creció en Irán, ganó dos medallas de oro en la Olimpiada Internacional de Matemática y fue profesora en la Universidad de Stanford.",
+   "idea": {
+    "titulo": "Los caminos más cortos sobre superficies curvas",
+    "texto": "Estudió superficies con forma de rosquilla de uno o varios hoyos, y los caminos más cortos que se pueden trazar sobre ellas, llamados geodésicas. Descubrió una fórmula para contar cuántas geodésicas cerradas hay de cada largo.\nTambién estudió billares: una bola que rebota para siempre dentro de una mesa con forma de polígono, y qué recorridos puede hacer.",
+    "ejemplo": "Sobre una dona, un camino puede dar la vuelta por el hoyo o rodear el anillo. Cada forma de enrollarse tiene un camino más corto, como un elástico que se tensa."
+   },
+   "importa": "Unió la geometría, el álgebra y la probabilidad de maneras nuevas. Su forma de pensar dibujando inspiró a muchas personas a mirar los problemas con paciencia.",
+   "pregunta": {
+    "q": "Sobre una pelota, ¿cuál es el camino más corto entre dos puntos?",
+    "a": "Un arco del círculo más grande que pasa por ambos. Por eso los aviones que van lejos parecen hacer una curva en el mapa."
+   },
+   "buscar": "Maryam Mirzakhani geodésicas",
+   "conceptos": []
+  },
+  "Arquímedes": {
+   "anios": "c. 287–212 a. C.",
+   "lugar": "Siracusa, Sicilia",
+   "quien_es": "El matemático más grande de la Antigüedad. Calculó áreas y volúmenes con métodos que anticiparon en casi dos mil años el cálculo moderno.",
+   "idea": {
+    "titulo": "Encerrar a π entre polígonos",
+    "texto": "No se puede medir el contorno de un círculo con una regla recta. Arquímedes dibujó un polígono por dentro y otro por fuera del círculo, y fue duplicando sus lados: 6, 12, 24, 48 y 96. El contorno del círculo queda atrapado entre los dos.\nCon 96 lados demostró que π está entre 3 10/71 y 3 1/7, es decir, entre 3,1408 y 3,1429.",
+    "ejemplo": "Un hexágono dentro de un círculo de radio 1 tiene seis lados de largo 1: perímetro 6. El círculo es más largo, 2π, así que π es mayor que 3."
+   },
+   "importa": "Su idea de aproximar algo curvo con muchos trozos rectos es la base del cálculo integral, que se usa en toda la ciencia y la ingeniería.",
+   "pregunta": {
+    "q": "Si duplicas los lados del polígono una y otra vez, ¿qué le pasa a su perímetro?",
+    "a": "Se acerca cada vez más al contorno del círculo. En el límite, es igual: esa es la idea de un límite."
+   },
+   "buscar": "método de exhaución Arquímedes",
+   "conceptos": [
+    "pi"
+   ]
+  },
+  "Grace Hopper": {
+   "anios": "1906–1992",
+   "lugar": "Nueva York, EE. UU.",
+   "quien_es": "Doctora en matemática por Yale y contraalmirante de la Armada de Estados Unidos. Programó uno de los primeros computadores, el Harvard Mark I.",
+   "idea": {
+    "titulo": "Que las máquinas entiendan palabras",
+    "texto": "En los años cincuenta, programar era escribir largas listas de números. Grace Hopper pensó que el computador mismo podía traducir instrucciones parecidas al inglés a su idioma de ceros y unos. Así creó el compilador.\nMuchos le dijeron que no se podía. Ella lo hizo funcionar y después impulsó COBOL, un lenguaje que aún corre en bancos de todo el mundo.",
+    "ejemplo": "Tú escribes algo como «SUMA SUELDO MÁS BONO». El compilador lo convierte en las instrucciones exactas que la máquina ejecuta."
+   },
+   "importa": "Toda app, incluida esta, se escribió en un lenguaje que un compilador traduce. Sin esa idea, programar seguiría siendo cosa de muy pocas personas.",
+   "pregunta": {
+    "q": "En binario, ¿cómo se escribe el 5?",
+    "a": "101: una vez 4, ninguna vez 2 y una vez 1."
+   },
+   "buscar": "Grace Hopper compilador",
+   "conceptos": [
+    "binario",
+    "algoritmo"
+   ]
+  },
+  "Sophie Germain": {
+   "anios": "1776–1831",
+   "lugar": "París, Francia",
+   "quien_es": "Aprendió sola, a escondidas de su familia, leyendo de noche a la luz de una vela. Se carteó con Gauss y Lagrange firmando con nombre de hombre.",
+   "idea": {
+    "titulo": "Los primos de Sophie Germain",
+    "texto": "Trabajó en el último teorema de Fermat, que dice que xⁿ + yⁿ = zⁿ no tiene soluciones enteras positivas cuando n es mayor que 2. Logró probar un caso importante usando primos especiales: aquellos p para los que 2p + 1 también es primo.\nTambién estudió cómo vibran las placas elásticas, y por eso ganó el premio de la Academia de París en 1816.",
+    "ejemplo": "11 es primo de Sophie Germain porque 2 · 11 + 1 = 23 también es primo. En cambio 7 no lo es: 2 · 7 + 1 = 15 = 3 · 5."
+   },
+   "importa": "Su estrategia para Fermat fue el avance más grande en más de un siglo, y sus primos hoy se usan en criptografía.",
+   "pregunta": {
+    "q": "¿Es 5 un primo de Sophie Germain?",
+    "a": "Sí: 2 · 5 + 1 = 11, que es primo."
+   },
+   "buscar": "primos de Sophie Germain",
+   "conceptos": [
+    "primo"
+   ]
+  },
+  "Al-Juarismi": {
+   "anios": "c. 780–850",
+   "lugar": "Bagdad",
+   "quien_es": "Sabio persa de la Casa de la Sabiduría de Bagdad. Escribió sobre aritmética, astronomía y geografía.",
+   "idea": {
+    "titulo": "Resolver ecuaciones paso a paso",
+    "texto": "Su libro explicaba cómo resolver ecuaciones con dos operaciones: al-jabr, pasar un término al otro lado para completar, y al-muqabala, equilibrar los dos lados. No usaba letras: lo explicaba todo con palabras y con dibujos de cuadrados.\nOtro libro suyo llevó a Europa los números indios, del 0 al 9, que hoy usamos en todo el mundo.",
+    "ejemplo": "x² + 10x = 39. Dibuja un cuadrado de lado x y le pegas dos rectángulos de 5 × x. Falta una esquina de 5 × 5 = 25: súmala a ambos lados y queda (x + 5)² = 64, así que x + 5 = 8 y x = 3."
+   },
+   "importa": "Convirtió la resolución de problemas en una receta que cualquiera puede seguir. Esa es la idea de algoritmo, palabra que viene de su nombre.",
+   "pregunta": {
+    "q": "Resuelve como él: x² + 6x = 16.",
+    "a": "Completa el cuadrado sumando 9: (x + 3)² = 25, entonces x + 3 = 5 y x = 2."
+   },
+   "buscar": "Al-Juarismi completar el cuadrado",
+   "conceptos": [
+    "algoritmo",
+    "potencias"
+   ]
+  },
+  "Florence Nightingale": {
+   "anios": "1820–1910",
+   "lugar": "nació en Florencia; vivió en Inglaterra",
+   "quien_es": "Fundadora de la enfermería moderna. Su padre le enseñó matemática, y ella la usó para salvar vidas.",
+   "idea": {
+    "titulo": "Datos que convencen",
+    "texto": "En la guerra de Crimea anotó con cuidado de qué morían los soldados. Para que los políticos entendieran, inventó el diagrama de la rosa: cada mes es un sector, y el área de cada color muestra las muertes por cada causa.\nEl gráfico dejaba ver al tiro que la mayoría moría por infecciones evitables. Gracias a eso cambiaron las reglas de higiene de los hospitales.",
+    "ejemplo": "Una tabla con cientos de números cuesta leerla. Un dibujo donde un color ocupa casi todo el círculo se entiende en un segundo."
+   },
+   "importa": "Fue pionera en usar la estadística para tomar decisiones de salud pública, algo que hoy hacen todos los gobiernos.",
+   "pregunta": {
+    "q": "Si un sector de la rosa tiene el doble de radio que otro, ¿cuántas veces más área tiene?",
+    "a": "Cuatro veces: el área crece con el cuadrado del radio. Por eso estos gráficos se leen mirando el área, no el largo."
+   },
+   "buscar": "diagrama de la rosa Nightingale",
+   "conceptos": [
+    "potencias"
+   ]
+  },
+  "Emmy Noether": {
+   "anios": "1882–1935",
+   "lugar": "Erlangen, Alemania",
+   "quien_es": "Le prohibieron ser profesora por ser mujer y enseñó años sin sueldo. En 1933, por ser judía, tuvo que dejar Alemania y siguió enseñando en Estados Unidos.",
+   "idea": {
+    "titulo": "Mirar las reglas, no los números",
+    "texto": "Noether cambió la forma de hacer álgebra. En vez de calcular con números concretos, estudiaba estructuras: conjuntos con operaciones y las reglas que cumplen. Muchas cosas distintas resultaban ser la misma estructura.\nSu teorema más famoso une las simetrías con lo que se conserva: si algo no cambia al moverlo o al pasar el tiempo, hay una cantidad que se mantiene.",
+    "ejemplo": "Las horas de un reloj: 9 + 5 = 2. Es una suma con sus propias reglas, y tiene la misma estructura que los giros de una figura. Noether estudiaba estructuras así."
+   },
+   "importa": "Casi toda el álgebra moderna sigue su manera de pensar. Se la considera una de las matemáticas más importantes de la historia.",
+   "pregunta": {
+    "q": "En un reloj de 12 horas, ¿cuánto es 7 + 8?",
+    "a": "3: das la vuelta al pasar las 12."
+   },
+   "buscar": "Emmy Noether álgebra abstracta",
+   "conceptos": []
+  },
+  "Pierre-Simon Laplace, sobre Euler": {
+   "nombre": "Leonhard Euler",
+   "anios": "1707–1783",
+   "lugar": "Basilea, Suiza",
+   "quien_es": "El matemático más productivo de la historia: sus obras completas ocupan más de 70 volúmenes. La frase es de Laplace, que lo admiraba.",
+   "idea": {
+    "titulo": "Los siete puentes y la fórmula más bella",
+    "texto": "En Königsberg había siete puentes, y la gente se preguntaba si se podía pasear cruzando cada uno una sola vez. Euler demostró que no, sin probar caminos: contó cuántos puentes llegaban a cada zona. Así nació la teoría de grafos.\nTambién encontró la fórmula e^(iπ) + 1 = 0, que une los cinco números más importantes: 0, 1, π, e e i.",
+    "ejemplo": "Para recorrer un dibujo sin levantar el lápiz ni repetir líneas, a lo más dos puntos pueden tener un número impar de líneas. En Königsberg, las cuatro zonas tenían número impar."
+   },
+   "importa": "Los grafos de Euler están en los mapas de tu teléfono, en las redes sociales y en cómo viaja internet.",
+   "pregunta": {
+    "q": "¿Por qué no se podía el paseo de Königsberg?",
+    "a": "Porque las cuatro zonas tenían un número impar de puentes. Para entrar y salir de una zona necesitas los puentes en pares; solo el inicio y el final pueden quedar impares."
+   },
+   "buscar": "puentes de Königsberg Euler",
+   "conceptos": [
+    "e",
+    "algoritmo"
+   ]
+  },
+  "Maria Gaetana Agnesi": {
+   "anios": "1718–1799",
+   "lugar": "Milán, Italia",
+   "quien_es": "A los nueve años dio un discurso en latín a favor de que las mujeres estudiaran. Hablaba siete idiomas.",
+   "idea": {
+    "titulo": "Un libro para aprender cálculo",
+    "texto": "Escribió Instituciones analíticas (1748), uno de los primeros libros que enseñaban el cálculo completo, ordenado y con ejemplos. Lo hizo pensando en sus hermanos menores, y se usó en universidades de Europa.\nEn él aparece una curva, y = a³ / (x² + a²), que hoy se conoce como la bruja de Agnesi por un error de traducción.",
+    "ejemplo": "Con a = 1, la curva es y = 1 / (x² + 1): vale 1 en el centro y baja hacia los lados como una campana suave."
+   },
+   "importa": "Mostró que enseñar bien es también hacer matemática. La universidad de Bolonia la nombró profesora, algo excepcional para una mujer en su época. Dedicó la segunda mitad de su vida a cuidar a personas pobres y enfermas.",
+   "pregunta": {
+    "q": "En la curva y = 1 / (x² + 1), ¿cuál es el punto más alto?",
+    "a": "El punto (0, 1): ahí x² vale 0 y el denominador es lo más chico posible."
+   },
+   "buscar": "bruja de Agnesi curva",
+   "conceptos": [
+    "coordenadas"
+   ]
+  },
+  "Sofia Kovalévskaya": {
+   "anios": "1850–1891",
+   "lugar": "Moscú, Rusia",
+   "quien_es": "Como en Rusia las mujeres no podían ir a la universidad, se fue a Alemania y estudió en privado con Karl Weierstrass. También escribió novelas y memorias.",
+   "idea": {
+    "titulo": "Ecuaciones que describen el cambio",
+    "texto": "Trabajó en ecuaciones diferenciales: ecuaciones donde la incógnita es una función que cambia. Demostró cuándo una de esas ecuaciones tiene una solución, en un teorema que hoy lleva su nombre junto al de Cauchy.\nEncontró además un caso nuevo de trompo cuyo movimiento se puede calcular exactamente. Por eso ganó el Premio Bordin.",
+    "ejemplo": "«La velocidad a la que algo crece es proporcional a lo que ya hay» es una ecuación diferencial. Su solución es el crecimiento exponencial, como el interés compuesto."
+   },
+   "importa": "Fue la primera mujer en doctorarse en matemática en una universidad europea moderna y abrió camino a muchas otras.",
+   "pregunta": {
+    "q": "¿Qué tienen en común un poema y una demostración?",
+    "a": "Una respuesta posible: los dos buscan decir algo verdadero con muy pocas palabras, y cuando están bien hechos parecen inevitables."
+   },
+   "buscar": "Sofia Kovalévskaya biografía",
+   "conceptos": [
+    "e"
+   ]
+  },
+  "Carl Friedrich Gauss": {
+   "anios": "1777–1855",
+   "lugar": "Brunswick, Alemania",
+   "quien_es": "Lo llaman el príncipe de los matemáticos. Hijo de una familia pobre, su talento se notó desde muy niño.",
+   "idea": {
+    "titulo": "Sumar de 1 a 100 en un minuto",
+    "texto": "Cuenta la historia que su profesor pidió sumar todos los números del 1 al 100 para tener al curso ocupado. Gauss vio que 1 + 100, 2 + 99, 3 + 98… siempre dan 101, y que hay 50 parejas. Respuesta: 50 · 101 = 5050.\nAños después demostró qué polígonos regulares se pueden construir con regla y compás, entre ellos el de 17 lados.",
+    "ejemplo": "1 + 2 + … + n = n · (n + 1) / 2. Para n = 10: 10 · 11 / 2 = 55."
+   },
+   "importa": "Hizo aportes enormes a la teoría de números, la estadística (la campana de Gauss) y la geometría.",
+   "pregunta": {
+    "q": "Suma de 1 a 20 al estilo de Gauss.",
+    "a": "20 · 21 / 2 = 210."
+   },
+   "buscar": "Gauss suma 1 a 100",
+   "conceptos": [
+    "triangular"
+   ]
+  },
+  "Karen Uhlenbeck": {
+   "anios": "nació en 1942",
+   "lugar": "Cleveland, EE. UU.",
+   "quien_es": "Pionera del análisis geométrico. Cofundó un programa en Princeton para apoyar a mujeres que hacen matemática.",
+   "idea": {
+    "titulo": "Burbujas y superficies mínimas",
+    "texto": "Estudió superficies que gastan el mínimo posible, como una pompa de jabón dentro de un marco de alambre: siempre toma la forma de menor área. Encontró cómo se comportan esas superficies cuando parecen romperse o concentrarse en un punto, un fenómeno que se llama formación de burbujas.\nSus herramientas se usan para estudiar formas en cualquier número de dimensiones.",
+    "ejemplo": "Mete un aro de alambre en agua con jabón: la película que se forma es la superficie de menor área que cabe en ese borde."
+   },
+   "importa": "Fue la primera mujer en ganar el Premio Abel (2019), uno de los más altos de la matemática.",
+   "pregunta": {
+    "q": "¿Por qué una pompa de jabón suelta es redonda?",
+    "a": "Porque la esfera es la forma que encierra un volumen con la menor superficie posible."
+   },
+   "buscar": "Karen Uhlenbeck superficies mínimas",
+   "conceptos": []
+  },
+  "Ada Lovelace": {
+   "anios": "1815–1852",
+   "lugar": "Londres, Inglaterra",
+   "quien_es": "Hija del poeta Lord Byron. Su madre la hizo estudiar matemática desde niña. Trabajó con Charles Babbage en su máquina analítica.",
+   "idea": {
+    "titulo": "El primer programa",
+    "texto": "Babbage diseñó una máquina de engranajes que podía seguir instrucciones. Ada tradujo un artículo sobre ella y le agregó notas tres veces más largas que el texto. En la nota G escribió, paso a paso, cómo la máquina calcularía los números de Bernoulli: el primer programa publicado.\nAdemás vio algo que otros no vieron: si los símbolos pueden representar notas o letras, la máquina podría trabajar con cualquier cosa, no solo con números.",
+    "ejemplo": "Un programa es una lista de pasos con repeticiones: «parte en 1; suma 2; anota; vuelve a sumar 2…» da 1, 3, 5, 7, los impares."
+   },
+   "importa": "Anticipó en cien años la idea de un computador de uso general, como el teléfono en que lees esto.",
+   "pregunta": {
+    "q": "Un programa parte en 1 y repite «suma 2». ¿Qué números da?",
+    "a": "1, 3, 5, 7, 9…: los números impares."
+   },
+   "buscar": "Ada Lovelace nota G",
+   "conceptos": [
+    "algoritmo"
+   ]
+  },
+  "John Napier": {
+   "anios": "1550–1617",
+   "lugar": "Edimburgo, Escocia",
+   "quien_es": "Noble escocés aficionado a la matemática. Además de los logaritmos, inventó unas varillas para multiplicar, los huesos de Napier.",
+   "idea": {
+    "titulo": "Multiplicar sumando",
+    "texto": "Un logaritmo responde la pregunta: ¿a qué número hay que elevar 10 para obtener este? Como 100 = 10² y 1000 = 10³, multiplicar 100 · 1000 es sumar los exponentes: 2 + 3 = 5, o sea 10⁵.\nCon tablas de logaritmos, cualquier multiplicación difícil se convertía en una suma fácil y en dos búsquedas en la tabla.",
+    "ejemplo": "log₁₀(1000) = 3, porque 10³ = 1000. Y log(a · b) = log(a) + log(b)."
+   },
+   "importa": "Durante más de tres siglos, astrónomos, navegantes e ingenieros calcularon con logaritmos. La regla de cálculo, la calculadora de antes, funciona con ellos.",
+   "pregunta": {
+    "q": "¿Cuánto es log₁₀(1000)?",
+    "a": "3, porque 10 · 10 · 10 = 1000."
+   },
+   "buscar": "logaritmos Napier historia",
+   "conceptos": [
+    "logaritmo",
+    "potencias"
+   ]
+  },
+  "Dorothy Vaughan": {
+   "anios": "1910–2008",
+   "lugar": "Kansas City, EE. UU.",
+   "quien_es": "Profesora de matemática que en 1943 entró a trabajar como computadora humana en el laboratorio de Langley. Su historia se cuenta en la película Talentos ocultos (2016).",
+   "idea": {
+    "titulo": "Calcular en equipo y prepararse para el cambio",
+    "texto": "Antes de los computadores electrónicos, los cálculos de los aviones los hacían equipos de mujeres con lápiz, papel y calculadoras mecánicas. Dorothy dirigió uno de esos equipos, formado por mujeres afroamericanas que trabajaban separadas por las leyes de segregación.\nCuando vio que llegaban los computadores IBM, aprendió el lenguaje FORTRAN por su cuenta y se lo enseñó a su equipo. Así ninguna quedó sin trabajo.",
+    "ejemplo": "Para evitar errores, un mismo cálculo lo hacían dos personas por separado. Si los resultados coincidían, se daba por bueno."
+   },
+   "importa": "Muestra que aprender algo nuevo a tiempo, y enseñarlo a otras, cambia el destino de un grupo completo.",
+   "pregunta": {
+    "q": "¿Por qué sirve que dos personas hagan el mismo cálculo por separado?",
+    "a": "Porque es muy poco probable que las dos se equivoquen justo en lo mismo. Si coinciden, el resultado es casi seguro."
+   },
+   "buscar": "Dorothy Vaughan NASA FORTRAN",
+   "conceptos": [
+    "algoritmo"
+   ]
+  },
+  "Mary Somerville": {
+   "anios": "1780–1872",
+   "lugar": "Jedburgh, Escocia",
+   "quien_es": "Aprendió sola. Estudiaba de noche los Elementos de Euclides, y su padre llegó a esconderle las velas porque creía que estudiar le hacía mal.",
+   "idea": {
+    "titulo": "Explicar para que otros entiendan",
+    "texto": "La Mecánica celeste de Laplace era un libro dificilísimo. Mary Somerville la tradujo y la explicó con tanta claridad que su versión se usó para enseñar en Cambridge.\nDespués escribió libros que conectaban las distintas ciencias entre sí. Al reseñar uno, en 1834, William Whewell inventó la palabra inglesa «scientist».",
+    "ejemplo": "Traducir una idea difícil a palabras simples sin perder lo exacto es un trabajo matemático en sí mismo, el mismo que hace una buena profesora."
+   },
+   "importa": "Un colegio de la Universidad de Oxford lleva su nombre, y su rostro aparece en un billete escocés de 10 libras.",
+   "pregunta": {
+    "q": "¿Cómo aprendió si no la dejaban ir a la universidad?",
+    "a": "Con libros, de noche y por su cuenta; después, conversando por carta con los científicos de su tiempo."
+   },
+   "buscar": "Mary Somerville biografía",
+   "conceptos": []
+  },
+  "G. H. Hardy": {
+   "anios": "1877–1947",
+   "lugar": "Cranleigh, Inglaterra",
+   "quien_es": "Matemático de Cambridge, gran experto en teoría de números. Escribió Apología de un matemático (1940), un libro sobre la belleza de su oficio.",
+   "idea": {
+    "titulo": "Descubrir a Ramanujan",
+    "texto": "En 1913 recibió una carta de un empleado desconocido de Madrás, en la India, llena de fórmulas extrañas. Algunas eran conocidas, otras parecían imposibles. Hardy concluyó que solo podían venir de un genio y lo invitó a Cambridge.\nJuntos encontraron una fórmula para contar de cuántas maneras se puede escribir un número como suma: las particiones.",
+    "ejemplo": "El 4 se puede escribir de 5 maneras: 4, 3 + 1, 2 + 2, 2 + 1 + 1 y 1 + 1 + 1 + 1."
+   },
+   "importa": "Su colaboración con Ramanujan es una de las más famosas de la historia, y la mejor prueba de que el talento puede aparecer en cualquier parte.",
+   "pregunta": {
+    "q": "Comprueba que 1³ + 12³ = 9³ + 10³.",
+    "a": "1 + 1728 = 1729 y 729 + 1000 = 1729."
+   },
+   "buscar": "Hardy Ramanujan 1729",
+   "conceptos": [
+    "taxi",
+    "potencias"
+   ]
+  },
+  "Ingrid Daubechies": {
+   "anios": "nació en 1954",
+   "lugar": "Houthalen, Bélgica",
+   "quien_es": "Física y matemática. Fue la primera mujer en presidir la Unión Matemática Internacional (2011–2014).",
+   "idea": {
+    "titulo": "Descomponer señales en piezas",
+    "texto": "Una ondícula es una pequeña onda que empieza y termina. Con ondículas de distintos tamaños se puede describir cualquier señal: las grandes capturan la forma general y las chicas, los detalles.\nDaubechies construyó ondículas que son muy fáciles de calcular, y eso las volvió útiles en la práctica.",
+    "ejemplo": "Para guardar una foto en menos espacio, se guardan las piezas grandes y se descartan los detalles más finos, que el ojo casi no nota."
+   },
+   "importa": "Su trabajo está en la compresión de imágenes, en estudios médicos y hasta en la detección de falsificaciones de pinturas.",
+   "pregunta": {
+    "q": "Si de una foto guardas solo los cambios grandes y descartas los detalles finos, ¿qué pasa?",
+    "a": "La foto ocupa mucho menos espacio y se ve casi igual. Así funciona comprimir."
+   },
+   "buscar": "ondículas Daubechies",
+   "conceptos": []
+  },
+  "Katherine Johnson": {
+   "anios": "1918–2020",
+   "lugar": "White Sulphur Springs, EE. UU.",
+   "quien_es": "Entró a la secundaria a los diez años. Trabajó 33 años en la NACA y la NASA. En 2015 recibió la Medalla Presidencial de la Libertad.",
+   "idea": {
+    "titulo": "Geometría para llegar al espacio",
+    "texto": "Para que una nave vuelva a la Tierra en el lugar correcto, hay que saber exactamente dónde y cuándo encender los motores. Katherine calculaba esas trayectorias con geometría analítica: puntos, ángulos y curvas.\nCuando llegaron los computadores, los astronautas confiaban más en ella que en la máquina, y le pedían revisar los resultados.",
+    "ejemplo": "Ubicar una nave es como ubicar un punto (x, y) en un gráfico, pero cambiando a cada segundo: cada punto nuevo depende del anterior."
+   },
+   "importa": "Su trabajo hizo posible el primer vuelo orbital de EE. UU. y el viaje a la Luna. Su historia también se cuenta en Talentos ocultos.",
+   "pregunta": {
+    "q": "Un satélite da una vuelta a la Tierra cada 90 minutos. ¿Cuántas vueltas da en un día?",
+    "a": "16, porque un día tiene 1440 minutos y 1440 / 90 = 16."
+   },
+   "buscar": "Katherine Johnson trayectorias NASA",
+   "conceptos": [
+    "coordenadas"
+   ]
+  },
+  "René Descartes": {
+   "anios": "1596–1650",
+   "lugar": "La Haye, Francia",
+   "quien_es": "Filósofo y matemático. Se cuenta que tuvo la idea de las coordenadas mirando una mosca en el techo desde su cama.",
+   "idea": {
+    "titulo": "Unir el álgebra con el dibujo",
+    "texto": "Si trazas dos rectas que se cruzan, cualquier punto queda descrito por dos números: cuánto se mueve a lo ancho (x) y cuánto a lo alto (y). Con eso, una ecuación se puede dibujar y un dibujo se puede escribir como ecuación.\nLa recta y = 2x pasa por (0, 0), (1, 2) y (2, 4). La circunferencia de radio 1 es x² + y² = 1.",
+    "ejemplo": "Tu curva de progreso en esta app: en el eje x van las semanas y en el eje y lo que anotas."
+   },
+   "importa": "Sin coordenadas no habría gráficos, mapas digitales ni GPS. Es una de las ideas más útiles de la historia.",
+   "pregunta": {
+    "q": "¿En qué cuadrante está el punto (−2, 3)?",
+    "a": "En el segundo: x es negativa (a la izquierda) e y es positiva (arriba)."
+   },
+   "buscar": "plano cartesiano Descartes historia",
+   "conceptos": [
+    "coordenadas"
+   ]
+  },
+  "Shakuntala Devi": {
+   "anios": "1929–2013",
+   "lugar": "Bangalore, India",
+   "quien_es": "Hija de un artista de circo, a los seis años ya mostraba su talento para el cálculo. Recorrió el mundo y escribió libros para que los niños disfrutaran los números.",
+   "idea": {
+    "titulo": "Calcular con atajos",
+    "texto": "El cálculo mental rápido no es magia: usa propiedades de los números. Shakuntala Devi conocía muchísimos atajos y los combinaba a gran velocidad.\nEn 1980, en el Imperial College de Londres, multiplicó 7.686.369.774.870 × 2.465.099.745.779 en 28 segundos.",
+    "ejemplo": "Para elevar al cuadrado un número que termina en 5: multiplica la parte de adelante por su siguiente y agrega 25. 35²: 3 · 4 = 12, entonces 1225."
+   },
+   "importa": "Mostró que el cálculo puede ser un juego y escribió libros para que niños y niñas perdieran el miedo a los números.",
+   "pregunta": {
+    "q": "Calcula 65² con su truco.",
+    "a": "6 · 7 = 42 y agregas 25: 4225."
+   },
+   "buscar": "Shakuntala Devi trucos de cálculo",
+   "conceptos": [
+    "potencias"
+   ]
+  },
+  "Hipatia de Alejandría": {
+   "anios": "c. 360–415",
+   "lugar": "Alejandría, Egipto",
+   "quien_es": "Hija del matemático Teón. Enseñaba en público y personas de muchos lugares iban a escucharla. Murió asesinada en 415, durante conflictos políticos y religiosos de la ciudad.",
+   "idea": {
+    "titulo": "Las cónicas: cortar un cono",
+    "texto": "Si cortas un cono con un plano, según la inclinación del corte aparecen cuatro curvas: la circunferencia, la elipse, la parábola y la hipérbola. Apolonio las había estudiado en un libro muy difícil, y Hipatia escribió comentarios para explicarlo.\nTambién comentó la Aritmética de Diofanto, sobre ecuaciones con soluciones enteras.",
+    "ejemplo": "El chorro de una manguera dibuja una parábola. La sombra de una pelota en el suelo, con el sol bajo, es una elipse."
+   },
+   "importa": "Es la primera matemática de la que se conoce bastante. Su figura se volvió símbolo de la defensa del pensamiento libre.",
+   "pregunta": {
+    "q": "Si inclinas una linterna contra una pared, ¿qué forma toma la luz?",
+    "a": "Pasa de circunferencia a elipse y después a parábola: son cortes de un cono."
+   },
+   "buscar": "Hipatia secciones cónicas",
+   "conceptos": [
+    "coordenadas"
+   ]
+  },
+  "Alan Turing": {
+   "anios": "1912–1954",
+   "lugar": "Londres, Inglaterra",
+   "quien_es": "Matemático y pionero de la computación. Fue perseguido por ser homosexual; en 2013 recibió un perdón póstumo, y hoy aparece en el billete de 50 libras.",
+   "idea": {
+    "titulo": "¿Qué se puede calcular?",
+    "texto": "Turing imaginó la máquina más simple posible: una cinta con símbolos, un cabezal que lee y escribe, y una tabla de reglas. Demostró que esa máquina puede hacer cualquier cálculo que haga cualquier computador.\nY demostró algo sorprendente: hay preguntas que ninguna máquina puede responder siempre, como decidir si cualquier programa se va a detener alguna vez.",
+    "ejemplo": "Una receta que dice «revuelve hasta que espese» puede no terminar nunca si la mezcla no espesa. Turing probó que no existe un método general para saber de antemano si una receta termina."
+   },
+   "importa": "Toda la computación descansa en sus ideas. También propuso la prueba de Turing para preguntarse si una máquina puede pensar.",
+   "pregunta": {
+    "q": "¿Puede una receta decidir si cualquier otra receta termina alguna vez?",
+    "a": "No. Turing demostró que no existe un método general: es el problema de la detención."
+   },
+   "buscar": "máquina de Turing explicación",
+   "conceptos": [
+    "algoritmo",
+    "binario"
+   ]
+  },
+  "Alfréd Rényi": {
+   "anios": "1921–1970",
+   "lugar": "Budapest, Hungría",
+   "quien_es": "Gran matemático húngaro de la probabilidad. Con Paul Erdős creó la teoría de las redes al azar.",
+   "idea": {
+    "titulo": "Redes al azar",
+    "texto": "Toma muchos puntos y, para cada par, lanza una moneda: si sale cara, los unes con una línea. Erdős y Rényi estudiaron cómo se ven esas redes al azar (1959).\nDescubrieron algo sorprendente: al aumentar poco a poco la probabilidad de unir puntos, de pronto aparece un grupo gigante conectado. No crece de a poco: aparece de golpe.",
+    "ejemplo": "Con amistades pasa algo parecido: basta que cada persona conozca a unas pocas al azar para que casi todas queden conectadas por alguna cadena."
+   },
+   "importa": "Sus ideas se usan para estudiar internet, las redes sociales y la propagación de enfermedades.",
+   "pregunta": {
+    "q": "Si lanzas una moneda 3 veces, ¿cuál es la probabilidad de sacar tres caras?",
+    "a": "1/8: hay 8 resultados posibles igual de probables y solo uno es cara-cara-cara."
+   },
+   "buscar": "Erdős Rényi redes aleatorias",
+   "conceptos": []
+  },
+  "Julia Robinson": {
+   "anios": "1919–1985",
+   "lugar": "San Luis, EE. UU.",
+   "quien_es": "De niña estuvo un año en cama por una enfermedad y se puso al día estudiando con una tutora. Más tarde fue la primera mujer en presidir la Sociedad Matemática Estadounidense.",
+   "idea": {
+    "titulo": "El décimo problema de Hilbert",
+    "texto": "Hilbert preguntó si existía un método que dijera, para cualquier ecuación con coeficientes enteros, si tiene soluciones enteras. Julia Robinson trabajó en el problema durante veinte años y encontró la pieza clave.\nEn 1970, Yuri Matiyasevich completó la prueba: ese método no existe. El resultado lleva los nombres de Davis, Putnam, Robinson y Matiyasevich.",
+    "ejemplo": "x² + y² = 25 tiene soluciones enteras, como (3, 4). x² + y² = 3 no tiene ninguna. No hay una receta que lo decida para todas las ecuaciones."
+   },
+   "importa": "Unió la teoría de números con la teoría de la computación, la de Turing.",
+   "pregunta": {
+    "q": "¿Tiene x² + y² = 3 soluciones enteras?",
+    "a": "No: los cuadrados son 0, 1, 4, 9… y ninguna suma de dos de ellos da 3."
+   },
+   "buscar": "Julia Robinson décimo problema de Hilbert",
+   "conceptos": [
+    "algoritmo",
+    "pitagoras"
+   ]
+  },
+  "Srinivasa Ramanujan": {
+   "anios": "1887–1920",
+   "lugar": "Erode, India",
+   "quien_es": "Aprendió casi solo, con un libro de fórmulas. Fue invitado a Cambridge por Hardy y llegó a ser miembro de la Royal Society. Murió a los 32 años.",
+   "idea": {
+    "titulo": "Fórmulas que parecían venir de otro mundo",
+    "texto": "Ramanujan encontraba fórmulas por intuición, sin demostrarlas, y casi siempre eran correctas. Halló series que calculan π con una rapidez asombrosa y fórmulas para contar particiones: las maneras de escribir un número como suma.\nSus cuadernos tenían unas 3.900 fórmulas, y los matemáticos todavía estudian algunas.",
+    "ejemplo": "1729 es el menor número que se escribe como suma de dos cubos de dos maneras: 1³ + 12³ = 9³ + 10³."
+   },
+   "importa": "Sus ideas se usan hoy en teoría de números y hasta en física. Es el ejemplo de que el talento puede estar en cualquier parte.",
+   "pregunta": {
+    "q": "¿De cuántas maneras se escribe 4 como suma de enteros positivos, sin importar el orden?",
+    "a": "5: 4, 3 + 1, 2 + 2, 2 + 1 + 1 y 1 + 1 + 1 + 1."
+   },
+   "buscar": "Ramanujan biografía 1729",
+   "conceptos": [
+    "taxi",
+    "pi"
+   ]
+  },
+  "Mary Cartwright": {
+   "anios": "1900–1998",
+   "lugar": "Aynho, Inglaterra",
+   "quien_es": "Primera mujer matemática elegida en la Royal Society (1947) y directora del Girton College de Cambridge.",
+   "idea": {
+    "titulo": "Las primeras huellas del caos",
+    "texto": "Durante la Segunda Guerra Mundial le pidieron estudiar unas ecuaciones que aparecían en los equipos de radar. Con J. E. Littlewood descubrió que, en ciertas condiciones, las soluciones se volvían impredecibles: pequeñísimos cambios daban resultados muy distintos.\nDécadas después, eso se llamó teoría del caos, y su trabajo fue reconocido como pionero.",
+    "ejemplo": "Un error de 0,001 que se duplica diez veces llega a 0,001 · 1024 ≈ 1. Lo diminuto se vuelve enorme."
+   },
+   "importa": "La idea de que lo determinado puede ser impredecible cambió la forma de entender el clima, las poblaciones y muchos sistemas.",
+   "pregunta": {
+    "q": "Si un error de 0,001 se duplica diez veces, ¿de qué tamaño queda?",
+    "a": "Cerca de 1, porque 2¹⁰ = 1024. Así de rápido crece un error en un sistema caótico."
+   },
+   "buscar": "Mary Cartwright caos",
+   "conceptos": [
+    "potencias"
+   ]
+  },
+  "Euclides": {
+   "anios": "c. 300 a. C.",
+   "lugar": "Alejandría, Egipto",
+   "quien_es": "Maestro en Alejandría. De su vida se sabe muy poco; de su obra, muchísimo.",
+   "idea": {
+    "titulo": "Demostrar a partir de lo evidente",
+    "texto": "En los Elementos partió de unas pocas afirmaciones evidentes, los axiomas, y desde ahí demostró cientos de resultados, uno apoyado en el otro. Es el modelo de razonamiento matemático hasta hoy.\nAhí demostró que los números primos nunca se acaban, y explicó un método para hallar el máximo común divisor que aún usan los computadores: el algoritmo de Euclides.",
+    "ejemplo": "Para el MCD de 48 y 18: 48 = 2 · 18 + 12; 18 = 1 · 12 + 6; 12 = 2 · 6. El último resto distinto de cero, 6, es el MCD."
+   },
+   "importa": "Los Elementos fueron el libro de geometría durante más de dos mil años. Se dice que es el libro más editado después de la Biblia.",
+   "pregunta": {
+    "q": "¿Cuál es el máximo común divisor de 48 y 18?",
+    "a": "6. Con su algoritmo: 48 = 2 · 18 + 12, 18 = 1 · 12 + 6 y 12 = 2 · 6."
+   },
+   "buscar": "Elementos de Euclides primos infinitos",
+   "conceptos": [
+    "primo",
+    "algoritmo"
+   ]
+  },
+  "Maryna Viazovska": {
+   "anios": "nació en 1984",
+   "lugar": "Kiev, Ucrania",
+   "quien_es": "Profesora en la Escuela Politécnica Federal de Lausana. En 2022 fue la segunda mujer en ganar la Medalla Fields.",
+   "idea": {
+    "titulo": "Empaquetar esferas",
+    "texto": "¿Cuál es la manera más apretada de ordenar esferas iguales? En nuestro espacio de 3 dimensiones, la respuesta es como las naranjas en la feria, y llenan cerca del 74 % del espacio. Demostrarlo tomó casi cuatrocientos años.\nViazovska resolvió el problema en 8 dimensiones en 2016, con una prueba corta y elegante, y con colegas lo resolvió también en 24.",
+    "ejemplo": "En dos dimensiones, con monedas iguales sobre una mesa, la mejor forma es la de panal de abejas: cada moneda tocando a seis."
+   },
+   "importa": "Estos empaquetamientos se usan para diseñar códigos que corrigen errores al enviar información.",
+   "pregunta": {
+    "q": "¿Cómo apilas naranjas para que quepan más?",
+    "a": "En pirámide: cada naranja en el hueco que dejan tres de abajo. Llenan cerca del 74 % del espacio."
+   },
+   "buscar": "Maryna Viazovska empaquetamiento de esferas",
+   "conceptos": []
+  },
+  "Leonardo de Pisa": {
+   "anios": "c. 1170–c. 1250",
+   "lugar": "Pisa, Italia",
+   "quien_es": "Más conocido como Fibonacci. Creció en el norte de África, donde aprendió los números indo-arábigos de los comerciantes.",
+   "idea": {
+    "titulo": "Los conejos y la sucesión",
+    "texto": "En su libro Liber Abaci (1202) planteó un problema: una pareja de conejos tiene una pareja nueva cada mes desde su segundo mes de vida. ¿Cuántas parejas hay cada mes? La respuesta es la sucesión 1, 1, 2, 3, 5, 8, 13…, donde cada número es la suma de los dos anteriores.\nPero su mayor aporte fue convencer a Europa de usar los números del 0 al 9 en vez de los romanos.",
+    "ejemplo": "Prueba multiplicar XLVII por XXIII con números romanos, y después 47 · 23 con los nuestros. Por eso ganaron."
+   },
+   "importa": "Su sucesión aparece en las espirales de los girasoles y las piñas. Y sin sus números, la contabilidad y la ciencia modernas serían imposibles.",
+   "pregunta": {
+    "q": "¿Qué número sigue: 1, 1, 2, 3, 5, 8, 13…?",
+    "a": "21, porque 8 + 13 = 21."
+   },
+   "buscar": "Fibonacci Liber Abaci conejos",
+   "conceptos": [
+    "fibonacci"
+   ]
+  },
+  "Grace Chisholm Young": {
+   "anios": "1868–1944",
+   "lugar": "Haslemere, Inglaterra",
+   "quien_es": "Primera mujer en obtener un doctorado en Alemania con el examen regular (Göttingen, 1895). Estudió también medicina.",
+   "idea": {
+    "titulo": "Geometría con papel",
+    "texto": "Junto a su esposo, William Young, escribió Un primer libro de geometría (1905) para niños: en vez de dibujar figuras planas, proponía doblar, cortar y armar papel para entender el espacio con las manos.\nEn su investigación estudió cómo se comportan las derivadas, y un teorema lleva su nombre junto a los de Denjoy y Saks.",
+    "ejemplo": "Doblar un cuadrado por sus dos diagonales marca el centro justo donde se cruzan los pliegues."
+   },
+   "importa": "Fue pionera en enseñar geometría tocando y construyendo, una idea que hoy se usa en muchas salas de clases.",
+   "pregunta": {
+    "q": "¿Cuántos dobleces necesitas para encontrar el centro de un cuadrado de papel?",
+    "a": "Dos: las dos diagonales se cruzan en el centro."
+   },
+   "buscar": "Grace Chisholm Young geometría papel",
+   "conceptos": []
+  },
+  "Pitágoras": {
+   "anios": "c. 570–c. 495 a. C.",
+   "lugar": "Samos, Grecia",
+   "quien_es": "Fundó en Crotona una comunidad que estudiaba los números como la clave para entender el mundo. Hombres y mujeres participaban en ella.",
+   "idea": {
+    "titulo": "Los números en los triángulos y la música",
+    "texto": "En un triángulo rectángulo, el cuadrado del lado largo es igual a la suma de los cuadrados de los otros dos: a² + b² = c². Los babilonios ya lo usaban siglos antes, pero la escuela de Pitágoras lo hizo famoso.\nTambién descubrieron que las notas que suenan bien juntas corresponden a proporciones simples: una cuerda de la mitad de largo suena una octava más aguda.",
+    "ejemplo": "Un triángulo de lados 3, 4 y 5 es rectángulo: 9 + 16 = 25. Los carpinteros lo usan para escuadrar."
+   },
+   "importa": "Es probablemente el teorema más conocido y más usado: está en la construcción, los mapas y las pantallas.",
+   "pregunta": {
+    "q": "Un triángulo rectángulo tiene catetos 6 y 8. ¿Cuánto mide la hipotenusa?",
+    "a": "10, porque 36 + 64 = 100."
+   },
+   "buscar": "teorema de Pitágoras demostraciones",
+   "conceptos": [
+    "pitagoras",
+    "potencias"
+   ]
+  },
+  "Mary Everest Boole": {
+   "anios": "1832–1916",
+   "lugar": "Wickwar, Inglaterra",
+   "quien_es": "Educadora y escritora. Fue bibliotecaria en el Queen's College de Londres y escribió sobre cómo enseñar matemática a niños.",
+   "idea": {
+    "titulo": "Bordar curvas con rectas",
+    "texto": "Inventó el bordado de curvas: en una tarjeta marcas puntos sobre dos lados de un ángulo y los unes con hilo, el 1 con el último, el 2 con el penúltimo, y así. Aunque cada hilo es recto, entre todos aparece una curva.\nCreía que los niños aprenden mejor matemática cuando la hacen con las manos y la imaginan antes de escribirla.",
+    "ejemplo": "La curva que aparece es una parábola. Cada hilo es tangente a ella: la toca en un solo punto."
+   },
+   "importa": "Sus ideas sobre aprender jugando y con material concreto se adelantaron un siglo a la didáctica moderna.",
+   "pregunta": {
+    "q": "Si unes con hilo el 1 de un lado con el 10 del otro, el 2 con el 9 y así, ¿qué aparece?",
+    "a": "Una curva hecha solo de rectas: una parábola."
+   },
+   "buscar": "curve stitching Mary Everest Boole",
+   "conceptos": [
+    "coordenadas"
+   ]
+  },
+  "D. R. Kaprekar": {
+   "anios": "1905–1986",
+   "lugar": "Dahanu, India",
+   "quien_es": "Profesor de colegio en Devlali. No hizo carrera académica, pero los números lo apasionaban y publicó muchos descubrimientos.",
+   "idea": {
+    "titulo": "El número 6174",
+    "texto": "Toma un número de cuatro cifras que no sean todas iguales. Ordena sus cifras de mayor a menor y de menor a mayor, y resta. Repite con el resultado. En a lo más siete pasos llegas siempre a 6174, y ahí te quedas: 7641 − 1467 = 6174.\nKaprekar lo descubrió en 1949 jugando con los números, sin computador.",
+    "ejemplo": "3524: 5432 − 2345 = 3087; 8730 − 0378 = 8352; 8532 − 2358 = 6174."
+   },
+   "importa": "Muestra que la matemática se puede descubrir por curiosidad, en cualquier sala de clases.",
+   "pregunta": {
+    "q": "Prueba con 2026: ¿cuántos pasos necesitas para llegar a 6174?",
+    "a": "6: 6220 − 0226 = 5994; 9954 − 4599 = 5355; 5553 − 3555 = 1998; 9981 − 1899 = 8082; 8820 − 0288 = 8532; 8532 − 2358 = 6174."
+   },
+   "buscar": "constante de Kaprekar 6174",
+   "conceptos": [
+    "kaprekar"
+   ]
+  },
+  "Marjorie Lee Browne": {
+   "anios": "1914–1979",
+   "lugar": "Memphis, EE. UU.",
+   "quien_es": "En 1949 fue una de las primeras mujeres afroamericanas en doctorarse en matemática en Estados Unidos.",
+   "idea": {
+    "titulo": "Formar a quienes enseñan",
+    "texto": "Dedicó su carrera a la Universidad Central de Carolina del Norte. Además de investigar en topología, organizó cursos de verano para profesores de matemática de colegio y escribió materiales para ellos.\nTambién consiguió fondos para traer uno de los primeros computadores a su universidad.",
+    "ejemplo": "Una profesora enseña a cientos de estudiantes en su vida. Formar a cien profesoras llega a decenas de miles."
+   },
+   "importa": "Abrió camino a las mujeres afroamericanas en la matemática y mejoró la enseñanza en muchos colegios.",
+   "pregunta": {
+    "q": "Si una profesora tiene 30 estudiantes por año durante 30 años, ¿a cuántas personas les enseña?",
+    "a": "A 900. Y si forma a 10 profesoras que hacen lo mismo, a 9.000."
+   },
+   "buscar": "Marjorie Lee Browne matemática",
+   "conceptos": []
+  },
+  "Eugenia Cheng": {
+   "anios": "nació en 1976",
+   "lugar": "Inglaterra",
+   "quien_es": "Matemática y pianista. Es científica residente en la Escuela del Instituto de Arte de Chicago y escribe libros para todo público.",
+   "idea": {
+    "titulo": "La matemática de las relaciones",
+    "texto": "Investiga teoría de categorías: en vez de mirar los objetos, mira las relaciones entre ellos y cómo se combinan. Así se descubre que problemas muy distintos tienen la misma forma.\nPara explicarlo usa cocina: en su libro How to Bake Pi (2015), cada capítulo parte con una receta.",
+    "ejemplo": "«La mitad de» funciona igual para una receta, una distancia o un precio. Es la misma relación aplicada a cosas distintas."
+   },
+   "importa": "Muestra que la matemática se trata de entender, no de memorizar, y que puede explicarse con cosas cotidianas.",
+   "pregunta": {
+    "q": "Una receta es para 4 personas y tú cocinas para 6. ¿Por cuánto multiplicas cada ingrediente?",
+    "a": "Por 1,5, porque 6 / 4 = 1,5. Es la misma relación para todos los ingredientes."
+   },
+   "buscar": "Eugenia Cheng How to Bake Pi",
+   "conceptos": []
+  }
+ },
+ "conceptos": [
+  {
+   "id": "primo",
+   "nombre": "Números primos",
+   "corto": "Los ladrillos de todos los números",
+   "que": "Un número mayor que 1 es primo si solo se divide exacto por 1 y por sí mismo: 2, 3, 5, 7, 11, 13… Los demás, los compuestos, se pueden escribir como producto de primos, y de una sola manera. Por eso se dice que los primos son los ladrillos con que se construyen todos los números.",
+   "ejemplo": "84 = 2 · 2 · 3 · 7 = 2² · 3 · 7. En cambio 97 no se puede descomponer: es primo.",
+   "curiosidad": "Euclides demostró hace 2.300 años que los primos nunca se acaban. El mayor primo conocido, encontrado en 2024, es 2^136.279.841 − 1, y tiene más de 41 millones de cifras.",
+   "herramienta": "primo"
+  },
+  {
+   "id": "divisores",
+   "nombre": "Perfectos, abundantes y amigos",
+   "corto": "Cuando los divisores suman justo el número",
+   "que": "Suma los divisores de un número, sin contarlo a él. Si la suma da justo el número, es perfecto. Si da más, es abundante. Si da menos, es deficiente, como la mayoría.",
+   "ejemplo": "6 = 1 + 2 + 3: perfecto. 12 → 1 + 2 + 3 + 4 + 6 = 16: abundante. 220 y 284 son amigos: los divisores de cada uno suman el otro.",
+   "curiosidad": "Solo se conocen 52 números perfectos, y todos son pares. Nadie sabe si existe uno impar: es uno de los problemas abiertos más antiguos de la matemática.",
+   "herramienta": "divisores"
+  },
+  {
+   "id": "fibonacci",
+   "nombre": "La sucesión de Fibonacci",
+   "corto": "1, 1, 2, 3, 5, 8, 13…",
+   "que": "Cada número es la suma de los dos anteriores: 1, 1, 2, 3, 5, 8, 13, 21… Si divides cada número por el anterior, el resultado se acerca cada vez más a φ = (1 + √5) / 2 ≈ 1,618, la razón áurea.",
+   "ejemplo": "21 / 13 ≈ 1,615 y 34 / 21 ≈ 1,619: ya están muy cerca de 1,618.",
+   "curiosidad": "Cuenta las espirales de un girasol hacia un lado y hacia el otro: casi siempre salen dos números de Fibonacci seguidos, como 34 y 55.",
+   "herramienta": "fibonacci"
+  },
+  {
+   "id": "triangular",
+   "nombre": "Números triangulares",
+   "corto": "Los puntos que forman un triángulo",
+   "que": "Son los que se forman al apilar filas de 1, 2, 3, 4… puntos en triángulo: 1, 3, 6, 10, 15… El número triangular n es 1 + 2 + … + n = n · (n + 1) / 2, la fórmula que Gauss usó de niño.",
+   "ejemplo": "Los 10 palos del bowling forman el triángulo de filas 1, 2, 3 y 4. Las 15 bolas de pool, el de 1 a 5.",
+   "curiosidad": "Gauss demostró que todo número entero positivo es la suma de a lo más tres triangulares. Lo anotó en su diario en 1796: «¡Eureka! num = Δ + Δ + Δ».",
+   "herramienta": "triangular"
+  },
+  {
+   "id": "potencias",
+   "nombre": "Potencias, cuadrados y cubos",
+   "corto": "Multiplicar un número por sí mismo",
+   "que": "aᵇ significa multiplicar a por sí mismo b veces. Los cuadrados (a²) son el área de un cuadrado de lado a; los cubos (a³), el volumen de un cubo. Las potencias crecen muy rápido: duplicar algo diez veces es multiplicarlo por 2¹⁰ = 1024.",
+   "ejemplo": "5² = 25, 2³ = 8, 10⁴ = 10.000.",
+   "curiosidad": "Una hoja de papel tiene 0,1 mm de grosor. Si pudieras doblarla 42 veces, su grosor llegaría más allá de la Luna: 0,1 mm · 2⁴² ≈ 440.000 km.",
+   "herramienta": "potencias"
+  },
+  {
+   "id": "binario",
+   "nombre": "El sistema binario",
+   "corto": "Contar solo con 0 y 1",
+   "que": "Nosotros contamos en base 10: cada lugar vale diez veces más que el anterior (unidades, decenas, centenas). En binario cada lugar vale el doble: 1, 2, 4, 8, 16… y solo se usan las cifras 0 y 1. Así guardan todo los computadores: encendido o apagado.",
+   "ejemplo": "13 = 8 + 4 + 1, así que en binario es 1101.",
+   "curiosidad": "Con los diez dedos de las manos, contando en binario (cada dedo arriba o abajo), puedes llegar hasta 1023.",
+   "herramienta": "binario"
+  },
+  {
+   "id": "capicua",
+   "nombre": "Capicúas",
+   "corto": "Números que se leen igual al revés",
+   "que": "Un capicúa se lee igual de izquierda a derecha que al revés: 121, 4554, 12321. Un juego: toma un número, súmale su reverso y repite. Casi siempre llegas a un capicúa en pocos pasos.",
+   "ejemplo": "57 + 75 = 132; 132 + 231 = 363, capicúa en dos pasos.",
+   "curiosidad": "Con 196 nadie ha llegado nunca a un capicúa, ni siquiera con computadores sumando durante años. Tampoco nadie ha demostrado que sea imposible.",
+   "herramienta": "capicua"
+  },
+  {
+   "id": "factorial",
+   "nombre": "Factoriales",
+   "corto": "De cuántas maneras se puede ordenar",
+   "que": "n! (se lee «n factorial») es 1 · 2 · 3 · … · n. Cuenta de cuántas maneras se pueden ordenar n cosas distintas: para la primera posición hay n opciones, para la segunda n − 1, y así.",
+   "ejemplo": "3 libros se ordenan de 3! = 6 maneras: ABC, ACB, BAC, BCA, CAB, CBA.",
+   "curiosidad": "52!, las maneras de barajar un mazo inglés, tiene 68 cifras. Es casi seguro que dos barajados bien hechos nunca han dado el mismo orden en la historia.",
+   "herramienta": "factorial"
+  },
+  {
+   "id": "pitagoras",
+   "nombre": "El teorema de Pitágoras",
+   "corto": "a² + b² = c²",
+   "que": "En un triángulo rectángulo, el área del cuadrado sobre el lado largo (la hipotenusa) es igual a la suma de las áreas de los cuadrados sobre los otros dos lados (los catetos): a² + b² = c².",
+   "ejemplo": "Catetos 3 y 4: 9 + 16 = 25, así que la hipotenusa mide 5.",
+   "curiosidad": "Una tablilla babilónica de hace unos 3.800 años, la Plimpton 322, ya tiene listas de tríos como estos. Y hay cientos de demostraciones distintas del teorema; una es de un presidente de Estados Unidos, James Garfield.",
+   "herramienta": "pitagoras"
+  },
+  {
+   "id": "kaprekar",
+   "nombre": "La constante de Kaprekar",
+   "corto": "El misterio del 6174",
+   "que": "Toma un número de cuatro cifras que no sean todas iguales. Ordena sus cifras de mayor a menor y de menor a mayor, y resta. Repite con el resultado. Siempre llegas a 6174 en a lo más siete pasos.",
+   "ejemplo": "3524 → 5432 − 2345 = 3087 → 8730 − 0378 = 8352 → 8532 − 2358 = 6174.",
+   "curiosidad": "Con números de tres cifras pasa algo parecido: todos llegan a 495.",
+   "herramienta": "kaprekar"
+  },
+  {
+   "id": "pi",
+   "nombre": "El número π",
+   "corto": "3,14159…",
+   "que": "π es lo que mide el contorno de cualquier círculo dividido por su diámetro: siempre da lo mismo, 3,14159… Sus cifras nunca terminan ni se repiten, porque no se puede escribir como fracción.",
+   "ejemplo": "Una rueda de 60 cm de diámetro avanza unos 60 · 3,14 ≈ 188 cm en cada vuelta.",
+   "curiosidad": "Una forma de calcularlo: π = 4 · (1 − 1/3 + 1/5 − 1/7 + …). Es bellísima, pero muy lenta: con mil términos recién aciertas las dos primeras cifras decimales. El 14 de marzo (3/14) se celebra el día de π.",
+   "herramienta": "pi"
+  },
+  {
+   "id": "e",
+   "nombre": "El número e",
+   "corto": "2,71828…, el número del crecimiento",
+   "que": "Si un banco te da 100 % de interés al año y lo calcula una vez, tu peso se vuelve 2 pesos. Si lo calcula cada mes, un poco más; si cada día, más aún. Pero nunca pasa de un límite: e ≈ 2,71828. Aparece en todo lo que crece en proporción a lo que ya hay.",
+   "ejemplo": "(1 + 1/12)¹² ≈ 2,613 y (1 + 1/365)³⁶⁵ ≈ 2,7146: se acercan a e.",
+   "curiosidad": "Euler le puso la letra e y encontró la fórmula e^(iπ) + 1 = 0, que muchos consideran la más bella de la matemática.",
+   "herramienta": "e"
+  },
+  {
+   "id": "logaritmo",
+   "nombre": "Logaritmos",
+   "corto": "Convertir multiplicaciones en sumas",
+   "que": "El logaritmo en base 10 de un número dice a qué potencia hay que elevar 10 para obtenerlo. Como multiplicar potencias es sumar exponentes, los logaritmos convierten multiplicaciones en sumas.",
+   "ejemplo": "log 1000 = 3, porque 10³ = 1000. log(100 · 1000) = 2 + 3 = 5.",
+   "curiosidad": "El logaritmo dice casi cuántas cifras tiene un número: un número con log entre 4 y 5 tiene 5 cifras.",
+   "herramienta": "logaritmo"
+  },
+  {
+   "id": "coordenadas",
+   "nombre": "Coordenadas y gráficos",
+   "corto": "Ubicar un punto con dos números",
+   "que": "Dos rectas perpendiculares, los ejes, permiten ubicar cualquier punto con dos números: (x, y). Así una ecuación se puede dibujar como curva, y una curva se puede escribir como ecuación.",
+   "ejemplo": "La recta y = 2x pasa por (0, 0), (1, 2) y (2, 4). La circunferencia de radio 5 es x² + y² = 25.",
+   "curiosidad": "La curva de progreso de esta app es un gráfico cartesiano: semanas en el eje x y lo que anotas en el eje y.",
+   "herramienta": "coordenadas"
+  },
+  {
+   "id": "algoritmo",
+   "nombre": "Algoritmos",
+   "corto": "Recetas paso a paso",
+   "que": "Un algoritmo es una lista de pasos precisos que resuelve un problema y siempre termina. La palabra viene de Al-Juarismi. Uno de los más antiguos es el de Euclides, para encontrar el máximo común divisor de dos números.",
+   "ejemplo": "MCD de 48 y 18: 48 = 2 · 18 + 12; 18 = 1 · 12 + 6; 12 = 2 · 6 + 0. El último resto distinto de cero, 6, es la respuesta.",
+   "curiosidad": "El algoritmo de Euclides tiene unos 2.300 años y todavía se usa: está, por ejemplo, en el cifrado que protege tus compras por internet.",
+   "herramienta": "algoritmo"
+  },
+  {
+   "id": "cuatro_colores",
+   "nombre": "El teorema de los cuatro colores",
+   "corto": "Cuatro colores bastan para cualquier mapa",
+   "que": "Para pintar cualquier mapa sin que dos países vecinos queden del mismo color, bastan cuatro colores. Se planteó en 1852 y nadie logró demostrarlo durante más de cien años.",
+   "ejemplo": "Si dos países solo se tocan en un punto, como una esquina, pueden tener el mismo color. Cuentan solo los que comparten un borde.",
+   "curiosidad": "En 1976, Kenneth Appel y Wolfgang Haken lo demostraron con ayuda de un computador, que revisó cerca de 1.900 casos. Fue el primer gran teorema probado así, y abrió una discusión: ¿es una demostración si nadie puede revisarla a mano?",
+   "herramienta": null
+  },
+  {
+   "id": "taxi",
+   "nombre": "El número del taxi: 1729",
+   "corto": "Sumas de dos cubos",
+   "que": "1729 es el menor número que se puede escribir como suma de dos cubos de dos maneras distintas: 1³ + 12³ y 9³ + 10³. Ramanujan lo notó al instante cuando Hardy le comentó que su taxi tenía un número aburrido.",
+   "ejemplo": "1³ + 12³ = 1 + 1728 = 1729 y 9³ + 10³ = 729 + 1000 = 1729.",
+   "curiosidad": "Por esa historia, a los números que se escriben de varias maneras como suma de cubos se les llama números taxicab.",
+   "herramienta": "taxi"
+  }
+ ]
+}
