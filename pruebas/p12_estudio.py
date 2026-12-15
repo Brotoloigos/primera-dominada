@@ -12,7 +12,7 @@ JS=r'''(()=>{const E=TDHEstudio,out={err:[],n:0};
  [['sen(x)^2','cos(x)^2'],['sen(2x)','2sen(x)'],['tan(x)','sen(x)']].forEach(([l,r])=>{if(E.iguales(l,r).ok!==false)out.err.push('no-identidad aceptada '+l)});
  if(E.iguales('sen²x','1-cos²x').ok!==true)out.err.push('notación sen²x');
  const ecu=q=>{const m=q.replace(/^Resuelve: /,'').replace(/\. Puedes.*$/,'').split('=');return x=>E.compilar(m[0])(x)-E.compilar(m[1])(x)};
- E.UNIDADES.filter(u=>u.gen).forEach(u=>{for(let l=1;l<=3;l++)for(let k=0;k<300;k++){let p;try{p=u.gen(l)}catch(e){out.err.push(u.id+l+' lanza '+e.message);continue}out.n++;
+ E.UNIDADES.filter(u=>u.gen&&!u.grupo).forEach(u=>{for(let l=1;l<=3;l++)for(let k=0;k<300;k++){let p;try{p=u.gen(l)}catch(e){out.err.push(u.id+l+' lanza '+e.message);continue}out.n++;
   if(!p.ans.every(Number.isFinite))out.err.push(u.id+l+' respuesta no finita: '+p.q);
   if(p.ins.length!==p.ans.length)out.err.push(u.id+l+' entradas');
   if(/NaN|undefined|Infinity/.test(p.q+p.pasos.join(' ')+p.pista))out.err.push(u.id+l+' texto: '+p.q);
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     r=pg.evaluate(JS)
     ok(not r['err'],'motor: %d ejercicios generados y comprobados, evaluador e identidades sin errores%s'%(r['n'],'' if not r['err'] else ' → '+'; '.join(r['err'][:6])))
     pg.click('.est-banner');pg.wait_for_selector('.ap-cards')
-    ok(pg.locator('a.ap-card[href^="#/estudio/"]').count()==8,'8 unidades de estudio')
+    ok(all(pg.locator('a.ap-card[href="#/estudio/%s"]'%u).count()==1 for u in ['lineales','cuadraticas','sistemas','logaritmos','trigonometria','identidades','sucesiones','probabilidad']),'las 8 unidades escolares siguen en Estudio')
     pg.click('a.ap-card[href="#/estudio/cuadraticas"]');pg.wait_for_selector('.pr-card')
     # resolver bien con las respuestas del motor
     pg.screenshot(path=OUT+'/e_cuadratica.png',full_page=True)
@@ -85,7 +85,7 @@ with sync_playwright() as p:
     pg.fill('[data-der]','cos(x)^2');pg.click('.ident-libre button');ok('No son iguales' in pg.inner_text('[data-libre-msg]'),'y muestra un contraejemplo cuando no son iguales')
     pg.fill('[data-der]','sen(x');pg.click('.ident-libre button');ok('paréntesis' in pg.inner_text('[data-libre-msg]'),'un error de escritura da un mensaje claro')
     pg.screenshot(path=OUT+'/e_identidades.png',full_page=True)
-    pg.goto(B+'#/estudio');pg.wait_for_selector('.ap-cards');ok('1 de 14 demostradas' in pg.inner_text('.ap-cards') and '1 resuelto' in pg.inner_text('.ap-cards'),'el índice muestra el avance de cada unidad')
+    pg.goto(B+'#/estudio');pg.wait_for_selector('.ap-cards');ok('1 de 14 demostradas' in pg.inner_text('#v-app') and '1 resuelto' in pg.inner_text('#v-app'),'el índice muestra el avance de cada unidad')
     ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
     b.close()
 print(f"\n{R['ok']} bien, {R['fail']} mal");sys.exit(1 if R['fail'] else 0)

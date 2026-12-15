@@ -355,6 +355,7 @@ span.empieza{font-weight:700;color:var(--coral)}
 .mx-acc{display:flex;flex-wrap:wrap;gap:0 18px}
 .chips-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip-c{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid var(--coral);color:var(--coral);text-decoration:none;min-height:30px;display:inline-flex;align-items:center}
+button.chip-c{background:var(--bg);font-family:inherit;cursor:pointer;min-height:40px}
 .hj-page .chip-c{border-color:var(--pr);color:var(--pr)}
 .hj-mente .link{padding:6px 0;min-height:36px;color:var(--pr);text-decoration:none;font-weight:700;display:inline-block}
 .ficha-ap{max-width:44em}
@@ -418,6 +419,63 @@ a.mt{text-decoration:none}
 .ident-in .btns{display:flex;flex-wrap:wrap;gap:8px}
 .ident-libre{display:grid;gap:10px}
 .ident-libre label{display:grid;gap:4px;font-weight:700}
+.est-h{margin-top:34px}
+.est-h3{margin:22px 0 10px;font-size:18px}
+.pr-in input.ancho{width:22em}
+.ident-libre select,.guia-form select,.guia-form input[type=number],.guia-form input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.graf{margin-top:10px}
+.graf svg{display:block;max-width:100%;height:auto}
+.g-grid{stroke:var(--line);stroke-width:1}
+.g-eje{stroke:var(--mut);stroke-width:1.3}
+.g-t{fill:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.g-f{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.g-f.g1{stroke:var(--coral)}
+.g-f.g2{stroke:var(--ink);stroke-dasharray:7 6;stroke-width:2}
+.g-ley{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 0;font-size:15px;color:var(--mut)}
+.g-s{display:inline-block;width:22px;height:0;border-top:3px solid var(--coral);margin-right:6px;vertical-align:middle}
+.g-s.g2{border-top:2px dashed var(--ink)}
+.tj-card{border:1.5px solid var(--line);border-radius:var(--r);padding:22px 18px;background:var(--soft);display:grid;gap:12px;min-height:220px;align-content:start}
+.tj-f{margin:0;font-size:24px;font-weight:800;line-height:1.25}
+.tj-b{border-top:1.5px dashed var(--line);padding-top:12px}
+.tj-b p{margin:0 0 6px;font-size:17px;line-height:1.5}
+.tj-card .btns{display:flex;flex-wrap:wrap;gap:8px}
+.pz-arm{margin:0;padding-left:26px;display:grid;gap:8px;min-height:48px}
+.pz-vacio{list-style:none;margin-left:-26px;color:var(--mut);border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+.pz-pool{display:grid;gap:8px}
+.pz-paso{font:inherit;font-size:16px;line-height:1.45;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px;width:100%}
+.pz-paso.en{background:var(--soft)}
+.pz-mal .pz-paso{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+.ru-lista{padding-left:24px;display:grid;gap:14px;max-width:46em}
+.ru-paso{padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);display:grid;gap:6px}
+.ru-paso.ok{background:var(--soft)}
+.ru-t{margin:0;font-size:17px}
+.ru-q p{margin:0}
+.guia-form{display:grid;gap:12px;max-width:40em}
+.guia-form fieldset{border:1.5px solid var(--line);border-radius:var(--r);padding:8px 14px 12px}
+.guia-form legend{font-weight:800;padding:0 6px}
+.guia-us{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:2px 12px}
+.guia-fila{display:flex;flex-wrap:wrap;gap:12px}
+.guia-form label:not(.chk){display:grid;gap:4px;font-weight:700}
+.guia-form input[type=number]{width:7em}
+.guia{display:grid;gap:22px}
+.hoja{background:#fff;color:#111;border:1px solid #ddd;border-radius:6px;padding:28px 30px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.5;max-width:52em}
+.hoja h2{margin:0;font-size:22px;color:#111}
+.hoja-sub{margin:2px 0 10px;color:#555;font-size:14px}
+.hoja-datos{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px;font-size:14px}
+.hoja-ej{padding-left:22px;display:grid;gap:14px;margin:0}
+.hoja-ej p{margin:0}
+.hoja-resp{margin-top:8px!important;color:#333}
+.hoja-pasos{font-size:13px;color:#444}
+@media print{
+ @page{margin:16mm}
+ html,body{background:#fff!important}
+ body>*:not(#v-app),#v-app>*:not(section),#v-app .guia-form,#v-app [data-g-msg],.no-print{display:none!important}
+ #v-app section.band{padding:0!important}
+ .hoja{border:0;padding:0;max-width:none;border-radius:0}
+ .hoja.pauta{break-before:page}
+ .hoja-ej li{break-inside:avoid}
+}
+
 .ident-libre input{width:100%}
 </style>
 </head><body>
@@ -492,6 +550,7 @@ a.mt{text-decoration:none}
 <div id="qed" hidden></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="dominada.js?v=25"></script>
-<script src="app.js?v=25"></script>
+<script src="dominada.js?v=26"></script>
+<script src="estudio-datos.js?v=26"></script>
+<script src="app.js?v=26"></script>
 </body></html>

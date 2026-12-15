@@ -1,5 +1,5 @@
-const C='templo-v25';
-const CORE=['./','index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','xlsx.full.min.js','app.js','dominada.js','programas/indice.json','programas/primera-dominada.json','programas/de-1-a-5.json','temas/pizarra-matematica.json','temas/aprende.json'];
+const C='templo-v26';
+const CORE=['./','index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','xlsx.full.min.js','app.js','dominada.js','estudio-datos.js','programas/indice.json','programas/primera-dominada.json','programas/de-1-a-5.json','temas/pizarra-matematica.json','temas/aprende.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
