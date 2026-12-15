@@ -1,0 +1,9 @@
+{
+ "formato": "templo-tema/1",
+ "id": "templo",
+ "nombre": "Tiza",
+ "colores": {"fondo": "#f4f2ee", "tiza": "#1c1c1e", "acento": "#7a1f1f"},
+ "secciones": {"evaluacion": "Tu punto de partida", "plan": "El plan", "tecnica": "La técnica"},
+ "frases": [],
+ "celebracion": {"titulo": "¡Logrado!", "texto": "Tu primera dominada, lograda el {fecha}.", "subtexto": "Lo que costó, ya es tuyo.", "simbolos": []}
+}

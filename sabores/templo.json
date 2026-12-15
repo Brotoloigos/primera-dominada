@@ -1,0 +1,97 @@
+{
+ "sabor": {
+  "id": "templo",
+  "ns": "tdt-",
+  "mate": false,
+  "tema": "temas/templo.json"
+ },
+ "cache": "hierro",
+ "manifest": {
+  "name": "El Templo del Hierro",
+  "short_name": "Templo",
+  "description": "Programas de fuerza, powerlifting y culturismo: los mismos de la app Android.",
+  "background_color": "#f4f2ee",
+  "theme_color": "#f4f2ee"
+ },
+ "excluir": [
+  "temas/aprende.json",
+  "temas/pizarra-matematica.json",
+  "estudio-datos.js",
+  "FORMATO.md",
+  "README.md"
+ ],
+ "archivos": {
+  "sabores/templo/icon-192.png": "icon-192.png",
+  "sabores/templo/icon-512.png": "icon-512.png",
+  "sabores/templo/apple-touch-icon.png": "apple-touch-icon.png"
+ },
+ "reemplazos": {
+  "index.html": [
+   [
+    "<meta name=\"theme-color\" content=\"#22332d\">",
+    "<meta name=\"theme-color\" content=\"#f4f2ee\">"
+   ],
+   [
+    "<script src=\"estudio-datos.js?v=27\"></script>\n",
+    ""
+   ],
+   [
+    "Al final de la curva está la meta: x = 1.",
+    "La meta: tu primera dominada."
+   ],
+   [
+    "<h2>Hipótesis</h2>",
+    "<h2>Tu punto de partida</h2>"
+   ],
+   [
+    "<h2>Demostración</h2>",
+    "<h2>El plan</h2>"
+   ],
+   [
+    "<h2>Lema: la técnica</h2>",
+    "<h2>La técnica</h2>"
+   ]
+  ],
+  "dominada.js": [
+   [
+    ">∎ Demostrado<",
+    ">Logrado<"
+   ],
+   [
+    ">Demostrado<",
+    ">Logrado<"
+   ]
+  ],
+  "app.js": [
+   [
+    "lema:'Corolario: de tu primera a cinco seguidas'",
+    "lema:'De tu primera a cinco seguidas'"
+   ]
+  ]
+ },
+ "programas": {
+  "primera-dominada": {
+   "lead": "Responde unas preguntas, sigue el plan por semanas y anota lo que logras. La meta: tu primera dominada.",
+   "siguiente": {
+    "id": "de-1-a-5",
+    "texto": "Lo que sigue: de una a cinco dominadas"
+   },
+   "teorema": {
+    "nombre": "Logro: primera dominada",
+    "enunciado": "{quien} puede hacer una dominada completa."
+   }
+  },
+  "de-1-a-5": {
+   "descripcion": "Después de la primera dominada: un plan por fases para llegar a cinco dominadas estrictas seguidas.",
+   "lead": "Después de tu primera dominada: un plan por fases para llegar a cinco dominadas seguidas.",
+   "teorema": {
+    "nombre": "Logro: cinco dominadas",
+    "enunciado": "{quien} puede hacer cinco dominadas seguidas."
+   },
+   "celebracion": {
+    "texto": "Cinco dominadas seguidas, logradas el {fecha}.",
+    "subtexto": "Lo que costó, ya es tuyo."
+   }
+  }
+ }
+}

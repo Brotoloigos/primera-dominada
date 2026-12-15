@@ -1,4 +1,5 @@
 {
+const NS=(window.SABOR&&SABOR.ns)||'tdh-';
 let PROG,THEME,EX,ACC,PH,TEST,WU,Q,MATH,HILB,METRICS,TP,MAIN,DEF;
 const rng=x=>Array.isArray(x)?x[0]+'–'+x[1]:x;
 function fmt(d){if(d.texto)return d.texto;let t=d.series!=null?d.series+' × ':'';
@@ -22,11 +23,11 @@ const opt=id=>{const q=PROG.evaluacion.preguntas.find(x=>x.id===id);return q&&q.
 const role=r=>{const q=PROG.evaluacion.preguntas.find(x=>x.rol===r);return q?opt(q.id):null};
 
 
-let KEY='tdh-primera-dominada-v2';
-const keyOf=id=>id==='primera-dominada'?'tdh-primera-dominada-v2':'tdh-logro-'+id;
+let KEY=NS+'primera-dominada-v2';
+const keyOf=id=>id==='primera-dominada'?NS+'primera-dominada-v2':NS+'logro-'+id;
 const fresh=()=>({v:2,prog:PROG?PROG.id:null,a:Object.assign({},DEF),weeks:null,started:null,done:{},notes:{},log:{},checks:{},sel:null,qed:null,metric:null});
 let S;
-function loadState(){KEY=keyOf(PROG.id);S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===2)S=Object.assign(fresh(),v);else if(PROG.id==='primera-dominada'){const o=JSON.parse(localStorage.getItem('tdh-primera-dominada-v1')||'null');if(o&&o.a){S.a=Object.assign(S.a,o.a);S.done=o.done||{};S.notes=o.notes||{}}}}catch(e){}if(!S.metric||!METRICS.find(m=>m[0]===S.metric))S.metric=MAIN}
+function loadState(){KEY=keyOf(PROG.id);S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===2)S=Object.assign(fresh(),v);else if(PROG.id==='primera-dominada'){const o=JSON.parse(localStorage.getItem(NS+'primera-dominada-v1')||'null');if(o&&o.a){S.a=Object.assign(S.a,o.a);S.done=o.done||{};S.notes=o.notes||{}}}}catch(e){}if(!S.metric||!METRICS.find(m=>m[0]===S.metric))S.metric=MAIN}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -101,7 +102,7 @@ function renderWeeks(){
  const i=S.sel,w=W[i],q=w.p===TP||!MATH.length?HILB:MATH[(i+mo)%MATH.length];
  const title=w.p===TP?PROG.prueba.nombre:`Fase ${w.p+1} · ${PH[w.p].n}`+(w.k?` · semana ${w.k+1}: un poco más`:'');
  const L=locked();
- $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div><div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p><div class="mx-acc">${w.p===TP||!MATH.length?'':`<a class="more" href="#/aprende/m/${(i+mo)%MATH.length}">Leer más</a>`}${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div></div>
+ $('week').innerHTML=checkPanel(W,i)+testPanel(W,i)+`<div class="wkhead"><h3>${title}</h3></div>${(q.q||q.f)?`<div class="mx">${q.q?`<p class="quote">“${q.q}”</p>`:''}<p class="who">${q.w}</p><p class="fact"><b>¿Sabías que…?</b> ${q.f}</p><div class="mx-acc">${w.p===TP||!MATH.length?'':`<a class="more" href="#/aprende/m/${(i+mo)%MATH.length}">Leer más</a>`}${w.p===TP||MATH.length<2?'':'<button type="button" class="more" id="more">Otro dato →</button>'}</div></div>`:''}
  <div class="days">${days(w).map((_,j)=>dayCard(W,i,j)).join('')}</div>`;
  const wb=$('weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft,r=l+b.offsetWidth;if(l<wb.scrollLeft||r>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
 }
@@ -298,11 +299,11 @@ window.TDHDom={
 
 let bootP=null,bootId=null;
 function boot(id){id=String(id||'primera-dominada').replace(/[^a-z0-9-]/g,'');if(bootId===id&&bootP)return bootP;bootId=id;
- bootP=Promise.all([fetch('programas/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),THEME?Promise.resolve(THEME):fetch('temas/pizarra-matematica.json').then(r=>r.json()).catch(()=>({}))])
+ bootP=Promise.all([fetch('programas/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),THEME?Promise.resolve(THEME):fetch((window.SABOR&&SABOR.tema)||'temas/pizarra-matematica.json').then(r=>r.json()).catch(()=>({}))])
  .then(([pg,th])=>{if(bootId!==id)return;adapt(pg,th);mo=0;const h1=$('d-h1'),ld=$('d-lead');if(h1)h1.textContent=pg.titulo||pg.nombre;if(ld)ld.textContent=pg.lead||'';loadState();renderTec();all()})
  .catch(()=>{bootP=null;bootId=null;$('week').innerHTML='<p class="note">No se pudo cargar el programa. Revisa tu conexión y vuelve a abrir la app.</p>'});
  return bootP}
 const hp=(location.hash.match(/^#\/p\/([a-z0-9-]+)/)||[])[1];
-let first='primera-dominada';try{const r=JSON.parse(localStorage.getItem('tdh-templo-v1')||'{}');if(r.logro)first=r.logro}catch(e){}
+let first='primera-dominada';try{const r=JSON.parse(localStorage.getItem(NS+'templo-v1')||'{}');if(r.logro)first=r.logro}catch(e){}
 boot(hp&&/^(primera-dominada|de-1-a-5)$/.test(hp)?hp:first);
 }
