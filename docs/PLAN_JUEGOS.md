@@ -73,6 +73,21 @@ Pendiente:
   demostraciones), aviso al ganarlas, página `#/estudio/logros` y fila en Estudia. Cada
   historia ganada muestra sus estrellas en la lista.
 
+## 3d. Quinta tanda: lo que quedaba del plan
+
+- **Proyectar en la sala**: botón «Proyectar» al elegir la historia (pide pantalla completa).
+  Letra grande, en pantalla ancha la escena a la izquierda y el candado a la derecha, reloj
+  grande, códigos del candado final tapados (la profesora puede mostrarlos) y equipos
+  opcionales («Rojo, Azul, Verde»): tras cada candado se toca qué equipo lo abrió primero, se
+  ve el marcador bajo la escena y al final el ranking.
+- **Galería de diseño** (`#/estudio/estilo`, enlace al pie de Logros): Clara en sus cinco
+  cuadros, los personajes de cada historia, los 22 objetos, las 23 escenas, las portadas y las
+  medallas.
+- **Animales (gato, loro, fantasma)** agrandados con Scale2x en vez de duplicar píxeles: quedan
+  con el mismo tamaño de píxel que los personajes.
+
+Con esto el plan queda completo; lo siguiente sale de probarlo con la Fernanda en clase.
+
 ## 4. Cómo se mide que funcionó
 - En la primera pantalla de Estudia se entiende qué es y cómo se juega (prueba con Fernanda).
 - Elegir y empezar una historia: tres toques, sin bajar hasta el final.
