@@ -14,7 +14,9 @@ JS=r'''(()=>{const E=TDHEstudio,out={err:[],n:0,temas:new Set()};const near=(a,b
   if(c.deriv){const [f,d1,d2]=c.deriv.map(s=>E.compilar(s));let distinto=false;for(let x=-1.9;x<2;x+=.37){const h=1e-5,n=(f(x+h)-f(x-h))/(2*h);if(Math.abs(n-d1(x))>1e-4*(1+Math.abs(n)))out.err.push('derivada correcta mal '+j+' en '+x);if(Math.abs(n-d2(x))>1e-3*(1+Math.abs(n)))distinto=true}if(!distinto)out.err.push('la derivada del alumno no está mal '+j)}
   if(!c.ok&&!c.deriv)out.err.push('sin comprobación '+j)}});
  ['observatorio','biblioteca','maquina'].forEach(()=>{for(let l=1;l<=3;l++){const L=E.armaEscape(['lineales','sistemas','logaritmos','sucesiones','combinatoria','modular'],l,6);if(L.length!==6)out.err.push('escape nivel '+l+': '+L.length+' candados');L.forEach(k=>{if(!k.ans.every(Number.isInteger))out.err.push('código no entero '+k.p.q)});if(E.finalCod(L).length!==6)out.err.push('código final')}});
- out.temas=[...out.temas];return out})()'''
+ out.temas=[...out.temas];
+ const H=window.TDHDatosEstudio.escapes;out.hist=H.length;out.lit=H.filter(h=>h.grupo==='lit').length;H.forEach(h=>{E.armaEscena(h);const S=E.ESCENAS[h.id],C=E.CINE[h.id];if(!S||!C){out.err.push('sin escena o presentación: '+h.id);return}if(h.caps.length!==6||S.obj.length<6)out.err.push('capítulos u objetos: '+h.id);S.obj.forEach(o=>{if(!E.ICON[o.ic])out.err.push('ícono '+o.ic+' en '+h.id)});const fin=C.pasos[C.pasos.length-1].t;if(fin>10000)out.err.push('presentación de '+fin+' ms: '+h.id);if(!C.pasos.some(p=>p.on&&p.on.includes('nota')&&/«[^»]+»/.test(p.sub)))out.err.push('sin frase: '+h.id);if(/undefined|NaN/.test(JSON.stringify(h)+S.fondo))out.err.push('texto raro: '+h.id)});
+ return out})()'''
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('if(!localStorage.getItem("tdh-templo-v1"))localStorage.setItem("tdh-templo-v1",JSON.stringify({modo:"completa",estilo:"jardin",trato:"f",activos:[],hojas:[]}))')
@@ -22,6 +24,7 @@ with sync_playwright() as p:
     ok(pg.locator('a.ap-card[href="#/estudio/escape"]').count()==1 and pg.locator('a.ap-card[href="#/estudio/detective"]').count()==1,'Estudia tiene «Para tu clase» con escape room y detective de errores')
     r=pg.evaluate(JS)
     ok(not r['err'],'detective: %d casos generados, cada error comprobado con números (y derivadas con derivada numérica)%s'%(r['n'],'' if not r['err'] else ' → '+' | '.join(r['err'][:5])))
+    ok(r['lit']==20 and r['hist']==23,'23 historias de escape room, 20 inspiradas en la literatura, cada una con escena y presentación de 10 segundos o menos')
     ok(len(r['temas'])>=8,'casos de %d temas: %s'%(len(r['temas']),', '.join(r['temas'])))
     # detective en pantalla
     pg.goto(B+'#/estudio/detective');pg.wait_for_selector('[data-det-p]')
@@ -35,8 +38,13 @@ with sync_playwright() as p:
     ok(pg.locator('.hoja').first.locator('.hoja-ej > li').count()==6 and pg.locator('.hoja.pauta .hoja-ej > li').count()==6,'hoja imprimible de 6 casos con pauta')
     # escape room en pantalla
     pg.goto(B+'#/estudio/escape');pg.wait_for_selector('[data-esc]')
-    ok(pg.locator('.esc-tema').count()==3,'tres historias para elegir')
-    pg.click('.esc-tema:has(input[value="biblioteca"])');pg.fill('[data-esc-n]','4');pg.click('button[data-modo="jugar"]');pg.wait_for_selector('[data-panel] .pr-card')
+    ok(pg.locator('.esc-tema').count()==23 and pg.locator('.esc-grupo').count()==2,'23 historias para elegir, en dos grupos')
+    pg.evaluate('window.TDHCineVel=8')
+    pg.click('.esc-tema:has(input[value="biblioteca"])');pg.fill('[data-esc-n]','4');pg.click('button[data-modo="jugar"]');pg.wait_for_selector('.cine .chica')
+    ok(pg.locator('.cine-sub').inner_text()!='','al jugar parte una presentación animada con la protagonista y subtítulos')
+    pg.wait_for_selector('.cine-titulo:not([hidden])',timeout=8000);ok(pg.locator('.cine.candados.nota').count()==1 and pg.inner_text('.cine-nota')!='','la presentación cuenta la historia hasta los candados y termina en la portada')
+    pg.click('[data-cine-otra]');pg.wait_for_timeout(200);pg.click('[data-cine-saltar]');ok(pg.locator('.cine-titulo:not([hidden])').count()==1,'«Saltar» va directo a la portada')
+    pg.click('[data-cine-jugar]');pg.wait_for_selector('[data-panel] .pr-card')
     ok('Hipatia' in pg.inner_text('#v-app') and pg.locator('[data-escena] .obj').count()==5 and pg.locator('.obj.meta').count()==1,'empieza la historia: escena con 4 objetos con candado y la puerta final')
     pg.fill('[data-ans="0"]','99999');pg.click('[data-esc-c] button[type=submit]');ok(pg.locator('.pr-msg.mal').count()==1,'un código equivocado no abre')
     A=pg.evaluate('TDHEstudio._escape')
