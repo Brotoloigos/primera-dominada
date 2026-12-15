@@ -4,7 +4,7 @@ Cada reemplazo debe calzar exactamente una vez: si algo cambió en el código, e
 import json,os,shutil,sys
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUERA={'.git','.github','pruebas','herramientas','sabores','dist','node_modules','__pycache__'}
-def armar(sid,dest):
+def armar(sid,dest,sello=None):
     cfg=json.load(open(os.path.join(RAIZ,'sabores',sid+'.json'),encoding='utf-8'))
     if os.path.exists(dest):shutil.rmtree(dest)
     os.makedirs(dest)
@@ -35,6 +35,15 @@ def armar(sid,dest):
     lista=[x for x in lista if x not in excl]
     sw=sw.replace(core,'const CORE='+json.dumps(lista).replace('"',"'")+';')
     escribir('sw.js',sw)
+    if sello:
+        # sello de versión: cada publicación tiene el suyo; la app lo compara con version.json para recargarse sola
+        import re
+        t=leer('index.html');t,n=re.subn(r'\?v=\d+','?v='+sello,t)
+        if not n:sys.exit('index.html: no encuentro los ?v= de los scripts')
+        escribir('index.html',t)
+        sw2=leer('sw.js');pref=cfg.get('cache',sid)
+        sw2=re.sub(r"const C='[a-z]+-v[^']*';","const C='"+pref+"-v"+sello+"';",sw2,count=1);escribir('sw.js',sw2)
+        escribir('version.json',json.dumps({'v':sello})+'\n')
     for pid,cambios in cfg.get('programas',{}).items():
         rel=f'programas/{pid}.json';p=json.loads(leer(rel))
         for k,v in cambios.items():
@@ -42,4 +51,6 @@ def armar(sid,dest):
         escribir(rel,json.dumps(p,ensure_ascii=False,indent=1)+'\n')
     return dest
 if __name__=='__main__':
-    print('Armado en',armar(sys.argv[1],sys.argv[2]))
+    args=[x for x in sys.argv[1:] if not x.startswith('--sello=')]
+    sello=next((x.split('=',1)[1] for x in sys.argv[1:] if x.startswith('--sello=')),None)
+    print('Armado en',armar(args[0],args[1],sello))

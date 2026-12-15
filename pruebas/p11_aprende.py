@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.click('#v-app a.back');pg.wait_for_selector('.ap-cards');ok(pg.locator('a.ap-card[href="#/aprende/m/0"]').count()==1,'en Aprende, la primera mente ya está desbloqueada')
     pg.click('#v-app a.back');pg.wait_for_selector('#weeks button');ok('/p/primera-dominada' in pg.url,'Volver regresa al programa')
     ok(pg.locator('#week a.more[href^="#/aprende/m/"]').count()==1,'el dato de la semana tiene «Leer más»')
-    ok(pg.locator('#dom-tabs a[href="#/aprende"]').count()==1,'Aprende está en las pestañas')
+    ok(pg.locator('#dom-tabs a[href="#/estudio"]').count()==1,'Estudia está en las pestañas (y desde ahí, Aprende)')
     pg.goto(B+'#/cuaderno');pg.wait_for_selector('.mentes');ok(pg.locator('.mentes a.mt[href="#/aprende/m/0"]').count()==1,'en el cuaderno, la mente desbloqueada abre su ficha')
     pg.goto(B+'#/aprende/m/7');pg.wait_for_selector('.ficha-ap');ok('Leonhard Euler' in pg.inner_text('#v-app h1') and 'Laplace' in pg.inner_text('.ap-frase'),'la frase de Laplace lleva a la ficha de Euler')
     w=sum(1 for f in th['frases'] if ap['mentes'][f['quien']].get('mujer'));ok(w/len(th['frases'])>=0.6,'al menos 60 %% de mujeres (%d de %d)'%(w,len(th['frases'])))

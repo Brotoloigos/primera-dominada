@@ -153,7 +153,7 @@ const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · E
 async function viewHome(){
  document.title='El Templo del Hierro';
  V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle las dominadas a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
- <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div>${MATE?`<p style="margin:16px 0 0"><a class="btn ghost" href="#/cuaderno">Tu cuaderno · ${R.hojas.length} ${R.hojas.length===1?'hoja':'hojas'}</a></p>`:''}</div></section>
+ <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div>${MATE?`<p style="margin:16px 0 0"><a class="btn ghost" href="#/cuaderno">Tu cuaderno · ${R.hojas.length} ${R.hojas.length===1?'hoja':'hojas'}</a> <a class="btn ghost" href="#/estudio">Estudia</a></p>`:''}</div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><div data-personal></div><h3 style="margin:22px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><div data-respaldo></div><p style="margin:14px 0 0"><a class="link" href="#/modo">Usar solo dominadas</a></p></div></section>${footer}`;applyEstilo();
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
@@ -559,7 +559,7 @@ async function viewCuaderno(){
 /* ---------- pestañas Hoy / Programa ---------- */
 let TAB0=null;
 const tabDe=started=>{if(R.tab==='hoy'||R.tab==='programa')return R.tab;if(!TAB0)TAB0=started?'hoy':'programa';return TAB0};
-const tabsHTML=t=>`<nav class="vtabs" aria-label="Vista"><button type="button" data-vtab="hoy" aria-selected="${t==='hoy'}">Hoy</button><button type="button" data-vtab="programa" aria-selected="${t==='programa'}">Programa</button>${MATE?'<a href="#/cuaderno" aria-selected="false">Cuaderno</a><a href="#/aprende" aria-selected="false">Aprende</a>':''}</nav>`;
+const tabsHTML=t=>`<nav class="vtabs" aria-label="Vista"><button type="button" data-vtab="hoy" aria-selected="${t==='hoy'}">Hoy</button><button type="button" data-vtab="programa" aria-selected="${t==='programa'}">Programa</button>${MATE?'<a href="#/cuaderno" aria-selected="false">Cuaderno</a><a href="#/estudio" aria-selected="false">Estudia</a>':''}</nav>`;
 function hojaHoy(pid){for(let i=R.hojas.length-1;i>=0;i--){const h=R.hojas[i];if(h.f!==today())break;if(h.p===pid)return h}return null}
 function teaserHTML(){if(!MATE)return '';const n=R.hojas.length+1,m=menteDe(n),nueva=n<=mentes().length;
  return `<div class="hoy-teaser">${circ(n)}<p><b>Al terminar arrancas la hoja ${n}.</b> ${m?(nueva?`Trae una mente nueva. Pista: su nombre empieza con «${esc([...m.quien][0])}».`:`Vuelve ${esc(m.quien)}, con un número nuevo.`):''}</p></div>`}
@@ -948,16 +948,16 @@ const TJI=[1,3,7,14,30,60];let COLA=null;
 function armaCola(){const e=EST(),hoy=today(),M=mazo(),due=M.filter(c=>e.tj[c.k]&&e.tj[c.k].d<=hoy);if(!e.tjN||e.tjN.f!==hoy)e.tjN={f:hoy,n:0};const nuevas=M.filter(c=>!e.tj[c.k]).slice(0,Math.max(0,8-e.tjN.n));COLA=[...due,...nuevas.map(c=>Object.assign({nueva:true},c))];return M.length}
 async function viewEstudio(id,sub){const back=PREV&&!PREV.startsWith('#/estudio')&&!PREV.startsWith('#/aprende')?PREV:(R.modo==='dominada'?'#/p/'+curLogro():'#/');
  const cab=(t,lead,atras,txt)=>`<header class="band board"><div class="wrap"><p style="margin:0 0 6px"><a href="${atras}" class="back">← ${txt}</a></p><h1>${esc(t)}</h1>${lead?`<p class="lead">${esc(lead)}</p>`:''}</div></header>`;
- const pagina=(t,lead,cuerpo,atras='#/estudio',txt='Estudio')=>{document.title=t;V.innerHTML=cab(t,lead,atras,txt)+`<section class="band"><div class="wrap est">${cuerpo}</div></section>${footer}`;applyEstilo()};
+ const pagina=(t,lead,cuerpo,atras='#/estudio',txt='Estudia')=>{document.title=t;V.innerHTML=cab(t,lead,atras,txt)+`<section class="band"><div class="wrap est">${cuerpo}</div></section>${footer}`;applyEstilo()};
  const e=EST();V.onsubmit=null;
  if(id==='repaso')return vRepaso();if(id==='tarjetas')return vTarjetas();if(id==='graficar')return vGraf();if(id==='guia')return vGuia();
- if(id==='demostrar')return sub?vPuzzle(sub):vPuzzles();if(id==='retos')return sub?vReto(sub):vRetos();if(id==='rutas')return sub?vRuta(sub):vRutas();
+ if(id==='todo')id='';else if(!id)return vEstudia();if(id==='demostrar')return sub?vPuzzle(sub):vPuzzles();if(id==='retos')return sub?vReto(sub):vRetos();if(id==='rutas')return sub?vRuta(sub):vRutas();
  const u=UNIDADES.find(x=>x.id===id);
  if(!u){await aprende();document.title='Estudio';const rp=pendientes().length;let tjD=0;try{const hoy=today();tjD=Object.values(e.tj).filter(t=>t.d<=hoy).length}catch(_){}
   const tarj=x=>{const s=e.u[x.id];const n=x.identidad?Object.keys(e.dem).length:(s?s.ok:0);return `<a class="ap-card" href="#/estudio/${x.id}"><b>${esc(x.nombre)}</b><span>${esc(x.corto)}</span><span class="est-n">${x.identidad?`${n} de ${IDENT.length} demostradas`:n?`${n} ${n===1?'resuelto':'resueltos'}`:'Sin empezar'}</span></a>`};
   const otra=(h,t,c,n)=>`<a class="ap-card" href="${h}"><b>${t}</b><span>${c}</span>${n?`<span class="est-n">${n}</span>`:''}</a>`;
   const D=DE(),nPz=D.puzzles.filter(p=>e.pz[p.id]).length,nOl=D.olimpiada.filter(p=>e.ol[p.id]).length,nRu=D.rutas.filter(r=>{const s=e.ru[r.id]||{};return r.pasos.every((_,k)=>s[k])}).length;
-  V.innerHTML=cab('Estudio','Practica, demuestra y lee con calma. Todo se genera aquí mismo y funciona sin internet.','#/aprende','Aprende')+`<section class="band"><div class="wrap">
+  V.innerHTML=cab('Todo para estudiar','Todas las unidades, demostraciones, retos y herramientas en una sola lista.','#/estudio','Estudia')+`<section class="band"><div class="wrap">
   ${rp||tjD?`<a class="est-banner" href="#/estudio/${rp?'repaso':'tarjetas'}"><span>Para hoy</span><b>${[rp?`${rp} ${rp===1?'ejercicio':'ejercicios'} para repasar`:'',tjD?`${tjD} ${tjD===1?'tarjeta':'tarjetas'}`:''].filter(Boolean).join(' · ')}</b><span class="est-ir">Empezar →</span></a>`:''}
   <h2 class="est-h">Practicar</h2><p class="sub">Ejercicios al azar con pista y solución paso a paso, en tres niveles.</p><div class="ap-cards">${UNIDADES.filter(x=>!x.grupo&&!x.identidad).map(tarj).join('')}</div>
   <h3 class="est-h3">Para ir más lejos</h3><div class="ap-cards">${UNIDADES.filter(x=>x.grupo==='mas').map(tarj).join('')}</div>
@@ -967,12 +967,12 @@ async function viewEstudio(id,sub){const back=PREV&&!PREV.startsWith('#/estudio'
   <h2 class="est-h">Leer</h2><div class="ap-cards">${otra('#/estudio/rutas','Rutas de lectura','Fichas en orden, con una pregunta en cada una',`${nRu} de ${D.rutas.length} completas`)}</div>
   <p class="note" style="margin-top:18px">Las respuestas aceptan fracciones (3/4), decimales con coma (0,75) y raíces (√2/2 o raiz(2)/2).</p></div></section>${footer}`;applyEstilo();return}
  document.title=u.nombre;
- V.innerHTML=cab(u.nombre,u.corto,'#/estudio','Estudio')+`<section class="band"><div class="wrap est">
+ V.innerHTML=cab(u.nombre,u.corto,'#/estudio','Estudia')+`<section class="band"><div class="wrap est">
   <details class="est-teo" open><summary>Lo esencial</summary><ul>${u.teoria.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
   ${u.identidad?identHTML():`<div class="est-ctl"><div class="seg2" role="group" aria-label="Nivel">${['Básico','Medio','Desafío'].map((n,i)=>`<button type="button" data-nivel="${i+1}" aria-pressed="${(ACT&&ACT.u===u.id?ACT.l:1)===i+1}">${n}</button>`).join('')}</div><p class="pr-marc note"></p></div><div data-prob></div>`}
   </div></section>${footer}`;applyEstilo();
  const pinta=()=>{const c=V.querySelector('[data-prob]');if(c){c.innerHTML=probHTML();pintaMarcador()}};
- if(!u.identidad){if(!ACT||ACT.u!==u.id||ACT.item)nuevoProblema(u,ACT&&ACT.u===u.id?ACT.l:1);pinta()}
+ if(!u.identidad){const lv=+sub>=1&&+sub<=3?+sub:(ACT&&ACT.u===u.id?ACT.l:1);if(!ACT||ACT.u!==u.id||ACT.item||ACT.l!==lv)nuevoProblema(u,lv);pinta();V.querySelectorAll('[data-nivel]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.nivel===ACT.l))}
  V.onclick=ev=>{const t=ev.target;
   const nv=t.closest('[data-nivel]');if(nv){nuevoProblema(u,+nv.dataset.nivel);V.querySelectorAll('[data-nivel]').forEach(b=>b.setAttribute('aria-pressed',b===nv));pinta();return}
   if(t.closest('[data-pr-otro]')){nuevoProblema(u,ACT.l);pinta();V.querySelector('[data-ans]').focus({preventScroll:true});return}
@@ -985,6 +985,25 @@ async function viewEstudio(id,sub){const back=PREV&&!PREV.startsWith('#/estudio'
    if(t.closest('[data-id-graf]')){const g=id2.querySelector('.graf');g.hidden=false;grafica(g,[{f:compilar(d.l),n:'Lado izquierdo'},{f:compilar(d.r),n:'Lado derecho (punteado)'}],-2*Math.PI,2*Math.PI,true);return}}};
  V.onchange=ev=>{const c=ev.target.closest('[data-id-dem]');if(c){const d=c.closest('.ident').dataset.id,es=EST();if(c.checked)es.dem[d]=today();else delete es.dem[d];saveR();const s=c.closest('.ident').querySelector('summary');const k=s.querySelector('.ident-ok');if(c.checked&&!k)s.insertAdjacentHTML('beforeend','<span class="ident-ok" aria-label="Demostrada">✓</span>');if(!c.checked&&k)k.remove()}};
  V.onsubmit=ev=>{ev.preventDefault();const f=ev.target;if(f.matches('[data-pr]'))revisar(f);else if(f.matches('[data-libre]')){const m=V.querySelector('[data-libre-msg]');try{const r=iguales(f.querySelector('[data-izq]').value,f.querySelector('[data-der]').value);m.className='pr-msg '+(r.ok?'bien':'mal');m.textContent=msgIguales(r)}catch(err){m.className='pr-msg mal';m.textContent=err.message}}};
+
+ function vEstudia(){const D=DE(),tier=[1,2,3].includes(e.tier)?e.tier:1,rp=pendientes().length,hoy=today(),tjD=Object.values(e.tj).filter(t=>t.d<=hoy).length;
+  const U=id=>UNIDADES.find(x=>x.id===id),ESC=['lineales','cuadraticas','sistemas','logaritmos','trigonometria','sucesiones','probabilidad'],MAS=['combinatoria','modular','complejos','limites','derivadas','desigualdades','sumatorias'];
+  const uni=(id,l)=>{const u=U(id),s=e.u[id];return `<a class="ap-card" href="#/estudio/${id}${u.identidad?'':'/'+l}"><b>${esc(u.nombre)}</b><span>${esc(u.corto)}</span><span class="est-n">${u.identidad?`${Object.keys(e.dem).length} de ${IDENT.length} demostradas`:s&&s.ok?`${s.ok} ${s.ok===1?'resuelto':'resueltos'}`:'Empezar'}</span></a>`};
+  const otra=(h,t,c,n)=>`<a class="ap-card" href="${h}"><b>${t}</b><span>${c}</span>${n?`<span class="est-n">${n}</span>`:''}</a>`;
+  const nPz=D.puzzles.filter(p=>e.pz[p.id]).length,nOl=D.olimpiada.filter(p=>e.ol[p.id]).length;
+  const T={1:{t:'Básico',d:'Lo del colegio, paso a paso.',c:[...ESC.map(i=>uni(i,1)),uni('tusdatos',1)]},
+   2:{t:'Medio',d:'Ejercicios más exigentes, identidades y los primeros temas de la universidad.',c:[...ESC.map(i=>uni(i,2)),uni('identidades'),...['combinatoria','modular','complejos'].map(i=>uni(i,1)),otra('#/estudio/demostrar','Demostraciones para ordenar','Pon en orden pruebas clásicas',`${nPz} de ${D.puzzles.length}`),uni('tusdatos',2)]},
+   3:{t:'Avanzado',d:'Cálculo, complejos, inducción, demostraciones y olimpiada.',c:[...MAS.map(i=>uni(i,2)),otra('#/estudio/retos','Problemas de olimpiada','Con pistas que se abren de a una',`${nOl} de ${D.olimpiada.length}`),otra('#/estudio/demostrar','Demostraciones para ordenar','Pon en orden pruebas clásicas',`${nPz} de ${D.puzzles.length}`),uni('identidades'),...ESC.map(i=>uni(i,3)),uni('tusdatos',3)]}};
+  const pinta=()=>{const k=[1,2,3].includes(e.tier)?e.tier:1;V.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tier===k));V.querySelector('[data-temas-t]').textContent='Temas · '+T[k].t;V.querySelector('[data-temas]').innerHTML=T[k].c.join('')};
+  document.title='Estudia';
+  V.innerHTML=cab('Estudia','Elige tu nivel y después el tema. Cada ejercicio trae pista y solución paso a paso, y todo funciona sin internet.',back,'Volver')+`<section class="band"><div class="wrap">
+  ${rp||tjD?`<a class="est-banner" href="#/estudio/${rp?'repaso':'tarjetas'}"><span>Para hoy</span><b>${[rp?`${rp} ${rp===1?'ejercicio':'ejercicios'} para repasar`:'',tjD?`${tjD} ${tjD===1?'tarjeta':'tarjetas'}`:''].filter(Boolean).join(' · ')}</b><span class="est-ir">Empezar →</span></a>`:''}
+  <h2 class="est-h">¿Qué nivel?</h2><div class="niv-sel" role="group" aria-label="Nivel">${[1,2,3].map(k=>`<button type="button" class="niv" data-tier="${k}" aria-pressed="${k===tier}"><b>${T[k].t}</b><span>${T[k].d}</span></button>`).join('')}</div>
+  <h2 class="est-h" data-temas-t></h2><div class="ap-cards" data-temas></div>
+  <h2 class="est-h">Para recordar y leer</h2><div class="ap-cards">${otra('#/estudio/repaso','Repaso','Lo que costó vuelve en 1, 3, 7 y 14 días',e.rep.length?`${e.rep.length} en la lista`:'')}${otra('#/estudio/tarjetas','Tarjetas','Conceptos, mentes e identidades','')}${otra('#/aprende','Aprende','Las mentes del cuaderno y los conceptos','')}${otra('#/estudio/rutas','Rutas de lectura','Fichas en orden, con preguntas','')}</div>
+  <h2 class="est-h">Herramientas</h2><div class="ap-cards">${otra('#/estudio/graficar','Graficador','Dibuja funciones y compáralas','')}${otra('#/estudio/guia','Hacer una guía','Hoja imprimible para tus clases, con pauta','')}</div>
+  <p style="margin-top:22px"><a class="link" href="#/estudio/todo">Ver todo junto →</a></p></div></section>${footer}`;applyEstilo();pinta();
+  V.onclick=ev=>{const b=ev.target.closest('[data-tier]');if(!b)return;e.tier=+b.dataset.tier;saveR();pinta()}}
 
  function vRepaso(){const L=pendientes(),tot=e.rep.length;
   if(!L.length){const prox=e.rep.map(r=>r.d).sort()[0];return pagina('Repaso','Cuando un ejercicio te cuesta, o miras la solución, lo guardo aquí. Vuelve al día siguiente, después a los 3, a los 7 y a los 14 días.',`<div class="pr-card"><p class="pr-q">Nada pendiente para hoy.</p><p>${tot?`Tienes ${tot} ${tot===1?'ejercicio':'ejercicios'} en la lista; el próximo vuelve el ${fdate(prox)}.`:'Todavía no hay ejercicios en la lista. Aparecen solos cuando algo cuesta.'}</p><p><a class="btn ghost" href="#/estudio">Volver a Estudio</a></p></div>`)}
@@ -1067,6 +1086,22 @@ async function viewEstudio(id,sub){const back=PREV&&!PREV.startsWith('#/estudio'
   V.onchange=ev=>{const c=ev.target.closest('[data-ru]');if(!c)return;if(c.checked)s[c.dataset.ru]=1;else delete s[c.dataset.ru];saveR();c.closest('li').classList.toggle('ok',c.checked)}}
 }
 window.TDHEstudio={compilar,numero,iguales,UNIDADES,IDENT,grafica,mazo:()=>AP?mazo():[]};
+
+/* ---------- actualización automática: al volver a la app revisa si hay una versión nueva y se recarga sola ---------- */
+const MIVER=(()=>{const s=document.querySelector('script[src*="app.js"]');const m=s&&s.src.match(/[?&]v=([^&#]+)/);return m?m[1]:null})();
+const ocupado=()=>document.body.classList.contains('timing')||!!(document.activeElement&&document.activeElement.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))||!!document.querySelector('#qed:not([hidden]) .in');
+let revisando=false;
+async function revisaVersion(){if(revisando||!MIVER||document.visibilityState!=='visible'||!navigator.onLine)return;revisando=true;
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=String((await r.json()).v||'');if(!v||v===MIVER)return;
+  let ya=null;try{ya=sessionStorage.getItem(NS+'recarga')}catch(e){}if(ya===v)return;
+  if(ocupado()){setTimeout(revisaVersion,60e3);return}
+  try{sessionStorage.setItem(NS+'recarga',v)}catch(e){}
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
+  location.reload()}catch(e){}finally{revisando=false}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')revisaVersion()});
+addEventListener('pageshow',e=>{if(e.persisted)revisaVersion()});addEventListener('online',revisaVersion);
+setTimeout(revisaVersion,3000);setInterval(revisaVersion,15*60e3);
+window.TDHVersion={actual:()=>MIVER,revisar:revisaVersion};
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);

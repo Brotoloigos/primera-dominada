@@ -91,7 +91,7 @@ JS=r'''(()=>{const E=TDHEstudio,out={err:[],n:{}};
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script('if(!sessionStorage.getItem("ya")){sessionStorage.setItem("ya","1");localStorage.setItem("tdh-templo-v1",JSON.stringify({modo:"completa",estilo:"jardin",trato:"f",nombre:"Valentina",activos:[],hojas:[{n:1},{n:2},{n:3}],tab:"programa"}))}')
-    pg.goto(B+'#/estudio');pg.wait_for_selector('.est-h')
+    pg.goto(B+'#/estudio/todo');pg.wait_for_selector('.est-h')
     r=pg.evaluate(JS)
     tot=sum(r['n'].values())
     ok(len(r['n'])==8,'8 unidades nuevas: '+', '.join(r['n']))
@@ -102,6 +102,15 @@ with sync_playwright() as p:
     txt=pg.inner_text('#v-app')
     ok(all(s in txt for s in ['Practicar','Para ir más lejos','Demostrar','Retos','Herramientas','Leer']),'el índice de Estudio se ordena en secciones')
     pg.screenshot(path=OUT+'/e2_indice.png',full_page=True)
+    # portada «Estudia»: primero el nivel, después el tema
+    pg.goto(B+'#/estudio');pg.wait_for_selector('.niv-sel')
+    ok(pg.locator('.niv').count()==3 and pg.locator('.niv[aria-pressed=true]').inner_text().startswith('Básico'),'Estudia pregunta el nivel: básico, medio o avanzado')
+    ok(pg.locator('[data-temas] a[href="#/estudio/lineales/1"]').count()==1 and pg.locator('[data-temas] a[href^="#/estudio/derivadas"]').count()==0,'en Básico salen los temas del colegio')
+    pg.click('.niv[data-tier="3"]');ok(pg.locator('[data-temas] a[href="#/estudio/derivadas/2"]').count()==1 and pg.locator('[data-temas] a[href="#/estudio/retos"]').count()==1,'en Avanzado salen derivadas, olimpiada y demostraciones')
+    pg.screenshot(path=OUT+'/e2_estudia.png',full_page=True)
+    pg.click('[data-temas] a[href="#/estudio/derivadas/2"]');pg.wait_for_selector('.pr-card')
+    ok(pg.locator('[data-nivel="2"][aria-pressed=true]').count()==1,'el tema abre en el nivel que corresponde')
+    pg.goto(B+'#/estudio');pg.wait_for_selector('.niv-sel');ok(pg.locator('.niv[data-tier="3"][aria-pressed=true]').count()==1,'recuerda el nivel elegido')
     # derivadas: respuesta como expresión
     pg.goto(B+'#/estudio/derivadas');pg.wait_for_selector('.pr-card')
     ans=pg.evaluate('()=>{const u=TDHEstudio.UNIDADES.find(x=>x.id==="derivadas");return null}')

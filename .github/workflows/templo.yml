@@ -15,11 +15,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Armar
-        run: python herramientas/armar_sabor.py templo out
+        run: python herramientas/armar_sabor.py templo out --sello=${GITHUB_SHA::8}
       - name: Probar el armado
         run: |
           pip install -q playwright==1.49.1 && python -m playwright install --with-deps chromium >/dev/null
           python pruebas/p14_templo.py
+          python pruebas/p15_actualiza.py
       - name: Publicar en Brotoloigos/templo
         env:
           KEY: ${{ secrets.TEMPLO_DEPLOY_KEY }}

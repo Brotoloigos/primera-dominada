@@ -428,6 +428,12 @@ a.mt{text-decoration:none}
 .ident-libre{display:grid;gap:10px}
 .ident-libre label{display:grid;gap:4px;font-weight:700}
 .est-h{margin-top:34px}
+.niv-sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.niv{font:inherit;text-align:left;display:grid;gap:4px;padding:14px 16px;border-radius:var(--r);border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.niv b{font-size:20px}
+.niv span{color:var(--mut);font-size:15px;line-height:1.4}
+.niv[aria-pressed=true]{border-color:var(--coral);background:var(--soft)}
+.niv[aria-pressed=true] b{color:var(--coral)}
 .est-h3{margin:22px 0 10px;font-size:18px}
 .pr-in input.ancho{width:22em}
 .ident-libre select,.guia-form select,.guia-form input[type=number],.guia-form input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}

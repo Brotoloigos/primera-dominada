@@ -1,0 +1,25 @@
+# Publica la versión de Fernanda en GitHub Pages con un sello por publicación (version.json),
+# para que la app instalada note la versión nueva y se recargue sola.
+name: Publicar Fernanda
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Armar con sello
+        run: python herramientas/armar_sabor.py fernanda _site --sello=${GITHUB_SHA::8} && touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+      - id: d
+        uses: actions/deploy-pages@v4

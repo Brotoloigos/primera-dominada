@@ -55,7 +55,7 @@ with sync_playwright() as p:
     ok(pg.locator('.est-banner').count()==1,'Aprende invita a Estudio')
     r=pg.evaluate(JS)
     ok(not r['err'],'motor: %d ejercicios generados y comprobados, evaluador e identidades sin errores%s'%(r['n'],'' if not r['err'] else ' → '+'; '.join(r['err'][:6])))
-    pg.click('.est-banner');pg.wait_for_selector('.ap-cards')
+    pg.click('.est-banner');pg.wait_for_selector('.niv-sel');pg.goto(B+'#/estudio/todo');pg.wait_for_selector('.ap-cards')
     ok(all(pg.locator('a.ap-card[href="#/estudio/%s"]'%u).count()==1 for u in ['lineales','cuadraticas','sistemas','logaritmos','trigonometria','identidades','sucesiones','probabilidad']),'las 8 unidades escolares siguen en Estudio')
     pg.click('a.ap-card[href="#/estudio/cuadraticas"]');pg.wait_for_selector('.pr-card')
     # resolver bien con las respuestas del motor
@@ -85,7 +85,7 @@ with sync_playwright() as p:
     pg.fill('[data-der]','cos(x)^2');pg.click('.ident-libre button');ok('No son iguales' in pg.inner_text('[data-libre-msg]'),'y muestra un contraejemplo cuando no son iguales')
     pg.fill('[data-der]','sen(x');pg.click('.ident-libre button');ok('paréntesis' in pg.inner_text('[data-libre-msg]'),'un error de escritura da un mensaje claro')
     pg.screenshot(path=OUT+'/e_identidades.png',full_page=True)
-    pg.goto(B+'#/estudio');pg.wait_for_selector('.ap-cards');ok('1 de 14 demostradas' in pg.inner_text('#v-app') and '1 resuelto' in pg.inner_text('#v-app'),'el índice muestra el avance de cada unidad')
+    pg.goto(B+'#/estudio/todo');pg.wait_for_selector('.ap-cards');ok('1 de 14 demostradas' in pg.inner_text('#v-app') and '1 resuelto' in pg.inner_text('#v-app'),'el índice muestra el avance de cada unidad')
     ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
     b.close()
 print(f"\n{R['ok']} bien, {R['fail']} mal");sys.exit(1 if R['fail'] else 0)
