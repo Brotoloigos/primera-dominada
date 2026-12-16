@@ -14,7 +14,8 @@ editando un objeto de configuración.
    salvo lo que toca ahora (amarillo `#f2c14e` para flechas y candados).
 4. **Luz desde la izquierda.** Borde izquierdo un poco más claro, borde derecho y uniones más
    oscuros. Contorno = color vecino mezclado 72 % con `#2a1d2a` (no negro).
-5. **Letra.** Pixelify Sans solo en títulos grandes (≥ 22 px); todo lo que se lee, en Nunito.
+5. **Letra.** Nunca pixelada: los títulos van en Fraunces 600 (serios, decisión de Carlos del
+   16-12-2026) y todo lo demás en Nunito. El pixel art queda solo en los dibujos.
 6. **Lienzo fijo de 160 × 100** escalado sin suavizar (`image-rendering: pixelated`). Suelo en
    `SUELO = 86`.
 

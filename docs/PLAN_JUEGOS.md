@@ -93,3 +93,8 @@ Con esto el plan queda completo; lo siguiente sale de probarlo con la Fernanda e
 - Elegir y empezar una historia: tres toques, sin bajar hasta el final.
 - Al terminar, quien jugó puede decir qué problema le costó y por qué (repaso final).
 - `python3 pruebas/correr.py` en verde.
+
+## 3e. Títulos serios (16-12-2026)
+
+- Se retiró la letra pixelada (Pixelify Sans y Press Start 2P) de toda la app y los juegos. Los
+  títulos van en Fraunces 600; reemplaza lo dicho sobre Pixelify en las tandas anteriores.
