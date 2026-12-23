@@ -60,8 +60,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]'
  const tr=e.target.closest('[data-trato]');if(tr){R.trato=tr.dataset.trato;saveR();document.querySelectorAll('[data-trato]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.trato===R.trato));window.TDHDom&&TDHDom.refresh();pintaBienv()}});
 document.addEventListener('change',e=>{const n=e.target.closest('input[data-nombre]');if(n){R.nombre=n.value.trim();saveR();document.querySelectorAll('input[data-nombre]').forEach(x=>{if(x!==n)x.value=R.nombre});pintaBienv()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(ESTILOS[(ESTILOS.indexOf(estilo())+1)%ESTILOS.length]);const h=location.hash||'#/';const m=h.match(/^#\/p\/([a-z0-9-]+)/);if(h.startsWith('#/')&&!(m&&isLogro(m[1])))route()}});
-const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Ahora toca comer y descansar.','Si hoy costó, igual viniste. Eso es lo que construye.','No tenía que ser perfecto: tenía que ser hecho. Y lo hiciste.'],
- semana:['Semana completa.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
+const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.','Si hoy costó, igual viniste. Eso es lo que construye.','No tenía que ser perfecto: tenía que ser hecho. Y lo hiciste.'],
+ semana:['Semana completa. Tómate un momento para notarlo.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
 let tT=null;
 window.TDHAnimo=kind=>{const el=$('toast');if(!el)return;const hi=hitoNuevo();if(hi){el.innerHTML=hitoSvg(hi.n)+`<p>${esc(hi.txt)}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},7000);return}const l=ANIMO[kind]||ANIMO.sesion;el.innerHTML=(kind==='semana'?(estilo()!=='pizarra'?NOTA:QEDG):(estilo()!=='pizarra'?TICK:QEDG))+`<p>${esc(l[Math.floor(Math.random()*l.length)])}</p>`;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},4200)};
 document.addEventListener('click',e=>{if(e.target.closest('#toast'))$('toast').hidden=true});
@@ -150,7 +150,7 @@ addEventListener('hashchange',route);
 function pintaBienv(){const h=document.querySelector('#v-app .bv-h1');if(h)h.textContent=R.nombre?`${g('Bienvenida','Bienvenido','Te damos la bienvenida')}, ${R.nombre}`:'El Templo del Hierro'}
 function viewModo(){
  show(true);scrollTo(0,0);document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">${MATE?'Tu entrenamiento de fuerza, con un poco de matemática.':'Tu entrenamiento de fuerza, con los mismos programas de la app Android.'} Antes de empezar son dos pasos, y todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">${MATE?'Programas de fuerza y dominadas, semana a semana.':'Tu entrenamiento de fuerza, con los mismos programas de la app Android.'} Configúrala en dos pasos; todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap bienv">${instalarHTML('bienvenida')}
  <div class="paso"><h2><span class="pn">1</span>Tú</h2><div data-personal></div></div>
  <div class="paso"><h2><span class="pn">2</span>Cómo quieres usarla</h2><p class="note" style="margin:0 0 10px">Toca una para entrar.</p><div class="modos">
@@ -596,7 +596,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ver-hoja]'
 /* ---------- Hoy: saludo, cuidado y planta ---------- */
 function saludo(){const hr=new Date().getHours(),s=hr<5?'Buenas noches':hr<12?'Buenos días':hr<20?'Buenas tardes':'Buenas noches';return R.nombre?`${s}, ${R.nombre}`:s}
 const CUIDA_PRE=['La constancia le gana al apuro.','Hoy no tiene que ser perfecto: tiene que ser hecho.','Técnica primero, números después.','Escucha a tu cuerpo: cansancio sí, dolor no.','Una sesión a la vez. Así se demuestran los teoremas largos.'];
-const CUIDA_POST=['Ahora: agua, comer y dormir bien. La fuerza se construye descansando.','Lo más importante de hoy ya está hecho. El resto es descansar.','Tus músculos crecen mientras descansas.','Mañana puedes notar los músculos: es normal y se pasa.'];
+const CUIDA_POST=['Ahora: agua, algo rico y dormir bien. La fuerza se construye descansando.','Lo más importante de hoy ya está hecho. El resto es descansar.','Tus músculos crecen mientras descansas. Date ese regalo.','Mañana puedes notar los músculos: es normal y se pasa.'];
 const diaN=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
 function cuidado(hecho){if(hecho)return CUIDA_POST[diaN()%CUIDA_POST.length];
  const l=R.hojas.filter(h=>h.f).map(h=>h.f).sort().pop();
