@@ -6,7 +6,7 @@ OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844});pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(B);pg.wait_for_selector('.modo');pg.click('#v-app .estilo[data-e="cuaderno"]')
+    pg.goto(B);pg.wait_for_selector('.modo');pg.click('.ver-estilo summary');pg.click('#v-app .estilo[data-e="cuaderno"]')
     pg.click('.modo[data-m="dominada"]');pg.wait_for_selector('#weeks button');pg.wait_for_timeout(300)
     pg.locator('#v-dom input[data-id="0-0"]').check();pg.wait_for_selector('#hoja .hj-cover',timeout=5000)
     ok('Hoja 1' in pg.inner_text('#hoja .hj-cover'),'al terminar la sesión aparece la hoja 1 por arrancar')

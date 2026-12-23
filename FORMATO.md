@@ -88,6 +88,11 @@ Si la persona termina la prueba sin marcar el objetivo, se le ofrece repetir la 
 | `celebracion` | Reemplaza `texto` y `subtexto` de la celebración del tema. |
 | `siguiente` | `{id, texto}`: programa que se ofrece tras lograrlo (la Primera dominada ofrece `de-1-a-5`). |
 | `chequeo.texto`, `chequeo.etiqueta` | Textos del chequeo de fin de fase; la unidad sale de la métrica principal (`s`, `kg` o `n` = dominadas). |
+| `objetivo.metrica` | `{ejercicio, alMenos, pregunta}`: si se anota ese número en cualquier sesión, se pregunta si se logró y se celebra ahí mismo. |
+| `sesionLiviana.quita` | Ejercicios que ese día no se hacen; a los demás se les descuenta una serie. |
+| `cuidado` | `{quita, nota}`: versión suave de la sesión cuando el codo o el hombro vienen cargados. |
+| `agarre` | `{defecto, opciones:[{valor,texto,nota}], ejercicios}`: agarre elegido y ejercicios donde se recuerda. |
+| `ejercicios.<id>.bandas` | Grosores de banda para anotar, de más a menos ayuda. |
 
 Cada programa de logro guarda su progreso aparte (`tdh-primera-dominada-v2`, `tdh-logro-<id>`).
 
@@ -121,9 +126,9 @@ La Primera dominada se puede sumar a un programa de fuerza como complemento en 2
 
 ## Registro guardado en el teléfono
 
-`{v:2, prog, a:{pregunta:valor}, weeks:[{p,k}], started, done:{"semana-dia":true}, notes:{}, log:{"semana-dia":{ejercicio:valor}}, checks:{fase:{c,neg,date}}, qed}`
+`{v:2, prog, a:{pregunta:valor}, weeks:[{p,k,l?,n?}], started, done:{"semana-dia":true}, notes:{}, log:{"semana-dia":{ejercicio:valor}}, checks:{fase:{c,neg,date}}, qed}`
 
-`weeks` es el plan real de la persona (con fases repetidas o saltadas); `p = fases.length` marca la semana de prueba. El código de respaldo es este mismo objeto en base64 con el prefijo `TDH1.`.
+`weeks` es el plan real de la persona (con fases repetidas o saltadas); `p = fases.length` marca la semana de prueba; `l:1` es una semana suave tras una pausa y `n`, los días de una semana hecha antes de cambiar la frecuencia. Además: `last`, `ret`, `care`, `bnd`, `grip`. El código de respaldo es este mismo objeto en base64 con el prefijo `TDH1.`.
 
 ## Clases para Kotlin (kotlinx.serialization)
 

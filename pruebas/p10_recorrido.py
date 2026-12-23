@@ -14,7 +14,7 @@ with sync_playwright() as p:
     ok(pg.locator('#v-app [data-luz]').count()==3,'se puede elegir la luz: claro, oscuro o como el teléfono')
     ok(pg.locator('#v-app .estilo[data-e]').count()==5,'cinco estilos, con Pixel y Jardín')
     ok(pg.locator('#v-app .inst-card').count()==1 and 'Agregar a inicio' in pg.inner_text('#v-app .inst-card'),'en iPhone, la bienvenida explica cómo dejarla en el inicio')
-    ok(pg.locator('#v-app .pn').count()==3,'la bienvenida son tres pasos numerados')
+    ok(pg.locator('#v-app .pn').count()==2,'la bienvenida son dos pasos numerados')
     pg.fill('#v-app input[data-nombre]','Valentina');pg.locator('#v-app input[data-nombre]').press('Enter');pg.tap('#v-app [data-trato="f"]')
     pg.tap('.modo[data-m="dominada"]');pg.wait_for_selector('#qs .q')
     ok(pg.get_attribute('#v-dom','data-tab')=='programa','sin plan todavía, abre donde están las preguntas')

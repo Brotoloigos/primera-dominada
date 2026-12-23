@@ -8,7 +8,7 @@ B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});pg.add_init_script(SIN);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(B);pg.wait_for_selector('.modo')
+    pg.goto(B);pg.wait_for_selector('.modo');pg.click('.ver-estilo summary')
     ok(pg.locator('#v-app .estilo').count()==5 and 'Pixel' in pg.inner_text('#v-app .estilos') and 'Acuarela' in pg.inner_text('#v-app .estilos') and 'Cuaderno' in pg.inner_text('#v-app .estilos'),'pantalla inicial ofrece Pixel, Pizarra, Cuaderno y Acuarela')
     pg.click('#v-app .estilo[data-e="cuaderno"]');pg.wait_for_timeout(200);ok(pg.evaluate('document.documentElement.dataset.estilo')=='cuaderno','elige Cuaderno');pg.screenshot(path=OUT+'/c_modo.png')
     pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')

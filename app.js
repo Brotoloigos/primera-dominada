@@ -150,14 +150,14 @@ addEventListener('hashchange',route);
 function pintaBienv(){const h=document.querySelector('#v-app .bv-h1');if(h)h.textContent=R.nombre?`${g('Bienvenida','Bienvenido','Te damos la bienvenida')}, ${R.nombre}`:'El Templo del Hierro'}
 function viewModo(){
  show(true);scrollTo(0,0);document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">${MATE?'Tu entrenamiento de fuerza, con un poco de matemática y mucho cariño.':'Tu entrenamiento de fuerza, con los mismos programas de la app Android.'} Antes de empezar, hazla tuya: son tres pasos y todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8">Hecho por Carlos</p><h1 class="bv-h1"></h1><p class="lead">${MATE?'Tu entrenamiento de fuerza, con un poco de matemática y mucho cariño.':'Tu entrenamiento de fuerza, con los mismos programas de la app Android.'} Antes de empezar, hazla tuya: son dos pasos y todo se puede cambiar después.</p></div><div class="ill">${ILL}</div></div></header>
  <section class="band"><div class="wrap bienv">${instalarHTML('bienvenida')}
  <div class="paso"><h2><span class="pn">1</span>Tú</h2><div data-personal></div></div>
- <div class="paso"><h2><span class="pn">2</span>Cómo se ve</h2><p class="note" style="margin:0">${MATE?'El estilo, el color y la luz cambian al tiro.':'Claro, oscuro o como el teléfono: cambia al tiro.'}</p><div class="estilos" data-estilos></div></div>
- <div class="paso"><h2><span class="pn">3</span>Cómo quieres usarla</h2><p class="note" style="margin:0 0 10px">Toca una para entrar.</p><div class="modos">
+ <div class="paso"><h2><span class="pn">2</span>Cómo quieres usarla</h2><p class="note" style="margin:0 0 10px">Toca una para entrar.</p><div class="modos">
  <button type="button" class="modo" data-m="completa"><span class="cat">Todo</span><b>La app completa</b><span>Powerlifting, fuerza, culturismo y la dominada: los programas de la app con kilos calculados desde tus máximos.</span></button>
  <button type="button" class="modo" data-m="dominada"><span class="cat">Simple</span><b>Solo dominadas</b><span>De cero a tu primera dominada, y después de una a cinco. Sin nada más en la pantalla.</span></button>
  </div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo dominadas':'la app completa'}.</p>`:''}</div>
+ <details class="paso ver-estilo" ${R.modo?'open':''}><summary>Cambiar cómo se ve <span class="note">(opcional)</span></summary><p class="note" style="margin:0">${MATE?'El estilo, el color y la luz cambian al tiro.':'Claro, oscuro o como el teléfono: cambia al tiro.'}</p><div class="estilos" data-estilos></div></details>
  </div></section>${footer}`;applyEstilo();pintaBienv();
  V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;const lg=curLogro();if(R.modo==='dominada'&&!R.activos.includes(lg))R.activos.push(lg);saveR();location.hash=R.modo==='dominada'?'#/p/'+lg:'#/'});
 }
@@ -261,7 +261,7 @@ async function viewF(id){
   if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`;else h+=cicloHTML()}
   else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p>${teaserHTML()}<div class="days one">${dayHTML(nx)}</div>`;
   else h+='<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Parte el ciclo siguiente o elige otro programa desde el inicio.</p></div></div>'+cicloHTML();
-  el.innerHTML=h}
+  el.innerHTML=h+avisoBk()}
  function renderTab(){const t=tabDe(!!st.started);V.dataset.tab=t;$('f-tabs').innerHTML=tabsHTML(t);if(t==='hoy'){$('f-week').innerHTML='';$('f-weeks').innerHTML='';renderHoyF()}else{$('f-hoy').innerHTML='';renderWeek()}}
  function renderWeek(){
   $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
@@ -335,7 +335,8 @@ async function entregar(blob,nombre,titulo){const f=new File([blob],nombre,{type
 document.addEventListener('click',async e=>{
  if(e.target.closest('[data-bk-save]')){const datos={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(NS+''))datos[k]=localStorage.getItem(k)}
   const blob=new Blob([JSON.stringify({app:'templo-web',v:1,fecha:today(),datos},null,1)],{type:'application/json'});
-  const r=await entregar(blob,'Templo respaldo '+today()+'.json','Respaldo El Templo del Hierro');bkMsg(r==='ok'?'Respaldo listo. Guárdalo en un lugar seguro.':'');return}
+  const r=await entregar(blob,'Templo respaldo '+today()+'.json','Respaldo El Templo del Hierro');bkMsg(r==='ok'?'Respaldo listo. Guárdalo en un lugar seguro.':'');if(r==='ok'){R.bk={f:today(),n:sesionesTotal()};saveR();const av=e.target.closest('.bk-aviso');if(av)av.innerHTML='<p>Respaldo listo. Guárdalo en un lugar seguro, fuera de este teléfono.</p>'}return}
+ if(e.target.closest('[data-bk-no]')){R.bkNo=Date.now();saveR();e.target.closest('.bk-aviso').remove();return}
  if(e.target.closest('[data-bk-load]')){let inp=$('bk-file');if(!inp){inp=document.createElement('input');inp.type='file';inp.id='bk-file';inp.accept='.json,application/json';inp.hidden=true;document.body.appendChild(inp);
    inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!=='templo-web'||!o.datos)throw 0;Object.entries(o.datos).forEach(([k,v])=>{if(k.startsWith(NS+'')&&typeof v==='string')localStorage.setItem(k,v)});bkMsg('Respaldo restaurado. Recargando…');setTimeout(()=>location.reload(),700)}catch(err){bkMsg('Ese archivo no es un respaldo de El Templo del Hierro.')}})}
   inp.click();return}
@@ -581,11 +582,15 @@ async function viewCuaderno(){
 let TAB0=null;
 const tabDe=started=>{if(R.tab==='hoy'||R.tab==='programa')return R.tab;if(!TAB0)TAB0=started?'hoy':'programa';return TAB0};
 const tabsHTML=t=>`<nav class="vtabs" aria-label="Vista"><button type="button" data-vtab="hoy" aria-selected="${t==='hoy'}">Hoy</button><button type="button" data-vtab="programa" aria-selected="${t==='programa'}">Programa</button>${MATE?'<a href="#/cuaderno" aria-selected="false">Cuaderno</a><a href="#/estudio" aria-selected="false">Estudia</a>':''}</nav>`;
+/* aviso de respaldo: desde la 4.ª sesión, y de nuevo cada 28 días si hubo sesiones nuevas */
+function avisoBk(){const n=sesionesTotal(),b=R.bk;if(n<4||(R.bkNo&&Date.now()-R.bkNo<14*864e5))return'';if(b&&(n-b.n<4||Date.now()-new Date(b.f+'T12:00')<28*864e5))return'';
+ return `<div class="inst-card inst-mini bk-aviso"><p>Llevas <b>${n} sesiones</b> y ${b?'tu último respaldo ya tiene unas semanas':'solo están guardadas en este teléfono'}.</p><button type="button" class="btn" data-bk-save>Guardar respaldo</button><button type="button" class="link" data-bk-no>Más tarde</button></div>`}
+const ultimaDe=pid=>R.hojas.filter(h=>h.f&&h.p===pid).map(h=>h.f).sort().pop()||null;
 function hojaHoy(pid){for(let i=R.hojas.length-1;i>=0;i--){const h=R.hojas[i];if(h.f!==today())break;if(h.p===pid)return h}return null}
 function teaserHTML(){if(!MATE)return '';const n=R.hojas.length+1,m=menteDe(n),nueva=n<=mentes().length;
  return `<div class="hoy-teaser">${circ(n)}<p><b>Al terminar arrancas la hoja ${n}.</b> ${m?(nueva?`Trae una mente nueva. Pista: su nombre empieza con «${esc([...m.quien][0])}».`:`Vuelve ${esc(m.quien)}, con un número nuevo.`):''}</p></div>`}
 const hoyFecha=()=>new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
-Object.assign(window.TDHApp,{tab:tabDe,setTab:t=>{R.tab=t;saveR()},hojaHoy,teaser:teaserHTML,tabs:tabsHTML});
+Object.assign(window.TDHApp,{tab:tabDe,setTab:t=>{R.tab=t;saveR()},hojaHoy,avisoBk,ultima:ultimaDe,hojaMuda:c=>{if(MATE)hojaNueva(c,false)},teaser:teaserHTML,tabs:tabsHTML});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ver-hoja]');if(b){const h=R.hojas[+b.dataset.verHoja-1];if(h)tema().then(()=>abrirHoja(h,true))}});
 
 /* ---------- Hoy: saludo, cuidado y planta ---------- */
@@ -617,10 +622,15 @@ let BIP=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;document.querySelectorAll('[data-inst-go]').forEach(b=>b.hidden=false)});
 addEventListener('appinstalled',()=>{document.querySelectorAll('.inst-card').forEach(c=>c.remove())});
 const COMPARTIR='<svg class="ic-share" viewBox="0 0 20 24" aria-label="Compartir"><path d="M10 15 V2 M5.5 6.5 L10 2 L14.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10 H3.5 V22 H16.5 V10 H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+/* en iOS, el botón Compartir cambia de lugar según la versión y el navegador; dentro de Instagram y similares no se puede instalar */
+const uaN=navigator.userAgent,enApp=esIOS&&(/Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|TikTok|musical_ly/.test(uaN)||!/Safari\//.test(uaN)),enChrome=/CriOS|FxiOS|EdgiOS/.test(uaN);
+const COPIAR='<button type="button" class="btn ghost" data-copia-link>Copiar enlace</button>';
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copia-link]');if(!b)return;const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);b.textContent='Enlace copiado'}catch(x){prompt('Copia este enlace:',u)}});
 function instalarHTML(lugar){if(!esMovil||instalada())return'';if(lugar==='hoy'&&R.instNo&&Date.now()-R.instNo<7*864e5)return'';
  const no=lugar==='hoy'?'<button type="button" class="link" data-inst-no>Ahora no</button>':'';
- if(lugar==='hoy')return `<div class="inst-card inst-mini"><p>${esIOS?`Agrégala a tu inicio: ${COMPARTIR} <b>Compartir</b> → <b>«Agregar a inicio»</b>.`:'Instálala: menú ⋮ → <b>«Instalar app»</b>.'}</p>${!esIOS&&BIP?'<button type="button" class="btn coral" data-inst-go>Instalar</button>':''}${no}</div>`;
- if(esIOS)return `<div class="inst-card"><p class="inst-t">Tenla a un toque, como una app</p><ol><li>Toca ${COMPARTIR} <b>Compartir</b>, abajo en Safari.</li><li>Elige <b>«Agregar a inicio»</b>.</li><li>Ábrela desde el ícono nuevo.</li></ol><p class="note">Mejor antes de anotar: la app de la pantalla de inicio guarda su progreso aparte de Safari.</p>${no}</div>`;
+ if(lugar==='hoy')return `<div class="inst-card inst-mini"><p>${enApp?'Para instalarla, abre este enlace en <b>Safari</b>.':esIOS?`Agrégala a tu inicio: ${enChrome?'':'<b>···</b> → '}${COMPARTIR} <b>Compartir</b> → <b>«Agregar a inicio»</b>.`:'Instálala: menú ⋮ → <b>«Instalar app»</b>.'}</p>${!esIOS&&BIP?'<button type="button" class="btn coral" data-inst-go>Instalar</button>':''}${enApp?COPIAR:''}${no}</div>`;
+ if(enApp)return `<div class="inst-card"><p class="inst-t">Ábrela en Safari</p><p>Estás viendo la página dentro de otra app y desde aquí no se puede instalar. Copia el enlace y pégalo en Safari.</p>${COPIAR}</div>`;
+ if(esIOS)return `<div class="inst-card"><p class="inst-t">Tenla a un toque, como una app</p><ol><li>${enChrome?`Toca ${COMPARTIR} <b>Compartir</b>, arriba junto a la dirección.`:`Toca ${COMPARTIR} <b>Compartir</b>. Si no lo ves, toca primero los tres puntitos <b>···</b> de abajo.`}</li><li>Baja por la lista y elige <b>«Agregar a inicio»</b>. Si no aparece, toca <b>«Ver más»</b>.</li><li>Ábrela desde el ícono nuevo.</li></ol><p class="note">Mejor antes de anotar: la app de la pantalla de inicio guarda su progreso aparte de Safari.</p>${COPIAR}${no}</div>`;
  return `<div class="inst-card"><p class="inst-t">Instálala en tu teléfono</p><p>Queda con su ícono y funciona sin internet.</p><div class="btns"><button type="button" class="btn coral" data-inst-go ${BIP?'':'hidden'}>Instalar</button>${no}</div><p class="note" ${BIP?'hidden':''}>En el menú ⋮ del navegador, elige «Instalar app» o «Agregar a pantalla de inicio».</p></div>`}
 document.addEventListener('click',async e=>{if(e.target.closest('[data-inst-no]')){R.instNo=Date.now();saveR();e.target.closest('.inst-card').remove();return}
  if(e.target.closest('[data-inst-go]')&&BIP){BIP.prompt();try{await BIP.userChoice}catch(x){}BIP=null}});

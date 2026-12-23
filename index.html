@@ -86,10 +86,14 @@ details.wu ul{margin:8px 0 2px;padding-left:20px}
 .ex .d.long{grid-column:1/-1;white-space:normal;text-align:left}
 .ex .det{grid-column:1/-1;font-size:14px;color:var(--mut)}
 .ex .row2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.rest{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.rest{font:inherit;font-size:14px;min-height:44px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 .rest:hover{border-color:var(--coral)}
 .lg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
-.lg input{font:inherit;font-size:16px;width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lg select{font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:170px}
+.day>.link[data-care]{justify-self:start}.bk-aviso{margin-top:20px}
+.panel.meta{grid-column:1/-1;margin:8px 0}
+.ver-estilo summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.lg input{font:inherit;font-size:16px;min-height:44px;width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--coral);flex:0 0 auto}
 .day input[type=text]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -127,7 +131,7 @@ textarea{font:14px/1.4 ui-monospace,monospace;width:100%;min-height:90px;padding
 #timer button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--on-board-soft);background:transparent;color:var(--on-board);cursor:pointer}
 #timer.end{background:var(--coral);color:#fff}
 #qed{position:fixed;inset:0;z-index:30;background:var(--board);color:var(--on-board);display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}
-#qed .in{position:relative;z-index:1;max-width:30em}
+#qed .in{position:relative;z-index:1;max-width:30em;background:var(--board);border-radius:24px;padding:20px;box-shadow:0 0 28px 28px var(--board)}
 #qed .big{font-size:96px;line-height:1;font-weight:800}
 #qed h2{font-size:44px;margin:8px 0}
 #qed span.s{position:absolute;top:-40px;font-size:28px;opacity:.5;font-family:Caveat,cursive}
@@ -283,6 +287,9 @@ body.hj-abierta{overflow:hidden}
 .vtabs{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px;width:max-content;max-width:100%}
 .vtabs button,.vtabs a{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 18px;border-radius:999px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .vtabs [aria-selected=true]{background:var(--coral);color:#fff}
+#v-dom[data-secc=plan] [data-s]:not([data-s=plan]),#v-dom[data-secc=progreso] [data-s]:not([data-s=progreso]),#v-dom[data-secc=tecnica] [data-s]:not([data-s=tecnica]),#v-dom[data-secc=ajustes] [data-s]:not([data-s=ajustes]){display:none}
+#v-dom[data-tab=programa]:not([data-secc=plan]) #fig,#v-dom[data-tab=programa]:not([data-secc=plan]) #d-lead{display:none}
+.seccb{padding-block:14px 0}.seccb .tabs{margin:0}
 [data-tab=hoy] [data-pane=programa],[data-tab=programa] [data-pane=hoy]{display:none}
 #v-dom[data-tab=hoy] #d-lead,#v-dom[data-tab=hoy] #fig,#v-dom[data-tab=hoy] #inst-btn,#v-app[data-tab=hoy] #f-fig{display:none}
 #v-dom[data-tab=hoy] .top{grid-template-columns:minmax(0,1fr)}
@@ -766,48 +773,51 @@ input.esc-teclas{font-size:26px!important;letter-spacing:.3em;width:8em!importan
 </header>
 <div class="band tabsb"><div class="wrap" id="dom-tabs"></div></div>
 <main>
+<div class="band seccb" data-pane="programa"><div class="wrap tabs" id="dom-secc"></div></div>
 <section class="band" data-pane="hoy"><div class="wrap" id="hoy"></div></section>
-<section data-pane="programa" class="band"><div class="wrap">
+<section data-pane="programa" class="band" data-s="plan"><div class="wrap">
   <h2>Hipótesis</h2>
   <p class="sub" id="hsub">Desde dónde partes. Hazlo con calma, después de calentar un poco los hombros.</p>
   <div class="qs" id="qs"></div>
   <div class="result" id="result"></div>
+  <div id="agarre" style="margin-top:20px"></div>
   <div id="dom-link"></div>
 </div></section>
 
-<section data-pane="programa" class="band" style="padding-top:0"><div class="wrap">
+<section data-pane="programa" class="band" data-s="plan" style="padding-top:0"><div class="wrap">
   <h2>Demostración</h2>
   <p class="sub">Dos semanas por fase. Toca el descanso de cada ejercicio para iniciar el temporizador, anota tus segundos o kilos y marca la sesión al terminar.</p>
   <div class="weeks" id="weeks" role="tablist" aria-label="Semanas"></div>
   <div id="week"></div>
 </div></section>
 
-<section data-pane="programa" class="band" style="padding-top:0"><div class="wrap">
+<section data-pane="programa" class="band" data-s="progreso"><div class="wrap">
   <h2>Tu progreso</h2>
   <p class="sub">Lo que anotas en cada sesión, en el tiempo.</p>
   <div class="tabs" id="mtabs"></div>
   <div class="chart" id="chart"></div>
   <div id="proj"></div>
+  <div class="tools" style="margin-top:22px"><button class="btn ghost" data-share-resumen>Compartir mi resumen</button><button class="btn ghost" data-cert-btn hidden>Ver mi certificado</button></div>
 </div></section>
 
-<section data-pane="programa" class="band" style="background:var(--soft)"><div class="wrap">
+<section data-pane="programa" class="band" data-s="tecnica"><div class="wrap">
   <h2>Lema: la técnica</h2>
   <p class="sub">Cómo hacer cada ejercicio. La calidad vale más que las repeticiones.</p>
   <div class="tec" id="tec"></div>
   <p class="safe">Si sientes dolor en el hombro o el codo (no cansancio, dolor), detente ese día. Descansa al menos un día entre sesiones. Ante cualquier molestia que persista, consulta a un profesional.</p>
 </div></section>
 
-<section data-pane="programa" class="band"><div class="wrap">
+<section data-pane="programa" class="band" data-s="ajustes"><div class="wrap">
   <h2>Llevártelo</h2>
-  <p class="sub">Tu progreso queda guardado en este teléfono. Baja el plan como planilla o guarda un código de respaldo por si cambias de teléfono.</p>
+  <p class="sub">Tu progreso queda guardado en este teléfono. Baja el plan como planilla o guarda un archivo de respaldo por si cambias de teléfono.</p>
   <div class="tools">
     <button class="btn" id="xl">Descargar Excel</button>
     <button class="btn ghost" id="cp">Copiar tabla</button>
-    <a class="btn ghost" href="#/cuaderno">Mi cuaderno</a><button class="btn ghost" data-share-resumen>Compartir mi resumen</button><button class="btn ghost" data-cert-btn hidden>Ver mi certificado</button>
+    <a class="btn ghost" href="#/cuaderno">Mi cuaderno</a>
   </div>
   <div data-respaldo></div><div data-recordar></div>
   <p class="msg" id="msg" aria-live="polite" style="min-height:1.5em;margin:12px 0 0"></p>
-  <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ del navegador y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir y luego “Añadir a pantalla de inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
+  <p class="safe" id="inst">En Android: toca “Instalar app” arriba, o el menú ⋮ del navegador y “Añadir a pantalla de inicio”. En iPhone: abre esta página en Safari, toca Compartir (si no lo ves, está en los tres puntitos ···) y luego “Agregar a inicio”. Hazlo antes de empezar a anotar: la app de la pantalla de inicio guarda su propio progreso.</p>
   <h3 style="margin:26px 0 8px;font-size:19px">Tú</h3><div data-personal></div><h3 style="margin:26px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div>
   <p style="margin-top:22px"><button class="btn ghost" id="rs">Empezar de nuevo</button></p>
 </div></section>

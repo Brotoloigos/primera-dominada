@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.fill('#v-app input[data-nombre]','Valentina');pg.locator('#v-app input[data-nombre]').press('Tab');pg.click('#v-app [data-trato="f"]')
     ok(pg.inner_text('.bv-h1')=='Bienvenida, Valentina','saludo de bienvenida en femenino con su nombre')
     pg.click('#v-app [data-trato="n"]');ok(pg.inner_text('.bv-h1')=='Te damos la bienvenida, Valentina','trato neutro');pg.click('#v-app [data-trato="f"]')
-    pg.click('#v-app .estilo[data-e="acuarela"]');pg.click('#v-app .acento[data-acento="salvia"]');pg.wait_for_timeout(300)
+    pg.click('.ver-estilo summary');pg.click('#v-app .estilo[data-e="acuarela"]');pg.click('#v-app .acento[data-acento="salvia"]');pg.wait_for_timeout(300)
     ok(pg.get_attribute('html','data-estilo')=='acuarela' and pg.get_attribute('html','data-acento')=='salvia','estilo Acuarela y acento salvia aplicados')
     ff=pg.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily");ok('Fraunces' in ff,'Acuarela usa títulos con serifa ('+ff[:30]+')')
     cor=pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--coral').trim()");ok(cor!='' ,'el acento cambia el color principal ('+cor+')')
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.locator('#hoy input[data-id="0-0"]').click();pg.wait_for_timeout(400)
     ok(pg.locator('#hoja').is_hidden() and pg.evaluate(REG+'.hojas.length')==1,'volver a terminarla no crea otra hoja')
     ok('Hoy ya entrenaste' in pg.inner_text('#hoy'),'y Hoy vuelve a mostrarla como hecha')
-    pg.click('#dom-tabs [data-vtab="programa"]');pg.click('#v-dom [data-trato="n"]');pg.wait_for_timeout(200)
+    pg.click('#dom-tabs [data-vtab="programa"]');pg.click('#dom-secc [data-ir-secc="ajustes"]');pg.click('#v-dom [data-trato="n"]');pg.wait_for_timeout(200)
     ok(pg.locator('#tec svg circle[r="2.4"]').count()==0,'en neutro, figuras sin cola de caballo')
     # fuerza: reabrir
     pg.goto(B+'#/modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')

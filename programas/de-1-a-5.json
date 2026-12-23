@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "de-1-a-5",
- "version": 2,
+ "version": 3,
  "nombre": "De una a cinco dominadas",
  "autor": "Carlos",
  "descripcion": "Corolario de la primera dominada: un plan por fases para llegar a cinco dominadas estrictas seguidas.",
@@ -10,7 +10,12 @@
  "metaCurva": "5 dominadas",
  "objetivo": {
   "tipo": "logro",
-  "texto": "¡Hice 5 dominadas seguidas!"
+  "texto": "¡Hice 5 dominadas seguidas!",
+  "metrica": {
+   "ejercicio": "dom",
+   "alMenos": 5,
+   "pregunta": "¿Cinco seguidas, completas y sin soltarte de la barra?"
+  }
  },
  "teorema": {
   "nombre": "Corolario (cinco dominadas)",
@@ -72,7 +77,12 @@
     },
     "nombre": "Salto + bajada lenta"
    },
-   "figura": "banda"
+   "figura": "banda",
+   "bandas": [
+    "gruesa",
+    "mediana",
+    "delgada"
+   ]
   },
   "colgada": {
    "nombre": "Colgada activa",
@@ -210,7 +220,7 @@
  ],
  "sesionLiviana": {
   "dia": 3,
-  "nota": "Sesión liviana: una serie menos en cada ejercicio."
+  "nota": "Sesión liviana: ya lleva una serie menos en cada ejercicio."
  },
  "fases": [
   {
@@ -635,5 +645,36 @@
    "repetirFase": "casi",
    "texto": "Cinco seguidas toma su tiempo. Suma otra vuelta de la fase Casi cinco y vuelve a probar."
   }
+ },
+ "cuidado": {
+  "quita": [
+   "neg",
+   "pausa",
+   "escalera"
+  ],
+  "nota": "Sin bajadas lentas, pausas ni escaleras, y con menos series. Si es dolor y no cansancio, hoy no entrenes en la barra. Si no se pasa, consulta a un profesional."
+ },
+ "agarre": {
+  "defecto": "prono",
+  "opciones": [
+   {
+    "valor": "prono",
+    "texto": "Palmas hacia adelante",
+    "nota": "La dominada clásica."
+   },
+   {
+    "valor": "supino",
+    "texto": "Palmas hacia ti",
+    "nota": "Los bíceps ayudan más, así que suele costar menos. Usa el mismo agarre todo el plan para comparar tus números."
+   }
+  ],
+  "ejercicios": [
+   "dom",
+   "cadaMin",
+   "escalera",
+   "pausa",
+   "neg",
+   "banda"
+  ]
  }
 }

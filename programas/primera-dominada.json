@@ -1,13 +1,18 @@
 {
  "formato": "templo-programa/1",
  "id": "primera-dominada",
- "version": 6,
+ "version": 7,
  "nombre": "Primera dominada",
  "autor": "Carlos",
  "descripcion": "Programa por fases para lograr la primera dominada completa, para personas que entrenan en general.",
  "objetivo": {
   "tipo": "logro",
-  "texto": "¡Hice una dominada completa!"
+  "texto": "¡Hice una dominada completa!",
+  "metrica": {
+   "ejercicio": "single",
+   "alMenos": 1,
+   "pregunta": "¿Salió completa, desde brazos estirados hasta pasar el mentón sobre la barra?"
+  }
  },
  "ejercicios": {
   "colgada": {
@@ -87,7 +92,12 @@
     },
     "nombre": "Salto + bajada lenta"
    },
-   "figura": "banda"
+   "figura": "banda",
+   "bandas": [
+    "gruesa",
+    "mediana",
+    "delgada"
+   ]
   },
   "iso3": {
    "nombre": "Isométricos a tres alturas",
@@ -220,7 +230,10 @@
  ],
  "sesionLiviana": {
   "dia": 3,
-  "nota": "Sesión liviana: una serie menos en cada ejercicio."
+  "nota": "Sesión liviana: ya lleva una serie menos en cada ejercicio y va sin intentos máximos.",
+  "quita": [
+   "single"
+  ]
  },
  "fases": [
   {
@@ -692,5 +705,36 @@
  "teorema": {
   "nombre": "Teorema (primera dominada)",
   "enunciado": "{quien} puede hacer una dominada completa."
+ },
+ "cuidado": {
+  "quita": [
+   "single",
+   "neg",
+   "media"
+  ],
+  "nota": "Sin intentos ni bajadas lentas, y con menos series. Si es dolor y no cansancio, hoy no entrenes en la barra. Si no se pasa, consulta a un profesional."
+ },
+ "agarre": {
+  "defecto": "prono",
+  "opciones": [
+   {
+    "valor": "prono",
+    "texto": "Palmas hacia adelante",
+    "nota": "La dominada clásica."
+   },
+   {
+    "valor": "supino",
+    "texto": "Palmas hacia ti",
+    "nota": "Suele salir antes, porque los bíceps ayudan más. También cuenta como tu primera; la de palmas hacia adelante puede venir después."
+   }
+  ],
+  "ejercicios": [
+   "isoarr",
+   "neg",
+   "banda",
+   "iso3",
+   "single",
+   "media"
+  ]
  }
 }

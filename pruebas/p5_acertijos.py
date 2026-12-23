@@ -8,7 +8,7 @@ B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':844});pg.add_init_script(SIN);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(B);pg.wait_for_selector('.modo');pg.click('#v-app .estilo[data-e="cuaderno"]');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
+    pg.goto(B);pg.wait_for_selector('.modo');pg.click('.ver-estilo summary');pg.click('#v-app .estilo[data-e="cuaderno"]');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
     pg.wait_for_selector('#v-app input[data-acert]');ok(pg.locator('#v-app input[data-acert]').is_checked(),'acertijo activado por defecto en Ajustes')
     pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#weeks button')
     pg.clock.install();pg.locator('#v-dom .rest').first.click();pg.wait_for_timeout(200)
@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.click('#tstop');pg.locator('#v-dom .rest').first.click();pg.clock.run_for(65000);pg.wait_for_timeout(300)
     ok(pg.locator('#timer.end').count()==1 and pg.locator('#tq .ans').count()==1,'al sonar el descanso se revela la respuesta')
     pg.click('#tstop')
-    pg.locator('#v-dom input[data-acert]').uncheck();pg.locator('#v-dom .rest').first.click();pg.wait_for_timeout(200)
+    pg.click('#dom-secc [data-ir-secc="ajustes"]');pg.locator('#v-dom input[data-acert]').uncheck();pg.click('#dom-secc [data-ir-secc="plan"]');pg.locator('#v-dom .rest').first.click();pg.wait_for_timeout(200)
     ok(not pg.locator('#tq').is_visible(),'se puede apagar el acertijo');pg.click('#tstop')
     pg.goto(B+'#/');pg.wait_for_selector('details.lib');ok(not pg.locator('#v-app input[data-acert]').is_checked(),'el apagado se refleja en Ajustes')
     pg.goto(B+'#/c/cubano');pg.wait_for_selector('#c-go');pg.fill('#c-sentadilla','120');pg.fill('#c-banca','70');pg.fill('#c-peso_muerto','140');pg.click('#c-go');pg.wait_for_selector('#f-week .day')
