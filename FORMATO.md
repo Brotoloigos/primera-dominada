@@ -116,7 +116,7 @@ y copiar `app/build/exportacion-web/programas/*.json` a la carpeta `programas/` 
 | `variantes` | Mapa `"2"…"6"` → días del programa para esa cantidad de días por semana (armados con `Adapt`, igual que en la app). |
 | `fichas` | Mapa nombre de ejercicio → `{titulo, musculos, pasos, errores, claves?, variante?}`. |
 
-Cada día: `{semana, dia, titulo, ejercicios: [{nombre, base?, nota?, grupo?, series: [{pct?, reps, series, rpe?, nota?, amrap?, kg?}]}]}`. Los kilos se calculan como `pct × máximo de base`, redondeados al paso elegido (1,25, 2,5 o 5 kg). Sin `pct`, la carga se elige por `rpe`.
+Cada día: `{semana, dia, titulo, ejercicios: [{nombre, base?, nota?, grupo?, series: [{pct?, reps, series, rpe?, nota?, amrap?, kg?, tope?}]}]}`. Los kilos se calculan como `pct × máximo de base`, redondeados al paso elegido (1,25, 2,5 o 5 kg). Sin `pct`, la carga se elige por `rpe`. `tope` (0,85 = 85 %) marca una serie de respaldo: sus kilos son esa parte del máximo del día, que la persona anota en el ejercicio.
 
 La Primera dominada se puede sumar a un programa de fuerza como complemento en 2 o 3 de sus días: se muestra al inicio de esos días su siguiente sesión pendiente, en modo complemento (sin accesorios).
 

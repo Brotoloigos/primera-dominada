@@ -8,6 +8,14 @@ BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/'
 R={'ok':0,'fail':0}
 def ok(c,m):
     R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
+def con_tope(j):
+    """Marca los respaldos por si los programas publicados todavía no traen «tope»."""
+    for ds in j['variantes'].values():
+        for d in ds:
+            for e in d['ejercicios']:
+                for l in e['series']:
+                    if l.get('nota','').startswith('Respaldo al'): l.setdefault('tope',.85)
+    return j
 ids=[p['id'] for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','programas','indice.json')))['programas']]
 with sync_playwright() as p:
     b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},permissions=['clipboard-read','clipboard-write'],accept_downloads=True);ctx.add_init_script(SIN)
@@ -48,6 +56,22 @@ with sync_playwright() as p:
         if pg.locator('#c-'+k).count(): pg.fill('#c-'+k,'100')
     pg.click('#c-dias button[data-v="3"]');pg.click('#c-go');pg.wait_for_selector('#f-week .day')
     ok(pg.locator('#f-week .day').count()==3,'Sheiko adaptado a 3 días')
+    # respaldo: parte del máximo del día que se anota
+    ct=b.new_context(viewport={'width':390,'height':844},service_workers='block');ct.add_init_script(SIN);pt=ct.new_page();pt.on('pageerror',lambda e:errs.append(str(e)))
+    pt.goto(BASE);pt.wait_for_selector('.modo');pt.click('.modo[data-m="completa"]');pt.wait_for_selector('details.lib')
+    pt.route('**/programas/bulgaro.json*',lambda r:(lambda resp:r.fulfill(response=resp,json=con_tope(resp.json())))(r.fetch()))
+    pt.goto(BASE+'#/c/bulgaro');pt.wait_for_selector('#c-go')
+    for k in ['sentadilla','banca','peso_muerto']:
+        if pt.locator('#c-'+k).count(): pt.fill('#c-'+k,'150')
+    pt.click('#c-go');pt.wait_for_selector('#f-week .day')
+    ex=pt.locator('#f-week .ex',has=pt.locator('[data-tope]')).first;tp=ex.locator('[data-tope]').first
+    ok('85 % del máximo del día' in tp.inner_text(),'respaldo sin máximo anotado: dice su parte (%s)'%tp.inner_text())
+    ex.locator('input[data-flog]').fill('140');ex.locator('input[data-flog]').press('Tab');pt.wait_for_timeout(150)
+    ok(tp.inner_text()=='120 kg','respaldo 85 %% de 140 = 120 kg (%s)'%tp.inner_text())
+    pt.reload();pt.wait_for_selector('#f-week .day');ok(pt.locator('#f-week [data-tope]').first.inner_text()=='120 kg','el respaldo sigue al recargar')
+    ex=pt.locator('#f-week .ex',has=pt.locator('[data-tope]')).first;ex.locator('input[data-flog]').fill('');ex.locator('input[data-flog]').press('Tab');pt.wait_for_timeout(150)
+    ok('85 %' in pt.locator('#f-week [data-tope]').first.inner_text(),'al borrar el máximo vuelve a su parte')
+    ct.close()
     # programa por RPE
     pg.goto(BASE+'#/c/ppl');pg.wait_for_timeout(600)
     ok(pg.locator('#c-go').count()==1,'abre configuración de un programa de culturismo')
