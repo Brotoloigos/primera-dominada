@@ -47,7 +47,7 @@ with sync_playwright() as p:
     fc.value.set_files(bk);pg.wait_for_timeout(2000);pg.wait_for_selector('#weeks button');ok(nweeks()==8 and 'Demostrado' in pg.inner_text('#stat'),'restaurar recupera todo')
     pg.reload();pg.wait_for_selector('#weeks button');ok(nweeks()==8,'persiste al recargar');pg.click('#dom-secc [data-ir-secc="ajustes"]');
     pg.click('#rs');pg.click('#rs');pg.wait_for_timeout(200)
-    pg.click('#dom-secc [data-ir-secc="plan"]');pg.click('.seg button[data-v="add"]');pg.wait_for_timeout(200);ok(pg.locator('.ex a',has_text='Remo').count()==0,'modo complemento quita remo y curl')
+    pg.click('#dom-secc [data-ir-secc="plan"]');pg.click('.seg button[data-v="add"]');pg.wait_for_timeout(200);ok(pg.locator('.ex a',has_text='Remo').count()>0 and pg.locator('.ex .tag',has_text='Opcional').count()>0,'modo complemento deja remo y curl opcionales')
     pg.click('#dom-secc [data-ir-secc="tecnica"]');pg.locator('#tec').scroll_into_view_if_needed();pg.locator('#tec').screenshot(path=OUT+'/e_tec.png')
     print('errores JS:',errs);ok(not errs,'sin errores de JavaScript');b.close()
 print('TOTAL',R);sys.exit(1 if R['fail'] else 0)

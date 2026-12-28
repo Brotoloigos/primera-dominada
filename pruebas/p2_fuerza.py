@@ -39,7 +39,7 @@ with sync_playwright() as p:
     ok(first=='147,5 kg','sentadilla 70 %% de 210 = 147,5 kg (%s)'%first)
     ok('Calentamiento' in pg.locator('#f-week .day').first.inner_text(),'calentamiento calculado')
     days=pg.locator('#f-week .day');ok(days.nth(0).locator('.compb').count()==1 and days.nth(2).locator('.compb').count()==1 and days.nth(1).locator('.compb').count()==0,'dominada en días 1 y 3')
-    ok(days.nth(0).locator('.compb .ln2',has_text='Remo').count()==0,'complemento sin remo ni curl')
+    ok(days.nth(0).locator('.compb .ln2',has_text='Remo').locator('.tag').count()==1,'complemento con remo opcional')
     pg.locator('[data-domdone]').first.click();pg.wait_for_timeout(300)
     pr=pg.evaluate('TDHDom.progress()');ok(pr['d']==1,'complemento hecho cuenta en la dominada')
     pg.locator('#v-app .rest').nth(2).click();pg.wait_for_timeout(200);ok(pg.locator('#timer').is_visible(),'temporizador en fuerza');pg.click('#tstop')

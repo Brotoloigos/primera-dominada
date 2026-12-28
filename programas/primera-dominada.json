@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "primera-dominada",
- "version": 8,
+ "version": 9,
  "nombre": "Primera dominada",
  "autor": "Carlos",
  "descripcion": "Programa por fases para lograr la primera dominada completa, para personas que entrenan en general.",
@@ -224,7 +224,7 @@
       "valor": "add",
       "texto": "Como complemento de mi rutina de pesas",
       "quitaAccesorios": true,
-      "nota": "Como complemento: haz estos ejercicios al inicio de tu día de espalda o tren superior; el remo y el curl quedan a cargo de tu rutina."
+      "nota": "Como complemento: haz estos ejercicios al inicio de tu día de espalda o tren superior; el remo y el curl van al final como opcionales, por si ya los hiciste en tu rutina."
      }
     ]
    }
@@ -785,13 +785,14 @@
  },
  "novedad": {
   "id": "2026-12-remo",
+    "idComplemento": "2026-12-opcional",
   "titulo": "Novedades en tu plan",
   "texto": "Lo que ya anotaste sigue igual.",
   "puntos": [
    {
     "titulo": "Remo en todas las sesiones",
     "texto": "Ahora también hay remo en la fase Casi y en la semana de prueba, para seguir fortaleciendo la espalda hasta el final. El curl de bíceps se mantiene en todas las fases.",
-    "complemento": "El plan completo ahora lleva remo en todas las sesiones. Como lo haces junto a tu rutina de pesas, el remo y el curl siguen a cargo de ella: procura que no falten."
+    "complemento": "El remo y el curl de bíceps ahora aparecen al final de cada sesión, marcados como opcionales. Si ya los hiciste en tu rutina de pesas, sáltalos; si no, hazlos aquí."
    },
    {
     "titulo": "Remo Pendlay, paso a paso",
