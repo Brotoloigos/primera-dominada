@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "de-1-a-5",
- "version": 3,
+ "version": 4,
  "nombre": "De una a cinco dominadas",
  "autor": "Carlos",
  "descripcion": "Corolario de la primera dominada: un plan por fases para llegar a cinco dominadas estrictas seguidas.",
@@ -100,16 +100,25 @@
    "figura": "escap"
   },
   "remo": {
-   "nombre": "Remo Pendlay o en máquina",
+   "nombre": "Remo Pendlay",
    "accesorio": true,
    "metrica": {
     "unidad": "kg",
     "etiqueta": "kg",
     "grafico": "Remo"
    },
-   "tecnica": "Pendlay: torso paralelo al suelo y espalda neutra; tira la barra desde el suelo hasta la parte baja del pecho y vuelve a apoyarla en cada repetición. En máquina: pecho apoyado, codos cerca del cuerpo y junta los omóplatos al final del tirón. Usa un peso que te deje unas 2 repeticiones en reserva.",
-   "alternativa": "Sin gimnasio: remo invertido bajo una mesa firme o con anillas.",
-   "figura": "remo"
+   "tecnica": "Es un remo con barra en el que cada repetición parte desde el suelo. Fortalece la espalda, la misma que te sube en la dominada.",
+   "pasos": [
+    "Barra en el suelo, sobre la mitad de tus pies. Pies al ancho de las caderas y rodillas un poco dobladas.",
+    "Lleva las caderas atrás hasta que el torso quede casi paralelo al suelo. Toma la barra con las manos por encima, un poco más separadas que los hombros.",
+    "Abdomen firme y espalda recta, sin redondearla. Los brazos parten estirados.",
+    "Tira la barra hasta la parte baja del pecho, llevando los codos hacia atrás y juntando los omóplatos. El torso no se levanta.",
+    "Baja la barra con control hasta el suelo, suelta la tensión un instante y repite."
+   ],
+   "errores": "Errores comunes: levantar el torso para ayudarse, redondear la espalda o rebotar la barra en el suelo. Si te pasa, baja el peso.",
+   "alternativa": "Parte liviano y termina cada serie sintiendo que podrías hacer 2 más. Si usas discos chicos, apoya la barra sobre dos cajones o discos para que quede a media canilla. Si no tienes barra o te molesta la espalda baja: remo en máquina con el pecho apoyado, o remo invertido bajo una mesa firme.",
+   "figura": "remo",
+   "diagrama": "remo"
   },
   "curl": {
    "nombre": "Curl de bíceps",
@@ -558,6 +567,15 @@
       "descansoSeg": 90
      },
      {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 8,
+       "nota": "sin llegar al límite"
+      },
+      "descansoSeg": 90
+     },
+     {
       "ejercicio": "curl",
       "dosis": {
        "series": 2,
@@ -591,6 +609,15 @@
        "bajadaSeg": 10
       },
       "descansoSeg": 120
+     },
+     {
+      "ejercicio": "remo",
+      "dosis": {
+       "series": 3,
+       "reps": 8,
+       "nota": "sin llegar al límite"
+      },
+      "descansoSeg": 90
      },
      {
       "ejercicio": "curl",
@@ -631,6 +658,15 @@
      "texto": "1 serie máxima, estricta"
     },
     "descansoSeg": 180
+   },
+   {
+    "ejercicio": "remo",
+    "dosis": {
+     "series": 2,
+     "reps": 8,
+     "nota": "liviano, al final"
+    },
+    "descansoSeg": 90
    }
   ],
   "dias": [
@@ -676,5 +712,22 @@
    "neg",
    "banda"
   ]
+ },
+ "novedad": {
+  "id": "2026-12-remo",
+  "titulo": "Novedades en tu plan",
+  "texto": "Lo que ya anotaste sigue igual.",
+  "puntos": [
+   {
+    "titulo": "Remo en todas las sesiones",
+    "texto": "Ahora también hay remo en la fase Casi y en la semana de prueba, para seguir fortaleciendo la espalda hasta el final. El curl de bíceps se mantiene en todas las fases.",
+    "complemento": "El plan completo ahora lleva remo en todas las sesiones. Como lo haces junto a tu rutina de pesas, el remo y el curl siguen a cargo de ella: procura que no falten."
+   },
+   {
+    "titulo": "Remo Pendlay, paso a paso",
+    "texto": "En Técnica hay una explicación nueva con un dibujo de cada posición."
+   }
+  ],
+  "tecnica": "remo"
  }
 }

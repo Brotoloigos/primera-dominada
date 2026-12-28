@@ -11,7 +11,7 @@ const item=i=>[i.ejercicio,fmt(i.dosis),restLab(i.descansoSeg),i.dosis.detalle||
 function menos(e){const o=e[4];if(!o||!(o.series>1))return e;const n=o.series-1,d=Object.assign({},o,{series:n});if(d.texto){d.texto=d.texto.replace(/^\d+/,n);if(n===1)d.texto=d.texto.replace('escaleras','escalera')}return[e[0],fmt(d),e[2],e[3],d]}
 function adapt(pg,th){
  PROG=pg;THEME=th;EX={};ACC=[];METRICS=[];
- for(const [k,e] of Object.entries(pg.ejercicios)){EX[k]={t:e.nombre,m:e.metrica?[e.metrica.unidad,e.metrica.etiqueta]:null,h:e.tecnica,a:e.alternativa,sub:e.sustituto,bandas:e.bandas||null,fig:e.figura||k};
+ for(const [k,e] of Object.entries(pg.ejercicios)){EX[k]={t:e.nombre,m:e.metrica?[e.metrica.unidad,e.metrica.etiqueta]:null,h:e.tecnica,a:e.alternativa,sub:e.sustituto,bandas:e.bandas||null,pasos:e.pasos||null,err:e.errores||'',diag:e.diagrama||null,fig:e.figura||k};
   if(e.accesorio)ACC.push(k);if(e.metrica&&e.metrica.grafico)METRICS[e.metrica.principal?'unshift':'push']([k,e.metrica.grafico,e.metrica.unidad])}
  MAIN=METRICS[0]?METRICS[0][0]:null;
  PH=pg.fases.map(f=>({id:f.id,n:f.nombre,d:f.descripcion,chk:f.chequeo||null,w:f.semanas.map(sem=>sem.map(item))}));
@@ -49,7 +49,7 @@ const abierta=k=>!locked()||(editando()&&(!deFase(k)||curWeek(plan())===0));
 const plan=()=>locked()&&S.weeks?S.weeks:gen(S.a);
 const nd=()=>{const o=role('diasPorSemana');return o?+o.valor:3};
 const quita=()=>PROG.evaluacion.preguntas.some(q=>{const o=q.opciones.find(x=>x.valor===S.a[q.id]);return o&&o.quitaAccesorios});
-function exOf(w){let ex=w.p===TP?TEST:PH[w.p].w[w.k];if(quita()&&w.p<TP)ex=ex.filter(e=>!ACC.includes(e[0]));return ex}
+function exOf(w){let ex=w.p===TP?TEST:PH[w.p].w[w.k];if(quita())ex=ex.filter(e=>!ACC.includes(e[0]));return ex}
 const exName=k=>{const sb=EX[k].sub;return sb&&Object.entries(sb.si).every(([q,v])=>S.a[q]===v)?sb.nombre:EX[k].t};
 function days(w){
  const ex=exOf(w);
@@ -75,7 +75,7 @@ function best(k){let b=0;for(const id in S.log){const v=+S.log[id][k];if(v>b)b=v
 const unit=(k,v)=>{const m=EX[k]&&EX[k].m;if(!m)return String(v);return m[0]==='s'?v+' s':m[0]==='kg'?v+' kg':v+' '+(+v===1?'dominada':'dominadas')};
 function restSec(r){const m=r.match(/(\d+)\s*(min|s)/);return m?(+m[1])*(m[2]==='min'?60:1):60}
 
-function lockIn(){if(!locked()){S.weeks=gen(S.a);S.started=today()}}
+function lockIn(){if(!locked()){S.weeks=gen(S.a);S.started=today();if(PROG.novedad)S.nov=PROG.novedad.id}}
 
 function renderQs(){
  const L=locked();
@@ -86,8 +86,10 @@ function renderResult(W){
  const p=PH[Math.min(W[0].p,TP-1)],mn=role('modo');
  const falta=locked()?0:Q.filter(q=>!(S.tq||{})[q.k]).length;
  $('result').innerHTML=`<span>Empiezas en</span><strong>Fase ${W[0].p+1} · ${p.n}</strong><span>${W.length} semanas · ${nd()} días por semana</span><span class="note">${mn&&mn.nota?mn.nota:p.d}</span>${locked()?(editando()?'<button type="button" class="btn empieza" id="qok">Listo, así está bien</button>':'<button type="button" class="link empieza" id="qedit">Cambiar mis respuestas</button>'):falta?`<span class="empieza">Te ${falta===1?'falta 1 respuesta':'faltan '+falta+' respuestas'} para armar tu plan.</span>`:'<button type="button" class="btn coral empieza" id="empezar">Empezar mi plan</button>'}`;
- const g=PROG.agarre,el=$('agarre');if(el)el.innerHTML=g?`<div class="q"><span class="t">Tu agarre en la barra</span><div class="tabs">${g.opciones.map(o=>`<button type="button" data-agarre="${o.valor}" aria-pressed="${(S.grip||g.defecto)===o.valor}">${esc(o.texto)}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">${esc(g.opciones.find(o=>o.valor===(S.grip||g.defecto)).nota)}</p></div>`:'';
+ const g=PROG.agarre,el=$('agarre');if(el)el.innerHTML=g?`<div class="q"><span class="t">Tu agarre en la barra</span><div class="tabs">${g.opciones.map(o=>`<button type="button" data-agarre="${o.valor}" aria-pressed="${(S.grip||g.defecto)===o.valor}">${esc(o.texto)}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">${esc(g.opciones.find(o=>o.valor===(S.grip||g.defecto)).nota)}</p>${caminoHTML(g.camino)}</div>`:'';
 }
+/* por qué conviene partir con el agarre más fácil */
+function caminoHTML(c){return c?`<details class="camino" ${locked()?'':'open'}><summary>${esc(c.titulo)}</summary><p>${esc(c.texto)}</p><ol>${c.pasos.map(x=>{const [a,...b]=x.split(':');return `<li><b>${esc(a)}:</b>${esc(b.join(':'))}</li>`}).join('')}</ol><p>${esc(c.cierre)}</p></details>`:''}
 function renderStat(W){
  const {t,d}=totals(W),cur=curWeek(W),bn=MAIN?best(MAIN):0,ml=METRICS[0];
  $('stat').innerHTML=S.qed?`<div><b>∎ Demostrado</b><span>el ${fdate(S.qed)}</span></div><div><b>${d} / ${t}</b><span>sesiones</span></div>`
@@ -153,15 +155,24 @@ const FIG={
  single:TOP+`<text x="62" y="68" fill="${K}" stroke="none" font-family="Caveat" font-size="24">x=1</text>`,
  media:MID+up(84,70,40),
  escalera:TOP+`<path d="M64,88 L64,78 L74,78 L74,66 L84,66 L84,54 L94,54" fill="none" stroke="${K}"/>`,
- remo:ln(6,94,94,94,'var(--on-board-soft)')+hd(22,44)+ln(30,48,66,52)+`<path d="M66,52 L71,72 L64,93" fill="none"/>`+`<path d="M32,50 L35,66 L32,82" fill="none"/>`+`<circle cx="32" cy="84" r="9" fill="none"/>`+up(46,84,62),
+ remo:ln(6,96,94,96,'var(--on-board-soft)')+hd(20,44)+ln(28,47,68,47)+`<path d="M68,47 L50,70 L53,95 L38,95" fill="none"/>`+ln(32,47,42,84)+`<circle cx="42" cy="84" r="11" fill="none"/><circle cx="42" cy="84" r="2" fill="${C}"/>`+up(82,84,60),
  curl:hd(46,14)+ln(46,21,46,58)+ln(46,58,42,93)+ln(46,58,52,93)+ln(46,26,47,44)+ln(47,44,60,33)+`<rect x="56" y="27" width="10" height="8" rx="2" fill="none"/>`+`<path d="M72,52 Q80,38 70,26" fill="none" stroke="${K}"/>`,
  hollow:ln(2,80,98,80,'var(--on-board-soft)')+hd(22,50)+`<path d="M30,55 Q38,71 54,74 Q74,70 93,54" fill="none"/>`+ln(31,58,55,60)+dn(54,24,52)+`<path d="M30,61 L30,79 M93,59 L93,79" stroke="${K}" stroke-width="1.6" stroke-dasharray="2 3"/>`
 };
-const CABEZA={colgada:[50,30,1],escap:[50,30,1],isoarr:[50,15,1],neg:[50,15,1],banda:[50,30,1],iso3:[50,30,1],single:[50,15,1],media:[50,30,1],escalera:[50,15,1],remo:[22,44,1],curl:[46,14,1],hollow:[22,50,-1]};
+/* remo Pendlay en dos posiciones, de perfil */
+const cuerpoR=x=>hd(x+16,42)+ln(x+24,46,x+64,46)+`<path d="M${x+64},46 L${x+46},70 L${x+49},95 L${x+34},95" fill="none"/>`;
+const disco=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${K}"/><circle cx="${x}" cy="${y}" r="2.6" fill="${K}" stroke="none"/>`;
+const tx=(x,y,s,a)=>`<text x="${x}" y="${y}" fill="${C}" stroke="none" font-size="8" font-weight="600" text-anchor="${a||'middle'}" style="font-family:var(--font)">${s}</text>`;
+const DIAG={remo:()=>`<svg class="diag" viewBox="0 0 200 128" role="img" aria-label="Remo Pendlay de perfil. Posición 1: torso paralelo al suelo, brazos estirados y barra en el suelo. Posición 2: la barra toca la parte baja del pecho, con los codos atrás y el torso quieto." fill="none" stroke="${C}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ ${ln(4,97,92,97,'var(--on-board-soft)')}${ln(108,97,196,97,'var(--on-board-soft)')}
+ ${cuerpoR(8)}${ln(36,46,46,84)}${disco(46,84)}<path d="M32,36 L72,36" stroke="${K}" stroke-width="1.6" stroke-dasharray="3 4"/>${tx(52,30,'espalda recta')}
+ ${cuerpoR(112)}<path d="M140,46 L158,31 L154,56" fill="none"/>${disco(154,56)}<path d="M186,84 L186,56 M181,61 L186,56 L191,61" stroke="${K}"/>${tx(158,22,'codos atrás')}
+ ${tx(48,112,'1. Barra en el suelo')}${tx(152,112,'2. Barra al pecho')}${tx(100,123,'y de vuelta al suelo en cada repetición')}</svg>`};
+const CABEZA={colgada:[50,30,1],escap:[50,30,1],isoarr:[50,15,1],neg:[50,15,1],banda:[50,30,1],iso3:[50,30,1],single:[50,15,1],media:[50,30,1],escalera:[50,15,1],remo:[20,44,1],curl:[46,14,1],hollow:[22,50,-1]};
 const cola=k=>{const c=CABEZA[k];if(!c)return'';const [x,y,s]=c;return `<path d="M${x+5*s},${y-5} C${x+16*s},${y-7} ${x+18*s},${y+5} ${x+13*s},${y+18}" stroke-width="3.4"/><circle cx="${x+8*s}" cy="${y-6}" r="2.4" fill="${K}" stroke="none"/>`};
 const mujer=()=>!!(window.TDHApp&&TDHApp.trato&&TDHApp.trato()==='f');
 const svgFig=k=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[k]||''}${mujer()?cola(k):''}</svg>`;
-function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(e.fig)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.a?`<p class="alt">${e.a}</p>`:''}</div></div>`).join('')}
+function renderTec(){$('tec').innerHTML=Object.entries(EX).map(([k,e])=>`<div class="card" id="t-${k}">${svgFig(e.fig)}<div><h4>${e.t}</h4><p>${e.h}</p>${e.pasos?'':e.a?`<p class="alt">${e.a}</p>`:''}</div>${e.pasos?`<details class="paso-a-paso"><summary>Paso a paso, con dibujo</summary>${DIAG[e.diag]?DIAG[e.diag]():''}<ol>${e.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${e.err?`<p>${esc(e.err)}</p>`:''}${e.a?`<p class="alt">${esc(e.a)}</p>`:''}</details>`:''}</div>`).join('')}
 
 /* curva del encabezado */
 function flower(x,y,s=1){s=Math.max(.7,s);return `<path d="M${x-7*s},${y} L${x-2*s},${y+5*s} L${x+8*s},${y-7*s}" fill="none" stroke="var(--acc-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}
@@ -257,6 +268,16 @@ function celebrate(){
  $('qed').hidden=false;
 }
 
+/* aviso de cambios del programa: una vez, solo a quien ya tenía su plan en marcha */
+const pendNov=()=>{const n=PROG&&PROG.novedad;return n&&S&&S.started&&!S.qed&&S.nov!==n.id?n:null};
+function avisoNov(){const n=pendNov(),h=location.hash;if(!n||$('nov')||document.body.classList.contains('timing')||document.body.classList.contains('hj-abierta')||!(h===''||h==='#'||h==='#/'||h==='#/p/'+PROG.id))return;
+ const el=document.createElement('div');el.id='nov';el.innerHTML=`<div class="nov-in" role="dialog" aria-modal="true" aria-labelledby="nov-t"><h3 id="nov-t">${esc(n.titulo)}</h3>${n.puntos.map(p=>`<div class="nov-p"><b>${esc(p.titulo)}</b><p>${esc(quita()&&p.complemento||p.texto)}</p>${p.agarre&&S.grip!==p.agarre?`<button type="button" class="link" data-agarre="${p.agarre}">Entrenar con ${esc(PROG.agarre.opciones.find(o=>o.valor===p.agarre).texto.toLowerCase())}</button>`:''}</div>`).join('')}<p class="note">${esc(n.texto||'')}</p><div class="btns"><button type="button" class="btn coral" data-nov="ok">Entendido</button>${n.tecnica?`<button type="button" class="btn ghost" data-nov="tec">Ver cómo se hace el remo</button>`:''}</div></div>`;
+ document.body.appendChild(el);el.querySelector('[data-nov=ok]').focus({preventScroll:true})}
+function cierraNov(ver){const el=$('nov');if(!el)return;const n=PROG.novedad;el.remove();S.nov=n.id;save();
+ if(ver){SECC='tecnica';window.TDHApp&&TDHApp.setTab('programa');const ir=()=>{renderPane();const c=$('t-'+n.tecnica),dt=c&&c.querySelector('details');if(dt)dt.open=true;c&&c.scrollIntoView({block:'start'})};if(location.hash!=='#/p/'+PROG.id){location.hash='#/p/'+PROG.id;setTimeout(ir,350)}else ir()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cierraNov()});
+addEventListener('hashchange',()=>setTimeout(avisoNov,400));
+
 /* eventos */
 document.addEventListener('click',e=>{
  const t=e.target;
@@ -266,7 +287,8 @@ document.addEventListener('click',e=>{
  if(t.id==='qedit'){S.edit=true;save();all();return}
  if(t.id==='qok'){S.edit=false;S.tqok=1;save();all();return}
  const sc=t.closest('[data-ir-secc]');if(sc){SECC=sc.dataset.irSecc;renderPane();scrollTo(0,0);return}
- const ga=t.closest('[data-agarre]');if(ga){S.grip=ga.dataset.agarre;save();all();return}
+ const ga=t.closest('[data-agarre]');if(ga){S.grip=ga.dataset.agarre;save();all();if(ga.closest('#nov'))ga.outerHTML='<p class="note" role="status">Listo. Puedes cambiarlo cuando quieras en Programa.</p>';return}
+ const nb=t.closest('[data-nov]');if(nb){cierraNov(nb.dataset.nov==='tec');return}
  const ca=t.closest('[data-care]');if(ca){S.care=S.care||{};const k=ca.dataset.care;if(S.care[k])delete S.care[k];else S.care[k]=1;save();renderPane();return}
  const lo=t.closest('[data-logro]');if(lo){lograr(lo.dataset.logro);return}
  if(t.closest('[data-logro-no]')){t.closest('[data-meta]').remove();return}
@@ -274,7 +296,7 @@ document.addEventListener('click',e=>{
   if(c==='rep')meter(i,{p:W[i-1].p,k:W[i-1].k});
   if(c==='suave')meter(i,pausa()>=28&&w.p>0?{p:w.p-1,k:PH[w.p-1].w.length-1,l:1}:w.p===TP?{p:TP-1,k:0,l:1}:{p:w.p,k:w.k,l:1});
   S.ret=today();S.sel=null;save();all();return}
- const tl=t.closest('#v-dom .ex a[href^="#t-"]');if(tl){e.preventDefault();const ex=tl.closest('.ex'),ya=ex.querySelector('.tec-in');if(ya){ya.remove();return}const c=$(tl.getAttribute('href').slice(1));if(c)ex.insertAdjacentHTML('beforeend',`<div class="card tec-in">${c.innerHTML}</div>`);return}
+ const tl=t.closest('#v-dom .ex a[href^="#t-"]');if(tl){e.preventDefault();const ex=tl.closest('.ex'),ya=ex.querySelector('.tec-in');if(ya){ya.remove();return}const c=$(tl.getAttribute('href').slice(1));if(c)ex.insertAdjacentHTML('beforeend',`<div class="card tec-in">${c.innerHTML.replace('<details class="paso-a-paso">','<details class="paso-a-paso" open>')}</div>`);return}
  if(t.id==='empezar'){lockIn();save();window.TDHApp&&TDHApp.setTab('hoy');all();scrollTo(0,0);return}
  const ra=t.closest('#v-dom [data-reabrir]');if(ra){delete S.done[ra.dataset.reabrir];save();all();return}
  const vt=t.closest('#v-dom [data-vtab]');if(vt){window.TDHApp&&TDHApp.setTab(vt.dataset.vtab);renderPane();scrollTo(0,0);return}
@@ -348,7 +370,7 @@ window.TDHDom={
 let bootP=null,bootId=null;
 function boot(id){id=String(id||'primera-dominada').replace(/[^a-z0-9-]/g,'');if(bootId===id&&bootP)return bootP;bootId=id;
  bootP=Promise.all([fetch('programas/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),THEME?Promise.resolve(THEME):fetch((window.SABOR&&SABOR.tema)||'temas/pizarra-matematica.json').then(r=>r.json()).catch(()=>({}))])
- .then(([pg,th])=>{if(bootId!==id)return;adapt(pg,th);mo=0;const h1=$('d-h1'),ld=$('d-lead');if(h1)h1.textContent=pg.titulo||pg.nombre;if(ld)ld.textContent=pg.lead||'';loadState();renderTec();all()})
+ .then(([pg,th])=>{if(bootId!==id)return;adapt(pg,th);mo=0;const h1=$('d-h1'),ld=$('d-lead');if(h1)h1.textContent=pg.titulo||pg.nombre;if(ld)ld.textContent=pg.lead||'';loadState();renderTec();all();setTimeout(avisoNov,700)})
  .catch(()=>{bootP=null;bootId=null;$('week').innerHTML='<p class="note">No se pudo cargar el programa. Revisa tu conexión y vuelve a abrir la app.</p>'});
  return bootP}
 const hp=(location.hash.match(/^#\/p\/([a-z0-9-]+)/)||[])[1];

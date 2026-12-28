@@ -32,6 +32,7 @@ La app web abre un programa con `?p=<id>`; sin parámetro abre `primera-dominada
 | `nombre` | Lo que ve la persona. |
 | `tecnica`, `alternativa` | Explicación y variante. |
 | `figura` | Dibujo a usar (por defecto, el id). |
+| `pasos`, `errores`, `diagrama` | Opcionales. Paso a paso numerado, errores comunes y dibujo grande por posiciones (`remo`). |
 | `accesorio` | `true` si se quita cuando la persona lo hace como complemento de otra rutina. |
 | `metrica` | Opcional. `{unidad: "s"\|"kg"\|"n", etiqueta, grafico?, principal?}`. Con `grafico` aparece en el gráfico de progreso; `principal` la usa la fase para el chequeo y el encabezado. |
 | `sustituto` | Opcional. `{si: {pregunta: valor}, nombre}`: otro nombre cuando se cumple la condición (p. ej., sin banda). |
@@ -92,6 +93,8 @@ Si la persona termina la prueba sin marcar el objetivo, se le ofrece repetir la 
 | `sesionLiviana.quita` | Ejercicios que ese día no se hacen; a los demás se les descuenta una serie. |
 | `cuidado` | `{quita, nota}`: versión suave de la sesión cuando el codo o el hombro vienen cargados. |
 | `agarre` | `{defecto, opciones:[{valor,texto,nota}], ejercicios}`: agarre elegido y ejercicios donde se recuerda. |
+| `agarre.camino` | `{titulo, texto, pasos, cierre, recomendado}`: por qué conviene partir con el agarre más fácil. |
+| `novedad` | `{id, titulo, texto, puntos:[{titulo, texto, complemento?, agarre?}], tecnica?}`: aviso que se muestra una vez a quien ya tenía el plan en marcha; `complemento` reemplaza el texto si lo hace junto a otra rutina. Al cambiar el programa, usar un `id` nuevo. |
 | `ejercicios.<id>.bandas` | Grosores de banda para anotar, de más a menos ayuda. |
 
 Cada programa de logro guarda su progreso aparte (`tdh-primera-dominada-v2`, `tdh-logro-<id>`).
@@ -128,7 +131,7 @@ La Primera dominada se puede sumar a un programa de fuerza como complemento en 2
 
 `{v:2, prog, a:{pregunta:valor}, weeks:[{p,k,l?,n?}], started, done:{"semana-dia":true}, notes:{}, log:{"semana-dia":{ejercicio:valor}}, checks:{fase:{c,neg,date}}, qed}`
 
-`weeks` es el plan real de la persona (con fases repetidas o saltadas); `p = fases.length` marca la semana de prueba; `l:1` es una semana suave tras una pausa y `n`, los días de una semana hecha antes de cambiar la frecuencia. Además: `last`, `ret`, `care`, `bnd`, `grip`. El código de respaldo es este mismo objeto en base64 con el prefijo `TDH1.`.
+`weeks` es el plan real de la persona (con fases repetidas o saltadas); `p = fases.length` marca la semana de prueba; `l:1` es una semana suave tras una pausa y `n`, los días de una semana hecha antes de cambiar la frecuencia. Además: `last`, `ret`, `care`, `bnd`, `grip`, `nov` (último aviso visto). El código de respaldo es este mismo objeto en base64 con el prefijo `TDH1.`.
 
 ## Clases para Kotlin (kotlinx.serialization)
 

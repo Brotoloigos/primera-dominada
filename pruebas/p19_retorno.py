@@ -14,7 +14,7 @@ with sync_playwright() as p:
     def nueva(st=None,ua=UA,tab='hoy',prog='primera-dominada'):
         c=b.new_context(viewport={'width':390,'height':750},user_agent=ua,is_mobile=True,has_touch=True);g=c.new_page();g.on('pageerror',lambda e:errs.append(str(e)))
         r={'modo':'dominada','tab':tab,'pixel1':1,'estilo':'pixel','hojaAuto':False,'activos':[prog],'hojas':[],'logro':prog}
-        base={'v':2,'a':A,'tq':TQ,'started':hace(20),'weeks':F2,'done':{},'notes':{},'log':{},'checks':{},'last':hace(1)}
+        base={'v':2,'a':A,'tq':TQ,'started':hace(20),'weeks':F2,'done':{},'notes':{},'log':{},'checks':{},'last':hace(1),'nov':'2026-12-remo'}
         g.goto(B+'version-no-existe',wait_until='commit')
         g.evaluate('([k,s,r])=>{localStorage.clear();if(s)localStorage.setItem(k,s);localStorage.setItem("tdh-templo-v1",r)}',[K if prog=='primera-dominada' else 'tdh-logro-'+prog,json.dumps({**base,**st}) if st is not None else None,json.dumps(r)])
         g.goto(B+'#/p/'+prog);g.wait_for_function('window.TDHDom&&TDHDom.ready()');g.wait_for_timeout(400);return g
