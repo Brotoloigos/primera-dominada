@@ -34,7 +34,7 @@ with sync_playwright() as p:
     g.tap('#v-app .aj-btn');g.wait_for_selector('#v-app .aj-g');ok(all(g.locator('#v-app '+x).count()==1 for x in('[data-personal]','[data-estilos]','[data-respaldo]')),'nombre, apariencia y respaldo en una sola pantalla');g.screenshot(path=OUT+'/s_ajustes.png',full_page=True)
     ok(g.evaluate('document.documentElement.scrollWidth')<=390,'sin desborde lateral');g.tap('#v-app .back');g.wait_for_timeout(300);ok(g.url.endswith('#/p/cubano'),'y se vuelve al programa')
     # biblioteca con buscador
-    g.goto(B+'#/');g.wait_for_selector('#h-bus');g.fill('#h-bus','bulg');n=g.locator('.lrow:visible').all_inner_texts();ok(len(n)>=1 and any('búlgaro' in x.lower() for x in n),'buscar en la biblioteca, sin importar los tildes');ok(g.evaluate('document.documentElement.scrollWidth')<=390,'la biblioteca cabe en el ancho')
+    g.goto(B+'#/');g.wait_for_selector('#h-bus');g.fill('#h-bus','bulg');g.wait_for_selector('#h-lib .lrow:visible');n=g.locator('.lrow:visible').all_inner_texts();ok(len(n)>=1 and any('búlgaro' in x.lower() for x in n),'buscar en la biblioteca, sin importar los tildes');ok(g.evaluate('document.documentElement.scrollWidth')<=390,'la biblioteca cabe en el ancho')
     # Smolov
     g.goto(B+'#/c/smolovjr_bp');g.wait_for_selector('#c-dias');ok([x for x in range(2,7) if g.locator(f'#c-dias [data-v="{x}"]').is_disabled()]==[2,5,6],'Smolov Jr. no ofrece los repartos que ponen el test antes de la descarga')
     # descanso del programa
@@ -87,7 +87,11 @@ with sync_playwright() as p:
     g=nueva({KR:reg(modo='dominada'),KD:dom(done={'0-0':True},log={'0-0':{'neg':5}})});g.tap('#dom-tabs [data-vtab="progreso"]');g.locator('#v-dom [data-share-resumen]').tap();g.wait_for_selector('#share img',timeout=15000);g.keyboard.press('Tab');g.keyboard.press('Tab');g.keyboard.press('Tab');ok(g.evaluate("!!document.activeElement.closest('#share')"),'el foco no se sale del diálogo');g.keyboard.press('Escape');ok(g.locator('#share').is_hidden(),'Escape lo cierra')
     g.screenshot(path=OUT+'/s_prog_dom.png',full_page=True)
     # sin conexión
-    c=b.new_context(viewport={'width':390,'height':844});g=nueva({KR:reg(),KC:cub()},'#/',ctx=c);g.reload();g.wait_for_function('navigator.serviceWorker&&navigator.serviceWorker.controller');g.wait_for_function("(async()=>{const c=await caches.open((await caches.keys())[0]);return !!(await c.match('programas/ppl.json'))&&!!(await c.match('programas/cubano.json'))})()",timeout=30000);g.wait_for_timeout(1500);c.set_offline(True)
+    c=b.new_context(viewport={'width':390,'height':844});g=nueva({KR:reg(),KC:cub()},'#/',ctx=c);g.reload()
+    for _ in range(40):
+        g.wait_for_timeout(750)
+        if g.evaluate("async()=>{const r=await caches.match('programas/ppl.json');return !!r&&!!navigator.serviceWorker.controller}"): break
+    g.wait_for_timeout(1500);c.set_offline(True)
     g.goto(B+'#/c/ppl');g.reload();g.wait_for_selector('#c-go',timeout=15000);ok(True,'sin conexión abre hasta un programa que nunca se había abierto');c.set_offline(False)
     ok(not errs,'sin errores de JavaScript '+str(errs[:3]));b.close()
 print('TOTAL',R);sys.exit(1 if R['fail'] else 0)
