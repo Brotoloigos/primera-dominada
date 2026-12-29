@@ -36,7 +36,12 @@ with sync_playwright() as p:
     # biblioteca con buscador
     g.goto(B+'#/');g.wait_for_selector('#h-bus');g.fill('#h-bus','bulg');g.wait_for_selector('#h-lib .lrow:visible');n=g.locator('.lrow:visible').all_inner_texts();ok(len(n)>=1 and any('búlgaro' in x.lower() for x in n),'buscar en la biblioteca, sin importar los tildes');ok(g.evaluate('document.documentElement.scrollWidth')<=390,'la biblioteca cabe en el ancho')
     # Smolov
-    g.goto(B+'#/c/smolovjr_bp');g.wait_for_selector('#c-dias');ok([x for x in range(2,7) if g.locator(f'#c-dias [data-v="{x}"]').is_disabled()]==[2,5,6],'Smolov Jr. no ofrece los repartos que ponen el test antes de la descarga')
+    g.goto(B+'#/c/smolovjr_bp');g.wait_for_selector('#c-dias');ok(not any(g.locator(f'#c-dias [data-v="{x}"]').is_disabled() for x in range(2,7)),'Smolov Jr. se puede hacer de 2 a 6 días')
+    P=lambda i:json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','programas',i+'.json')))
+    mal=[(i,n) for i,e in(('smolovjr_bp','Press banca'),('smolovjr_sq','Sentadilla')) for n,v in P(i)['variantes'].items() if any(l.get('rpe')==10 for l in ([x for d in v if d['semana']==4 for x in d['ejercicios'] if x['nombre']==e][-1])['series']) is False]
+    ok(not mal,'y el test de máximo queda siempre en la última sesión '+str(mal))
+    mal=[(n,d['semana'],d['dia'],e['nombre']) for n,v in P('bulgaro')['variantes'].items() for d in v for e in d['ejercicios'] if any('tope' in l for l in e['series']) and not any('pct' not in l and 'tope' not in l for l in e['series'])]
+    ok(not mal,'ningún respaldo del búlgaro queda sin su máximo '+str(mal[:3]))
     # descanso del programa
     g=nueva({KR:reg(activos=['westside']),'tdh-fuerza-westside':{**cub(),'id':'westside','maxes':{'sentadilla':100,'banca':70,'peso_muerto':120,'press_militar':50}}},'#/p/westside');g.tap('#f-tabs [data-vtab="programa"]')
     ok(g.locator('#f-week .rest[data-rest="60"]').count()>=1 and g.locator('#f-week .rest[data-rest="45"]').count()>=1,'Westside: el botón de descanso respeta los 45–60 s del día dinámico')

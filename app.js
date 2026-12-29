@@ -206,8 +206,11 @@ async function viewHome(){
 
 }
 
-/* repartos que rompen el orden del programa (el test antes de la descarga, series de respaldo sin su máximo) */
-const SIN_DIAS={smolovjr_bp:[2,5,6],smolovjr_sq:[2,5,6],bulgaro:[2],'5x5':[2]};const noDias=(id,n)=>(SIN_DIAS[id]||[]).includes(+n);
+/* repartos que en versiones viejas del programa rompían su orden (el test antes de la descarga). Corregidos en la app 0.46.2:
+   solo se bloquean si el teléfono, sin conexión, todavía tiene guardada la versión vieja */
+const SIN_DIAS={smolovjr_bp:[2,[2,5,6]],smolovjr_sq:[2,[2,5,6]],bulgaro:[3,[2]],'5x5':[3,[2]]};const noDias=(p,n)=>{const x=SIN_DIAS[p.id];return !!x&&p.version<x[0]&&x[1].includes(+n)};
+/* cada día es una sesión completa: con menos días se hacen menos, no se juntan */
+const SUELTOS=['smolovjr_bp','smolovjr_sq','5x5'];
 const sinRed=()=>navigator.onLine===false?'Ese programa todavía no está guardado en este teléfono. Ábrelo una vez con conexión.':'Ese programa no está disponible.';
 async function viewC(id,wantComp=false){
  if(isLogro(id)){TDHApp.startLogro(id);return}
@@ -220,8 +223,8 @@ async function viewC(id,wantComp=false){
  <p class="desc">${esc(p.descripcion)}</p>
  <p class="note">${p.semanas} semanas: ${p.etiquetasSemana.map(esc).join(' · ')}</p>
  ${p.maximos.length?`<h3>Tus máximos (1RM)</h3><p class="note">El peso que levantas una vez con buena técnica. Los kilos de cada serie salen de aquí.</p><div class="mx">${p.maximos.map(k=>`<label class="lg">${LIFTS[k]} <input type="number" inputmode="decimal" min="0" step="0.5" id="c-${k}" value="${mx[k]??''}"> kg</label>`).join('')}</div>`:`<p class="note">Este programa se guía por esfuerzo (RPE): eliges el peso según cómo se siente.</p>`}
- <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started||noDias(id,n)?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
- ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen.${SIN_DIAS[id]?' Los días en gris no sirven para este programa: el reparto dejaría mal puestos los días pesados.':''}</p>`}
+ <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started||noDias(p,n)?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
+ ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen.${SUELTOS.includes(id)?' En este programa, con menos días quedan las sesiones más pesadas de cada semana.':''}</p>`}
  <h3>Redondeo de kilos</h3><div class="seg" id="c-paso">${[1.25,2.5,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==paso}">${kgf(n)} kg</button>`).join('')}</div>
  <h3>Complemento</h3><p class="note" style="margin:0 0 4px">Las dominadas van dentro de un programa a la vez.</p><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar las dominadas (${esc(LOGROS[curLogro()].nombre)})</label>
  <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días. El remo y el curl quedan opcionales.</p><div class="seg" id="c-cd"></div></div>
@@ -292,7 +295,7 @@ async function viewF(id){
   Object.assign(st,{maxes:Object.assign({},st.maxes,mx),done:{},log:{},notes:{},dom:{},sinDom:{},sel:null,started:null,ton:0});st.sel=curWeekF(p,st);
   save();Object.assign(R.perfil.maxes,mx);saveR();viewF(id);scrollTo(0,0)}
  function renderHoyF(){const el=$('f-hoy');if(!el)return;const r=totalsF(p,st),nx=ds.slice().sort((x,y)=>x.semana-y.semana||x.dia-y.dia).find(d=>!st.done[dkey(d)]),hh=hojaHoy(id),lab=d=>`Semana ${d.semana} · Día ${d.dia}`;
-  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho)+(noDias(id,st.dias)?`<p class="hoy-nota"><b>Ojo con el orden.</b> Con ${st.dias} días, este programa queda mal repartido: hay días de máximo antes de la descarga. Cuando puedas, vuelve a empezarlo con ${p.diasPorSemana} días.</p>`:'');
+  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho)+(noDias(p,st.dias)?`<p class="hoy-nota"><b>Ojo con el orden.</b> Con ${st.dias} días, este programa queda mal repartido: hay días de máximo antes de la descarga. Cuando puedas, vuelve a empezarlo con ${p.diasPorSemana} días.</p>`:'');
   if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns">${verHoja(hh)}<button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`;else h+=cicloHTML()}
   else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p><div class="days one">${dayHTML(nx)}</div>${teaserHTML()}`;
   else h+='<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Parte el ciclo siguiente o elige otro programa desde el inicio.</p></div></div>'+cicloHTML();
