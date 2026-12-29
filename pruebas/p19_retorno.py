@@ -1,6 +1,7 @@
 """Dominada: logro fuera de la prueba, corregir respuestas, sesión liviana, retorno tras pausa, cuidado, banda, agarre, descanso y avisos."""
 import sys,os,json,datetime
 from playwright.sync_api import sync_playwright
+import _abre
 OUT=os.environ.get('CAPTURAS','/tmp');B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/'
 R={'ok':0,'fail':0};K='tdh-primera-dominada-v2'
 UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1'
@@ -51,7 +52,7 @@ with sync_playwright() as p:
     g=nueva({'done':{f'0-{j}':True for j in range(3)},'log':{'1-0':{'neg':6}},'last':hace(12)})
     ok('12 días' in g.inner_text('#vuelta'),'tras 12 días ofrece cómo volver');g.screenshot(path=OUT+'/r_vuelta.png',full_page=True)
     g.tap('[data-vuelta="suave"]');s=est(g);ok(s['weeks'][1]=={'p':1,'k':1,'l':1} and s['log']['2-0']['neg']==6 and len(s['weeks'])==8,'la semana suave se intercala y corre lo anotado')
-    ok('semana suave' in g.inner_text('#hoy') and '3 × 3 de 5 s' in g.inner_text('#hoy .day') and g.locator('#vuelta').count()==0,'Hoy muestra la semana suave y no insiste')
+    ok('semana suave' in g.inner_text('#hoy') and '3 × 3 de 4 s' in g.inner_text('#hoy .day') and g.locator('#vuelta').count()==0,'Hoy muestra la semana suave y no insiste')
     g=nueva({'done':{f'{i}-{j}':True for i in range(2) for j in range(3)},'checks':{},'last':hace(40)});g.tap('[data-vuelta="suave"]');s=est(g)
     ok(s['weeks'][2]=={'p':1,'k':1,'l':1},'tras 40 días, la semana suave es de la fase anterior')
     s['done'].update({f'2-{j}':True for j in range(3)});g.evaluate('([k,v])=>localStorage.setItem(k,v)',[K,json.dumps(s)]);g.reload();g.wait_for_timeout(700);ok(g.locator('#chkp').count()==1,'después de la semana suave viene el chequeo pendiente')
@@ -64,7 +65,7 @@ with sync_playwright() as p:
     g=nueva({'weeks':W((2,0),(2,1),(4,0)),'done':{'0-0':True,'0-1':True},'bnd':{'0-0':'gruesa','0-1':'gruesa'}})
     ok('más delgada' in g.inner_text('#hoy .day'),'tras dos sesiones con la misma banda sugiere una más delgada')
     g.select_option('#hoy select[data-banda]','mediana');ok(est(g)['bnd']['0-2']=='mediana','la banda queda guardada')
-    g.evaluate("TDHApp.setTab('programa');TDHDom.refresh()");g.tap('[data-agarre="supino"]');g.evaluate("TDHApp.setTab('hoy');TDHDom.refresh()");ok(g.inner_text('#hoy .day').count('Palmas hacia ti')==3,'el agarre elegido aparece en los ejercicios de barra')
+    g.evaluate("TDHApp.setTab('programa');TDHDom.refresh()");g.tap('#qedit');g.tap('[data-agarre="supino"]');g.evaluate("TDHApp.setTab('hoy');TDHDom.refresh()");ok(g.inner_text('#hoy .day').count('Palmas hacia ti')==3,'el agarre elegido aparece en los ejercicios de barra')
     g.tap('#hoy .rest >> nth=0');g.wait_for_timeout(300);g.reload();g.wait_for_timeout(900);ok(g.locator('#timer').is_visible() and g.inner_text('#tnum').startswith('1:'),'el descanso sigue tras recargar ('+g.inner_text('#tnum')+')')
     g.tap('#tstop');g.reload();g.wait_for_timeout(700);ok(g.locator('#timer').is_hidden(),'y al cerrarlo no vuelve')
     # respaldo
@@ -72,8 +73,8 @@ with sync_playwright() as p:
     g=nueva({'done':{**{f'0-{j}':True for j in range(3)},'1-0':True}});ok('4 sesiones' in g.inner_text('.bk-aviso'),'desde la cuarta recuerda guardar un respaldo');g.tap('[data-bk-no]');g.reload();g.wait_for_timeout(700);ok(g.locator('.bk-aviso').count()==0,'«Más tarde» la calla')
     # secciones
     g.evaluate("TDHApp.setTab('programa');TDHDom.refresh()");alt=[]
-    for n in ['plan','progreso','tecnica','ajustes']:
-        g.tap(f'[data-ir-secc="{n}"]');g.wait_for_timeout(300);alt.append(g.evaluate('document.documentElement.scrollHeight'));g.screenshot(path=OUT+f'/r_{n}.png',full_page=True)
+    for n in ['plan','progreso','tecnica']:
+        g.tap({'plan':'#dom-tabs [data-vtab="programa"]','progreso':'#dom-tabs [data-vtab="progreso"]','tecnica':'#dom-tabs [data-vtab="programa"]'}[n]);n=='tecnica' and g.tap('#planver [data-ir-secc="tecnica"]');g.wait_for_timeout(300);alt.append(g.evaluate('document.documentElement.scrollHeight'));g.screenshot(path=OUT+f'/r_{n}.png',full_page=True)
         if g.evaluate('document.documentElement.scrollWidth')>390: ok(False,n+' se sale del ancho')
     ok(max(alt[1:])<4000,'cada sección cabe en pocas pantallas '+str(alt))
     # instalar

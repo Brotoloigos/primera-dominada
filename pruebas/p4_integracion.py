@@ -3,6 +3,7 @@ import sys,os
 OUT=os.environ.get("CAPTURAS","/tmp")
 import sys
 from playwright.sync_api import sync_playwright
+import _abre
 SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;r.tab="programa";localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
@@ -12,10 +13,9 @@ with sync_playwright() as p:
     ok(pg.locator('#v-app .estilo').count()==5 and 'Pixel' in pg.inner_text('#v-app .estilos') and 'Acuarela' in pg.inner_text('#v-app .estilos') and 'Cuaderno' in pg.inner_text('#v-app .estilos'),'pantalla inicial ofrece Pixel, Pizarra, Cuaderno y Acuarela')
     pg.click('#v-app .estilo[data-e="cuaderno"]');pg.wait_for_timeout(200);ok(pg.evaluate('document.documentElement.dataset.estilo')=='cuaderno','elige Cuaderno');pg.screenshot(path=OUT+'/c_modo.png')
     pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
-    ok(pg.locator('#v-app [data-estilos] .estilo').count()==5,'estilo también en Ajustes del inicio');pg.screenshot(path=OUT+'/c_home.png')
+    pg.screenshot(path=OUT+'/c_home.png');pg.click('#v-app .aj-btn');pg.wait_for_selector('.aj [data-estilos] .estilo');ok(pg.locator('#v-app [data-estilos] .estilo').count()==5,'el estilo se cambia en Ajustes')
     # dominada: elegir complemento sin programas
     pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#weeks button')
-    ok(pg.locator('#v-dom [data-estilos] .estilo').count()==5,'estilo en la dominada')
     pg.click('#qs button[data-k="mode"][data-v="add"]');pg.wait_for_timeout(300)
     ok('¿A qué rutina de la app la sumas?' in pg.inner_text('#dom-link'),'complemento pregunta a qué rutina se suma')
     # crear cubano sin complemento, volver
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     ok(pg.locator('#dom-link a',has_text='Método cubano').count()==1,'ofrece sumarla al Método cubano')
     pg.click('#dom-link a:has-text("Método cubano")');pg.wait_for_selector('#c-go')
     ok(pg.is_checked('#c-comp') and pg.locator('#c-cd button[aria-pressed=true]').count()==2,'llega con el complemento marcado y días propuestos')
-    pg.click('#c-go');pg.wait_for_selector('#f-week .day');ok(pg.locator('#f-week .compb').count()==2,'el cubano muestra la dominada en 2 días')
+    pg.click('#c-go');pg.wait_for_selector('#f-week .day');ok(pg.locator('#f-week .compb').count()==1 and pg.locator('#f-week .day',has_text='Parte con las dominadas').count()==1,'el cubano muestra la dominada en 2 días')
     pg.goto(B+'#/p/primera-dominada');pg.wait_for_timeout(500);t=pg.inner_text('#dom-link')
     ok('Va dentro de Método cubano' in t and '1 y 3' in t,'la dominada dice dónde va ('+t.split('.')[0]+')')
     # moverla a otro programa

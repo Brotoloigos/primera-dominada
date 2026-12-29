@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "de-1-a-5",
- "version": 5,
+ "version": 6,
  "nombre": "De una a cinco dominadas",
  "autor": "Carlos",
  "descripcion": "Corolario de la primera dominada: un plan por fases para llegar a cinco dominadas estrictas seguidas.",
@@ -674,7 +674,7 @@
     "nota": "Descansa dos días antes. Calienta bien, haz una serie máxima y anota cuántas salieron."
    },
    {
-    "nota": "Solo si el día 1 no llegaste a cinco: otra serie máxima, fresca, dos o tres días después."
+    "nota": "Solo si el día 1 no llegaste a cinco: otra serie máxima, con el cuerpo descansado, dos o tres días después."
    }
   ],
   "siNoSale": {
@@ -715,7 +715,7 @@
  },
  "novedad": {
   "id": "2026-12-remo",
-    "idComplemento": "2026-12-opcional",
+  "idComplemento": "2026-12-opcional",
   "titulo": "Novedades en tu plan",
   "texto": "Lo que ya anotaste sigue igual.",
   "puntos": [

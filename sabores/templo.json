@@ -40,16 +40,16 @@
     "La meta: tu primera dominada."
    ],
    [
-    "<h2>Hipótesis</h2>",
-    "<h2>Tu punto de partida</h2>"
+    "  <p class=\"hand kick\">Hipótesis</p>\n",
+    ""
    ],
    [
-    "<h2>Demostración</h2>",
-    "<h2>El plan</h2>"
+    "  <p class=\"hand kick\">Demostración</p>\n",
+    ""
    ],
    [
-    "<h2>Lema: la técnica</h2>",
-    "<h2>La técnica</h2>"
+    "  <p class=\"hand kick\">Lema</p>\n",
+    ""
    ]
   ],
   "dominada.js": [

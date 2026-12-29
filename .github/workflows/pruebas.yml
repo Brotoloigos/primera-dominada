@@ -1,33 +1,37 @@
-name: Pruebas
+# Un solo camino: primero las pruebas y, si pasan, se publican las dos versiones con el mismo sello.
+# version.json lleva ese sello: así la app instalada nota la versión nueva y se recarga sola.
+name: Probar y publicar
 on:
   push:
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   pruebas:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ['1 2 3 4 5 6 7', '8 9 10 11 12 13 14 15', '16 17', '18 19 20 21']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        with: { python-version: '3.12' }
       - name: Instalar navegador de pruebas
-        run: |
-          pip install playwright==1.49.1
-          python -m playwright install --with-deps chromium
+        run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
       - name: Correr las pruebas
         env:
           CAPTURAS: ${{ github.workspace }}/capturas
+          RAPIDO: '1'
         run: |
-          mkdir -p capturas
-          python pruebas/correr.py
-      - name: Guardar capturas
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: capturas
-          path: capturas
+          mkdir -p capturas; python -m http.server 8767 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2; mal=0
+          for n in ${{ matrix.parte }}; do echo "=== p$n"; python pruebas/p${n}_*.py http://localhost:8767/ || mal=1; done; exit $mal
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: 'capturas-${{ strategy.job-index }}', path: capturas }
   safari:
     name: Safari (WebKit, como en el iPhone)
     runs-on: ubuntu-22.04
@@ -35,26 +39,48 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Instalar WebKit
-        run: |
-          pip install playwright==1.49.1
-          python -m playwright install --with-deps webkit
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.49.1 && python -m playwright install --with-deps webkit
       - name: Juegos y estrés en WebKit
-        env:
-          NAVEGADOR: webkit
-          RAPIDO: '1'
-          CAPTURAS: ${{ github.workspace }}/capturas
+        env: { NAVEGADOR: webkit, RAPIDO: '1', CAPTURAS: '${{ github.workspace }}/capturas' }
         run: |
-          mkdir -p capturas
-          python -m http.server 8767 --bind 127.0.0.1 &
-          sleep 2
-          python pruebas/p16_clase.py http://localhost:8767/
-          python pruebas/p17_estres.py http://localhost:8767/
-      - name: Guardar capturas
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: capturas-safari
-          path: capturas
+          mkdir -p capturas; python -m http.server 8767 --bind 127.0.0.1 &
+          sleep 2; python pruebas/p16_clase.py http://localhost:8767/; python pruebas/p17_estres.py http://localhost:8767/
+  fernanda:
+    name: Publicar Fernanda
+    needs: pruebas
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    concurrency: { group: pages, cancel-in-progress: false }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 herramientas/armar_sabor.py fernanda _site --sello=${GITHUB_SHA::8} && touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+      - id: d
+        uses: actions/deploy-pages@v4
+  # se publica en Brotoloigos/templo, que GitHub Pages sirve en https://brotoloigos.github.io/templo/
+  templo:
+    name: Publicar El Templo
+    needs: pruebas
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: { group: templo, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 herramientas/armar_sabor.py templo out --sello=${GITHUB_SHA::8}
+      - name: Publicar en Brotoloigos/templo
+        env:
+          KEY: ${{ secrets.TEMPLO_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/templo && chmod 600 ~/.ssh/templo
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/templo -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:Brotoloigos/templo.git pub
+          cd pub && git checkout -B main
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r ../out/. . && touch .nojekyll
+          printf '# El Templo del Hierro (web)\n\nSe arma solo desde Brotoloigos/primera-dominada (herramientas/armar_sabor.py). No editar aquí.\n' > README.md
+          git add -A
+          git -c user.name="Armado automático" -c user.email="actions@users.noreply.github.com" commit -qm "Armado desde primera-dominada ${GITHUB_SHA::7}" || { echo "Sin cambios"; exit 0; }
+          git push origin main

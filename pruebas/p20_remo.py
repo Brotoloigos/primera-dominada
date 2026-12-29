@@ -1,6 +1,7 @@
 """Remo en todas las sesiones, técnica con pasos y dibujo, camino de agarres y aviso de novedades."""
 import json,os,sys
 from playwright.sync_api import sync_playwright
+import _abre
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';OUT=os.environ.get('CAPTURAS','/tmp');R={'ok':0,'fail':0}
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 W=[{'p':3,'k':0},{'p':3,'k':1},{'p':4,'k':0}]
@@ -25,7 +26,7 @@ with sync_playwright() as p:
     ok(pg.locator('#nov').count()==0 and pg.locator('#t-remo svg.diag').is_visible() and pg.locator('#t-remo ol li').count()==5,'lleva a la técnica con dibujo y pasos')
     pg.locator('#t-remo').screenshot(path=OUT+'/r_tecnica.png')
     ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),'sin desborde lateral')
-    pg.click('#dom-secc [data-ir-secc=plan]');pg.click('.camino summary');pg.locator('#agarre').screenshot(path=OUT+'/r_agarre.png');ok('Palmas hacia ti' in pg.inner_text('#agarre') and pg.locator('.camino li').count()==2,'explica el camino de agarres')
+    pg.click('#dom-tabs [data-vtab="programa"]');pg.click('#qedit');pg.click('.camino summary');pg.locator('#agarre').screenshot(path=OUT+'/r_agarre.png');ok('Palmas hacia ti' in pg.inner_text('#agarre') and pg.locator('.camino li').count()==2,'explica el camino de agarres')
     for w,n in ((0,3),(1,3),(2,2)):
         pg.click(f'#weeks button[data-w="{w}"]');pg.wait_for_timeout(120);ok(pg.locator('#week .ex a',has_text='Remo Pendlay').count()==n,f'remo en los {n} días de la semana {w+1}')
     ok(pg.evaluate("k=>JSON.parse(localStorage[k]).log['0-0'].neg",pg.K)==9,'lo anotado sigue igual')

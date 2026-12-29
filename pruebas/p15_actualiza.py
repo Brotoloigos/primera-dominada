@@ -2,9 +2,11 @@
 al volver a la app se recarga sola en la misma pantalla, pero no mientras se está escribiendo."""
 import sys,os,tempfile,threading,functools,http.server,subprocess,time
 from playwright.sync_api import sync_playwright
+import _abre
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));R={'ok':0,'fail':0}
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
 d=tempfile.mkdtemp();dest=os.path.join(d,'sitio')
+# una publicación real cambia todo de una vez: se arma aparte y recién entonces se sirve
 def armar(sello): subprocess.run([sys.executable,os.path.join(RAIZ,'herramientas','armar_sabor.py'),'fernanda',dest,'--sello='+sello],check=True,capture_output=True)
 armar('a1')
 class H(http.server.SimpleHTTPRequestHandler):

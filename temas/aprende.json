@@ -165,7 +165,7 @@
    "quien_es": "Fundadora de la enfermería moderna. Su padre se ocupó de su educación y, con permiso de sus padres, tuvo tutores de matemática, entre ellos el matemático J. J. Sylvester.",
    "idea": {
     "titulo": "Datos que convencen",
-    "texto": "En la guerra de Crimea anotó con cuidado de qué morían los soldados. Para que los políticos entendieran, inventó el diagrama de la rosa: cada mes es un sector, y el área de cada color muestra las muertes por cada causa.\nEl gráfico dejaba ver al tiro que la mayoría moría por infecciones evitables. Gracias a eso cambiaron las reglas de higiene de los hospitales.",
+    "texto": "En la guerra de Crimea anotó con cuidado de qué morían los soldados. Para que los políticos entendieran, diseñó su propia versión de un gráfico circular, el diagrama de la rosa: cada mes es un sector, y el área de cada color muestra las muertes por cada causa.\nEl gráfico dejaba ver al tiro que la mayoría moría por infecciones evitables. Gracias a eso cambiaron las reglas de higiene de los hospitales.",
     "ejemplo": "Una tabla con cientos de números cuesta leerla. Un dibujo donde un color ocupa casi todo el círculo se entiende en un segundo."
    },
    "importa": "Fue pionera en usar la estadística para tomar decisiones de salud pública, algo que hoy hacen todos los gobiernos.",
@@ -1059,7 +1059,7 @@
   "Evelyn Boyd Granville": {
    "anios": "1924–2023",
    "lugar": "Washington D. C., EE. UU.",
-   "quien_es": "Cuando postuló a la universidad, le dijeron que no veían cómo «una niña pobre» podría pagarla. Su tía le financió el primer año y las becas, el resto.",
+   "quien_es": "Creció en una familia de pocos recursos. Su madre y una tía le ayudaron a pagar el primer año de universidad, y las becas, el resto.",
    "idea": {
     "titulo": "De la matemática pura al espacio y a la sala de clases",
     "texto": "Su tesis en Yale fue sobre series de Laguerre en el plano complejo, una rama de la matemática pura. Después trabajó en el gobierno y en IBM, escribiendo programas para los primeros computadores y para el seguimiento de vehículos espaciales.\nMás tarde volvió a la docencia: enseñó análisis numérico y programación, y durante un año dio clases de matemática todos los días en una escuela básica de Los Ángeles. Escribió un libro de matemática para profesores.",
@@ -1296,7 +1296,7 @@
    "quien_es": "Sus padres, Manuel Sadosky y Cora Ratto, eran matemáticos. Se doctoró en la Universidad de Chicago en 1965 con Alberto Calderón. En 1974 su familia tuvo que dejar Argentina y siguió trabajando en Venezuela y Estados Unidos.",
    "idea": {
     "titulo": "Análisis armónico: descomponer en ondas",
-    "texto": "El análisis armónico estudia cómo descomponer una señal o una función en ondas simples, y cómo ciertas operaciones actúan sobre esas ondas. Cora Sadosky trabajó en integrales singulares, operaciones que parecen infinitas pero que bien tratadas dan resultados útiles.\nEn Caracas, con Mischa Cotlar, desarrolló una colaboración muy productiva que dio lugar a más de cincuenta artículos.",
+    "texto": "El análisis armónico estudia cómo descomponer una señal o una función en ondas simples, y cómo ciertas operaciones actúan sobre esas ondas. Cora Sadosky trabajó en integrales singulares, operaciones que parecen infinitas pero que bien tratadas dan resultados útiles.\nEn Caracas, con Mischa Cotlar, desarrolló una colaboración muy productiva que dio lugar a más de treinta artículos.",
     "ejemplo": "Un acorde musical se puede separar en las notas que lo forman. El análisis armónico hace lo mismo con funciones matemáticas."
    },
    "importa": "Es una de las matemáticas latinoamericanas más destacadas, y luchó por la libertad académica y por la participación de las mujeres.",

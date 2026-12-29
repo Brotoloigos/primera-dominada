@@ -5,5 +5,9 @@
   "mate": true,
   "tema": "temas/pizarra-matematica.json"
  },
- "cache": "fernanda"
+ "cache": "fernanda",
+ "excluir": [
+  "FORMATO.md",
+  "README.md"
+ ]
 }

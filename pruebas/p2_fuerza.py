@@ -3,6 +3,7 @@ import sys,os
 OUT=os.environ.get("CAPTURAS","/tmp")
 import json,sys
 from playwright.sync_api import sync_playwright
+import _abre
 SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;r.tab="programa";localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/'
 R={'ok':0,'fail':0}
@@ -38,14 +39,15 @@ with sync_playwright() as p:
     first=pg.locator('#f-week .day').first.locator('.ln .kg').first.inner_text()
     ok(first=='147,5 kg','sentadilla 70 %% de 210 = 147,5 kg (%s)'%first)
     ok('Calentamiento' in pg.locator('#f-week .day').first.inner_text(),'calentamiento calculado')
-    days=pg.locator('#f-week .day');ok(days.nth(0).locator('.compb').count()==1 and days.nth(2).locator('.compb').count()==1 and days.nth(1).locator('.compb').count()==0,'dominada en días 1 y 3')
-    ok(days.nth(0).locator('.compb .ln2',has_text='Remo').locator('.tag').count()==1,'complemento con remo opcional')
-    pg.locator('[data-domdone]').first.click();pg.wait_for_timeout(300)
-    pr=pg.evaluate('TDHDom.progress()');ok(pr['d']==1,'complemento hecho cuenta en la dominada')
+    days=pg.locator('#f-week .day');ok(days.nth(0).locator('.compb').count()==1 and 'Parte con las dominadas' in days.nth(2).inner_text() and days.nth(1).locator('.compb').count()==0,'dominada en días 1 y 3')
+    ok(days.nth(0).locator('.compb .ex',has_text='Remo').locator('.tag').count()==1,'complemento con remo opcional')
+    pg.fill('#f-week .compb input[data-log="0-0|neg"]','4');pg.locator('#f-week .compb input[data-log="0-0|neg"]').press('Tab')
     pg.locator('#v-app .rest').nth(2).click();pg.wait_for_timeout(200);ok(pg.locator('#timer').is_visible(),'temporizador en fuerza');pg.click('#tstop')
-    pg.locator('input[data-fdone="1-1"]').check();pg.wait_for_timeout(200);ok(pg.inner_text('#f-stat').startswith('1 / '),'sesión de fuerza marcada')
+    pg.locator('input[data-fdone="1-1"]').check();pg.wait_for_timeout(200);ok(pg.evaluate("JSON.parse(localStorage.getItem('tdh-fuerza-cubano')).done['1-1']") is not None,'sesión de fuerza marcada')
+    pr=pg.evaluate('TDHDom.progress()');ok(pr['d']==1 and 'Dominadas hechas' in pg.locator('#f-week .day').first.inner_text(),'una sola casilla cierra también las dominadas')
+    pg.locator('input[data-fdone="1-1"]').uncheck();pg.wait_for_timeout(150);ok(pg.evaluate('TDHDom.progress()')['d']==0,'al desmarcarla, también vuelve atrás la de dominadas');pg.locator('input[data-fdone="1-1"]').check()
     pg.fill('input[data-flog="1-1|0"]','150');pg.locator('input[data-flog="1-1|0"]').press('Tab')
-    pg.reload();pg.wait_for_selector('#f-week .day');ok(pg.inner_text('#f-stat').startswith('1 / ') and pg.input_value('input[data-flog="1-1|0"]')=='150','persiste al recargar')
+    pg.reload();pg.wait_for_selector('#f-week .day');ok(pg.locator('input[data-fdone="1-1"]').is_checked() and pg.input_value('input[data-flog="1-1|0"]')=='150','persiste al recargar')
     pg.locator('details.ficha').first.click();ok(pg.locator('details.ficha').first.locator('li').count()>2,'ficha de técnica')
     with pg.expect_download() as d: pg.click('#f-xl')
     ok(d.value.suggested_filename.endswith('.xlsx'),'Excel del programa ('+d.value.suggested_filename+')')
@@ -78,11 +80,13 @@ with sync_playwright() as p:
     # inicio lista programas
     pg.goto(BASE+'#/');pg.wait_for_selector('#h-mine .pcard');ok(pg.locator('#h-mine .pcard').count()>=3,'inicio muestra %d programas'%pg.locator('#h-mine .pcard').count())
     # respaldo global
+    pg.goto(BASE+'#/ajustes');pg.wait_for_selector('#v-app [data-bk-save]')
     with pg.expect_download() as dl: pg.click('#v-app [data-bk-save]')
     bk=dl.value.path();ok(True,'respaldo de todo en archivo')
     pg.evaluate('localStorage.clear()');pg.goto(BASE+'#/');pg.reload();pg.wait_for_selector('.modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib');ok(pg.locator('#h-mine .pcard').count()==0,'sin datos tras borrar')
+    pg.goto(BASE+'#/ajustes');pg.wait_for_selector('#v-app [data-bk-load]')
     with pg.expect_file_chooser() as fc: pg.click('#v-app [data-bk-load]')
-    fc.value.set_files(bk);pg.wait_for_timeout(2000);pg.wait_for_selector('#h-mine .pcard');ok(pg.locator('#h-mine .pcard').count()>=3,'restaurar trae todo de vuelta')
+    fc.value.set_files(bk);pg.click('[data-bk-si]');pg.wait_for_timeout(2000);pg.goto(BASE+'#/');pg.wait_for_selector('#h-mine .pcard');ok(pg.locator('#h-mine .pcard').count()>=3,'restaurar trae todo de vuelta')
     # barrido de los 34 sistemas, días por defecto y máximos de 100
     bad=[]
     for pid in ids:

@@ -8,9 +8,10 @@ const V=$('v-app'),VD=$('v-dom');
 const DOM='primera-dominada';
 const LIFTS={sentadilla:'Sentadilla',banca:'Press banca',peso_muerto:'Peso muerto',press_militar:'Press militar'};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const store=(k,v)=>TDHGuarda.set(k,v);
 const REG=NS+'templo-v1';
 let R=Object.assign({activos:[],perfil:{maxes:{},paso:2.5}},load(REG)||{});
+TDHGuarda.vio(REG);
 const saveR=()=>{store(REG,R);window.TDHLogros&&window.TDHLogros()};
 const fkey=id=>NS+'fuerza-'+id;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -48,7 +49,7 @@ const PXCAB={};function pxCabecera(){const de=document.documentElement;if(estilo
   [[150,70],[162,72],[20,72],[34,73],[300,71],[312,73],[440,72]].forEach(([a,b])=>{x.fillStyle=noche?'#1d1630':'#8d5a7c';x.fillRect(a,b-6,5,6);x.fillRect(a+1,b-9,3,3);x.fillStyle=noche?'#2a2140':'#a86e90';x.fillRect(a,b-6,2,5)});
   PXCAB[k]='url('+c.toDataURL()+')'}
  de.style.setProperty('--pxboard',PXCAB[k])}
-function applyEstilo(){try{pxCabecera()}catch(_){}document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo(),de=document.documentElement;de.dataset.estilo=t;de.dataset.luz=luz();if(R.acento)de.dataset.acento=R.acento;else delete de.dataset.acento;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(de).getPropertyValue('--board').trim().startsWith('#')?getComputedStyle(de).getPropertyValue('--board').trim():(t==='pizarra'?'#22332d':t==='jardin'?'#fdeae6':t==='acuarela'?'#eaf0e5':'#fbf8f1');document.querySelectorAll('[data-toggle-estilo]').forEach(b=>b.textContent='Estilo: '+(t==='jardin'?'jardín':t));document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML()+acentosHTML()+lucesHTML());document.querySelectorAll('[data-personal]').forEach(c=>{if(!c.innerHTML)c.innerHTML=personalHTML()});document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=MATE?acertHTML()+hojaAjHTML():'')}
+function applyEstilo(){try{pxCabecera()}catch(_){}document.querySelectorAll('#v-app [data-respaldo]').forEach(c=>{if(!c.innerHTML)c.innerHTML=respaldoHTML()});const t=estilo(),de=document.documentElement;de.dataset.estilo=t;de.dataset.luz=luz();if(R.acento)de.dataset.acento=R.acento;else delete de.dataset.acento;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(de).getPropertyValue('--board').trim().startsWith('#')?getComputedStyle(de).getPropertyValue('--board').trim():(t==='pizarra'?'#22332d':t==='jardin'?'#fdeae6':t==='acuarela'?'#eaf0e5':'#fbf8f1');document.querySelectorAll('[data-estilos]').forEach(c=>c.innerHTML=estilosHTML()+acentosHTML()+lucesHTML());document.querySelectorAll('[data-personal]').forEach(c=>{if(!c.innerHTML)c.innerHTML=personalHTML()});document.querySelectorAll('[data-acertijos]').forEach(c=>c.innerHTML=MATE?acertHTML()+hojaAjHTML():'')}
 function estilosHTML(){if(!MATE)return '';const t=estilo(),b=(e,sw,ic,l)=>`<button type="button" class="estilo" data-e="${e}" aria-pressed="${t===e}"><span class="sw ${sw}">${ic}</span>${l}</button>`;return b('pixel','sw-x','','Pixel')+b('pizarra','sw-p','<svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 14 L7 14 L7 10 L11 10 L11 6 L17 6" fill="none" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>','Pizarra')+b('cuaderno','sw-c','<svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5 L8.5 15 L16.5 5" fill="none" stroke="#c8372d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','Cuaderno')+b('acuarela','sw-a','<svg viewBox="0 0 20 20" width="20" height="20"><path d="M6 17 C7 11 10 7 15 4 M8 12 C5 11 4 9 4.5 7 C7 7.5 8 9.5 8 12Z M10 9 C12 9.5 14 8.5 14.5 6.5" fill="none" stroke="#4d7759" stroke-width="1.8" stroke-linecap="round"/></svg>','Acuarela')+b('jardin','sw-j','','Jardín')}
 function lucesHTML(){const v=luz();return `<div class="luces" role="group" aria-label="Luz">${LUCES.map(([k,l])=>`<button type="button" class="acento" data-luz="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>`}
 function acentosHTML(){if(!MATE)return '';const v=R.acento||'';return `<div class="acentos" role="group" aria-label="Color de acento">${ACENTOS.map(([k,l,c])=>`<button type="button" class="acento" data-acento="${k}" aria-pressed="${v===k}"><i style="background:${c||'radial-gradient(circle at 35% 35%,#fff 0 18%,transparent 19%),linear-gradient(135deg,#d94a2f,#b0553d)'}"></i>${l}</button>`).join('')}</div>`}
@@ -59,7 +60,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.estilo[data-e]'
  const ac=e.target.closest('.acento[data-acento]');if(ac){R.acento=ac.dataset.acento||undefined;saveR();applyEstilo();window.TDHDom&&TDHDom.refresh()}
  const tr=e.target.closest('[data-trato]');if(tr){R.trato=tr.dataset.trato;saveR();document.querySelectorAll('[data-trato]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.trato===R.trato));window.TDHDom&&TDHDom.refresh();pintaBienv()}});
 document.addEventListener('change',e=>{const n=e.target.closest('input[data-nombre]');if(n){R.nombre=n.value.trim();saveR();document.querySelectorAll('input[data-nombre]').forEach(x=>{if(x!==n)x.value=R.nombre});pintaBienv()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle-estilo]');if(b){setEstilo(ESTILOS[(ESTILOS.indexOf(estilo())+1)%ESTILOS.length]);const h=location.hash||'#/';const m=h.match(/^#\/p\/([a-z0-9-]+)/);if(h.startsWith('#/')&&!(m&&isLogro(m[1])))route()}});
+let TAB=null; // pestaña abierta: al volver a la app se parte siempre en Hoy
 const ANIMO={sesion:['Bien hecho. Cada sesión suma.','Hoy le ganaste a la versión de ayer.','Lo hiciste aunque costara: eso cuenta doble.','Una sesión más cerca de tu meta.','Constancia: tu mejor ejercicio.','Descansa y come rico, te lo ganaste.','Tu cuerpo te lo va a agradecer.','Si hoy costó, igual viniste. Eso es lo que construye.','No tenía que ser perfecto: tenía que ser hecho. Y lo hiciste.'],
  semana:['Semana completa. Tómate un momento para notarlo.','Otra semana demostrada. Vas muy bien.','Semana lista: la fuerza se construye así, de a poco.']};
 let tT=null;
@@ -119,6 +120,9 @@ function kgFor(line,ex,st){if(line.kg!=null)return line.kg;if(line.pct==null||!e
 function kgTope(l,top,st){if(l.tope==null||l.kg!=null||l.pct!=null||!(+top>0))return null;const s=+st.paso||2.5;return Math.round(l.tope*top/s)*s}
 const topeTxt=(l,top,st)=>{const v=kgTope(l,top,st);return v?kgf(v)+' kg':Math.round(l.tope*100)+' % del máximo del día'};
 function warm(work,step){if(!work||work<=20+step)return[];const out=[[20,10]];[[.4,5],[.6,3],[.8,1]].forEach(([p,r])=>{const w=Math.round(work*p/step)*step;if(w>20&&w<=work-step&&!out.some(x=>x[0]===w))out.push([w,r])});return out}
+/* descanso que pide la nota del programa («descanso 45–60 s»); 0 si dice «sin descanso» */
+const descansoDe=e=>{const t=[e.nota,...e.series.map(l=>l.nota)].filter(Boolean).join(' · ');if(/sin descanso/i.test(t))return 0;const m=t.match(/descanso (\d+)(?:[–-](\d+))? ?s\b/i);return m?+(m[2]||m[1]):null};
+const neutro=s=>s.replace(/^Sentada\b/,'En posición sentada').replace(/^Acostada atravesada\b/,'Con la espalda alta cruzada');
 function lineText(l){return `${l.series} × ${l.reps}${l.amrap?'+':''}`}
 const dkey=d=>d.semana+'-'+d.dia;
 function totalsF(p,st){const ds=daysOf(p,st);return{t:ds.length,d:ds.filter(d=>st.done[dkey(d)]).length}}
@@ -127,19 +131,21 @@ function weekIntensity(w){let s=0,n=0;w.days.forEach(d=>d.ejercicios.forEach(e=>
 
 /* ---------- vistas ---------- */
 function show(app){VD.hidden=app;V.hidden=!app}
-let PREV=null;
+let PREV=null,ULTP=null;
 function route(){
  const h=location.hash||'#/';
  if(!h.startsWith('#/'))return; // anclas internas (fichas de la dominada)
  document.body.classList.remove('timing');V.onclick=V.onchange=V.oninput=V.onsubmit=null;delete V.dataset.tab;
  const [hp,qs]=h.split('?');const [,a,b,c]=hp.split('/');const Q=new URLSearchParams(qs||'');
  setTimeout(applyEstilo,0);
- if(a!=='cuaderno'&&a!=='modo'&&a!=='aprende'&&a!=='estudio')PREV=h;
+ if(a!=='cuaderno'&&a!=='modo'&&a!=='aprende'&&a!=='estudio'&&a!=='ajustes')PREV=h;
+ if(a==='p'&&b!==ULTP){TAB=null;ULTP=b}
  if(!MATE&&['cuaderno','aprende','estudio'].includes(a)){location.replace('#/');return}
  if(a==='modo')return viewModo();
+ if(a==='ajustes')return viewAjustes();
  if(!R.modo&&!a)return viewModo();
  if(R.modo==='dominada'&&!a){location.replace('#/p/'+curLogro());return}
- if(a==='p'&&isLogro(b)){if(window.TDHDom&&TDHDom.current()!==b)TDHDom.load(b);const bk=VD.querySelector('.back');if(bk){bk.textContent=R.modo==='dominada'?'← Inicio y ajustes':'← El Templo del Hierro';bk.setAttribute('href',R.modo==='dominada'?'#/modo':'#/')}if(!R.activos.includes(b)){R.activos.push(b);saveR()}show(false);document.title=LOGROS[b].nombre;window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
+ if(a==='p'&&isLogro(b)){if(window.TDHDom&&TDHDom.current()!==b)TDHDom.load(b);const bk=VD.querySelector('.back');if(bk)bk.style.visibility=R.modo==='dominada'?'hidden':'';if((load(keyOf(b))||{}).started&&R.ult!==b){R.ult=b;saveR()}if(!R.activos.includes(b)){R.activos.push(b);saveR()}show(false);document.title=LOGROS[b].nombre;window.TDHDom&&TDHDom.refresh();applyEstilo();scrollTo(0,0);return}
  show(true);scrollTo(0,0);
  if(a==='p'&&b)return viewF(decodeURIComponent(b));
  if(a==='cuaderno')return viewCuaderno();
@@ -162,17 +168,28 @@ function viewModo(){
  </div>${R.modo?`<p class="note" style="margin-top:16px">Ahora usas: ${R.modo==='dominada'?'solo dominadas':'la app completa'}.</p>`:''}</div>
  <details class="paso ver-estilo" ${R.modo?'open':''}><summary>Cambiar cómo se ve <span class="note">(opcional)</span></summary><p class="note" style="margin:0">${MATE?'El estilo, el color y la luz cambian al tiro.':'Claro, oscuro o como el teléfono: cambia al tiro.'}</p><div class="estilos" data-estilos></div></details>
  </div></section>${footer}`;applyEstilo();pintaBienv();
- V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;const lg=curLogro();if(R.modo==='dominada'&&!R.activos.includes(lg))R.activos.push(lg);saveR();location.hash=R.modo==='dominada'?'#/p/'+lg:'#/'});
+ V.querySelectorAll('.modo').forEach(btn=>btn.onclick=()=>{R.modo=btn.dataset.m;const lg=curLogro();if(R.modo==='dominada'&&!R.activos.includes(lg))R.activos.push(lg);saveR();const h=R.modo==='dominada'?'#/p/'+lg:'#/';if(location.hash===h)route();else location.hash=h});
 }
-function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="#/" class="back">← El Templo del Hierro</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
+function header(title,lead,extra=''){return `<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="#/" class="back">← Programas</a><a class="aj-btn" href="#/ajustes">Ajustes</a></p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra}</div></header>`}
 const footer=`<footer class="band"><div class="wrap"><span>Hecho por Carlos · El Templo del Hierro</span><span class="hand">∎</span></div></footer>`;
+
+/* todos los ajustes de la app en un solo lugar */
+function viewAjustes(){show(true);scrollTo(0,0);document.title='Ajustes';const back=PREV||(R.modo==='dominada'?'#/p/'+curLogro():'#/');
+ const gr=(t,c,ab)=>`<details class="aj-g"${ab?' open':''}><summary>${t}</summary><div>${c}</div></details>`;
+ let copia=null;try{copia=JSON.parse(localStorage.getItem('copia-'+NS)||'null')}catch(e){}
+ V.innerHTML=`<header class="band board"><div class="wrap"><p style="margin:0 0 6px"><a href="${esc(back)}" class="back">← Volver</a></p><h1>Ajustes</h1></div></header><section class="band"><div class="wrap aj">
+ ${gr('Tú','<div data-personal></div>',true)}${gr('Apariencia','<div class="estilos" data-estilos></div>',true)}
+ ${MATE?gr('Descansos y cuaderno','<div data-acertijos></div>',false):''}
+ ${gr('Respaldo y datos',`<div data-respaldo></div>${copia?`<p class="note">Antes de tu última restauración (${esc(copia.f)}) quedó una copia.</p><button type="button" class="btn ghost" data-bk-deshacer>Volver a como estaba antes</button>`:''}`,true)}
+ ${gr('Qué ves en la app',`<p class="note" style="margin:0 0 10px">Ahora usas ${R.modo==='dominada'?'solo las dominadas':'la app completa'}. Al cambiar no se pierde nada.</p><a class="btn ghost" href="#/modo">Cambiar</a>`,false)}
+ ${instalada()||!esMovil?'':gr('Instalar en el teléfono',instalarHTML('ajustes'),false)}
+ </div></section>${footer}`;applyEstilo()}
 
 async function viewHome(){
  document.title='El Templo del Hierro';
- V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>El Templo del Hierro</h1><p class="lead">Powerlifting, fuerza, culturismo y complementos. Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle las dominadas a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
- <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div>${MATE?`<p style="margin:16px 0 0"><a class="btn ghost" href="#/cuaderno">Tu cuaderno · ${R.hojas.length} ${R.hojas.length===1?'hoja':'hojas'}</a> <a class="btn ghost" href="#/estudio">Estudia</a></p>`:''}</div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><p class="sub">Los mismos sistemas de la app Android, con sus semanas y porcentajes.</p><div id="h-lib"><p class="note">Cargando…</p></div></div></section>
- <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Ajustes de la app</h2><div data-personal></div><h3 style="margin:22px 0 4px;font-size:19px">Estilo</h3><div class="estilos" data-estilos></div><div data-acertijos></div><div data-respaldo></div><p style="margin:14px 0 0"><a class="link" href="#/modo">Usar solo dominadas</a></p></div></section>${footer}`;applyEstilo();
+ V.innerHTML=`<header class="band board"><div class="wrap hero-t"><div><p class="hand" style="margin:0 0 6px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:8px">Hecho por Carlos<a class="aj-btn" href="#/ajustes">Ajustes</a></p><h1>El Templo del Hierro</h1><p class="lead">Elige un programa, anota tus máximos y sigue el plan semana a semana. Puedes sumarle las dominadas a cualquiera.</p></div><div class="ill">${ILL}</div></div></header>
+ <section class="band"><div class="wrap"><h2>Tus programas</h2><div id="h-mine" class="cards"><p class="note">Cargando…</p></div>${MATE?`<p class="btns" style="margin:16px 0 0"><a class="btn ghost" href="#/cuaderno">Tu cuaderno · ${R.hojas.length} ${R.hojas.length===1?'hoja':'hojas'}</a> <a class="btn ghost" href="#/estudio">Estudia</a></p>`:''}</div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Biblioteca</h2><label class="campo" style="max-width:420px">Buscar<input type="search" id="h-bus" placeholder="Nombre o tipo de programa" autocomplete="off"></label><div id="h-lib"><p class="note">Cargando…</p></div></div></section>${footer}`;applyEstilo();
  let ix;try{ix=await indice()}catch(e){$('h-lib').innerHTML='<p class="note">No se pudo cargar la biblioteca. Revisa tu conexión.</p>';$('h-mine').innerHTML='';return}
  // mis programas
  const mine=[];
@@ -183,13 +200,18 @@ async function viewHome(){
  // biblioteca
  const cats=['Complementos',...ix.categorias];
  $('h-lib').innerHTML=cats.map((c,ci)=>{const items=c==='Complementos'?Object.entries(LOGROS).map(([id,l])=>({id,nombre:l.nombre,lema:l.lema,semanas:l.sem,diasPorSemana:'2 o 3'})):ix.programas.filter(x=>x.categoria===c);
-  return `<details class="lib"${ci<2?' open':''}><summary><b>${esc(c)}</b><span class="note">${items.length}</span></summary>${items.map(x=>`<a class="lrow" href="#/c/${esc(x.id)}"><span><b>${esc(x.nombre)}</b><span class="note">${esc(x.lema)}</span></span><span class="meta">${esc(x.semanas)} sem · ${esc(x.diasPorSemana)} días</span></a>`).join('')}</details>`}).join('');
+  return `<details class="lib"${ci<1?' open':''}><summary><b>${esc(c)}</b><span class="note">${items.length}</span></summary>${items.map(x=>`<a class="lrow" href="#/c/${esc(x.id)}"><span><b>${esc(x.nombre)}</b><span class="note">${esc(x.lema)}</span></span><span class="meta">${esc(x.semanas)} sem · ${esc(x.diasPorSemana)} días</span></a>`).join('')}</details>`}).join('');
+ const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ $('h-bus').oninput=e=>{const q=plano(e.target.value.trim());$('h-lib').querySelectorAll('details.lib').forEach((d,i)=>{let n=0;const cat=plano(d.querySelector('summary b').textContent);d.querySelectorAll('.lrow').forEach(r=>{const ve=!q||cat.includes(q)||plano(r.textContent).includes(q);r.hidden=!ve;if(ve)n++});d.hidden=!n;d.open=q?true:i===0})};
 
 }
 
+/* repartos que rompen el orden del programa (el test antes de la descarga, series de respaldo sin su máximo) */
+const SIN_DIAS={smolovjr_bp:[2,5,6],smolovjr_sq:[2,5,6],bulgaro:[2],'5x5':[2]};const noDias=(id,n)=>(SIN_DIAS[id]||[]).includes(+n);
+const sinRed=()=>navigator.onLine===false?'Ese programa todavía no está guardado en este teléfono. Ábrelo una vez con conexión.':'Ese programa no está disponible.';
 async function viewC(id,wantComp=false){
  if(isLogro(id)){TDHApp.startLogro(id);return}
- let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
+ let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado',sinRed())+footer;return}
  document.title=p.nombre;
  const st=load(fkey(id));const started=!!(st&&st.started);
  const dias=st?st.dias:p.diasPorSemana,paso=st?st.paso:(R.perfil.paso||2.5),comp=st&&st.comp?{...st.comp}:{on:false,dias:[]};if(wantComp&&!comp.on){comp.on=true;comp.dias=[]}
@@ -198,11 +220,11 @@ async function viewC(id,wantComp=false){
  <p class="desc">${esc(p.descripcion)}</p>
  <p class="note">${p.semanas} semanas: ${p.etiquetasSemana.map(esc).join(' · ')}</p>
  ${p.maximos.length?`<h3>Tus máximos (1RM)</h3><p class="note">El peso que levantas una vez con buena técnica. Los kilos de cada serie salen de aquí.</p><div class="mx">${p.maximos.map(k=>`<label class="lg">${LIFTS[k]} <input type="number" inputmode="decimal" min="0" step="0.5" id="c-${k}" value="${mx[k]??''}"> kg</label>`).join('')}</div>`:`<p class="note">Este programa se guía por esfuerzo (RPE): eliges el peso según cómo se siente.</p>`}
- <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
- ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen, igual que en la app.</p>`}
+ <h3>Días por semana</h3><div class="seg" id="c-dias">${[2,3,4,5,6].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==dias}" ${started||noDias(id,n)?'disabled':''}>${n}${n==p.diasPorSemana?' (original)':''}</button>`).join('')}</div>
+ ${started?'<p class="note">Ya empezaste: para cambiar los días, quítalo y vuelve a empezarlo.</p>':`<p class="note">Con otra cantidad de días se reparten o juntan las sesiones conservando el volumen.${SIN_DIAS[id]?' Los días en gris no sirven para este programa: el reparto dejaría mal puestos los días pesados.':''}</p>`}
  <h3>Redondeo de kilos</h3><div class="seg" id="c-paso">${[1.25,2.5,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n==paso}">${kgf(n)} kg</button>`).join('')}</div>
  <h3>Complemento</h3><p class="note" style="margin:0 0 4px">Las dominadas van dentro de un programa a la vez.</p><label class="chk"><input type="checkbox" id="c-comp" ${comp.on?'checked':''}> Sumar las dominadas (${esc(LOGROS[curLogro()].nombre)})</label>
- <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días, sin remo ni curl.</p><div class="seg" id="c-cd"></div></div>
+ <div id="c-cdias" ${comp.on?'':'hidden'}><p class="note">Elige 2 o 3 días. Se hace al inicio de esos días. El remo y el curl quedan opcionales.</p><div class="seg" id="c-cd"></div></div>
  <p class="msg" id="c-msg" style="min-height:1.5em"></p>
  <div class="tools"><button class="btn coral" id="c-go">${st?'Guardar cambios':'Empezar programa'}</button>${st?'<button class="btn ghost" id="c-rm">Quitar de mis programas</button>':''}</div>
  </div></section>${footer}`;applyEstilo();
@@ -219,22 +241,23 @@ async function viewC(id,wantComp=false){
   nst.total=(p.variantes[String(D)]||[]).length;
   store(fkey(id),nst);Object.assign(R.perfil.maxes,maxes);R.perfil.paso=P;if(!R.activos.includes(id))R.activos.push(id);
   if(con){R.activos.filter(x=>x!==id&&!isLogro(x)).forEach(o=>{const so=load(fkey(o));if(so&&so.comp&&so.comp.on){so.comp={on:false,dias:[]};store(fkey(o),so)}});const lg=curLogro();if(!R.activos.includes(lg))R.activos.push(lg);if(window.TDHDom){if(TDHDom.current()!==lg)await TDHDom.load(lg);TDHDom.asComplement(CD.length)}}
-  saveR();location.hash='#/p/'+encodeURIComponent(id)};
+  TDHGuarda.persiste();saveR();ULTP=id;TAB=window.TDHPestana||'hoy';location.hash='#/p/'+encodeURIComponent(id)};
  let cr=false;if($('c-rm'))$('c-rm').onclick=()=>{if(!cr){cr=true;$('c-rm').textContent='¿Seguro? Se borra su progreso. Toca otra vez';setTimeout(()=>{cr=false;if($('c-rm'))$('c-rm').textContent='Quitar de mis programas'},5000);return}
   try{localStorage.removeItem(fkey(id))}catch(e){}R.activos=R.activos.filter(x=>x!==id);saveR();location.hash='#/'};
 }
 
 async function viewF(id){
- let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado','Ese programa no está disponible.')+footer;return}
+ let p;try{p=await prog(id)}catch(e){V.innerHTML=header('No encontrado',sinRed())+footer;return}
  const st=load(fkey(id));if(!st){location.hash='#/c/'+encodeURIComponent(id);return}
- document.title=p.nombre;const th=await tema();let mo=0;curF={p,st,id};
+ document.title=p.nombre;const th=await tema();let mo=0;curF={p,st,id};TDHGuarda.vio(fkey(id));if(st.started&&R.ult!==id){R.ult=id;saveR()}
  if(st.comp&&st.comp.on&&window.TDHDom&&TDHDom.current()!==curLogro())await TDHDom.load(curLogro());
  const ds=daysOf(p,st),wl=weekList(ds);
  if(st.sel==null||!wl.some(w=>w.w===st.sel))st.sel=curWeekF(p,st);
  const save=()=>store(fkey(id),st);
- V.innerHTML=header(esc(p.nombre),`${esc(p.categoria)} · ${st.dias} días por semana · <a href="#/c/${encodeURIComponent(id)}" class="back">Ajustes y máximos</a>`,`<div class="stat" id="f-stat"></div><div class="fig" id="f-fig" style="min-height:190px;margin-top:18px" role="img" aria-label="Intensidad media de cada semana"></div>`)+
+ V.innerHTML=header(esc(p.nombre),`${esc(p.categoria)} · ${st.dias} días por semana · <a href="#/c/${encodeURIComponent(id)}" class="back">Máximos y días</a>`)+
  `<div class="band tabsb"><div class="wrap" id="f-tabs"></div></div><section class="band" data-pane="hoy"><div class="wrap" id="f-hoy"></div></section><section class="band" data-pane="programa"><div class="wrap"><div class="weeks" id="f-weeks" role="tablist" aria-label="Semanas"></div><div id="f-week"></div></div></section>
- <section class="band" data-pane="programa" style="padding-top:0"><div class="wrap"><h2>Llevártelo</h2><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button><button class="btn ghost" data-share-resumen>Compartir mi resumen</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p><div data-recordar></div></div></section>${footer}`;applyEstilo();
+ <section class="band" data-pane="programa" style="padding-top:0"><div class="wrap"><details class="aj-g"><summary>Planilla y recordatorios</summary><div><div class="tools"><button class="btn" id="f-xl">Descargar Excel del programa</button></div><p class="msg" id="f-msg" style="min-height:1.5em"></p><div data-recordar></div></div></details></div></section>
+ <section class="band" data-pane="progreso"><div class="wrap"><h2>Tu progreso</h2><div class="stat" id="f-stat" style="margin:0 0 18px"></div><h3 style="margin:0 0 8px;font-size:18px">Intensidad de cada semana</h3><div class="board fig-c"><div class="fig" id="f-fig" style="min-height:190px" role="img" aria-label="Intensidad media de cada semana"></div></div><div class="tools" style="margin-top:22px"><button class="btn ghost" data-share-resumen>Compartir mi resumen</button>${MATE?'<a class="btn ghost" href="#/cuaderno">Tu cuaderno</a>':''}</div></div></section>${footer}`;applyEstilo();
  const stat=()=>{const r=totalsF(p,st),cw=curWeekF(p,st),lab=p.etiquetasSemana[cw-1]||'';$('f-stat').innerHTML=`<div><b>${r.d} / ${r.t}</b><span>sesiones hechas</span></div><div><b>Semana ${cw}</b><span>${esc(lab)}</span></div>${p.maximos.map(k=>`<div><b>${kgf(st.maxes[k])} kg</b><span>${LIFTS[k].toLowerCase()}</span></div>`).join('')}`};
  const fig=$('f-fig');
  const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const vals=wl.map(weekIntensity),mxv=Math.max(...vals.filter(v=>v!=null),.01),mn=Math.min(...vals.filter(v=>v!=null),mxv)-.08;
@@ -242,35 +265,44 @@ async function viewF(id){
   fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${wl.map((w,i)=>{const v=vals[i];const h=v==null?6:Math.max(6,(H-m.t-m.b)*(v-mn)/(mxv-mn));const x=m.l+i*bw+3,y=H-m.b-h;const done=w.days.every(d=>st.done[dkey(d)]);
    return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-6)}" height="${h}" rx="3" fill="${done?'var(--acc-b)':'var(--on-board)'}" fill-opacity="${done?1:(w.w===cw?.55:.22)}"/>${bw>34&&v!=null?`<text x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle" font-size="12" fill="var(--on-board)" fill-opacity=".8">${Math.round(v*100)}%</text>`:''}${bw>26?`<text x="${x+(bw-6)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--on-board)" fill-opacity=".7">${w.w}</text>`:''}`}).join('')}</svg>`};
  new ResizeObserver(draw).observe(fig);
- function dayHTML(d){const comp=st.comp&&st.comp.on?st.comp:null,dn=comp&&window.TDHDom?TDHDom.next():null;const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
-   const compBlock=comp&&comp.dias.includes(d.dia)?`<details class="compb" open><summary>Primero: ${esc(LOGROS[curLogro()].nombre)}</summary>${dn?`<p class="note" style="margin:6px 0">${esc(dn.title)}</p>${dn.ex.map(e=>`<div class="ln2"><span>${esc(e.name)}${e.opcional?' <span class="tag">Opcional</span>':''}</span><b>${esc(e.dose)}</b><button type="button" class="rest" data-rest="${e.rest}" data-name="${esc(e.name)}">⏱ ${e.rest>=60&&e.rest%60===0?e.rest/60+' min':e.rest+' s'}</button></div>`).join('')}<div class="tools" style="margin-top:8px"><button class="btn ghost" data-domdone="1">Complemento hecho</button><a class="link" href="#/p/${curLogro()}">Abrir →</a></div>`:`<p class="note">Completaste ${esc(LOGROS[curLogro()].nombre)} ∎</p>`}</details>`:'';
+ /* las dominadas van dentro de la sesión: mismas tarjetas, mismos campos y una sola casilla para cerrar todo */
+ const domDia=d=>!!(st.comp&&st.comp.on&&st.comp.dias.includes(d.dia)&&window.TDHDom&&TDHDom.ready());
+ const domToca=d=>domDia(d)&&!st.done[dkey(d)]&&d===ds.slice().sort((x,y)=>x.semana-y.semana||x.dia-y.dia).find(x=>domDia(x)&&!st.done[dkey(x)])&&!!TDHDom.next();
+ const conDom=d=>domToca(d)&&!(st.sinDom||{})[dkey(d)];
+ const sueltaDom=k=>{const x=(st.dom||{})[k];if(!x)return;delete st.dom[k];if(TDHDom.current()===x.p)TDHDom.unmark(x.id)};
+ function domBloque(d){const k=dkey(d),h=(st.dom||{})[k],nom=esc(LOGROS[curLogro()].nombre);if(h)return `<p class="hoy-nota" style="margin:0"><b>Dominadas hechas ✓</b> ${esc(h.t||'')}</p>`;if(!domDia(d)||st.done[k])return '';
+  if(!domToca(d))return TDHDom.next()?`<p class="note" style="margin:0">Parte con las dominadas que toquen ese día.</p>`:`<p class="note" style="margin:0">Completaste ${nom} ∎</p>`;
+  const n=TDHDom.next(),no=(st.sinDom||{})[k];return `<details class="compb" ${no?'':'open'}><summary>Primero: ${nom}</summary><p class="note" style="margin:6px 0">${esc(n.title)} · <a href="#/p/${curLogro()}">ver el plan</a></p>${no?'':TDHDom.ejercicios(n.i,n.j)}<label class="chk"><input type="checkbox" data-sindom="${k}" ${no?'checked':''}> Hoy no hago las dominadas</label></details>`}
+ function dayHTML(d){const k=dkey(d),lg=st.log[k]||{};let firstBase=true;
+   const compBlock=domBloque(d);
    return `<div class="day ${st.done[k]?'done':''}"><h4><span>Día ${d.dia} · ${esc(d.titulo)}</span>${st.done[k]?'<span class="hand" style="color:var(--coral)">∎</span>':''}</h4>${compBlock}
    ${d.ejercicios.map((e,ei)=>{const ws=e.series.map(l=>kgFor(l,e,st));let wu='';if(e.base&&ws[0]&&firstBase){firstBase=false;const ww=warm(ws[0],+st.paso||2.5);if(ww.length)wu=`<p class="note wu2">Calentamiento: ${ww.map(([w,r])=>kgf(w)+'×'+r).join(' · ')}</p>`}
-    const fi=p.fichas&&p.fichas[e.nombre];const rest=e.base?(e.series.some(l=>(l.pct||0)>=.85)?240:180):90;
+    const fi=p.fichas&&p.fichas[e.nombre];const rest=descansoDe(e)??(e.base?(e.series.some(l=>(l.pct||0)>=.85)?240:180):90);
     return `<div class="ex fx"><div class="exh"><b>${esc(e.nombre)}</b>${e.grupo?`<span class="tag">Superserie ${esc(e.grupo)}</span>`:''}</div>${e.nota?`<p class="note" style="margin:0">${esc(e.nota)}</p>`:''}${wu}
-    <div class="lines">${e.series.map((l,li)=>`<div class="ln"><span class="sr">${lineText(l)}</span><span class="pc">${l.pct!=null?Math.round(l.pct*100)+' %':''}</span><b class="kg"${ws[li]==null&&l.tope!=null?` data-tope="${li}"`:''}>${ws[li]!=null?kgf(ws[li])+' kg':(l.tope!=null?topeTxt(l,lg[ei],st):(l.rpe!=null?'RPE '+kgf(l.rpe):''))}</b>${l.nota?`<span class="lnote">${esc(l.nota)}</span>`:''}</div>`).join('')}</div>
-    <div class="row2"><button type="button" class="rest" data-rest="${rest}" data-name="${esc(e.nombre)}">⏱ Descanso ${rest%60?rest+' s':rest/60+' min'}</button><label class="lg"><input type="number" inputmode="decimal" min="0" step="0.5" data-flog="${k}|${ei}" value="${lg[ei]??''}" aria-label="${esc(e.nombre)}: ${e.series.some(l=>l.tope!=null)?'kilos de tu máximo del día':'kilos usados'}"> ${e.series.some(l=>l.tope!=null)?'kg de tu máximo del día':'kg usados'}</label></div>
-    ${fi?`<details class="ficha"><summary>Cómo se hace</summary>${fi.claves?`<p><b>${fi.claves.map(esc).join(' · ')}</b></p>`:''}<ol>${fi.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${fi.errores.length?`<p class="note">Errores comunes:</p><ul>${fi.errores.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`}).join('')}
-   <label class="chk"><input type="checkbox" data-fdone="${k}" ${st.done[k]?'checked':''}> Sesión hecha</label>
-   <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" value="${esc(st.notes[k]||'')}"></div>`}
+    <div class="lines">${e.series.map((l,li)=>`<div class="ln"><span class="sxr">${lineText(l)}</span><span class="pc">${l.pct!=null?Math.round(l.pct*100)+' %':''}</span><b class="kg"${ws[li]==null&&l.tope!=null?` data-tope="${li}"`:''}>${ws[li]!=null?kgf(ws[li])+' kg':(l.tope!=null?topeTxt(l,lg[ei],st):(l.rpe!=null?'RPE '+kgf(l.rpe):''))}</b>${l.nota?`<span class="lnote">${esc(l.nota)}</span>`:''}</div>`).join('')}</div>
+    <div class="row2">${rest?`<button type="button" class="rest" data-rest="${rest}" data-name="${esc(e.nombre)}">⏱ Descanso ${rest%60?rest+' s':rest/60+' min'}</button>`:''}<label class="lg"><input type="number" inputmode="decimal" min="0" step="0.5" data-flog="${k}|${ei}" value="${esc(lg[ei]??'')}" aria-label="${esc(e.nombre)}: ${e.series.some(l=>l.tope!=null)?'kilos de tu máximo del día':'kilos usados'}"> ${e.series.some(l=>l.tope!=null)?'kg de tu máximo del día':'kg usados'}</label></div>
+    ${fi?`<details class="ficha"><summary>Cómo se hace</summary>${fi.claves?`<p><b>${fi.claves.map(esc).join(' · ')}</b></p>`:''}<ol>${fi.pasos.map(x=>`<li>${esc(neutro(x))}</li>`).join('')}</ol>${fi.errores.length?`<p class="note">Errores comunes:</p><ul>${fi.errores.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`}).join('')}
+   <label class="chk"><input type="checkbox" data-fdone="${k}" ${st.done[k]?'checked':''}> Sesión hecha${conDom(d)?', con las dominadas':''}</label>
+   <input type="text" class="fnote" data-fnote="${k}" placeholder="Notas (cómo te sentiste, RPE real…)" aria-label="Notas de la sesión" value="${esc(st.notes[k]||'')}"></div>`}
  // Ciclo siguiente: el mismo programa desde la semana 1 con los máximos más altos (+2,5 kg de partida, corregibles). Lo hecho queda en st.ciclos.
- function cicloHTML(){return `<div class="cfg"><h3>Ciclo siguiente</h3>${p.maximos.length?`<p class="note">Tus máximos suben 2,5 kg y con ellos se calculan los kilos nuevos. Si el ciclo te costó o te sobró, corrígelos.</p><div class="mx">${p.maximos.map(k=>`<label class="lg">${LIFTS[k]} <input type="number" inputmode="decimal" min="0" step="0.5" id="n-${k}" value="${(+st.maxes[k]||0)+2.5}"> kg</label>`).join('')}</div><p class="note">Antes: ${p.maximos.map(k=>`${LIFTS[k].toLowerCase()} ${kgf(st.maxes[k])} kg`).join(' · ')}.</p>`:`<p class="note">Este programa se guía por esfuerzo: parte con un poco más de peso que la vez anterior.</p>`}<p class="msg" id="n-msg" style="min-height:1.5em"></p><button type="button" class="btn coral" data-ciclo>Partir el ciclo siguiente</button></div>`}
+ function sugerido(k){const mx=+st.maxes[k]||0,w=wl[wl.length-1];let b=0;w.days.forEach(d=>d.ejercicios.forEach((e,ei)=>{const v=+(st.log[dkey(d)]||{})[ei];if(e.base===k&&e.series.some(l=>+l.reps===1)&&v>b)b=v}));return b>=mx*.9?b:mx+2.5}
+ function cicloHTML(){return `<div class="cfg"><h3>Ciclo siguiente</h3>${p.maximos.length?`<p class="note">Con estos máximos se calculan los kilos nuevos. Son el mejor kilaje que anotaste en la última semana o, si no anotaste, 2,5 kg más que antes. Corrígelos si hace falta.</p><div class="mx">${p.maximos.map(k=>`<label class="lg">${LIFTS[k]} <input type="number" inputmode="decimal" min="0" step="0.5" id="n-${k}" value="${sugerido(k)}"> kg</label>`).join('')}</div><p class="note">Antes: ${p.maximos.map(k=>`${LIFTS[k].toLowerCase()} ${kgf(st.maxes[k])} kg`).join(' · ')}.</p>`:`<p class="note">Este programa se guía por esfuerzo: parte con un poco más de peso que la vez anterior.</p>`}<p class="msg" id="n-msg" style="min-height:1.5em"></p><button type="button" class="btn coral" data-ciclo>Partir el ciclo siguiente</button></div>`}
  function nuevoCiclo(){const mx={};for(const k of p.maximos){const v=+($('n-'+k).value||0);if(!(v>0)){$('n-msg').textContent=`Falta tu máximo de ${LIFTS[k].toLowerCase()}.`;$('n-'+k).focus();return}mx[k]=v}
   (st.ciclos=st.ciclos||[]).push({desde:st.started,hasta:today(),maxes:st.maxes,done:st.done,log:st.log,notes:st.notes,ton:st.ton||0});
-  Object.assign(st,{maxes:Object.assign({},st.maxes,mx),done:{},log:{},notes:{},sel:null,started:null,ton:0});st.sel=curWeekF(p,st);
+  Object.assign(st,{maxes:Object.assign({},st.maxes,mx),done:{},log:{},notes:{},dom:{},sinDom:{},sel:null,started:null,ton:0});st.sel=curWeekF(p,st);
   save();Object.assign(R.perfil.maxes,mx);saveR();viewF(id);scrollTo(0,0)}
  function renderHoyF(){const el=$('f-hoy');if(!el)return;const r=totalsF(p,st),nx=ds.slice().sort((x,y)=>x.semana-y.semana||x.dia-y.dia).find(d=>!st.done[dkey(d)]),hh=hojaHoy(id),lab=d=>`Semana ${d.semana} · Día ${d.dia}`;
-  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho)+instalarHTML('hoy');
-  if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns"><button type="button" class="btn" data-ver-hoja="${hh.n}">Ver la hoja ${hh.n}</button><button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`;else h+=cicloHTML()}
-  else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p>${teaserHTML()}<div class="days one">${dayHTML(nx)}</div>`;
+  const hecho=!!(hh&&st.done[hh.k]);let h=hoyTop(r.d,r.t,!nx,hecho)+(noDias(id,st.dias)?`<p class="hoy-nota"><b>Ojo con el orden.</b> Con ${st.dias} días, este programa queda mal repartido: hay días de máximo antes de la descarga. Cuando puedas, vuelve a empezarlo con ${p.diasPorSemana} días.</p>`:'');
+  if(hecho){const hd=ds.find(x=>dkey(x)===hh.k);h+=`<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Hoy ya entrenaste</h2><p>${esc(hh.t||'')}</p><div class="btns">${verHoja(hh)}<button type="button" class="btn ghost" data-reabrir="${hh.k}">Reabrir la sesión de hoy</button></div></div></div>${hd?`<details class="hoy-next"><summary>Ver o corregir lo de hoy</summary><div class="days one">${dayHTML(hd)}</div></details>`:''}`;if(nx)h+=`<details class="hoy-next"><summary>La próxima sesión: ${lab(nx)}</summary><div class="days one">${dayHTML(nx)}</div></details>`;else h+=cicloHTML()}
+  else if(nx)h+=`<h2 class="hoy-h">${lab(nx)}</h2><p class="sub" style="margin-bottom:0">${esc(nx.titulo)}${p.etiquetasSemana[nx.semana-1]?' · '+esc(p.etiquetasSemana[nx.semana-1]):''}</p><div class="days one">${dayHTML(nx)}</div>${teaserHTML()}`;
   else h+='<div class="hoy-ok"><svg class="hoy-tick" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26 L19 36 L40 12" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Programa terminado</h2><p>Hiciste todas las sesiones. Parte el ciclo siguiente o elige otro programa desde el inicio.</p></div></div>'+cicloHTML();
-  el.innerHTML=h+avisoBk()}
- function renderTab(){const t=tabDe(!!st.started);V.dataset.tab=t;$('f-tabs').innerHTML=tabsHTML(t);if(t==='hoy'){$('f-week').innerHTML='';$('f-weeks').innerHTML='';renderHoyF()}else{$('f-hoy').innerHTML='';renderWeek()}}
+  el.innerHTML=h+(avisoBk()||instalarHTML('hoy'))}
+ function renderTab(){const t=tabDe(!!st.started||Object.keys(st.done).length>0);V.dataset.tab=t;$('f-tabs').innerHTML=tabsHTML(t);if(t==='hoy'){$('f-week').innerHTML='';$('f-weeks').innerHTML='';renderHoyF()}else{$('f-hoy').innerHTML='';if(t==='progreso'){$('f-week').innerHTML='';$('f-weeks').innerHTML='';draw()}else renderWeek()}}
  function renderWeek(){
-  $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
+  $('f-weeks').innerHTML=wl.map(w=>`<button role="tab" aria-selected="${w.w===st.sel}" data-w="${w.w}" class="${w.w===st.sel?'on':''} ${w.days.every(d=>st.done[dkey(d)])?'ok':''}">Sem ${w.w}${p.etiquetasSemana[w.w-1]?' · '+esc(p.etiquetasSemana[w.w-1]):''}</button>`).join('');
   const w=wl.find(x=>x.w===st.sel);
   const fr=th.frases&&th.frases.length?th.frases[(st.sel-1+mo)%th.frases.length]:null;
-  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}${fr.frase&&fr.atribuida?' · frase atribuida':''}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><div class="mx-acc"><a class="more" href="#/aprende/m/${(st.sel-1+mo)%th.frases.length}">Leer más</a><button type="button" class="more" id="f-more">Otro dato →</button></div></div>`:'')+`<div class="days">${w.days.map(dayHTML).join('')}</div>`;
+  $('f-week').innerHTML=(fr?`<div class="mx">${fr.frase?`<p class="quote">“${esc(fr.frase)}”</p>`:''}<p class="who">${esc(fr.quien)}${fr.frase&&fr.atribuida?' · frase atribuida':''}</p><p class="fact"><b>¿Sabías que…?</b> ${esc(fr.dato)}</p><div class="mx-acc"><a class="more" href="#/aprende/m/${(st.sel-1+mo)%th.frases.length}">Leer más</a><button type="button" class="more" id="f-more">Otro dato →</button></div></div>`:'')+`<div class="days">${w.days.map(d=>plegado(id+dkey(d),`Día ${d.dia} · ${esc(d.titulo)}`,!!st.done[dkey(d)],d===(w.days.find(x=>!st.done[dkey(x)])||w.days[0]),dayHTML(d))).join('')}</div>`;
   const wb=$('f-weeks'),b=wb.querySelector('.on');if(b){const l=b.offsetLeft-wb.offsetLeft;if(l<wb.scrollLeft||l+b.offsetWidth>wb.scrollLeft+wb.clientWidth)wb.scrollLeft=l-16}
  }
  stat();renderTab();{const r=totalsF(p,st);fillRecordar({id,nombre:p.nombre,dias:st.dias,restantes:r.t-r.d})}
@@ -278,14 +310,16 @@ async function viewF(id){
   if(t.id==='f-more'){mo++;renderWeek();return}
   const wbtn=t.closest('#f-weeks button');if(wbtn){st.sel=+wbtn.dataset.w;save();renderWeek();return}
   const r=t.closest('.rest');if(r&&window.TDHTimer){TDHTimer(+r.dataset.rest,r.dataset.name);return}
-  if(t.closest('[data-domdone]')&&window.TDHDom){TDHDom.markNext();renderTab();return}
+  
   if(t.closest('[data-ciclo]')){nuevoCiclo();return}
-  const ra=t.closest('[data-reabrir]');if(ra){delete st.done[ra.dataset.reabrir];st.ton=tonDe(p,st);save();stat();renderTab();draw();return}
-  const vt=t.closest('[data-vtab]');if(vt){R.tab=vt.dataset.vtab;saveR();renderTab();scrollTo(0,0);return}};
+  const ra=t.closest('[data-reabrir]');if(ra){sueltaDom(ra.dataset.reabrir);delete st.done[ra.dataset.reabrir];st.ton=tonDe(p,st);save();stat();renderTab();draw();return}
+  const vt=t.closest('[data-vtab]');if(vt){TAB=vt.dataset.vtab;renderTab();scrollTo(0,0);return}};
  V.onchange=e=>{const t=e.target;
-  if(t.dataset.fdone){if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));const dd=daysOf(p,st).find(x=>dkey(x)===t.dataset.fdone);let kg=0;if(dd)dd.ejercicios.forEach(e=>e.series.forEach(l=>{const v=kgFor(l,e,st);if(v)kg+=v*l.series*(+l.reps||0)}));TDHFin(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion',{p:id,k:t.dataset.fdone,t:dd?`${p.nombre} · semana ${dd.semana}, día ${dd.dia}`:p.nombre,kg:Math.round(kg)})}stat();renderTab();draw();return}
+  if(t.dataset.sindom){st.sinDom=st.sinDom||{};if(t.checked)st.sinDom[t.dataset.sindom]=1;else delete st.sinDom[t.dataset.sindom];save();renderTab();return}
+  if(t.dataset.fdone){const dD=ds.find(x=>dkey(x)===t.dataset.fdone);if(t.checked&&dD&&conDom(dD)){const pd=curLogro(),n=TDHDom.next(),i=TDHDom.markNext();if(i){st.dom=st.dom||{};st.dom[t.dataset.fdone]={p:pd,id:i,t:n.title}}}else if(!t.checked)sueltaDom(t.dataset.fdone);if(!st.started)st.started=today();if(t.checked)st.done[t.dataset.fdone]=today();else delete st.done[t.dataset.fdone];st.ton=tonDe(p,st);save();if(t.checked){const w=wl.find(x=>x.days.some(d=>dkey(d)===t.dataset.fdone));const dd=daysOf(p,st).find(x=>dkey(x)===t.dataset.fdone);let kg=0;if(dd)dd.ejercicios.forEach(e=>e.series.forEach(l=>{const v=kgFor(l,e,st);if(v)kg+=v*l.series*(+l.reps||0)}));TDHFin(w&&w.days.every(d=>st.done[dkey(d)])?'semana':'sesion',{p:id,k:t.dataset.fdone,t:dd?`${p.nombre} · semana ${dd.semana}, día ${dd.dia}`:p.nombre,kg:Math.round(kg)})}stat();renderTab();draw();return}
   if(t.dataset.flog){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save();const ex=t.closest('.ex'),se=ds.find(x=>dkey(x)===k)?.ejercicios[ei]?.series;if(ex&&se)ex.querySelectorAll('[data-tope]').forEach(b=>{b.textContent=topeTxt(se[+b.dataset.tope],st.log[k][ei],st)})}};
- V.oninput=e=>{const t=e.target;if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
+ V.oninput=e=>{const t=e.target;if(t.dataset.flog&&(t.value===''||+t.value>=0)){const [k,ei]=t.dataset.flog.split('|');st.log[k]=st.log[k]||{};if(t.value==='')delete st.log[k][ei];else st.log[k][ei]=+t.value;if(!st.started)st.started=today();save();return}
+  if(t.dataset.fnote){st.notes[t.dataset.fnote]=t.value;save()}};
  $('f-xl').onclick=async()=>{const msg=x=>$('f-msg').textContent=x;msg('Preparando planilla…');
   try{if(!window.XLSX)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
    const rows=[['Semana','Etapa','Día','Sesión','Ejercicio','Series','Reps','%','Kg','RPE','Nota','Kg usados','Hecho']];
@@ -302,10 +336,10 @@ function compHost(){for(const id of R.activos){if(isLogro(id))continue;const so=
 window.TDHApp={domRendered(){const el=$('dom-link');if(!el||!window.TDHDom)return;
  const sum=TDHDom.summary(),cb=document.querySelector('[data-cert-btn]');if(cb)cb.hidden=!(sum&&sum.qed);
  if(sum)fillRecordar({dom:true,id:sum.id,nombre:sum.nombre,dias:sum.dias,restantes:sum.t-sum.d});
- const rb=document.querySelector('#v-dom [data-respaldo]');if(rb&&!rb.innerHTML)rb.innerHTML=respaldoHTML();
+ const cu=document.querySelector('[data-cuad]');if(cu)cu.hidden=!MATE;
  const cur=TDHDom.current(),otro=cur==='primera-dominada'?'de-1-a-5':'primera-dominada',os=load(keyOf(otro));
  const nav=cur==='primera-dominada'&&sum&&sum.qed&&!(os&&os.started)?`<p style="margin:0"><b>Siguiente paso:</b> ya puedes hacer una dominada. El corolario te lleva a cinco seguidas.</p><div class="btns"><button type="button" class="btn coral" data-start-logro="de-1-a-5">Corolario: de una a cinco →</button></div>`:os&&(os.started||os.qed)?`<p class="note" style="margin:0">${cur==='primera-dominada'?`Ya empezaste el corolario: <a href="#/p/de-1-a-5">ir a De una a cinco →</a>`:`<a href="#/p/primera-dominada">Ver tu primera dominada${os.qed?' ∎':''}</a>`}</p>`:'';
- if(R.modo!=='completa'){el.innerHTML=nav;return}
+ if(R.modo!=='completa'){el.innerHTML=nav+(TDHDom.modo()==='complemento'&&!(sum&&sum.qed)?'<p style="margin:0">Si tu rutina de pesas está en la app, puedes llevar todo junto en una sola sesión.</p><div class="btns"><button type="button" class="btn ghost" data-a-completa>Sumarla a una rutina de la app</button></div>':'');return}
  const host=compHost(),modo=TDHDom.modo();
  const name=id=>{const m=IDX&&IDX.programas.find(x=>x.id===id);return m?m.nombre:id};
  if(host){el.innerHTML=nav+`<p><b>Va dentro de ${esc(name(host.id))}</b>, al inicio de los días ${host.st.comp.dias.join(' y ')}.${modo==='completa'?' Como allá ya trabajas espalda y brazos, elige arriba «complemento» y el remo y el curl quedan opcionales.':''}</p><div class="btns"><a class="btn" href="#/p/${encodeURIComponent(host.id)}">Abrir ${esc(name(host.id))}</a><a class="btn ghost" href="#/c/${encodeURIComponent(host.id)}">Cambiar días</a></div>`;if(!IDX)indice().then(()=>TDHApp.domRendered()).catch(()=>{});return}
@@ -330,18 +364,40 @@ TDHApp.startLogro=async id=>{if(!isLogro(id))return;R.logro=id;if(!R.activos.inc
  location.hash='#/p/'+id};
 
 /* ---------- respaldo como archivo ---------- */
+/* revisa cada dato del respaldo antes de tocar nada: formas y tipos conocidos; lo demás se descarta */
+const esObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function sanea(k,txt){let v;try{v=JSON.parse(txt)}catch(e){return null}if(!esObj(v))return null;
+ const mapa=(m,f)=>{const r={};if(esObj(m))for(const [a,b] of Object.entries(m)){if(!/^[a-z0-9-]{1,40}$/i.test(a))continue;const c=f(b);if(c!==undefined)r[a]=c}return r};
+ const num=x=>x!==''&&x!=null&&isFinite(x)&&+x>=0?+x:undefined,fecha=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)?x:null,texto=x=>typeof x==='string'?x.slice(0,2000):undefined;
+ const base=()=>{v.done=mapa(v.done,x=>x===true||fecha(x)?x:undefined);v.notes=mapa(v.notes,texto);v.log=mapa(v.log,o=>esObj(o)?mapa(o,num):undefined);v.started=fecha(v.started)};
+ if(k===NS+'primera-dominada-v2'||k.startsWith(NS+'logro-')){if(v.v!==2)return null;base();if(!esObj(v.a))return null;v.a=mapa(v.a,texto);v.qed=fecha(v.qed);v.checks=mapa(v.checks,x=>esObj(x)?{c:String(x.c||''),neg:num(x.neg)??null,date:fecha(x.date)}:undefined);
+  if(v.weeks!=null&&!(Array.isArray(v.weeks)&&v.weeks.length<200&&v.weeks.every(w=>esObj(w)&&Number.isInteger(w.p)&&w.p>=0&&w.p<9&&Number.isInteger(w.k)&&w.k>=0&&w.k<9)))return null;if(v.started&&!v.weeks)return null;return v}
+ if(k.startsWith(NS+'fuerza-')){base();v.maxes=mapa(v.maxes,num);v.dias=[2,3,4,5,6].includes(+v.dias)?+v.dias:null;if(!v.dias)return null;v.paso=num(v.paso)||2.5;if(!esObj(v.comp)||!Array.isArray(v.comp.dias))v.comp={on:false,dias:[]};return v}
+ if(k===REG){v.activos=Array.isArray(v.activos)?v.activos.filter(x=>typeof x==='string'&&/^[\w-]+$/.test(x)):[];if(!esObj(v.perfil))v.perfil={maxes:{},paso:2.5};v.perfil.maxes=mapa(v.perfil.maxes,num);if(v.hojas&&!Array.isArray(v.hojas))delete v.hojas;return v}
+ if(k===NS+'primera-dominada-v1')return v;return null}
+let BKP=null;
+function pideRestaurar(o){const ok={};let n=0;Object.entries(o.datos||{}).forEach(([k,t])=>{if(typeof t!=='string'||!k.startsWith(NS))return;const v=sanea(k,t);if(v){ok[k]=v;if(v.done&&k!==NS+'primera-dominada-v1')n+=Object.keys(v.done).length}});
+ if(!Object.keys(ok).length){bkMsg(Object.keys(o.datos||{}).some(k=>/^td[ht]-/.test(k)&&!k.startsWith(NS))?'Ese respaldo es de la otra versión de la app. Restáuralo en la que lo creó.':'Ese archivo no trae datos que se puedan restaurar. No se cambió nada.');return}
+ BKP=ok;const h=sesionesTotal(),f=/^\d{4}-\d\d-\d\d$/.test(o.fecha)?fechaL(o.fecha):'fecha desconocida';
+ document.querySelectorAll('[data-bk-msg]').forEach(x=>{x.innerHTML=`<span class="bk-conf"><b>Respaldo del ${esc(f)}, con ${n} ${n===1?'sesión':'sesiones'}.</b> Ahora tienes ${h}. Al restaurar, se reemplaza lo de este teléfono.</span><span class="btns" style="margin-top:8px"><button type="button" class="btn coral" data-bk-si>Restaurar</button><button type="button" class="btn ghost" data-bk-cancel>Cancelar</button></span>`})}
+const datosGuardados=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(NS))d[k]=localStorage.getItem(k)}return d};
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-bk-cancel]')){BKP=null;bkMsg('No se cambió nada.');return}
+ if(e.target.closest('[data-bk-si]')&&BKP){const antes=datosGuardados();try{localStorage.setItem('copia-'+NS,JSON.stringify({f:today(),d:antes}))}catch(x){}
+  try{Object.entries(BKP).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));bkMsg('Respaldo restaurado. Recargando…');setTimeout(()=>location.reload(),700)}catch(x){Object.entries(antes).forEach(([k,v])=>{try{localStorage.setItem(k,v)}catch(y){}});bkMsg('No hay espacio en el teléfono para restaurar. No se cambió nada.')}BKP=null;return}
+ if(e.target.closest('[data-bk-deshacer]')){try{const c=JSON.parse(localStorage.getItem('copia-'+NS)||'null');if(c&&c.d){Object.keys(datosGuardados()).forEach(k=>localStorage.removeItem(k));Object.entries(c.d).forEach(([k,v])=>localStorage.setItem(k,v));localStorage.removeItem('copia-'+NS);location.reload()}}catch(x){}}});
 function bkMsg(t){document.querySelectorAll('[data-bk-msg]').forEach(x=>x.textContent=t)}
-const respaldoHTML=()=>`<h3 style="margin:24px 0 4px;font-size:19px">Respaldo</h3><p class="note" style="margin:0 0 10px">Todo tu progreso vive en este teléfono. Guarda un archivo de respaldo (por ejemplo en iCloud, Drive o tus archivos) y restáuralo si cambias de teléfono.</p><div class="tools"><button type="button" class="btn ghost" data-bk-save>Guardar respaldo</button><button type="button" class="btn ghost" data-bk-load>Restaurar desde archivo</button></div><p class="msg" data-bk-msg aria-live="polite" style="min-height:1.5em;margin:8px 0 0"></p>`;
+const respaldoHTML=()=>`<p class="note" style="margin:0 0 10px">Todo tu progreso vive en este teléfono. Guarda un archivo de respaldo (por ejemplo en iCloud, Drive o tus archivos) y restáuralo si cambias de teléfono.</p><div class="tools"><button type="button" class="btn ghost" data-bk-save>Guardar respaldo</button><button type="button" class="btn ghost" data-bk-load>Restaurar desde archivo</button></div><p class="msg" data-bk-msg aria-live="polite" style="min-height:1.5em;margin:8px 0 0"></p>`;
 async function entregar(blob,nombre,titulo){const f=new File([blob],nombre,{type:blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod|Android/.test(navigator.userAgent)){try{await navigator.share({files:[f],title:titulo});return 'ok'}catch(e){if(e&&e.name==='AbortError')return 'cancel'}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'ok'}
 document.addEventListener('click',async e=>{
- if(e.target.closest('[data-bk-save]')){const datos={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(NS+''))datos[k]=localStorage.getItem(k)}
+ if(e.target.closest('[data-bk-save]')){const datos={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(NS+''))datos[k]=localStorage.getItem(k)}Object.assign(datos,TDHGuarda.mem);
   const blob=new Blob([JSON.stringify({app:'templo-web',v:1,fecha:today(),datos},null,1)],{type:'application/json'});
   const r=await entregar(blob,'Templo respaldo '+today()+'.json','Respaldo El Templo del Hierro');bkMsg(r==='ok'?'Respaldo listo. Guárdalo en un lugar seguro.':'');if(r==='ok'){R.bk={f:today(),n:sesionesTotal()};saveR();const av=e.target.closest('.bk-aviso');if(av)av.innerHTML='<p>Respaldo listo. Guárdalo en un lugar seguro, fuera de este teléfono.</p>'}return}
  if(e.target.closest('[data-bk-no]')){R.bkNo=Date.now();saveR();e.target.closest('.bk-aviso').remove();return}
  if(e.target.closest('[data-bk-load]')){let inp=$('bk-file');if(!inp){inp=document.createElement('input');inp.type='file';inp.id='bk-file';inp.accept='.json,application/json';inp.hidden=true;document.body.appendChild(inp);
-   inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!=='templo-web'||!o.datos)throw 0;Object.entries(o.datos).forEach(([k,v])=>{if(k.startsWith(NS+'')&&typeof v==='string')localStorage.setItem(k,v)});bkMsg('Respaldo restaurado. Recargando…');setTimeout(()=>location.reload(),700)}catch(err){bkMsg('Ese archivo no es un respaldo de El Templo del Hierro.')}})}
+   inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!=='templo-web'||!o.datos)throw 0;pideRestaurar(o)}catch(err){bkMsg('Ese archivo no es un respaldo de El Templo del Hierro.')}})}
   inp.click();return}
 });
 
@@ -367,8 +423,7 @@ document.addEventListener('click',async e=>{
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//El Templo del Hierro//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+Date.now()+'-'+Math.random().toString(36).slice(2)+'@templo','DTSTAMP:'+stamp,'DTSTART:'+icsDate(start),'DTEND:'+icsDate(fin),
   'RRULE:FREQ=WEEKLY;BYDAY='+sel.map(i=>DIAS[i][2]).join(',')+';COUNT='+n,'SUMMARY:Entrenar · '+RCTX.nombre,'DESCRIPTION:Abre El Templo del Hierro: '+location.origin+location.pathname,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Entrenar · '+RCTX.nombre,'TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const blob=new Blob([ics],{type:'text/calendar'});
- if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const u=URL.createObjectURL(blob);location.assign(u);msg('Abre el archivo y toca «Agregar todo» para sumarlo a tu calendario.');return}
- await entregar(blob,'Entrenar '+RCTX.nombre+'.ics','Recordatorios');msg(`Listo: ${n} sesiones. Abre el archivo descargado para sumarlas a tu calendario.`)});
+ await entregar(blob,'Entrenar '+RCTX.nombre+'.ics','Recordatorios');msg(`Listo: ${n} sesiones. Abre el archivo para sumarlas a tu calendario.`)});
 
 /* ---------- hitos con números con historia ---------- */
 const HITOS_S0={1:'Primera sesión registrada. Todo teorema empieza con una primera línea.',2:'Sesión 2: el único número primo par.',5:'Sesión 5: primo, Fibonacci y la cantidad de sólidos platónicos.',6:'Sesión 6: el primer número perfecto, porque 1 + 2 + 3 = 6.',7:'Sesión 7: primo, y además 2³ − 1, un primo de Mersenne.',8:'Sesión 8: Fibonacci y cubo perfecto, 2³.',10:'Sesión 10: un número triangular, 1 + 2 + 3 + 4.',12:'Sesión 12: el primer número abundante: sus divisores 1, 2, 3, 4 y 6 suman 16, más que él.',13:'Sesión 13: primo y Fibonacci a la vez.',16:'Sesión 16: 2⁴ = 4². Es el único caso en que intercambiar base y exponente distintos da lo mismo.',21:'Sesión 21: Fibonacci y triangular, 1 + 2 + … + 6.',25:'Sesión 25: 3² + 4² = 5², el triángulo de Pitágoras más famoso.',28:'Sesión 28: el segundo número perfecto, 1 + 2 + 4 + 7 + 14.',34:'Sesión 34: otro número de Fibonacci.',36:'Sesión 36: cuadrado y triangular a la vez: 6² y 1 + 2 + … + 8.',42:'Sesión 42: según la Guía del autoestopista galáctico, la respuesta a todo.',55:'Sesión 55: Fibonacci y triangular, como el 21.',64:'Sesión 64: 2⁶, las casillas de un tablero de ajedrez.',89:'Sesión 89: Fibonacci, y además primo.',100:'Sesión 100: 1³ + 2³ + 3³ + 4³ = 100.',144:'Sesión 144: 12². Fuera del 1, es el único número de Fibonacci que es un cuadrado.'};
@@ -451,7 +506,7 @@ async function abrirCompartir(tipo){let m=$('share');if(!m){m=document.createEle
  const pintar=async()=>{const cv=tipo==='cert'?await dibujarCert():await dibujarResumen();if(!cv){m.querySelector('.sh-img').innerHTML='<p class="note">Todavía no hay datos para mostrar.</p>';SH=null;return}SH=cv;const im=new Image();im.alt=titulo;im.src=cv.toDataURL('image/png');m.querySelector('.sh-img').innerHTML='';m.querySelector('.sh-img').appendChild(im)};
  await pintar();
  const nm=$('sh-nom');if(nm)nm.onchange=()=>{R.nombre=nm.value.trim();saveR();pintar()};
- $('sh-x').onclick=()=>{m.hidden=true};
+ m.setAttribute('aria-label',titulo);$('sh-x').onclick=()=>{m.hidden=true};$('sh-x').focus({preventScroll:true});
  $('sh-go').onclick=()=>{if(!SH)return;SH.toBlob(async b=>{if(!b)return;await entregar(b,(tipo==='cert'?'Certificado':'Resumen')+' El Templo del Hierro.png',titulo)},'image/png')}}
 window.TDHShare={cert:()=>abrirCompartir('cert'),resumen:()=>abrirCompartir('resumen')};
 document.addEventListener('click',e=>{const sl=e.target.closest('[data-start-logro]');if(sl){TDHApp.startLogro(sl.dataset.startLogro);return}if(e.target.closest('[data-share-resumen]'))TDHShare.resumen();else if(e.target.closest('[data-cert-btn]'))TDHShare.cert()});
@@ -532,7 +587,10 @@ const menteDe=n=>{const m=mentes();return m.length?m[(n-1)%m.length]:null};
 const fechaL=f=>{if(!f)return '';const [y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})};
 function hojaNueva(ctx,sem){if(R.hojas.some(x=>x.p===ctx.p&&x.k===ctx.k&&x.f===today()))return null;
  const h={n:R.hojas.length+1,f:today(),p:ctx.p,k:ctx.k,t:ctx.t};if(ctx.kg)h.kg=ctx.kg;if(sem)h.sem=1;R.hojas.push(h);saveR();return h}
-window.TDHFin=async(kind,ctx)=>{if(!MATE){TDHAnimo(kind);return}const h=ctx?hojaNueva(ctx,kind==='semana'):null;
+/* lo último que se entrenó de cada programa: así Hoy sabe que ya entrenaste, con o sin cuaderno */
+function registra(c){if(!c)return;R.reg=R.reg||{};R.reg[c.p]={f:today(),p:c.p,k:c.k,t:c.t};saveR()}
+const verHoja=h=>MATE&&h.n?`<button type="button" class="btn" data-ver-hoja="${h.n}">Ver la hoja ${h.n}</button>`:'';
+window.TDHFin=async(kind,ctx)=>{registra(ctx);if(!MATE){TDHAnimo(kind);return}const h=ctx?hojaNueva(ctx,kind==='semana'):null;
  if(!h||!hojaOn()){TDHAnimo(kind);return}
  const hi=hitoNuevo();if(hi&&hi.ton){h.ton=hi.ton;saveR()}
  await tema();abrirHoja(h,false)};
@@ -574,7 +632,7 @@ async function viewCuaderno(){
   cal+=`<span class="cm">${w===0||prev.getMonth()!==d0.getMonth()?esc(d0.toLocaleDateString('es-CL',{month:'short'}).replace('.','')):''}</span>`;
   for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=ymd(d),l=porDia[k];
    cal+=`<span class="c${l?' on':''}${k===hoy?' hoy':''}${k>hoy?' fut':''}" title="${esc(fechaL(k))}${l?' · hoja '+l.join(', '):''}">${l?l[l.length-1]:d.getDate()}</span>`}}
- V.innerHTML=`<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="${back}" class="back">← Volver</a><button type="button" class="estilo-btn" data-toggle-estilo></button></p><h1>Tu cuaderno</h1><p class="lead">Una hoja por cada sesión que terminas. Cada una trae su número, una mente de la matemática y algo para pensar.</p>
+ V.innerHTML=`<header class="band board"><div class="wrap"><p style="margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><a href="${back}" class="back">← Volver</a><a class="aj-btn" href="#/ajustes">Ajustes</a></p><h1>Tu cuaderno</h1><p class="lead">Una hoja por cada sesión que terminas. Cada una trae su número, una mente de la matemática y algo para pensar.</p>
  <div class="stat" id="cu-stat"><div><b>${H.length}</b><span>${H.length===1?'hoja':'hojas'}</span></div><div><b>${des} de ${total}</b><span>mentes desbloqueadas</span></div><div><b>${racha()}</b><span>semanas seguidas</span></div></div></div></header>
  <section class="band"><div class="wrap cuad"><div><h2>Calendario</h2><p class="sub">Cada día entrenado muestra el número de su hoja.</p><div class="cal">${cal}</div></div>
  <div><h2>Hojas</h2>${H.length?`<div class="minis">${H.slice().reverse().map(h=>{const m=menteDe(h.n);return `<button type="button" class="mini" data-hoja="${h.n}"><span class="hand">${h.n}</span><span class="mf">${esc(h.f?fechaL(h.f):'Antes del cuaderno')}</span>${m?`<span class="mm">${esc(m.quien)}</span>`:''}</button>`}).join('')}</div>`:'<p class="note">Todavía no hay hojas. Marca una sesión como hecha y aparece la primera.</p>'}</div></div></section>
@@ -582,18 +640,22 @@ async function viewCuaderno(){
  V.onclick=e=>{const b=e.target.closest('[data-hoja]');if(b){const h=R.hojas[+b.dataset.hoja-1];if(h)abrirHoja(h,true)}}}
 
 /* ---------- pestañas Hoy / Programa ---------- */
-let TAB0=null;
-const tabDe=started=>{if(R.tab==='hoy'||R.tab==='programa')return R.tab;if(!TAB0)TAB0=started?'hoy':'programa';return TAB0};
-const tabsHTML=t=>`<nav class="vtabs" aria-label="Vista"><button type="button" data-vtab="hoy" aria-selected="${t==='hoy'}">Hoy</button><button type="button" data-vtab="programa" aria-selected="${t==='programa'}">Programa</button>${MATE?'<a href="#/cuaderno" aria-selected="false">Cuaderno</a><a href="#/estudio" aria-selected="false">Estudia</a>':''}</nav>`;
+const tabDe=(started,fija=true)=>{if(TAB)return TAB;const t=window.TDHPestana||(started?'hoy':'programa');if(fija)TAB=t;return t};
+const tabsHTML=t=>`<nav class="vtabs" aria-label="Vista">${[['hoy','Hoy'],['programa','Plan'],['progreso','Progreso']].map(([k,l])=>`<button type="button" data-vtab="${k}"${t===k?' aria-current="page"':''}>${l}</button>`).join('')}${MATE?'<a href="#/estudio">Estudia</a>':''}</nav>`;
+/* días del plan plegados: queda abierto el que toca, y se respeta lo que la persona abre o cierra */
+const PLEG={};
+const plegado=(k,t,ok,ab,html)=>`<details class="dia-p" data-pleg="${esc(k)}"${(PLEG[k]??ab)?' open':''}><summary><span>${t}</span>${ok?'<span class="note">Hecha ✓</span>':''}</summary>${html}</details>`;
+document.addEventListener('click',e=>{const s=e.target.closest('.dia-p>summary');if(s){const d=s.parentNode;PLEG[d.dataset.pleg]=!d.open}
+ if(e.target.closest('[data-a-completa]')){R.modo='completa';saveR();location.hash='#/'}});
 /* aviso de respaldo: desde la 4.ª sesión, y de nuevo cada 28 días si hubo sesiones nuevas */
-function avisoBk(){const n=sesionesTotal(),b=R.bk;if(n<4||(R.bkNo&&Date.now()-R.bkNo<14*864e5))return'';if(b&&(n-b.n<4||Date.now()-new Date(b.f+'T12:00')<28*864e5))return'';
+function avisoBk(){const n=sesionesTotal(),b=R.bk;if(n<4||(R.bkNo&&Date.now()-R.bkNo<14*864e5))return'';if(b&&(Math.abs(n-b.n)<4||Date.now()-new Date(b.f+'T12:00')<28*864e5))return'';
  return `<div class="inst-card inst-mini bk-aviso"><p>Llevas <b>${n} sesiones</b> y ${b?'tu último respaldo ya tiene unas semanas':'solo están guardadas en este teléfono'}.</p><button type="button" class="btn" data-bk-save>Guardar respaldo</button><button type="button" class="link" data-bk-no>Más tarde</button></div>`}
-const ultimaDe=pid=>R.hojas.filter(h=>h.f&&h.p===pid).map(h=>h.f).sort().pop()||null;
-function hojaHoy(pid){for(let i=R.hojas.length-1;i>=0;i--){const h=R.hojas[i];if(h.f!==today())break;if(h.p===pid)return h}return null}
+const ultimaDe=pid=>[...R.hojas.filter(h=>h.f&&h.p===pid).map(h=>h.f),((R.reg||{})[pid]||{}).f].filter(Boolean).sort().pop()||null;
+function hojaHoy(pid){for(let i=R.hojas.length-1;i>=0;i--){const h=R.hojas[i];if(h.f!==today())break;if(h.p===pid)return h}const r=(R.reg||{})[pid];return r&&r.f===today()?r:null}
 function teaserHTML(){if(!MATE)return '';const n=R.hojas.length+1,m=menteDe(n),nueva=n<=mentes().length;
  return `<div class="hoy-teaser">${circ(n)}<p><b>Al terminar arrancas la hoja ${n}.</b> ${m?(nueva?`Trae una mente nueva. Pista: su nombre empieza con «${esc([...m.quien][0])}».`:`Vuelve ${esc(m.quien)}, con un número nuevo.`):''}</p></div>`}
 const hoyFecha=()=>new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
-Object.assign(window.TDHApp,{tab:tabDe,setTab:t=>{R.tab=t;saveR()},hojaHoy,avisoBk,ultima:ultimaDe,hojaMuda:c=>{if(MATE)hojaNueva(c,false)},teaser:teaserHTML,tabs:tabsHTML});
+Object.assign(window.TDHApp,{tab:tabDe,setTab:t=>{TAB=t},hojaHoy,avisoBk,registra,verHoja,plegado,ultima:ultimaDe,hojaMuda:c=>{registra(c);if(MATE)hojaNueva(c,false)},teaser:teaserHTML,tabs:tabsHTML});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ver-hoja]');if(b){const h=R.hojas[+b.dataset.verHoja-1];if(h)tema().then(()=>abrirHoja(h,true))}});
 
 /* ---------- Hoy: saludo, cuidado y planta ---------- */
@@ -602,8 +664,8 @@ const CUIDA_PRE=['La constancia le gana al apuro.','Hoy no tiene que ser perfect
 const CUIDA_POST=['Ahora: agua, algo rico y dormir bien. La fuerza se construye descansando.','Lo más importante de hoy ya está hecho. El resto es descansar.','Tus músculos crecen mientras descansas. Date ese regalo.','Mañana puedes notar los músculos: es normal y se pasa.'];
 const diaN=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
 function cuidado(hecho){if(hecho)return CUIDA_POST[diaN()%CUIDA_POST.length];
- const l=R.hojas.filter(h=>h.f).map(h=>h.f).sort().pop();
- if(!R.hojas.length)return 'Primera sesión: tómala con calma y fíjate en la técnica. Lo demás llega solo.';
+ const l=[...R.hojas.map(h=>h.f),...Object.values(R.reg||{}).map(r=>r.f)].filter(Boolean).sort().pop();
+ if(!R.hojas.length&&!l&&!sesionesTotal())return 'Primera sesión: tómala con calma y fíjate en la técnica. Lo demás llega solo.';
  if(l){const [y,m,d]=l.split('-').map(Number),dias=Math.round((new Date().setHours(12,0,0,0)-new Date(y,m-1,d,12))/864e5);
   if(dias===1)return 'Entrenaste ayer. Si sientes el cuerpo cargado, descansar hoy también es parte del plan.';
   if(dias>=7)return `Volver también es parte del plan. ${g('Bienvenida de vuelta','Bienvenido de vuelta','Qué bueno verte de nuevo')}: hoy, suave y con buena técnica.`}
@@ -633,8 +695,8 @@ function instalarHTML(lugar){if(!esMovil||instalada())return'';if(lugar==='hoy'&
  const no=lugar==='hoy'?'<button type="button" class="link" data-inst-no>Ahora no</button>':'';
  if(lugar==='hoy')return `<div class="inst-card inst-mini"><p>${enApp?'Para instalarla, abre este enlace en <b>Safari</b>.':esIOS?`Agrégala a tu inicio: ${enChrome?'':'<b>···</b> → '}${COMPARTIR} <b>Compartir</b> → <b>«Agregar a inicio»</b>.`:'Instálala: menú ⋮ → <b>«Instalar app»</b>.'}</p>${!esIOS&&BIP?'<button type="button" class="btn coral" data-inst-go>Instalar</button>':''}${enApp?COPIAR:''}${no}</div>`;
  if(enApp)return `<div class="inst-card"><p class="inst-t">Ábrela en Safari</p><p>Estás viendo la página dentro de otra app y desde aquí no se puede instalar. Copia el enlace y pégalo en Safari.</p>${COPIAR}</div>`;
- if(esIOS)return `<div class="inst-card"><p class="inst-t">Tenla a un toque, como una app</p><ol><li>${enChrome?`Toca ${COMPARTIR} <b>Compartir</b>, arriba junto a la dirección.`:`Toca ${COMPARTIR} <b>Compartir</b>. Si no lo ves, toca primero los tres puntitos <b>···</b> de abajo.`}</li><li>Baja por la lista y elige <b>«Agregar a inicio»</b>. Si no aparece, toca <b>«Ver más»</b>.</li><li>Ábrela desde el ícono nuevo.</li></ol><p class="note">Mejor antes de anotar: la app de la pantalla de inicio guarda su progreso aparte de Safari.</p>${COPIAR}${no}</div>`;
- return `<div class="inst-card"><p class="inst-t">Instálala en tu teléfono</p><p>Queda con su ícono y funciona sin internet.</p><div class="btns"><button type="button" class="btn coral" data-inst-go ${BIP?'':'hidden'}>Instalar</button>${no}</div><p class="note" ${BIP?'hidden':''}>En el menú ⋮ del navegador, elige «Instalar app» o «Agregar a pantalla de inicio».</p></div>`}
+ if(esIOS)return `<div class="inst-card"><p class="inst-t">Tenla a un toque, como una app</p><ol><li>${enChrome?`Toca ${COMPARTIR} <b>Compartir</b>, arriba junto a la dirección.`:`Toca ${COMPARTIR} <b>Compartir</b>. Si no lo ves, toca primero los tres puntitos <b>···</b> de abajo.`}</li><li>Baja por la lista y elige <b>«Agregar a inicio»</b>. Si no aparece, toca <b>«Ver más»</b>. Si pregunta, deja activado <b>«Abrir como app web»</b>.</li><li>Ábrela desde el ícono nuevo.</li></ol><p class="note">Mejor antes de anotar: la app de la pantalla de inicio guarda su progreso aparte. En Safari sin instalar, el iPhone puede borrar lo guardado si pasas varios días sin abrir la página.</p>${COPIAR}${no}</div>`;
+ return `<div class="inst-card"><p class="inst-t">Instálala en tu teléfono</p><p>Queda con su ícono y funciona sin internet.</p><div class="btns"><button type="button" class="btn coral" data-inst-go ${BIP?'':'hidden'}>Instalar</button>${no}</div><p class="note" ${BIP?'hidden':''}>En el menú ⋮ del navegador, elige «Instalar app» o «Agregar a la pantalla de inicio».</p></div>`}
 document.addEventListener('click',async e=>{if(e.target.closest('[data-inst-no]')){R.instNo=Date.now();saveR();e.target.closest('.inst-card').remove();return}
  if(e.target.closest('[data-inst-go]')&&BIP){BIP.prompt();try{await BIP.userChoice}catch(x){}BIP=null}});
 Object.assign(window.TDHApp,{instalar:instalarHTML});
@@ -664,7 +726,7 @@ const HERR={
  algoritmo:{c:[['a','Primer número',48],['b','Segundo número',18]],f:([x,y])=>{let a=entero(x,1,1e12),b=entero(y,1,1e12);if(a==null||b==null)return 'Escribe dos enteros positivos.';if(a<b)[a,b]=[b,a];const p=[];while(b){const q=Math.floor(a/b),r=a%b;p.push(`${nf(a)} = ${nf(q)} · ${nf(b)} + ${nf(r)}`);[a,b]=[b,r]}return p.join('\n')+`\nMáximo común divisor: ${nf(a)}.`}},
  pascal:{c:[['n','Fila n',6],['k','Elegir k',2]],f:([x,y])=>{const n=entero(x,0,60),k=entero(y,0,60);if(n==null)return 'Elige una fila entre 0 y 60.';const fila=[1n];for(let i=1;i<=n;i++)fila.push(fila[i-1]*BigInt(n-i+1)/BigInt(i));return `Fila ${n}: ${n<=14?fila.map(nf).join(', '):fila.slice(0,6).map(nf).join(', ')+', …'}${k!=null&&k<=n?`\nC(${n}, ${k}) = ${nf(fila[k])}: hay ${nf(fila[k])} maneras de elegir ${k} entre ${n}.`:''}`}},
  taxi:{c:[['n','Escribe un número',1729]],f:([v])=>{const n=entero(v,1,1e9);if(n==null)return 'Escribe un entero entre 1 y mil millones.';const r=[];for(let a=1;2*a**3<=n;a++){const b=Math.round(Math.cbrt(n-a**3));if(b>=a&&a**3+b**3===n)r.push(`${a}³ + ${b}³`)}return r.length?`${nf(n)} = ${r.join(' = ')}${r.length>1?'\n¡Un número taxicab!':''}`:`${nf(n)} no es suma de dos cubos positivos.`}}};
-function herrHTML(id){const h=HERR[id];if(!h)return'';return `<div class="tool" data-tool="${id}"><p class="hj-lab">Pruébalo</p><div class="tool-in">${h.c.map(([k,l,d],i)=>`<label>${esc(l)}<input type="number" inputmode="decimal" data-tin="${i}" value="${d}"></label>`).join('')}</div><p class="tool-out" aria-live="polite"></p></div>`}
+function herrHTML(id){const h=HERR[id];if(!h)return'';return `<div class="tool" data-tool="${id}"><p class="hj-lab">Pruébalo</p><div class="tool-in">${h.c.map(([k,l,d],i)=>`<label>${esc(l)}<input type="${d<0||id==='coordenadas'?'text':'number'}" inputmode="${d<0||id==='coordenadas'?'text':'decimal'}" data-tin="${i}" value="${d}"></label>`).join('')}</div><p class="tool-out" aria-live="polite"></p></div>`}
 function herrCalc(t){const h=HERR[t.dataset.tool];const v=[...t.querySelectorAll('[data-tin]')].map(i=>i.value);let o;try{o=h.f(v)}catch(e){o='Ese número es demasiado grande para calcularlo aquí.'}t.querySelector('.tool-out').textContent=o}
 document.addEventListener('input',e=>{const t=e.target.closest('.tool[data-tool]');if(t&&e.target.matches('[data-tin]'))herrCalc(t)});
 /* conceptos de cada número, para las hojas */
@@ -1352,15 +1414,15 @@ const sonBtn=()=>`<button type="button" class="son-btn" data-sonido aria-pressed
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sonido]');if(!b)return;R.sonido=R.sonido===false;saveR();document.querySelectorAll('[data-sonido]').forEach(x=>x.outerHTML=sonBtn());sonido('clic')});
 const MEDALLAS=[
  ['fuga1','Primera fuga','Escapar de una historia',e=>Object.keys(e.esc||{}).length>=1],
- ['fuga5','Exploradora','Escapar de 5 historias distintas',e=>Object.keys(e.esc||{}).length>=5],
+ ['fuga5',g('Exploradora','Explorador','Cinco fugas'),'Escapar de 5 historias distintas',e=>Object.keys(e.esc||{}).length>=5],
  ['hist3','Las tres de la historia','El observatorio, la biblioteca y la máquina',e=>['observatorio','biblioteca','maquina'].every(k=>(e.esc||{})[k])],
- ['lit10','Lectora','Escapar de 10 historias de la literatura',e=>Object.keys(e.esc||{}).filter(k=>!['observatorio','biblioteca','maquina'].includes(k)).length>=10],
+ ['lit10',g('Lectora','Lector','Diez lecturas'),'Escapar de 10 historias de la literatura',e=>Object.keys(e.esc||{}).filter(k=>!['observatorio','biblioteca','maquina'].includes(k)).length>=10],
  ['todas','Biblioteca completa','Escapar de las 23 historias',e=>Object.keys(e.esc||{}).length>=23],
  ['tres','Sin ayuda','Tres estrellas: sin pistas ni errores',e=>Object.values(e.esc||{}).some(v=>v.est>=3)],
  ['reloj','Contra el reloj','Escapar antes de que se acabe el reloj',e=>!!e.relojOk],
  ['det10','Ojo de detective','Resolver 10 casos del detective',e=>(e.det||0)>=10],
- ['det50','Inspectora','Resolver 50 casos del detective',e=>(e.det||0)>=50],
- ['ol5','Olímpica','Resolver 5 problemas de olimpiada',e=>Object.keys(e.ol||{}).length>=5],
+ ['det50',g('Inspectora','Inspector','Cincuenta casos'),'Resolver 50 casos del detective',e=>(e.det||0)>=50],
+ ['ol5',g('Olímpica','Olímpico','Olimpiada'),'Resolver 5 problemas de olimpiada',e=>Object.keys(e.ol||{}).length>=5],
  ['ol20','Medalla de oro','Resolver los 20 problemas de olimpiada',e=>Object.keys(e.ol||{}).length>=20],
  ['qed','Q.E.D.','Ordenar 3 demostraciones',e=>Object.keys(e.pz||{}).length>=3]];
 function medallaPx(cv,ok,k){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const R2=rejilla(18,24),cs=[['#c0506a','#4f86bf'],['#6a9a72','#d9b45a'],['#9a6abf','#c0506a']][k%3];
@@ -1793,14 +1855,13 @@ window.TDHEstudio={compilar,numero,iguales,UNIDADES,IDENT,grafica,mazo:()=>AP?ma
 
 /* ---------- actualización automática: al volver a la app revisa si hay una versión nueva y se recarga sola ---------- */
 const MIVER=(()=>{const s=document.querySelector('script[src*="app.js"]');const m=s&&s.src.match(/[?&]v=([^&#]+)/);return m?m[1]:null})();
-const ocupado=()=>document.body.classList.contains('timing')||!!(document.activeElement&&document.activeElement.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))||!!document.querySelector('#qed:not([hidden]) .in');
+const ocupado=()=>document.body.classList.contains('timing')||!!(document.activeElement&&document.activeElement.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))||!!document.querySelector('#qed:not([hidden]) .in,#hoja:not([hidden]) .hj-in,#share:not([hidden]) .sh-in,#nov')||(location.hash||'').startsWith('#/c/');
 let revisando=false;
 async function revisaVersion(){if(revisando||!MIVER||document.visibilityState!=='visible'||!navigator.onLine)return;revisando=true;
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=String((await r.json()).v||'');if(!v||v===MIVER)return;
   let ya=null;try{ya=sessionStorage.getItem(NS+'recarga')}catch(e){}if(ya===v)return;
   if(ocupado()){setTimeout(revisaVersion,60e3);return}
   try{sessionStorage.setItem(NS+'recarga',v)}catch(e){}
-  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
   location.reload()}catch(e){}finally{revisando=false}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')revisaVersion()});
 addEventListener('pageshow',e=>{if(e.persisted)revisaVersion()});addEventListener('online',revisaVersion);
@@ -1808,9 +1869,26 @@ setTimeout(revisaVersion,3000);setInterval(revisaVersion,15*60e3);
 window.TDHVersion={actual:()=>MIVER,revisar:revisaVersion};
 
 /* La dominada carga su programa en segundo plano: al estar lista, se refresca el inicio */
+/* otra pestaña guardó: releer lo de aquí y repintar */
+function releeR(){let cambio=false;if(TDHGuarda.cambio(REG)){R=Object.assign({activos:[],perfil:{maxes:{},paso:2.5},hojas:[]},load(REG)||{});TDHGuarda.vio(REG);cambio=true}
+ if(curF&&TDHGuarda.cambio(fkey(curF.id)))cambio=true;if(cambio&&!V.hidden&&/^(#\/?$|#\/p\/|#\/cuaderno|$)/.test(location.hash))route();else if(cambio&&V.hidden&&window.TDHDom)TDHDom.refresh()}
+addEventListener('storage',e=>{if(e.key&&e.key.startsWith(NS))releeR()});let HOY0=today();
+const vuelve=()=>{if(document.visibilityState!=='visible')return;releeR();if(HOY0!==today()){HOY0=today();if(!V.hidden&&location.hash.startsWith('#/p/'))route()}};
+document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',vuelve);
+/* diálogos: el foco no se sale, Escape cierra y al cerrar vuelve a donde estaba */
+let FOCO=null;const dlgs=()=>[...document.querySelectorAll('#share:not([hidden]) .sh-in,#hoja:not([hidden]) .hj-in,#nov .nov-in,#qed:not([hidden]) .in')].pop();
+document.addEventListener('focusin',e=>{if(!e.target.closest('#share,#hoja,#nov,#qed'))FOCO=e.target});
+document.addEventListener('keydown',e=>{const d=dlgs();if(!d)return;if(e.key==='Escape'&&d.classList.contains('sh-in')){$('sh-x').click();return}if(e.key!=='Tab')return;
+ const f=[...d.querySelectorAll('button,a[href],input,select')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;const i=f.indexOf(document.activeElement);
+ if(i<0||e.shiftKey&&i===0||!e.shiftKey&&i===f.length-1){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus()}});
+new MutationObserver(()=>{if(dlgs()){abierto=true;return}if(abierto){abierto=false;const x=FOCO&&document.contains(FOCO)&&FOCO.getClientRects().length?FOCO:document.querySelector('[data-vtab][aria-current],.vtabs button');if(x&&(!document.activeElement||document.activeElement===document.body))x.focus({preventScroll:true})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});var abierto=false;
+
 const waitDom=setInterval(()=>{if(window.TDHDom&&TDHDom.ready()){clearInterval(waitDom);const h=location.hash||'#/';if((h==='#/'||h==='#')&&R.modo==='completa')viewHome()}},300);
 setTimeout(()=>clearInterval(waitDom),15000);
-applyEstilo();route();
+applyEstilo();
+/* al abrir la app se llega directo a la sesión del programa en curso */
+if((!location.hash||location.hash==='#')&&R.modo==='completa'&&R.ult&&R.activos.includes(R.ult)&&(load(isLogro(R.ult)?keyOf(R.ult):fkey(R.ult))||{}).started)history.replaceState(null,'','#/p/'+R.ult);
+route();
 /* las frases llegan aparte: al tenerlas, la dominada repinta su Hoy con la pista de la mente */
 tema().then(()=>{if(window.TDHDom&&TDHDom.ready()&&$('hoy')&&$('hoy').innerHTML)TDHDom.refresh()});
 }

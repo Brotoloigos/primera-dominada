@@ -1,6 +1,7 @@
 """Cuaderno: una hoja por sesión terminada, que se arranca para ver su número, una mente y un acertijo."""
 import sys,os
 from playwright.sync_api import sync_playwright
+import _abre
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
@@ -36,7 +37,7 @@ with sync_playwright() as p:
     ok(pg.locator('#hoja .hj-cover').count()==0 and 'Hoja 1' in pg.inner_text('#hoja'),'abrir una hoja del cuaderno la muestra ya arrancada')
     pg.keyboard.press('Escape');ok(pg.locator('#hoja').is_hidden(),'Escape cierra la hoja')
     pg.uncheck('#v-app input[data-hoja-aj]')
-    pg.click("#v-app a.back");pg.wait_for_selector("#weeks button");pg.wait_for_timeout(200)
+    pg.click("#v-app a.back");pg.click('#dom-tabs [data-vtab="programa"]');pg.wait_for_selector("#weeks button");pg.wait_for_timeout(200)
     pg.locator('#v-dom input[data-id="0-2"]').check();pg.wait_for_timeout(300)
     ok(pg.locator('#hoja').is_hidden() and pg.locator('#toast').is_visible(),'con el ajuste apagado solo aparece el aviso')
     ok(pg.evaluate('JSON.parse(localStorage.getItem("tdh-templo-v1")).hojas.length')==3,'la hoja igual queda guardada en el cuaderno')

@@ -1,6 +1,7 @@
 """Bienvenida personal (nombre, trato, estilo Acuarela, acento), saludo y planta en Hoy, figuras y reabrir la sesión."""
 import sys,os,json
 from playwright.sync_api import sync_playwright
+import _abre
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
@@ -33,7 +34,7 @@ with sync_playwright() as p:
     pg.locator('#hoy input[data-id="0-0"]').click();pg.wait_for_timeout(400)
     ok(pg.locator('#hoja').is_hidden() and pg.evaluate(REG+'.hojas.length')==1,'volver a terminarla no crea otra hoja')
     ok('Hoy ya entrenaste' in pg.inner_text('#hoy'),'y Hoy vuelve a mostrarla como hecha')
-    pg.click('#dom-tabs [data-vtab="programa"]');pg.click('#dom-secc [data-ir-secc="ajustes"]');pg.click('#v-dom [data-trato="n"]');pg.wait_for_timeout(200)
+    pg.click('#v-dom .aj-btn');pg.click('#v-app [data-trato="n"]');pg.wait_for_timeout(200)
     ok(pg.locator('#tec svg circle[r="2.4"]').count()==0,'en neutro, figuras sin cola de caballo')
     # fuerza: reabrir
     pg.goto(B+'#/modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
@@ -43,7 +44,7 @@ with sync_playwright() as p:
     pg.locator('#f-hoy input[data-fdone]').click();pg.wait_for_selector('#hoja .hj-cover');pg.click('#hoja .hj-cover');pg.wait_for_selector('#hoja [data-hj-x]');pg.wait_for_timeout(700);pg.click('#hoja [data-hj-x]')
     ok(pg.locator('#f-hoy [data-reabrir]').count()==1,'fuerza: también se puede reabrir')
     pg.click('#f-hoy [data-reabrir]');pg.wait_for_timeout(200)
-    ok(pg.inner_text('#f-hoy .hoy-h')=='Semana 1 · Día 1' and pg.inner_text('#f-stat').startswith('0 / '),'fuerza: la sesión vuelve a pendiente')
+    ok(pg.inner_text('#f-hoy .hoy-h')=='Semana 1 · Día 1' and not pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('tdh-fuerza-5x5')).done).length"),'fuerza: la sesión vuelve a pendiente')
     pg.emulate_media(color_scheme='dark');pg.wait_for_timeout(200);pg.screenshot(path=OUT+'/p_fuerza_oscuro.png')
     ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
     b.close()

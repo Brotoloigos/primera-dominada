@@ -2,6 +2,7 @@
 import sys,os
 OUT=os.environ.get("CAPTURAS","/tmp")
 from playwright.sync_api import sync_playwright
+import _abre
 SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;r.tab="programa";localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 R={'ok':0,'fail':0}
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/'
@@ -38,16 +39,18 @@ with sync_playwright() as p:
     pg.check('#win');pg.wait_for_timeout(500);ok(pg.locator('#qed').is_visible(),'celebración Q.E.D.')
     pg.screenshot(path=OUT+'/e_qed.png');pg.click('#qclose')
     ok('Demostrado' in pg.inner_text('#stat'),'encabezado muestra Demostrado')
-    pg.click('#dom-secc [data-ir-secc="progreso"]');pg.locator('#chart').scroll_into_view_if_needed();ok(pg.locator('#chart svg').count()==1,'gráfico con datos')
-    pg.click('#dom-secc [data-ir-secc="ajustes"]');
-    with pg.expect_download() as dl: pg.click('#v-dom [data-bk-save]')
+    pg.click('#dom-tabs [data-vtab="progreso"]');pg.locator('#chart').scroll_into_view_if_needed();ok(pg.locator('#chart svg').count()==1,'gráfico con datos')
+    pg.goto(BASE+'#/ajustes');pg.wait_for_selector('#v-app [data-bk-save]')
+    with pg.expect_download() as dl: pg.click('#v-app [data-bk-save]')
     bk=dl.value.path();ok(open(bk).read().startswith('{'),'respaldo en archivo')
+    pg.goto(BASE+'#/p/primera-dominada');pg.wait_for_selector('#dom-tabs [data-vtab]');pg.click('#dom-tabs [data-vtab="programa"]')
     pg.click('#rs');pg.click('#rs');pg.wait_for_timeout(200);ok(nweeks()==7 and not pg.locator('.seg button').first.is_disabled(),'empezar de nuevo reinicia')
-    with pg.expect_file_chooser() as fc: pg.click('#v-dom [data-bk-load]')
-    fc.value.set_files(bk);pg.wait_for_timeout(2000);pg.wait_for_selector('#weeks button');ok(nweeks()==8 and 'Demostrado' in pg.inner_text('#stat'),'restaurar recupera todo')
-    pg.reload();pg.wait_for_selector('#weeks button');ok(nweeks()==8,'persiste al recargar');pg.click('#dom-secc [data-ir-secc="ajustes"]');
+    pg.goto(BASE+'#/ajustes');pg.wait_for_selector('#v-app [data-bk-load]')
+    with pg.expect_file_chooser() as fc: pg.click('#v-app [data-bk-load]')
+    fc.value.set_files(bk);pg.click('[data-bk-si]');pg.wait_for_timeout(2000);pg.goto(BASE+'#/p/primera-dominada');pg.wait_for_selector('#weeks button');ok(nweeks()==8 and 'Demostrado' in pg.inner_text('#stat'),'restaurar recupera todo')
+    pg.reload();pg.wait_for_selector('#weeks button');ok(nweeks()==8,'persiste al recargar');pg.click('#dom-tabs [data-vtab="programa"]');
     pg.click('#rs');pg.click('#rs');pg.wait_for_timeout(200)
-    pg.click('#dom-secc [data-ir-secc="plan"]');pg.click('.seg button[data-v="add"]');pg.wait_for_timeout(200);ok(pg.locator('.ex a',has_text='Remo').count()>0 and pg.locator('.ex .tag',has_text='Opcional').count()>0,'modo complemento deja remo y curl opcionales')
-    pg.click('#dom-secc [data-ir-secc="tecnica"]');pg.locator('#tec').scroll_into_view_if_needed();pg.locator('#tec').screenshot(path=OUT+'/e_tec.png')
+    pg.click('#dom-tabs [data-vtab="programa"]');pg.click('.seg button[data-v="add"]');pg.wait_for_timeout(200);ok(pg.locator('.ex a',has_text='Remo').count()>0 and pg.locator('.ex .tag',has_text='Opcional').count()>0,'modo complemento deja remo y curl opcionales')
+    pg.click('#planver [data-ir-secc="tecnica"]');pg.locator('#tec').scroll_into_view_if_needed();pg.locator('#tec').screenshot(path=OUT+'/e_tec.png')
     print('errores JS:',errs);ok(not errs,'sin errores de JavaScript');b.close()
 print('TOTAL',R);sys.exit(1 if R['fail'] else 0)

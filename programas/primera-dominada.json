@@ -1,7 +1,7 @@
 {
  "formato": "templo-programa/1",
  "id": "primera-dominada",
- "version": 9,
+ "version": 10,
  "nombre": "Primera dominada",
  "autor": "Carlos",
  "descripcion": "Programa por fases para lograr la primera dominada completa, para personas que entrenan en general.",
@@ -138,7 +138,10 @@
      {
       "valor": "<10",
       "texto": "Menos de 10 s",
-      "faseMax": 1
+      "faseMax": 1,
+      "marca": {
+       "colgada": 8
+      }
      },
      {
       "valor": "mid",
@@ -165,17 +168,26 @@
      {
       "valor": "fast",
       "texto": "Caigo rápido",
-      "faseMax": 2
+      "faseMax": 2,
+      "marca": {
+       "neg": 4
+      }
      },
      {
       "valor": "mid",
       "texto": "3 a 8 s",
-      "faseMax": 3
+      "faseMax": 3,
+      "marca": {
+       "neg": 5
+      }
      },
      {
       "valor": "slow",
       "texto": "Más de 8 s",
-      "faseMax": 4
+      "faseMax": 4,
+      "marca": {
+       "neg": 9
+      }
      }
     ]
    },
@@ -632,8 +644,8 @@
      {
       "ejercicio": "neg",
       "dosis": {
-       "series": 3,
-       "reps": 3,
+       "series": 2,
+       "reps": 2,
        "bajadaSeg": 12
       },
       "descansoSeg": 120
@@ -641,7 +653,7 @@
      {
       "ejercicio": "media",
       "dosis": {
-       "series": 3,
+       "series": 2,
        "reps": 5
       },
       "descansoSeg": 120
@@ -718,7 +730,12 @@
     "nota": "Descansa dos días antes. Calienta bien y haz tres intentos con 3 minutos de pausa."
    },
    {
-    "nota": "Solo si el día 1 no salió: un intento más, fresca, dos o tres días después."
+    "nota": "Solo si el día 1 no salió: un intento más, con el cuerpo descansado, dos o tres días después.",
+    "dosis": {
+     "single": {
+      "texto": "1 intento máximo"
+     }
+    }
    }
   ],
   "siNoSale": {
@@ -785,7 +802,7 @@
  },
  "novedad": {
   "id": "2026-12-remo",
-    "idComplemento": "2026-12-opcional",
+  "idComplemento": "2026-12-opcional",
   "titulo": "Novedades en tu plan",
   "texto": "Lo que ya anotaste sigue igual.",
   "puntos": [

@@ -185,3 +185,9 @@ Para leer: `Json { ignoreUnknownKeys = true }.decodeFromString<Programa>(texto)`
 ## Pruebas automáticas
 
 `python pruebas/correr.py` levanta un servidor local y corre todas las pruebas (`pruebas/p*_*.py`) en Chromium con pantalla de teléfono; con una URL como argumento prueba el sitio publicado. GitHub las corre solo en cada cambio (`.github/workflows/pruebas.yml`) y guarda las capturas como artefacto. Requiere `pip install playwright` y `python -m playwright install chromium`.
+
+## Campos agregados en diciembre de 2026 (dominadas)
+
+- `evaluacion.preguntas[].opciones[].marca`: lo que la persona ya puede hacer (`{"neg":5}` o `{"colgada":8}`, en segundos). Las bajadas con `bajadaSeg` se piden al 70 % de la mejor marca anotada o, si no hay, de esta; nunca por sobre lo que dice el plan.
+- `prueba.dias[].dosis`: dosis propia de un ejercicio en ese día de prueba (`{"single":{"texto":"1 intento máximo"}}`).
+- `novedad.idComplemento`: identificador del aviso para quien usa el modo complemento.

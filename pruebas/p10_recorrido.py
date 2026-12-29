@@ -1,6 +1,7 @@
 """Recorrido de primera vez, como en un iPhone: bienvenida, instalar, preguntas, empezar, primera sesión, hoja, cuaderno y sin internet."""
 import sys,os
 from playwright.sync_api import sync_playwright
+import _abre
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
@@ -33,9 +34,9 @@ with sync_playwright() as p:
     pg.locator('#hoy input[data-id]').first.tap();pg.wait_for_selector('#hoja .hj-cover');pg.tap('#hoja .hj-cover');pg.wait_for_selector('#hoja .hj-in.vista');pg.wait_for_timeout(700)
     ok('Hoja 1' in pg.inner_text('#hoja'),'terminar la sesión regala la hoja 1');pg.tap('#hoja [data-hj-x]')
     ok('Hoy ya entrenaste' in pg.inner_text('#hoy') and pg.locator('#hoy .hoy-tick').count()==1,'Hoy celebra con un visto bueno')
-    pg.tap('#dom-tabs a[href="#/cuaderno"]');pg.wait_for_selector('#cu-stat')
+    pg.tap('#dom-tabs [data-vtab="progreso"]');pg.tap('#v-dom a[data-cuad]');pg.wait_for_selector('#cu-stat')
     ok(pg.locator('.cal .cm').count()<=6,'el calendario no se llena de semanas vacías al empezar')
-    pg.tap('#v-app a.back');pg.wait_for_selector('#hoy .hoy-hola')
+    pg.tap('#v-app a.back');pg.tap('#dom-tabs [data-vtab="hoy"]');pg.wait_for_selector('#hoy .hoy-hola')
     # sin internet: la app ya visitada sigue abriendo
     pg.wait_for_timeout(1500);ctx.set_offline(True);pg.reload();pg.wait_for_selector('#hoy .hoy-hola',timeout=10000)
     ok('Hoy ya entrenaste' in pg.inner_text('#hoy'),'sin internet, abre igual con todo lo anotado')

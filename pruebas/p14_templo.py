@@ -2,6 +2,7 @@
 la matemática, que use el tema Tiza, que guarde sus datos aparte y que funcione el recorrido básico."""
 import sys,os,re,json,tempfile,threading,functools,http.server,subprocess
 from playwright.sync_api import sync_playwright
+import _abre
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)

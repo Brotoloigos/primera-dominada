@@ -2,6 +2,7 @@
 repaso espaciado, tarjetas, graficador, rutas de lectura y guías imprimibles."""
 import sys,os,math,json,re
 from playwright.sync_api import sync_playwright
+import _abre
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)

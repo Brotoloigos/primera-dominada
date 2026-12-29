@@ -1,6 +1,7 @@
 """Pestañas Hoy / Programa: Hoy muestra solo la sesión que toca, con el adelanto de la hoja."""
 import sys,os,json
 from playwright.sync_api import sync_playwright
+import _abre
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
 def ok(c,m): R['ok' if c else 'fail']+=1;print(('PASS ' if c else 'FAIL ')+m)
@@ -9,7 +10,7 @@ with sync_playwright() as p:
     pg.goto(B);pg.wait_for_selector('.modo');pg.click('.ver-estilo summary');pg.click('#v-app .estilo[data-e="cuaderno"]')
     pg.click('.modo[data-m="dominada"]');pg.wait_for_selector('#weeks button');pg.wait_for_timeout(300)
     ok(pg.get_attribute('#v-dom','data-tab')=='programa','sin empezar, abre en Programa (para responder las preguntas)')
-    ok(pg.locator('#dom-tabs [data-vtab]').count()==2 and pg.locator('#dom-tabs a[href="#/cuaderno"]').count()==1,'pestañas Hoy, Programa y Cuaderno')
+    ok(pg.locator('#dom-tabs [data-vtab]').count()==3 and pg.locator('#dom-tabs a[href="#/estudio"]').count()==1,'una sola barra: Hoy, Plan, Progreso y Estudia')
     pg.locator('#v-dom input[data-id="0-0"]').check();pg.wait_for_selector('#hoja .hj-cover');pg.click('#hoja .hj-cover');pg.wait_for_selector('#hoja [data-hj-x]');pg.click('#hoja [data-hj-x]')
     ok(pg.get_attribute('#v-dom','data-tab')=='programa','marcar una sesión no cambia de pestaña sola')
     pg.click('#dom-tabs [data-vtab="hoy"]');pg.wait_for_timeout(200)
@@ -18,9 +19,9 @@ with sync_playwright() as p:
     ok('Semana 1 · Día 2' in pg.locator('#hoy > details.hoy-next > summary').last.inner_text(),'y deja la próxima sesión a mano')
     pg.click('#hoy [data-ver-hoja="1"]');pg.wait_for_selector('#hoja .hj-in.vista');ok('Hoja 1' in pg.inner_text('#hoja'),'ver la hoja de hoy');pg.click('#hoja [data-hj-x]')
     pg.reload();pg.wait_for_selector('#hoy .hoy-k');pg.wait_for_timeout(300)
-    ok(pg.get_attribute('#v-dom','data-tab')=='hoy','la pestaña elegida se recuerda al volver a abrir')
+    ok(pg.get_attribute('#v-dom','data-tab')=='hoy','al volver a abrir, parte en Hoy')
     # otro día: Hoy muestra la sesión que toca
-    pg.evaluate('(()=>{const r=JSON.parse(localStorage.getItem("tdh-templo-v1"));r.hojas.forEach(h=>h.f="2026-01-05");localStorage.setItem("tdh-templo-v1",JSON.stringify(r))})()')
+    pg.evaluate('(()=>{const r=JSON.parse(localStorage.getItem("tdh-templo-v1"));r.hojas.forEach(h=>h.f="2026-01-05");r.reg={};localStorage.setItem("tdh-templo-v1",JSON.stringify(r))})()')
     pg.reload();pg.wait_for_selector('#hoy .hoy-h');pg.wait_for_timeout(500)
     ok(pg.inner_text('#hoy .hoy-h')=='Semana 1 · Día 2','al otro día, Hoy muestra solo la sesión siguiente')
     ok(pg.locator('#hoy .day').count()==1,'una sola tarjeta de día')
@@ -34,14 +35,14 @@ with sync_playwright() as p:
     # fuerza
     pg.goto(B+'#/modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
     pg.goto(B+'#/c/cubano');pg.wait_for_selector('#c-go');pg.fill('#c-sentadilla','100');pg.fill('#c-banca','70');pg.fill('#c-peso_muerto','120');pg.click('#c-go');pg.wait_for_selector('#f-tabs [data-vtab]')
-    ok(pg.get_attribute('#v-app','data-tab')=='programa','fuerza respeta la pestaña elegida')
+    ok(pg.get_attribute('#v-app','data-tab')=='hoy','después de configurar se llega a la sesión')
     pg.click('#f-tabs [data-vtab="hoy"]');pg.wait_for_selector('#f-hoy .hoy-h')
     ok(pg.inner_text('#f-hoy .hoy-h')=='Semana 1 · Día 1' and pg.locator('#f-hoy .day').count()==1 and pg.locator('#f-week .day').count()==0,'Hoy en fuerza: solo el día 1')
     ok(pg.locator('#f-hoy .ln .kg').count()>3,'con sus kilos calculados')
     pg.screenshot(path=OUT+'/h_hoy_fuerza.png')
     pg.locator('#f-hoy input[data-fdone]').click();pg.wait_for_selector('#hoja .hj-cover');pg.click('#hoja .hj-cover');pg.wait_for_selector('#hoja [data-hj-x]');pg.click('#hoja [data-hj-x]')
     ok('Hoy ya entrenaste' in pg.inner_text('#f-hoy') and 'Semana 1 · Día 2' in pg.locator('#f-hoy > details.hoy-next > summary').last.inner_text(),'fuerza: hecho hoy y la próxima a mano')
-    pg.click('#f-tabs a[href="#/cuaderno"]');pg.wait_for_selector('#cu-stat');pg.click('#v-app a.back');pg.wait_for_selector('#f-tabs')
+    pg.click('#f-tabs [data-vtab="progreso"]');pg.click('#v-app a[href="#/cuaderno"]');pg.wait_for_selector('#cu-stat');pg.click('#v-app a.back');pg.wait_for_selector('#f-tabs')
     ok(pg.url.endswith('#/p/cubano'),'desde el cuaderno se vuelve al programa')
     ok(not errs,'sin errores de JavaScript'+(' '+str(errs[:2]) if errs else ''))
     b.close()

@@ -1,6 +1,7 @@
 """Corolario, respaldo en archivo, recordatorios, hitos, proyección, resumen y certificado."""
 import json,sys,os
 from playwright.sync_api import sync_playwright
+import _abre
 SIN='try{var k="tdh-templo-v1",r=JSON.parse(localStorage.getItem(k)||"{}");if(r.hojaAuto===undefined){r.hojaAuto=false;r.tab="programa";localStorage.setItem(k,JSON.stringify(r))}}catch(e){}'  # las otras pruebas corren sin la hoja del cuaderno (tiene su propia prueba)
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/';R={'ok':0,'fail':0}
 OUT=os.environ.get('CAPTURAS','/tmp')
@@ -12,7 +13,7 @@ with sync_playwright() as p:
     pg.click('.ver-estilo summary');pg.click('#v-app .estilo[data-e="cuaderno"]');pg.wait_for_timeout(150);pg.screenshot(path=OUT+'/n_portada.png')
     pg.click('.modo[data-m="completa"]');pg.wait_for_selector('details.lib')
     ok(pg.locator('.lrow[href="#/c/de-1-a-5"]').count()==1,'el Corolario está en la biblioteca')
-    ok(pg.locator('#v-app [data-bk-save]').count()==1,'respaldo como archivo en Ajustes')
+    pg.goto(B+'#/ajustes');ok(pg.locator('#v-app [data-bk-save]').count()==1,'respaldo como archivo en Ajustes')
     # primera dominada: completar hasta la prueba y lograrla
     pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#weeks button')
     pg.locator('#v-dom input[data-log="0-0|neg"]').fill('3');pg.locator('#v-dom input[data-log="0-0|neg"]').press('Tab')
@@ -20,11 +21,11 @@ with sync_playwright() as p:
     ok(pg.locator('#toast').is_visible() and 'Todo teorema' in pg.inner_text('#toast'),'hito de la primera sesión')
     for j,v in [(1,4),(2,5)]:
         pg.locator(f'#v-dom input[data-log="0-{j}|neg"]').fill(str(v));pg.locator(f'#v-dom input[data-log="0-{j}|neg"]').press('Tab')
-    pg.wait_for_timeout(200);pg.click('#dom-secc [data-ir-secc="progreso"]');pg.wait_for_timeout(300);pj=pg.inner_text('#proj')
+    pg.wait_for_timeout(200);pg.click('#dom-tabs [data-vtab="progreso"]');pg.wait_for_timeout(300);pj=pg.inner_text('#proj')
     ok('mínimos cuadrados' in pj and 'r²' in pj,'recta de tendencia con r² ('+pj[:70]+'…)')
     ok('registros más' in pj,'proyección hacia la meta de 12 s')
     pg.locator('#chart').screenshot(path=OUT+'/n_proyeccion.png')
-    pg.click('#dom-secc [data-ir-secc="plan"]');n=pg.locator('#weeks button').count();pg.click(f'#weeks button[data-w="{n-1}"]');pg.wait_for_timeout(150)
+    pg.click('#dom-tabs [data-vtab="programa"]');n=pg.locator('#weeks button').count();pg.click(f'#weeks button[data-w="{n-1}"]');pg.wait_for_timeout(150)
     pg.click('#win');pg.wait_for_selector('#qed:not([hidden])')
     ok(pg.locator('#qed [data-siguiente="de-1-a-5"]').count()==1,'la celebración ofrece el Corolario')
     pg.click('#qed [data-cert]');pg.wait_for_selector('#share .sh-img img',timeout=15000)
@@ -34,16 +35,16 @@ with sync_playwright() as p:
     with pg.expect_download() as d: pg.click('#sh-go')
     ok(d.value.suggested_filename.endswith('.png'),'certificado se guarda como imagen')
     pg.click('#sh-x')
-    pg.click('#dom-secc [data-ir-secc="progreso"]');pg.click('#v-dom [data-share-resumen]');pg.wait_for_selector('#share .sh-img img',timeout=15000);pg.wait_for_timeout(300)
+    pg.click('#dom-tabs [data-vtab="progreso"]');pg.click('#v-dom [data-share-resumen]');pg.wait_for_selector('#share .sh-img img',timeout=15000);pg.wait_for_timeout(300)
     src=pg.get_attribute('#share .sh-img img','src');open(OUT+'/n_resumen.png','wb').write(base64.b64decode(src.split(',')[1]));ok(len(src)>50000,'resumen dibujado');pg.click('#sh-x')
     # corolario
-    pg.click('#dom-secc [data-ir-secc="plan"]');pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#dom-link [data-start-logro]')
+    pg.click('#dom-tabs [data-vtab="programa"]');pg.goto(B+'#/p/primera-dominada');pg.wait_for_selector('#dom-link [data-start-logro]')
     ok(True,'tras cerrar la celebración, sigue visible el botón al Corolario')
     pg.click('#dom-link [data-start-logro]');pg.wait_for_timeout(1200)
     ok(pg.inner_text('#d-h1')=='De una a cinco','abre el Corolario («De una a cinco»)')
     ok(pg.locator('#qs button[data-k="max"]').count()==4,'evaluación del Corolario: cuántas dominadas haces')
-    ok('5 dominadas' in pg.inner_html('#fig'),'la curva apunta a 5 dominadas')
-    ok('primera dominada' in pg.inner_text('#dom-link').lower(),'enlace de vuelta a la primera dominada')
+    pg.click('#dom-tabs [data-vtab="progreso"]');pg.wait_for_timeout(300);ok('5 dominadas' in pg.inner_html('#fig'),'la curva apunta a 5 dominadas')
+    pg.click('#dom-tabs [data-vtab="programa"]');ok('primera dominada' in pg.inner_text('#dom-link').lower(),'enlace de vuelta a la primera dominada')
     pg.goto(B+'#/');pg.wait_for_selector('#h-mine .pcard');t=pg.inner_text('#h-mine')
     ok('Primera dominada' in t and 'De una a cinco' in t,'inicio muestra los dos programas de dominadas')
     # chequeo con repeticiones en el corolario
@@ -55,23 +56,23 @@ with sync_playwright() as p:
     txt=pg.inner_text('#chkp') if pg.locator('#chkp').count() else ''
     ok('Dominadas seguidas hoy' in txt and '3 dominadas' in txt,'chequeo en dominadas, no en segundos')
     # recordatorios (Android/escritorio: descarga .ics)
-    pg.click('#dom-secc [data-ir-secc="ajustes"]');pg.locator('#v-dom [data-rc-go]').scroll_into_view_if_needed()
+    pg.click('#dom-tabs [data-vtab="programa"]');pg.locator('#v-dom [data-rc-go]').scroll_into_view_if_needed()
     with pg.expect_download() as d: pg.click('#v-dom [data-rc-go]')
     ics=open(d.value.path()).read()
     ok('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR' in ics and 'TRIGGER:-PT30M' in ics,'recordatorio semanal con aviso 30 min antes')
     # respaldo como archivo, borrar y restaurar
-    pg.goto(B+'#/');pg.wait_for_selector('#v-app [data-bk-save]')
+    pg.goto(B+'#/ajustes');pg.wait_for_selector('#v-app [data-bk-save]')
     with pg.expect_download() as d: pg.click('#v-app [data-bk-save]')
     bk=d.value.path();datos=json.load(open(bk));ok(datos['app']=='templo-web' and 'tdh-logro-de-1-a-5' in datos['datos'],'respaldo descargado con todo el progreso')
-    pg.evaluate('localStorage.clear()');pg.reload();pg.wait_for_selector('.modo');pg.click('.modo[data-m="completa"]');pg.wait_for_selector('#v-app [data-bk-load]')
+    pg.evaluate('localStorage.clear()');pg.goto(B+'#/');pg.reload();pg.wait_for_selector('.modo');pg.click('.modo[data-m="completa"]');pg.click('#v-app .aj-btn');pg.wait_for_selector('#v-app [data-bk-load]')
     with pg.expect_file_chooser() as fc: pg.click('#v-app [data-bk-load]')
-    fc.value.set_files(bk);pg.wait_for_timeout(2500);pg.wait_for_selector('#h-mine .pcard')
+    fc.value.set_files(bk);pg.click('[data-bk-si]');pg.wait_for_timeout(2500);pg.goto(B+'#/');pg.wait_for_selector('#h-mine .pcard')
     ok('De una a cinco' in pg.inner_text('#h-mine'),'restaurar desde archivo trae todo de vuelta')
     # resumen de un programa de fuerza
     pg.goto(B+'#/c/cubano');pg.wait_for_selector('#c-go');pg.fill('#c-sentadilla','120');pg.fill('#c-banca','70');pg.fill('#c-peso_muerto','140');pg.click('#c-go');pg.wait_for_selector('#f-week .day')
     for k in ['1-1','1-2']: pg.locator(f'input[data-fdone="{k}"]').check();pg.wait_for_timeout(100)
     st=pg.evaluate("JSON.parse(localStorage.getItem('tdh-fuerza-cubano'))");ok(st['ton']>1000,'tonelaje calculado (%d kg)'%st['ton'])
-    pg.click('#v-app [data-share-resumen]');pg.wait_for_selector('#share .sh-img img',timeout=15000);pg.wait_for_timeout(300)
+    pg.click('#f-tabs [data-vtab="progreso"]');pg.click('#v-app [data-share-resumen]');pg.wait_for_selector('#share .sh-img img',timeout=15000);pg.wait_for_timeout(300)
     src=pg.get_attribute('#share .sh-img img','src');open(OUT+'/n_resumen_fuerza.png','wb').write(base64.b64decode(src.split(',')[1]));ok(len(src)>50000,'resumen del programa de fuerza')
     print('errores JS:',errs);ok(not errs,'sin errores de JavaScript')
     b.close()
