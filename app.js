@@ -202,7 +202,7 @@ async function viewHome(){
  $('h-lib').innerHTML=cats.map((c,ci)=>{const items=c==='Complementos'?Object.entries(LOGROS).map(([id,l])=>({id,nombre:l.nombre,lema:l.lema,semanas:l.sem,diasPorSemana:'2 o 3'})):ix.programas.filter(x=>x.categoria===c);
   return `<details class="lib"${ci<1?' open':''}><summary><b>${esc(c)}</b><span class="note">${items.length}</span></summary>${items.map(x=>`<a class="lrow" href="#/c/${esc(x.id)}"><span><b>${esc(x.nombre)}</b><span class="note">${esc(x.lema)}</span></span><span class="meta">${esc(x.semanas)} sem · ${esc(x.diasPorSemana)} días</span></a>`).join('')}</details>`}).join('');
  const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- $('h-bus').oninput=e=>{const q=plano(e.target.value.trim());$('h-lib').querySelectorAll('details.lib').forEach((d,i)=>{let n=0;const cat=plano(d.querySelector('summary b').textContent);d.querySelectorAll('.lrow').forEach(r=>{const ve=!q||cat.includes(q)||plano(r.textContent).includes(q);r.hidden=!ve;if(ve)n++});d.hidden=!n;d.open=q?true:i===0})};
+ $('h-bus').oninput=e=>{const q=plano(e.target.value.trim());$('h-lib').querySelectorAll('details.lib').forEach((d,i)=>{let n=0;const cat=plano(d.querySelector('summary b').textContent);d.querySelectorAll('.lrow').forEach(r=>{const ve=!q||cat.includes(q)||plano(r.textContent).includes(q);r.hidden=!ve;if(ve)n++});d.hidden=!n;d.open=q?true:i===0})};if($('h-bus').value)$('h-bus').oninput({target:$('h-bus')});
 
 }
 

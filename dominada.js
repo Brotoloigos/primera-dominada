@@ -385,7 +385,7 @@ $('rs').addEventListener('click',()=>{if(!cR){cR=true;$('rs').textContent='¿Seg
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst-btn').hidden=false});
 $('inst-btn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst-btn').hidden=true});
 addEventListener('appinstalled',()=>{$('inst-btn').hidden=true});
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});return navigator.serviceWorker.ready}).then(r=>setTimeout(()=>r.active&&r.active.postMessage('completa'),2500)).catch(()=>{}))}
 
 window.TDHDom={
  ejercicios:(i,j)=>exHTML(plan(),i,j),

@@ -8,9 +8,10 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{const c=await caches
   for(const n of (await caches.keys()).filter(x=>x!==C&&(x.startsWith(FAMILIA)||x.startsWith('templo-v')))){const v=await caches.open(n);
     for(const r of await v.keys())if(/\/programas\/[^/]+\.json$|\/xlsx\.full\.min\.js$/.test(new URL(r.url).pathname)&&!(await c.match(r,{ignoreSearch:true})))await c.put(r,await v.match(r)).catch(()=>{});
     await caches.delete(n)}
-  await self.clients.claim()})());
-  /* el resto de la biblioteca se baja después, sin apurar a nadie, para que todo abra sin conexión */
-  (async()=>{try{const c=await caches.open(C),ix=await (await c.match('programas/indice.json')).json();for(const p of ix.programas){const u='programas/'+p.id+'.json';if(!(await c.match(u)))await c.add(u).catch(()=>{})}if(!(await c.match('xlsx.full.min.js')))await c.add('xlsx.full.min.js').catch(()=>{})}catch(x){}})()});
+  await self.clients.claim()})())});
+/* el resto de la biblioteca se baja aparte, cuando la página ya abrió, para que todo funcione sin conexión; si se corta, sigue la próxima vez */
+let bajando=null;const completa=()=>bajando||(bajando=(async()=>{try{const c=await caches.open(C),ix=await (await c.match('programas/indice.json')).json();for(const p of ix.programas){const u='programas/'+p.id+'.json';if(!(await c.match(u)))await c.add(u).catch(()=>{})}if(!(await c.match('xlsx.full.min.js')))await c.add('xlsx.full.min.js').catch(()=>{})}catch(x){}bajando=null})());
+self.addEventListener('message',e=>{if(e.data==='completa')e.waitUntil(completa())});
 self.addEventListener('fetch',e=>{
   const q=e.request;if(q.method!=='GET')return;const u=new URL(q.url);if(u.origin!==location.origin){e.respondWith(caches.match(q).then(r=>r||fetch(q).then(x=>{if(x.ok||x.type==='opaque'){const k=x.clone();caches.open(C).then(c=>c.put(q,k)).catch(()=>{})}return x})));return}
   if(u.pathname.endsWith('/version.json'))return;
